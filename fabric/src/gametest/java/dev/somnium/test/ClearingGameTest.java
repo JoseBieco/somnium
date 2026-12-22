@@ -129,6 +129,20 @@ public class ClearingGameTest {
     }
 
     @GameTest(maxTicks = 200)
+    public void chegadaTampadaNaoSufoca(GameTestHelper helper) {
+        ServerLevel level = plane(helper);
+        Clearing.ensurePlaced(level);
+        var wall = List.of(new BlockPos(0, 101, 8), new BlockPos(0, 102, 8));
+        wall.forEach(pos -> level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState()));
+        var player = enter(helper);
+        helper.assertTrue(level.noCollision(player), "chegou dentro da parede");
+        helper.assertTrue(player.position().distanceTo(Clearing.ARRIVAL) < 2.5, "chegou em " + player.position());
+        wall.forEach(pos -> level.removeBlock(pos, false));
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
     public void semCamaVoltaAoRenascimento(GameTestHelper helper) {
         var player = enter(helper);
         helper.setBlock(BED, Blocks.AIR, 2 | 16);

@@ -47,6 +47,7 @@ public class TravelClientTest implements FabricClientGameTest {
         try {
             setUpWorld();
             nightmareBed();
+            lastBed();
             ritual();
         } finally {
             world.close();
@@ -155,6 +156,45 @@ public class TravelClientTest implements FabricClientGameTest {
             check(p.level().dimension() == Level.NETHER, "e) foi transportado");
             check(p.level().getBlockState(nether).is(SomniumBlocks.NIGHTMARE_BED) && p.level().getBlockState(nether.below()).is(Blocks.STONE), "e) a Cama sumiu ou explodiu");
         });
+    }
+
+    private void lastBed() {
+        // a) sair por uma Cama no Plano e entrar pela do Overworld
+        enterByBed();
+        goToFarBed();
+        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 179 -4 304 179 4 stone");
+        placeBed(FAR_BED);
+        server(p -> { p.teleportTo(300.5, 180, 2.5); use(p, FAR_BED); });
+        client.waitTicks(50);
+        server(p -> check(nearBed(p), "a) voltou para " + p.position()));
+        enterByBed();
+        server(p -> check(nearFarBed(p), "a) chegou em " + p.position()));
+
+        // e) sair pelo portal não muda o ponto salvo
+        client.waitTicks(20);
+        server(p -> p.teleportTo(0.5, 101, 0.5));
+        client.waitTicks(60);
+        server(p -> check(nearBed(p), "e) o portal levou a " + p.level().dimension().identifier() + " " + p.position()));
+
+        // b) o mesmo destino pelo ritual
+        lieDown(72_000, RED_BED, Items.CLOCK, InteractionHand.MAIN_HAND);
+        waitForPlane(140);
+        server(p -> check(nearFarBed(p), "b) chegou em " + p.position()));
+
+        // d) Cama coberta
+        client.waitTicks(20);
+        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 180 -4 304 184 4 stone replace air");
+        server(DreamTransitions::leave);
+        enterByBed();
+        server(p -> check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "d) chegou em " + p.position()));
+
+        // c) Cama quebrada
+        goToFarBed();
+        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 180 -4 304 184 4 air");
+        server(DreamTransitions::leave);
+        enterByBed();
+        server(p -> check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "c) chegou em " + p.position()));
+        server(DreamTransitions::leave);
     }
 
     private void enterByBed() {

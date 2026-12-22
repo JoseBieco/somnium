@@ -60,8 +60,10 @@ public final class DreamTransitions {
         if (use == null || player.hurtTime > 0 || player.position().distanceTo(use.start) > BED_MAX_DISTANCE
             || !player.level().getBlockState(use.bed).is(SomniumBlocks.NIGHTMARE_BED)) return;
         if (use.ticks + 1 < BED_TICKS) USING_BED.put(player, new BedUse(use.bed, use.start, use.ticks + 1));
-        else if (inPlane(player)) leave(player);
-        else enter(player, new ReturnPoint(player.level().dimension(), use.bed));
+        else if (inPlane(player)) {
+            SomniumSavedData.get(player.level().getServer()).setLastBed(player.getUUID(), use.bed);
+            leave(player);
+        } else enter(player, new ReturnPoint(player.level().dimension(), use.bed));
     }
 
     private static boolean inPlane(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }
@@ -80,12 +82,19 @@ public final class DreamTransitions {
         if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0));
     }
 
+    /** Leva ao Plano: ao lado da última Cama usada lá para sair ou, sem ela, à Clareira. */
     public static void enter(ServerPlayer player, ReturnPoint from) {
         var server = player.level().getServer();
         ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
-        SomniumSavedData.get(server).setReturnPoint(player.getUUID(), from);
+        var data = SomniumSavedData.get(server);
+        data.setReturnPoint(player.getUUID(), from);
         Clearing.ensurePlaced(plane);
-        teleport(player, to(player, plane, Clearing.ARRIVAL));
+        Vec3 arrival = data.lastBed(player.getUUID())
+            .filter(bed -> plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED))
+            .flatMap(bed -> SafeSpot.near(plane, bed))
+            .or(() -> SafeSpot.near(plane, BlockPos.containing(Clearing.ARRIVAL)))
+            .orElse(Clearing.ARRIVAL);
+        teleport(player, to(player, plane, arrival));
     }
 
     /** Volta para o lado da cama de entrada ou, se ela sumiu, para o ponto de renascimento. */
