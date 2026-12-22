@@ -74,5 +74,11 @@
   "subtitles.somnium.sentinel_step": "Stone footsteps",
   "entity.somnium.pendulum_specter": "Pendulum Specter",
   "item.somnium.pendulum_specter_spawn_egg": "Pendulum Specter Spawn Egg",
-  "item.somnium.spectral_gear": "Spectral Gear"
+  "item.somnium.spectral_gear": "Spectral Gear",
+  "item.somnium.wakefulness_sword": "Wakefulness Sword",
+  "item.somnium.wakefulness_pickaxe": "Wakefulness Pickaxe",
+  "item.somnium.wakefulness_helmet": "Wakefulness Helmet",
+  "item.somnium.wakefulness_chestplate": "Wakefulness Chestplate",
+  "item.somnium.wakefulness_leggings": "Wakefulness Leggings",
+  "item.somnium.wakefulness_boots": "Wakefulness Boots"
 }

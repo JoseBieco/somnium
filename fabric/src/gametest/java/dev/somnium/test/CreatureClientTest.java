@@ -7,6 +7,7 @@ import dev.somnium.Somnium;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.MistRam;
 import dev.somnium.entity.Updraft;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -180,6 +181,22 @@ public class CreatureClientTest implements FabricClientGameTest {
         shot("espectro_aviso");
         client.waitTicks(20);
         shot("espectro_rapido");
+        server(p -> {
+            p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard());
+            for (int i = 0; i < 2; i++) {
+                var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                stand.snapTo(STAGE.getX() + 1.5 - i * 2, STAGE.getY() + 1, STAGE.getZ() + 4, 180 * (1 - i), 0);
+                stand.setShowArms(true);
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(WakefulnessItems.HELMET));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(WakefulnessItems.CHESTPLATE));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new ItemStack(WakefulnessItems.LEGGINGS));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(WakefulnessItems.BOOTS));
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(i == 0 ? WakefulnessItems.SWORD : WakefulnessItems.PICKAXE));
+                p.level().addFreshEntity(stand);
+            }
+        });
+        client.waitTicks(20);
+        shot("conjunto_vigilia");
         server(p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
         world.getServer().runCommand("difficulty peaceful");
     }

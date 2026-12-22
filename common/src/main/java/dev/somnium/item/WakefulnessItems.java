@@ -1,0 +1,135 @@
+package dev.somnium.item;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
+import dev.somnium.Somnium;
+import dev.somnium.entity.Solidify;
+import dev.somnium.platform.Registrar;
+import dev.somnium.registry.SomniumItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Equipamento de Vigília e o que cada peça faz por quem a veste. */
+public final class WakefulnessItems {
+    public static final TagKey<EntityType<?>> ONEIRIC = TagKey.create(Registries.ENTITY_TYPE, Somnium.id("oneiric")), NO_FLAT_BONUS = TagKey.create(Registries.ENTITY_TYPE, Somnium.id("no_flat_bonus"));
+    private static final TagKey<Item> REPAIRS = TagKey.create(Registries.ITEM, Somnium.id("repairs_wakefulness"));
+    private static final TagKey<Block> INSTANT = TagKey.create(Registries.BLOCK, Somnium.id("wakefulness_instant"));
+
+    // Números do Diamante, com reparo próprio.
+    private static final ToolMaterial TOOL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 8, 3, 10, REPAIRS);
+    private static final ArmorMaterial ARMOR = new ArmorMaterial(33, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3), 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2, 0, REPAIRS,
+        ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("wakefulness")));
+
+    private static final float ONEIRIC_BONUS = 3, ONEIRIC_PROTECTION = 0.8F, INSTANT_SPEED = 60;
+    private static final double FALL_REDUCTION = -0.3, SET_SPEED = 0.1;
+    private static final int SOLID_TICKS = 40, HASTE_TICKS = 60;
+    private static final AttributeModifier SET_BONUS = new AttributeModifier(Somnium.id("wakefulness_set"), SET_SPEED, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+
+    public static Item SWORD, PICKAXE, HELMET, CHESTPLATE, LEGGINGS, BOOTS;
+
+    private WakefulnessItems() {}
+
+    public static void register(Registrar registrar) {
+        SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, new Item.Properties().sword(TOOL, 3, -2.4F));
+        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, new Item.Properties().pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> new Tool(List.of(
+            Tool.Rule.minesAndDrops(context.getOrThrow(INSTANT), INSTANT_SPEED),
+            Tool.Rule.deniesDrops(context.getOrThrow(TOOL.incorrectBlocksForDrops())),
+            Tool.Rule.minesAndDrops(context.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), TOOL.speed())), 1, 1, true)));
+        HELMET = armor(registrar, "wakefulness_helmet", ArmorType.HELMET, Function.identity());
+        CHESTPLATE = armor(registrar, "wakefulness_chestplate", ArmorType.CHESTPLATE, Function.identity());
+        LEGGINGS = armor(registrar, "wakefulness_leggings", ArmorType.LEGGINGS, Function.identity());
+        BOOTS = armor(registrar, "wakefulness_boots", ArmorType.BOOTS, properties -> properties.attributes(ARMOR.createAttributes(ArmorType.BOOTS).withModifierAdded(Attributes.FALL_DAMAGE_MULTIPLIER,
+            new AttributeModifier(Somnium.id("wakefulness_boots"), FALL_REDUCTION, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)));
+    }
+
+    private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
+        return SomniumItems.item(registrar, name, Item::new, extra.apply(new Item.Properties().humanoidArmor(ARMOR, type)));
+    }
+
+    private static boolean wears(LivingEntity entity, EquipmentSlot slot, Item piece) { return entity.getItemBySlot(slot).is(piece); }
+
+    public static boolean wearsBoots(LivingEntity entity) { return wears(entity, EquipmentSlot.FEET, BOOTS); }
+
+    private static boolean wearsAll(LivingEntity entity) {
+        return wears(entity, EquipmentSlot.HEAD, HELMET) && wears(entity, EquipmentSlot.CHEST, CHESTPLATE) && wears(entity, EquipmentSlot.LEGS, LEGGINGS) && wearsBoots(entity);
+    }
+
+    /** O elmo recusa este efeito? */
+    public static boolean isImmune(LivingEntity entity, MobEffectInstance effect) {
+        return (effect.is(MobEffects.BLINDNESS) || effect.is(MobEffects.DARKNESS)) && wears(entity, EquipmentSlot.HEAD, HELMET);
+    }
+
+    /** As calças cortam a Lentidão e a Levitação pela metade. */
+    public static MobEffectInstance shorten(LivingEntity entity, MobEffectInstance effect) {
+        return (effect.is(MobEffects.SLOWNESS) || effect.is(MobEffects.LEVITATION)) && wears(entity, EquipmentSlot.LEGS, LEGGINGS) ? effect.withScaledDuration(0.5F) : effect;
+    }
+
+    /** O dano que chega à armadura de quem usa o peitoral. */
+    public static float protect(LivingEntity entity, DamageSource source, float damage) {
+        return source.getEntity() != null && source.getEntity().is(ONEIRIC) && wears(entity, EquipmentSlot.CHEST, CHESTPLATE) ? damage * ONEIRIC_PROTECTION : damage;
+    }
+
+    public static void tick(ServerPlayer player) {
+        if (wears(player, EquipmentSlot.HEAD, HELMET)) {
+            player.removeEffect(MobEffects.BLINDNESS);
+            player.removeEffect(MobEffects.DARKNESS);
+        }
+        var speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        boolean bonus = wearsAll(player) && Penumbra.isAt(player.level(), player.blockPosition());
+        if (bonus == speed.hasModifier(SET_BONUS.id())) return;
+        if (bonus) speed.addTransientModifier(SET_BONUS);
+        else speed.removeModifier(SET_BONUS);
+    }
+
+    private static class Sword extends Item {
+        Sword(Properties properties) { super(properties); }
+
+        @Override
+        public float getAttackDamageBonus(Entity victim, float damage, DamageSource source) { return victim.is(ONEIRIC) && !victim.is(NO_FLAT_BONUS) ? ONEIRIC_BONUS : 0; }
+
+        @Override
+        public void hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
+            super.hurtEnemy(stack, victim, attacker);
+            if (victim instanceof Solidify vex) vex.somnium$solidify(SOLID_TICKS);
+        }
+    }
+
+    private static class Pickaxe extends Item {
+        Pickaxe(Properties properties) { super(properties); }
+
+        @Override
+        public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
+            // Vale a luz onde o jogador está: dentro do bloco quebrado é sempre escuro.
+            if (!level.isClientSide() && Penumbra.isAt(level, miner.blockPosition())) miner.addEffect(new MobEffectInstance(MobEffects.HASTE, HASTE_TICKS));
+            return super.mineBlock(stack, level, state, pos, miner);
+        }
+    }
+}

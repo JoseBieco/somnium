@@ -1,13 +1,20 @@
 package dev.somnium.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -19,4 +26,17 @@ public abstract class LivingEntityMixin {
         return BlockGetter.traverseBlocks(self.getEyePosition(), target.getEyePosition(), self.level(),
             (level, pos) -> level.getBlockState(pos).is(SomniumBlocks.SOLID_MIST) ? Boolean.FALSE : null, level -> Boolean.TRUE);
     }
+
+    @Unique private static final String SOMNIUM$ADD_EFFECT = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z";
+
+    @Inject(method = SOMNIUM$ADD_EFFECT, at = @At("HEAD"), cancellable = true)
+    private void somnium$helmet(MobEffectInstance effect, Entity source, CallbackInfoReturnable<Boolean> result) {
+        if (WakefulnessItems.isImmune((LivingEntity) (Object) this, effect)) result.setReturnValue(false);
+    }
+
+    @ModifyVariable(method = SOMNIUM$ADD_EFFECT, at = @At("HEAD"), argsOnly = true)
+    private MobEffectInstance somnium$leggings(MobEffectInstance effect) { return WakefulnessItems.shorten((LivingEntity) (Object) this, effect); }
+
+    @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
+    private float somnium$chestplate(float damage, DamageSource source) { return WakefulnessItems.protect((LivingEntity) (Object) this, source, damage); }
 }

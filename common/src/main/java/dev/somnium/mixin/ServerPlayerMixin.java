@@ -6,6 +6,7 @@ import com.mojang.datafixers.util.Either;
 
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.RitualRules;
 import net.minecraft.core.BlockPos;
@@ -49,6 +50,7 @@ abstract class ServerPlayerMixin {
     @Inject(method = "doTick", at = @At("TAIL"))
     private void somnium$tickTransitions(CallbackInfo ci) {
         ServerPlayer self = (ServerPlayer) (Object) this;
+        WakefulnessItems.tick(self);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
     }

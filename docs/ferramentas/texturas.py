@@ -298,7 +298,52 @@ def gear_item():
         '.abbb....abbd...', '.aabbb..abbdd...', '...abbaabbd.....', '...abbbbbdd.....', '..abdaabddbd....', '..dd..ab..dd....', '......dd........', '................'], p)
 
 
+VIGIL = {'o': (34, 36, 66), 'd': (58, 64, 108), 'm': (88, 98, 150), 'l': (134, 148, 200), 'w': (206, 216, 246), 'g': (196, 156, 60), 'y': (250, 222, 132), 's': (92, 74, 62), 'k': (58, 46, 40)}
+VIGIL_ICONS = {
+    'sword': ['.............ooo', '............olwo', '...........olwlo', '..........olwlo.', '.........olwlo..', '........olwlo...', '.......olwlo....', '..oo..olwlo.....', '..ogoolwlo......', '...ogymlo.......', '...oygyo........', '....osgyo.......', '...oskogo.......', '.ogsko.oo.......', '.oygo...........', '..oo............'],
+    'pickaxe': ['.....ooooo......', '....olwwwloo....', '.....ooolwmgo...', '........ogymoo..', '........osyglmo.', '.......osk.oolwo', '......osko..olwo', '.....osko...olwo', '....osko....olwo', '...osko.....olwo', '..osko.......olo', '.osko.........o.', '.oko............', '..o.............', '................', '................'],
+    'helmet': ['................', '................', '.....oooooo.....', '....olwwllmo....', '...olwlgyllmo...', '..olllgyygmmdo..', '..ollmgyygmmdo..', '..olmmmggmmddo..', '..olmooooooddo..', '..olmo....oddo..', '..ommo....oddo..', '..oggo....oggo..', '...oo......oo...', '................', '................', '................'],
+    'chestplate': ['................', '.ooo........ooo.', 'olwloo....oollmo', 'olwllooooooolmmo', 'ogglwllgyllmmggo', '.oolllgyygmmdoo.', '...ollgyygmdo...', '...olllgymmdo...', '...ollmmmmddo...', '...olmmmmmddo...', '...ollmmmmddo...', '...ogggggggo....', '...olmmmmddo....', '....oooooooo....', '................', '................'],
+    'leggings': ['................', '...oooooooooo...', '...oggyyyyggo...', '...olllmmmddo...', '...ollmmmmddo...', '...ollmoommdo...', '...ollmo.ommdo..', '...ollmo.ommdo..', '...olmmo.ommdo..', '...ogymo.ogydo..', '...olmmo.ommdo..', '...olmdo.omddo..', '...olmdo.omddo..', '...ooooo.ooooo..', '................', '................'],
+    'boots': ['................', '................', '................', '..oooo....oooo..', '..ogyo....ogyo..', '..olmo....olmo..', '..olmo....olmo..', '..olmo....olmo..', '..olmdo..odlmo..', '.oolmdo..odlmoo.', 'olllmdo..odlmmdo', 'olmmmdo..odmmmdo', 'ogggggo..ogggggo', '.ooooo....ooooo.', '................', '................'],
+}
+
+
+def vigil_armor(legs):
+    """Textura vestida, 64x32, no desenho de caixas do jogo."""
+    im = Image.new('RGBA', (64, 32)); r = random.Random(71 if legs else 70)
+    def box(x, y, w, h, d, top=0, bottom=None, edge=True):
+        """Faces laterais de uma caixa em (x, y): direita, frente, esquerda, costas. Só as linhas de top a bottom."""
+        bottom = h if bottom is None else bottom
+        for i in range(2 * (w + d)):
+            for j in range(top, bottom):
+                c = 'mmdml'[r.randrange(5)]
+                if edge and j in (top, bottom - 1): c = 'g' if (i + j) % 5 else 'y'
+                elif i in (0, d, d + w, 2 * d + w): c = 'l'
+                im.putpixel((x + i, y + d + j), rgba(VIGIL[c]))
+        if top == 0:
+            for i in range(w):
+                for j in range(d): im.putpixel((x + d + i, y + j), rgba(VIGIL['lmmd'[r.randrange(4)]]))
+    def gem(x, y):
+        for dx, dy, c in ((0, -1, 'y'), (-1, 0, 'y'), (0, 0, 'w'), (1, 0, 'g'), (0, 1, 'g')): im.putpixel((x + dx, y + dy), rgba(VIGIL[c]))
+    if legs:
+        box(16, 16, 8, 12, 4, top=7); box(0, 16, 4, 12, 4, bottom=10)
+        return im
+    box(0, 0, 8, 8, 8)
+    for x in range(9, 15):
+        for y in range(12, 16): im.putpixel((x, y), (0, 0, 0, 0))
+    gem(12, 10)
+    box(16, 16, 8, 12, 4, bottom=11); gem(24, 23); gem(36, 23)
+    box(40, 16, 4, 12, 4, bottom=6)
+    box(0, 16, 4, 12, 4, top=7)
+    for i in range(4):
+        for j in range(4): im.putpixel((8 + i, 16 + j), rgba(VIGIL['d']))
+    return im
+
+
 def main():
+    for name, rows in VIGIL_ICONS.items(): save(pixels([row.ljust(16, '.')[:16] for row in rows], VIGIL), f'item/wakefulness_{name}')
+    save(vigil_armor(False), 'entity/equipment/humanoid/wakefulness'); save(vigil_armor(True), 'entity/equipment/humanoid_leggings/wakefulness')
     save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
     save(log_top(False), 'block/dream_log_top'); save(log_top(True), 'block/stripped_dream_log_top')
     save(noise(DIRT, 11), 'block/dream_dirt'); save(noise(GRASS, 12), 'block/dream_grass_block_top'); save(grass_side(), 'block/dream_grass_block_side')

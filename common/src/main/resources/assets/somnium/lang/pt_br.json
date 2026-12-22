@@ -74,5 +74,11 @@
   "subtitles.somnium.sentinel_step": "Passos de pedra",
   "entity.somnium.pendulum_specter": "Espectro do Pêndulo",
   "item.somnium.pendulum_specter_spawn_egg": "Ovo de Espectro do Pêndulo",
-  "item.somnium.spectral_gear": "Engrenagem Espectral"
+  "item.somnium.spectral_gear": "Engrenagem Espectral",
+  "item.somnium.wakefulness_sword": "Espada de Vigília",
+  "item.somnium.wakefulness_pickaxe": "Picareta de Vigília",
+  "item.somnium.wakefulness_helmet": "Elmo de Vigília",
+  "item.somnium.wakefulness_chestplate": "Peitoral de Vigília",
+  "item.somnium.wakefulness_leggings": "Calças de Vigília",
+  "item.somnium.wakefulness_boots": "Botas de Vigília"
 }

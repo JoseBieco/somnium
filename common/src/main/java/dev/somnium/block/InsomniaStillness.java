@@ -3,6 +3,7 @@ package dev.somnium.block;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -19,7 +20,7 @@ public final class InsomniaStillness {
     private InsomniaStillness() {}
 
     public static void tick(ServerPlayer player) {
-        if (player.isSpectator() || !player.level().getBlockState(player.getOnPos()).is(SomniumBlocks.INSOMNIA_STONE)) {
+        if (player.isSpectator() || WakefulnessItems.wearsBoots(player) || !player.level().getBlockState(player.getOnPos()).is(SomniumBlocks.INSOMNIA_STONE)) {
             STILL.remove(player);
             return;
         }

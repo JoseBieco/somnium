@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "somnium:wakefulness"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "somnium:wakefulness"
+      }
+    ]
+  }
+}

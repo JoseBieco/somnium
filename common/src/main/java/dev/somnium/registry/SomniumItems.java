@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import dev.somnium.Somnium;
 import dev.somnium.item.SpectralHandBellItem;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,11 +32,12 @@ public final class SomniumItems {
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
         WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
+        WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
     }
 
-    static Item item(Registrar registrar, String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+    public static Item item(Registrar registrar, String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
         var id = Somnium.id(name);
         return registrar.<Item, Item>register(BuiltInRegistries.ITEM, id, () -> factory.apply(properties.setId(ResourceKey.create(Registries.ITEM, id))));
     }

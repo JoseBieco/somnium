@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "somnium:wakefulness_essence",
+  "base": "minecraft:diamond_boots",
+  "addition": "somnium:wakefulness_crystal",
+  "result": {
+    "id": "somnium:wakefulness_boots"
+  }
+}
