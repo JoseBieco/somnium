@@ -41,6 +41,8 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class SomniumBlocks {
@@ -88,9 +90,9 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
         INSOMNIA_STONE = withItem(registrar, "insomnia_stone", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
-        DREAM_PLANKS = withItem(registrar, "dream_planks", DreamPlanksBlock::new, wood().strength(2.0F, 3.0F));
+        DREAM_PLANKS = withItem(registrar, "dream_planks", DreamPlanksBlock::new, wood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         DREAM_WOOL = withItem(registrar, "dream_wool", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava(), fuel(ContextIntProviders.COOKING_TIME_WOOL));
         NIGHTMARE_BED = withItem(registrar, "nightmare_bed", NightmareBedBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.2F).sound(BlockSoundSets.WOOD).noOcclusion().ignitedByLava()
                 .pushReaction(PushReaction.POPPED), new Item.Properties().stacksTo(1));
@@ -100,34 +102,34 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().noCollision().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS)
                 .lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
 
-        STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F));
-        STRIPPED_DREAM_WOOD = withItem(registrar, "stripped_dream_wood", RotatedPillarBlock::new, wood().strength(2.0F));
-        DREAM_LOG = withItem(registrar, "dream_log", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_LOG, p), wood().strength(2.0F));
-        DREAM_WOOD = withItem(registrar, "dream_wood", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_WOOD, p), wood().strength(2.0F));
+        STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        STRIPPED_DREAM_WOOD = withItem(registrar, "stripped_dream_wood", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        DREAM_LOG = withItem(registrar, "dream_log", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_LOG, p), wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        DREAM_WOOD = withItem(registrar, "dream_wood", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_WOOD, p), wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         // As chaves vazias criam subclasses: os construtores destes blocos são protegidos no jogo.
-        DREAM_STAIRS = withItem(registrar, "dream_stairs", p -> new StairBlock(DREAM_PLANKS.defaultBlockState(), p) {}, wood().strength(2.0F, 3.0F));
-        DREAM_SLAB = withItem(registrar, "dream_slab", SlabBlock::new, wood().strength(2.0F, 3.0F));
-        DREAM_FENCE = withItem(registrar, "dream_fence", FenceBlock::new, wood().forceSolidOn().strength(2.0F, 3.0F));
-        DREAM_FENCE_GATE = withItem(registrar, "dream_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), wood().forceSolidOn().strength(2.0F, 3.0F));
+        DREAM_STAIRS = withItem(registrar, "dream_stairs", p -> new StairBlock(DREAM_PLANKS.defaultBlockState(), p) {}, wood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        DREAM_SLAB = withItem(registrar, "dream_slab", SlabBlock::new, wood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
+        DREAM_FENCE = withItem(registrar, "dream_fence", FenceBlock::new, wood().forceSolidOn().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        DREAM_FENCE_GATE = withItem(registrar, "dream_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), wood().forceSolidOn().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         DREAM_DOOR = withItem(registrar, "dream_door", p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p) {},
-            wood().strength(3.0F).noOcclusion().pushReaction(PushReaction.POPPED));
+            wood().strength(3.0F).noOcclusion().pushReaction(PushReaction.POPPED), fuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
         DREAM_TRAPDOOR = withItem(registrar, "dream_trapdoor", p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p) {},
-            wood().strength(3.0F).noOcclusion().isValidSpawn((state, level, pos, type) -> false));
+            wood().strength(3.0F).noOcclusion().isValidSpawn((state, level, pos, type) -> false), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         DREAM_BUTTON = withItem(registrar, "dream_button", p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p) {},
-            BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
+            BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED), fuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL));
         DREAM_PRESSURE_PLATE = withItem(registrar, "dream_pressure_plate", p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p) {},
-            wood().forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
+            wood().forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         DREAM_LEAVES = withItem(registrar, "dream_leaves", p -> new UntintedParticleLeavesBlock(0.05F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), p),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.2F).randomTicks().sound(BlockSoundSets.CHERRY_LEAVES).noOcclusion()
                 .isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false)
-                .ignitedByLava().pushReaction(PushReaction.POPPED));
+                .ignitedByLava().pushReaction(PushReaction.POPPED), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
         DREAM_SAPLING = withItem(registrar, "dream_sapling", p -> new SaplingBlock(DREAM_TREE_GROWER, p) {},
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_LEAVES)
-                .pushReaction(PushReaction.POPPED));
+                .pushReaction(PushReaction.POPPED), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW).cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
         DENSE_CLOUD = withItem(registrar, "dense_cloud", DenseCloudBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4F).sound(BlockSoundSets.WOOL));
-        SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower());
-        GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower());
+        SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+        GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         DREAM_CATCHER = withItem(registrar, "dream_catcher", DreamCatcherBlock::new,
             wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED));
         registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
@@ -137,6 +139,8 @@ public final class SomniumBlocks {
         registrar.flammable(DREAM_LEAVES, 30, 60);
         registrar.flammable(DREAM_WOOL, 30, 60);
     }
+
+    private static Item.Properties fuel(ResourceKey<ContextIntProvider> time) { return new Item.Properties().cookingFuel(time); }
 
     private static BlockBehaviour.Properties flower() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).lightLevel(state -> 12)

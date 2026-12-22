@@ -14,7 +14,8 @@ import net.minecraft.world.phys.Vec3;
 public final class Clearing {
     public static final Vec3 ARRIVAL = new Vec3(0.5, 101, 8.5);
 
-    private static final int FLOOR = 100, RADIUS = 24, CLEAR_RADIUS = 28, CLEAR_TOP = 124;
+    private static final int FLOOR = 100, RADIUS = 24, CLEAR_RADIUS = 28, CLEAR_TOP = 148;
+    // CLEAR_TOP: o relevo vai até 124 e uma árvore passa mais 20 blocos.
     /** As árvores ficam em (±14, ±14), longe da chegada e do arco. */
     private static final int TREE = 14;
 

@@ -154,6 +154,45 @@ public class UpdraftGameTest {
         });
     }
 
+    /** O Allay que chamou o vento paira no meio da coluna. Quem sobe passa por ele. */
+    @GameTest(maxTicks = 200)
+    public void allayNaoAtrapalhaASubida(GameTestHelper helper) {
+        Site site = site(helper, 1800);
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
+            CloudAllay allay = site.spawn(SomniumEntities.CLOUD_ALLAY, site.at(0, 3));
+            allay.hearBell(site.plane);
+            Mob pig = site.spawn(EntityTypes.PIG, site.at(0.4, 0));
+            pig.setNoAi(false);
+            pig.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+            double[] top = {0};
+            for (int i = 1; i <= 120; i++) helper.runAfterDelay(i, () -> top[0] = Math.max(top[0], pig.getY() - site.ground.getY() - 1));
+            helper.runAfterDelay(121, () -> {
+                pig.discard();
+                allay.discard();
+                site.free();
+                helper.assertTrue(top[0] > 22, "subiu só " + top[0]);
+                helper.succeed();
+            });
+        });
+    }
+
+    /** Levado na guia, passa a ser de alguém: não some quando o jogador se afasta. */
+    @GameTest
+    public void allayLevadoNaGuiaNaoSome(GameTestHelper helper) {
+        CloudAllay allay = SomniumEntities.CLOUD_ALLAY.create(helper.getLevel(), EntitySpawnReason.NATURAL);
+        allay.snapTo(helper.absoluteVec(new Vec3(3.5, 3, 3.5)));
+        allay.setNoAi(true);
+        helper.getLevel().addFreshEntity(allay);
+        helper.assertFalse(allay.isPersistenceRequired(), "já nasceu permanente, teste inválido");
+        Mob holder = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(4, 2, 3));
+        allay.setLeashedTo(holder, true);
+        helper.runAfterDelay(5, () -> {
+            allay.removeLeash();
+            helper.assertTrue(allay.isPersistenceRequired(), "sumiria longe do jogador");
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 100)
     public void acabaComAlguemDentro(GameTestHelper helper) {
         Site site = site(helper, 1600);

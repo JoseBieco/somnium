@@ -64,7 +64,7 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), WALK = RawAnimation.begin().thenLoop("walk");
 
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
-    private long nextDissolve;
+    private long nextDissolve, dissolvedAt = -1;
 
     public MistRam(EntityType<? extends MistRam> type, Level level) {
         super(type, level);
@@ -173,6 +173,8 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
                 mist(level, from);
                 stopRiding();
                 teleportTo(to.x, to.y, to.z);
+                setDeltaMovement(Vec3.ZERO);
+                dissolvedAt = level.getGameTime();
                 getNavigation().stop();
                 mist(level, to);
                 level.playSound(null, blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.3F, 1.6F);
@@ -181,6 +183,12 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
             }
         }
         return false;
+    }
+
+    /** O empurrão da corrida e o de encantamento chegam depois do dano, com ele já no lugar novo. */
+    @Override
+    public void knockback(double power, double x, double z, DamageSource source, float damage, boolean fromEffect) {
+        if (level().getGameTime() != dissolvedAt) super.knockback(power, x, z, source, damage, fromEffect);
     }
 
     private void mist(ServerLevel level, Vec3 at) {

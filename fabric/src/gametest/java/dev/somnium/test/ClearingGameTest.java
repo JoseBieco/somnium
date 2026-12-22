@@ -1,5 +1,6 @@
 package dev.somnium.test;
 
+import dev.somnium.travel.SomniumSavedData;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -82,6 +83,25 @@ public class ClearingGameTest {
             helper.assertTrue(level.getBlockState(pos).is(arch(pos.getX(), pos.getY(), 0)), "explosão mudou " + pos);
         saved.forEach((pos, state) -> level.setBlock(pos, state, 2 | 16));
         level.removeBlock(chest, false);
+        helper.succeed();
+    }
+
+    /** Uma árvore de 20 blocos nascida no relevo passa de y=124; a Clareira não pode deixar a copa no ar. */
+    @GameTest
+    public void naoSobraCopaSobreAClareira(GameTestHelper helper) throws ReflectiveOperationException {
+        ServerLevel level = plane(helper);
+        Clearing.ensurePlaced(level);
+        var placed = SomniumSavedData.class.getDeclaredField("clearingPlaced");
+        placed.setAccessible(true);
+        placed.setBoolean(SomniumSavedData.get(level.getServer()), false);
+        for (int y = 101; y <= 144; y++) level.setBlock(new BlockPos(6, y, 6), SomniumBlocks.DREAM_LOG.defaultBlockState(), 2 | 16);
+        Clearing.ensurePlaced(level);
+        for (int y = 101; y <= 144; y++) {
+            BlockPos pos = new BlockPos(6, y, 6);
+            boolean air = level.getBlockState(pos).isAir();
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
+            helper.assertTrue(air, "sobrou tronco em y=" + y);
+        }
         helper.succeed();
     }
 

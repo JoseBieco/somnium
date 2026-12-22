@@ -1,5 +1,6 @@
 package dev.somnium.test;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import dev.somnium.Somnium;
 import dev.somnium.entity.EatDreamGrassGoal;
 import dev.somnium.entity.MistRam;
@@ -108,6 +109,34 @@ public class MistRamGameTest {
             ram.discard();
         }
         helper.succeed();
+    }
+
+    /** O empurrão do golpe e o da corrida não vão junto: reaparecer na beira terminaria no vazio. */
+    @GameTest(maxTicks = 100)
+    public void naoDeslizaDepoisDeReaparecer(GameTestHelper helper) {
+        var ram = onIsland(helper, 700, 21);
+        ServerLevel plane = (ServerLevel) ram.level();
+        for (int x = 680 >> 4; x <= 720 >> 4; x++) for (int z = -420 >> 4; z <= -380 >> 4; z++) plane.setChunkForced(x, z, true);
+        ram.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        ram.setPersistenceRequired();
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
+            var player = TestPlayers.join(helper, new Vec3(3.5, 2, 1.5));
+            player.teleportTo(plane, ram.getX() - 2, ram.getY(), ram.getZ(), java.util.Set.of(), -90, 0, true);
+            for (int i = 0; i < 20; i++) player.doTick();
+            player.setSprinting(true);
+            Vec3 before = ram.position();
+            player.attack(ram);
+            Vec3 landed = ram.position();
+            TestPlayers.leave(player);
+            helper.runAfterDelay(20, () -> {
+                double slid = ram.position().distanceTo(landed);
+                ram.discard();
+                for (int x = 680 >> 4; x <= 720 >> 4; x++) for (int z = -420 >> 4; z <= -380 >> 4; z++) plane.setChunkForced(x, z, false);
+                helper.assertTrue(landed.distanceTo(before) >= 4, "não se desfez");
+                helper.assertTrue(slid < 0.1, "deslizou " + slid);
+                helper.succeed();
+            });
+        });
     }
 
     @GameTest

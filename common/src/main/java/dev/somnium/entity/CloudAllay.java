@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -75,6 +76,13 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
         super.customServerAiStep(level);
     }
 
+    /** Quem foi levado por um jogador não some quando ele se afasta. */
+    @Override
+    public void whenLeashedTo(Entity holder) {
+        super.whenLeashedTo(holder);
+        setPersistenceRequired();
+    }
+
     /** Um sino tocou por perto. */
     public void hearBell(ServerLevel level) {
         if (!isAlive() || level.getGameTime() < nextDraft) return;
@@ -93,6 +101,13 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
         }
         return getY();
     }
+
+    /** Não esbarra em ninguém: ele paira no meio da coluna e jogaria para fora quem sobe. */
+    @Override
+    public boolean isPushable() { return false; }
+
+    @Override
+    protected void pushEntities() {}
 
     @Override
     public void travel(Vec3 input) { travelFlying(input, getSpeed()); }

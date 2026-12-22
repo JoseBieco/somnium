@@ -1,5 +1,6 @@
 package dev.somnium.test;
 
+import net.minecraft.core.component.DataComponents;
 import java.util.List;
 
 import dev.somnium.Somnium;
@@ -142,6 +143,48 @@ public class WoodGameTest {
             helper.assertTrue(known, "a receita não apareceu");
             helper.succeed();
         });
+    }
+
+    @GameTest
+    public void todaReceitaAparece(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var unlocked = new java.util.HashSet<ResourceKey<?>>();
+        for (var advancement : server.getAdvancements().getAllAdvancements()) unlocked.addAll(advancement.value().rewards().recipes());
+        var missing = server.getRecipeManager().getRecipes().stream().map(recipe -> recipe.id())
+            .filter(id -> id.identifier().getNamespace().equals(Somnium.MOD_ID) && !unlocked.contains(id)).map(id -> id.identifier().getPath()).toList();
+        helper.assertTrue(missing.isEmpty(), "nunca aparecem no livro: " + missing);
+        helper.succeed();
+    }
+
+    /** Queima na fornalha e vira adubo igual ao equivalente de carvalho. */
+    @GameTest
+    public void combustivelEAdubo(GameTestHelper helper) {
+        var same = new java.util.LinkedHashMap<Block, Block>();
+        same.put(SomniumBlocks.DREAM_PLANKS, Blocks.OAK_PLANKS);
+        same.put(SomniumBlocks.DREAM_LOG, Blocks.OAK_LOG);
+        same.put(SomniumBlocks.STRIPPED_DREAM_LOG, Blocks.STRIPPED_OAK_LOG);
+        same.put(SomniumBlocks.DREAM_WOOD, Blocks.OAK_WOOD);
+        same.put(SomniumBlocks.STRIPPED_DREAM_WOOD, Blocks.STRIPPED_OAK_WOOD);
+        same.put(SomniumBlocks.DREAM_STAIRS, Blocks.OAK_STAIRS);
+        same.put(SomniumBlocks.DREAM_SLAB, Blocks.OAK_SLAB);
+        same.put(SomniumBlocks.DREAM_FENCE, Blocks.OAK_FENCE);
+        same.put(SomniumBlocks.DREAM_FENCE_GATE, Blocks.OAK_FENCE_GATE);
+        same.put(SomniumBlocks.DREAM_DOOR, Blocks.OAK_DOOR);
+        same.put(SomniumBlocks.DREAM_TRAPDOOR, Blocks.OAK_TRAPDOOR);
+        same.put(SomniumBlocks.DREAM_BUTTON, Blocks.OAK_BUTTON);
+        same.put(SomniumBlocks.DREAM_PRESSURE_PLATE, Blocks.OAK_PRESSURE_PLATE);
+        same.put(SomniumBlocks.DREAM_LEAVES, Blocks.OAK_LEAVES);
+        same.put(SomniumBlocks.DREAM_SAPLING, Blocks.OAK_SAPLING);
+        same.put(SomniumBlocks.DREAM_WOOL, Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE));
+        same.put(SomniumBlocks.SPECTRAL_LAVENDER, Blocks.DANDELION);
+        same.put(SomniumBlocks.GIANT_SPECTRAL_LAVENDER, Blocks.SUNFLOWER);
+        var wrong = new java.util.ArrayList<String>();
+        same.forEach((ours, vanilla) -> {
+            for (var type : List.of(DataComponents.COOKING_FUEL, DataComponents.COMPOSTABLE))
+                if (!java.util.Objects.equals(new ItemStack(ours).get(type), new ItemStack(vanilla).get(type))) wrong.add(ours + " " + type);
+        });
+        helper.assertTrue(wrong.isEmpty(), "diferente do carvalho: " + wrong);
+        helper.succeed();
     }
 
     /** Todo bloco do mod com item precisa de nome nos dois idiomas, modelo, e loot (se não for indestrutível). */
