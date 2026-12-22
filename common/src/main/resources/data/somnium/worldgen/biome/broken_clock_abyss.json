@@ -19,6 +19,14 @@
     [],
     [
       "somnium:wakefulness_ore"
+    ],
+    [
+      "somnium:time_sand_columns"
+    ],
+    [],
+    [],
+    [
+      "somnium:mist_band"
     ]
   ],
   "has_precipitation": false,

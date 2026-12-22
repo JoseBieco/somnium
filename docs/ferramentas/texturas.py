@@ -17,6 +17,8 @@ SILVER = [(96, 100, 128), (150, 156, 184), (200, 206, 226), (240, 244, 255)]
 GOLD = [(150, 112, 60), (206, 164, 92), (243, 214, 140)]
 DEAD = [(24, 21, 32), (34, 30, 44), (46, 41, 58), (60, 54, 74), (78, 71, 94)]
 GEAR = [(44, 42, 56), (68, 66, 84), (94, 92, 112), (124, 122, 144)]
+SAND = [(150, 112, 66), (184, 142, 86), (212, 172, 112), (236, 206, 148)]
+MIST = [(150, 138, 176), (172, 160, 198), (196, 186, 218)]
 AWAKE = [(38, 96, 120), (62, 150, 172), (112, 208, 214), (196, 246, 240)]
 
 
@@ -267,6 +269,11 @@ def ore():
     return im
 
 
+def mist():
+    im = noise(MIST, 66, clump=5); im.putalpha(150)
+    return im
+
+
 def crystal():
     p = {'a': AWAKE[0], 'b': AWAKE[1], 'c': AWAKE[2], 'd': AWAKE[3]}
     return pixels(['................', '........d.......', '.......dcb......', '.......dcb......', '......ddcbb.....', '......dccba.....', '...d..dccba.....', '..dcb.dccba..d..',
@@ -287,6 +294,7 @@ def main():
     save(dead_bark(), 'block/paralysis_log'); save(dead_top(), 'block/paralysis_log_top'); save(planks(DEAD), 'block/paralysis_planks')
     save(polished(), 'block/polished_insomnia_stone'); save(bricks(), 'block/insomnia_bricks'); save(cobweb(), 'block/spectral_cobweb')
     save(gear(True), 'block/stone_gear_front'); save(gear(False), 'block/stone_gear_side'); save(ore(), 'block/wakefulness_ore'); save(crystal(), 'item/wakefulness_crystal')
+    save(noise(SAND, 67, clump=2), 'block/time_sand'); save(mist(), 'block/solid_mist')
 
 
 if __name__ == '__main__': main()

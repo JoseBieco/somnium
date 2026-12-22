@@ -4,6 +4,7 @@ import dev.somnium.Somnium;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.entity.MistRam;
+import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.Updraft;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,10 +26,13 @@ public final class SomniumEntities {
     public static EntityType<CloudAllay> CLOUD_ALLAY;
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
+    public static EntityType<RisingBlockEntity> RISING_BLOCK;
 
     private SomniumEntities() {}
 
     public static void register(Registrar registrar) {
+        RISING_BLOCK = entity(registrar, "rising_block", EntityType.Builder.<RisingBlockEntity>of(RisingBlockEntity::new, MobCategory.MISC).noLootTable().sized(0.98F, 0.98F).clientTrackingRange(10).updateInterval(20));
+
         MIST_RAM = entity(registrar, "mist_ram", EntityType.Builder.of(MistRam::new, MobCategory.CREATURE).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10));
         registrar.attributes(MIST_RAM, MistRam.createAttributes());
         registrar.spawnPlacement(MIST_RAM, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);

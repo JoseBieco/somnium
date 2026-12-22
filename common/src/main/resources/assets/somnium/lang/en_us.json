@@ -56,5 +56,8 @@
   "block.somnium.spectral_cobweb": "Spectral Cobweb",
   "block.somnium.stone_gear": "Stone Gear",
   "block.somnium.wakefulness_ore": "Wakefulness Ore",
-  "item.somnium.wakefulness_crystal": "Wakefulness Crystal"
+  "item.somnium.wakefulness_crystal": "Wakefulness Crystal",
+  "block.somnium.solid_mist": "Solid Mist",
+  "block.somnium.time_sand": "Time Sand",
+  "entity.somnium.rising_block": "Rising Sand"
 }

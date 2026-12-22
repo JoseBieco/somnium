@@ -51,6 +51,7 @@ public class CreatureClientTest implements FabricClientGameTest {
             world.getServer().runCommand("difficulty peaceful");
             mistRam();
             cloudAllay();
+            areiaVisivel();
             updraft();
             scenery("cloudgrove", "bosque");
             scenery("spectral_lavender_fields", "campos");
@@ -107,6 +108,38 @@ public class CreatureClientTest implements FabricClientGameTest {
             p.getInventory().clearContent();
             for (BlockPos pos : BlockPos.betweenClosed(STAGE.offset(1, 1, 4), STAGE.offset(3, 2, 5))) p.level().setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
         });
+    }
+
+    /** A Areia no ar precisa aparecer com a cor dela. A mesma vista sem areia serve de comparação. */
+    private void areiaVisivel() {
+        server(p -> stage(p));
+        client.waitTicks(20);
+        int before = sandPixels("areia_antes");
+        server(p -> {
+            for (int x = -1; x <= 1; x++) for (int y = 1; y <= 2; y++) p.level().setBlockAndUpdate(STAGE.offset(x, y, 5), SomniumBlocks.TIME_SAND.defaultBlockState());
+            for (int y = 1; y <= 3; y++) p.level().setBlock(STAGE.offset(4, y, 6), SomniumBlocks.SOLID_MIST.defaultBlockState(), 2);
+        });
+        client.waitTicks(11);
+        int during = sandPixels("areia_subindo");
+        boolean blocks = world.getServer().computeOnServer(s -> s.getLevel(Somnium.INSOMNIA_PLANE).getBlockState(STAGE.offset(0, 1, 5)).isAir());
+        check(blocks, "a areia não saiu do lugar");
+        check(during > before + 2000, "areia invisível: " + before + " e " + during + " pixels");
+        server(p -> { for (int y = 1; y <= 3; y++) p.level().setBlock(STAGE.offset(4, y, 6), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2); });
+        client.waitTicks(100);
+    }
+
+    private int sandPixels(String name) {
+        try {
+            var image = javax.imageio.ImageIO.read(client.takeScreenshot(name).toFile());
+            int found = 0;
+            for (int x = 0; x < image.getWidth(); x++) for (int y = 0; y < image.getHeight(); y++) {
+                int rgb = image.getRGB(x, y), r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+                if (r > 60 && r > g && g > b && r * 10 > b * 13) found++;
+            }
+            return found;
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     /** Sobe a coluna inteira sem tranco, sai pelo topo, cai de volta e chega ao chão sem dano. */

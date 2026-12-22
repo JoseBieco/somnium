@@ -11,6 +11,7 @@ import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
 import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.NightmareBedBlock;
+import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
 import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.StrippableLogBlock;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -93,6 +95,8 @@ public final class SomniumBlocks {
     public static Block SPECTRAL_COBWEB;
     public static Block STONE_GEAR;
     public static Block WAKEFULNESS_ORE;
+    public static Block SOLID_MIST;
+    public static Block TIME_SAND;
 
     public static final ResourceKey<Feature> DREAM_TREE = ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"));
     private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
@@ -166,6 +170,9 @@ public final class SomniumBlocks {
         INSOMNIA_BRICK_WALL = withItem(registrar, "insomnia_brick_wall", WallBlock::new, insomnia().forceSolidOn());
         STONE_GEAR = withItem(registrar, "stone_gear", RotatedPillarBlock::new, insomnia().mapColor(MapColor.COLOR_GRAY));
         WAKEFULNESS_ORE = withItem(registrar, "wakefulness_ore", p -> new DropExperienceBlock(UniformInt.of(3, 7), p), insomnia().strength(3.0F, 3.0F));
+        SOLID_MIST = withItem(registrar, "solid_mist", p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+            .strength(0.3F).sound(BlockSoundSets.WOOL).noCollision().noOcclusion());
+        TIME_SAND = withItem(registrar, "time_sand", RisingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.SAND));
         SPECTRAL_COBWEB = withItem(registrar, "spectral_cobweb", SpectralCobwebBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().strength(4.0F).pushReaction(PushReaction.POPPED));
 

@@ -56,5 +56,8 @@
   "block.somnium.spectral_cobweb": "Teia Espectral",
   "block.somnium.stone_gear": "Engrenagem de Pedra",
   "block.somnium.wakefulness_ore": "Minério de Vigília",
-  "item.somnium.wakefulness_crystal": "Cristal de Vigília"
+  "item.somnium.wakefulness_crystal": "Cristal de Vigília",
+  "block.somnium.solid_mist": "Névoa Solidificada",
+  "block.somnium.time_sand": "Areia do Tempo",
+  "entity.somnium.rising_block": "Areia subindo"
 }

@@ -8,18 +8,22 @@ import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
 import dev.somnium.worldgen.CloudRimFeature;
+import dev.somnium.worldgen.MistBandFeature;
 import dev.somnium.worldgen.RadialZoneFunction;
 import dev.somnium.worldgen.ShallowPondFeature;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 
 public final class Somnium {
     public static final String MOD_ID = "somnium";
     public static final Logger LOG = LoggerFactory.getLogger("Somnium");
     public static final ResourceKey<Level> INSOMNIA_PLANE = ResourceKey.create(Registries.DIMENSION, id("insomnia_plane"));
+    public static final TagKey<Biome> NIGHTMARE = TagKey.create(Registries.BIOME, id("nightmare"));
 
     private Somnium() {}
 
@@ -34,5 +38,6 @@ public final class Somnium {
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("shallow_pond"), () -> ShallowPondFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("cloud_rim"), () -> CloudRimFeature.CODEC);
+        registrar.register(BuiltInRegistries.FEATURE_TYPE, id("mist_band"), () -> MistBandFeature.CODEC);
     }
 }

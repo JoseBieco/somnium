@@ -2,6 +2,8 @@ package dev.somnium.test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumBlocks;
@@ -122,35 +124,44 @@ public class NightmareBlocksGameTest {
         helper.succeed();
     }
 
-    /** Chunks cujo centro e cantos estão todos do lado pedido, perto de {@code x}. */
-    static List<ChunkPos> chunks(ServerLevel plane, int count, int x, java.util.function.Predicate<String> biome) {
+    /** Chunks perto de {@code x} em que centro e cantos são todos do bioma pedido. */
+    static List<ChunkPos> chunks(ServerLevel plane, int count, int x, Predicate<String> biome) {
+        return chunksWhere(plane, count, x, names -> names.stream().allMatch(biome));
+    }
+
+    static List<ChunkPos> chunksWhere(ServerLevel plane, int count, int x, Predicate<List<String>> wanted) {
         var source = plane.getChunkSource();
         var biomes = source.getGenerator().getBiomeSource().createUncachedResolver(source.randomState());
         var found = new ArrayList<ChunkPos>();
         for (int r = 0; r < 60; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
             var chunk = new ChunkPos((x >> 4) + dx, dz);
-            boolean all = true;
+            var names = new ArrayList<String>();
             for (int[] o : new int[][] {{8, 8}, {0, 0}, {15, 0}, {0, 15}, {15, 15}})
-                all &= biome.test(biomes.getNoiseBiome((chunk.x() * 16 + o[0]) >> 2, 25, (chunk.z() * 16 + o[1]) >> 2).unwrapKey().orElseThrow().identifier().getPath());
-            if (all) found.add(chunk);
+                names.add(biomes.getNoiseBiome((chunk.x() * 16 + o[0]) >> 2, 25, (chunk.z() * 16 + o[1]) >> 2).unwrapKey().orElseThrow().identifier().getPath());
+            if (wanted.test(names)) found.add(chunk);
             if (found.size() == count) return found;
         }
         throw new AssertionError("só " + found.size() + " chunks");
     }
 
-    static final java.util.function.Predicate<String> NIGHTMARE = b -> b.equals("paralysis_forest") || b.equals("broken_clock_abyss");
+    static final Predicate<String> NIGHTMARE = b -> b.equals("paralysis_forest") || b.equals("broken_clock_abyss");
+
+    static void each(ServerLevel plane, ChunkPos pos, Block block, Consumer<BlockPos> action) {
+        var chunk = plane.getChunk(pos.x(), pos.z());
+        for (int s = 0; s < chunk.getSectionsCount(); s++) {
+            var section = chunk.getSection(s);
+            if (section.hasOnlyAir() || !section.maybeHas(state -> state.is(block))) continue;
+            int y = chunk.getSectionYFromSectionIndex(s) * 16;
+            for (int i = 0; i < 4096; i++) if (section.getBlockState(i & 15, i >> 8, i >> 4 & 15).is(block))
+                action.accept(new BlockPos(pos.x() * 16 + (i & 15), y + (i >> 8), pos.z() * 16 + (i >> 4 & 15)));
+        }
+    }
 
     static int count(ServerLevel plane, List<ChunkPos> chunks, Block block) {
-        int total = 0;
-        for (var pos : chunks) {
-            var chunk = plane.getChunk(pos.x(), pos.z());
-            for (var section : chunk.getSections()) {
-                if (section.hasOnlyAir() || !section.maybeHas(s -> s.is(block))) continue;
-                for (int i = 0; i < 4096; i++) if (section.getBlockState(i & 15, i >> 8, i >> 4 & 15).is(block)) total++;
-            }
-        }
-        return total;
+        int[] total = {0};
+        for (var chunk : chunks) each(plane, chunk, block, pos -> total[0]++);
+        return total[0];
     }
 
     @GameTest(maxTicks = 400)
