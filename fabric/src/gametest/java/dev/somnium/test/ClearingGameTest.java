@@ -16,7 +16,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
@@ -139,6 +142,43 @@ public class ClearingGameTest {
         helper.assertTrue(player.position().distanceTo(Clearing.ARRIVAL) < 2.5, "chegou em " + player.position());
         wall.forEach(pos -> level.removeBlock(pos, false));
         TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void chegadaCavadaNaoDerrubaNoVazio(GameTestHelper helper) {
+        ServerLevel level = plane(helper);
+        Clearing.ensurePlaced(level);
+        Map<BlockPos, BlockState> saved = new HashMap<>();
+        for (BlockPos pos : BlockPos.betweenClosed(-2, 85, 6, 2, 100, 10)) saved.put(pos.immutable(), level.getBlockState(pos));
+        saved.keySet().forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16));
+        var overHole = enter(helper);
+        boolean floor = level.getBlockState(overHole.blockPosition().below()).isSolidRender();
+        saved.forEach((pos, state) -> level.setBlock(pos, state, 2 | 16));
+        helper.assertTrue(floor, "chegou sobre o vazio em " + overHole.position());
+
+        List<BlockPos> filled = BlockPos.betweenClosedStream(-2, 101, 6, 2, 104, 10).map(BlockPos::immutable).toList();
+        filled.forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2 | 16));
+        var inStone = enter(helper);
+        boolean free = level.noCollision(inStone);
+        filled.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16));
+        helper.assertTrue(free, "chegou dentro da pedra");
+        TestPlayers.leave(overHole);
+        TestPlayers.leave(inStone);
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void baldeEWitherNaoTiramOArco(GameTestHelper helper) {
+        ServerLevel level = plane(helper);
+        Clearing.ensurePlaced(level);
+        BlockPos film = new BlockPos(0, 101, 0);
+        ((BucketItem) Items.WATER_BUCKET).emptyContents(null, level, film, null);
+        boolean kept = level.getBlockState(film).is(SomniumBlocks.AWAKENING_PORTAL);
+        level.setBlock(film, SomniumBlocks.AWAKENING_PORTAL.defaultBlockState(), 2 | 16);
+        helper.assertTrue(kept, "o balde apagou o portal");
+        for (Block block : List.of(SomniumBlocks.AWAKENING_FRAME, SomniumBlocks.AWAKENING_PORTAL))
+            helper.assertTrue(!WitherBoss.canDestroy(block.defaultBlockState()), "o Wither destrói " + block);
         helper.succeed();
     }
 

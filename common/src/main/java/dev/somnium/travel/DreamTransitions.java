@@ -93,7 +93,7 @@ public final class DreamTransitions {
             .filter(bed -> plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED))
             .flatMap(bed -> SafeSpot.near(plane, bed))
             .or(() -> SafeSpot.near(plane, BlockPos.containing(Clearing.ARRIVAL)))
-            .orElse(Clearing.ARRIVAL);
+            .orElseGet(() -> Clearing.restoreArrival(plane));
         teleport(player, to(player, plane, arrival));
     }
 

@@ -2,6 +2,7 @@ package dev.somnium.travel;
 
 import dev.somnium.registry.SomniumBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -36,6 +37,15 @@ public final class Clearing {
             set(plane, new BlockPos(x, FLOOR + y, 0), Math.abs(x) == 2 || y == 4 ? SomniumBlocks.AWAKENING_FRAME : SomniumBlocks.AWAKENING_PORTAL);
         }
         data.markClearingPlaced();
+    }
+
+    /** Refaz só o ponto de chegada, para quando não sobrou lugar seguro em volta. O que estava lá é dropado. */
+    static Vec3 restoreArrival(ServerLevel plane) {
+        BlockPos feet = BlockPos.containing(ARRIVAL);
+        plane.destroyBlock(feet, true);
+        plane.destroyBlock(feet.above(), true);
+        if (!plane.getBlockState(feet.below()).isFaceSturdy(plane, feet.below(), Direction.UP)) set(plane, feet.below(), SomniumBlocks.DREAM_GRASS_BLOCK);
+        return ARRIVAL;
     }
 
     private static void set(ServerLevel level, BlockPos pos, Block block) {
