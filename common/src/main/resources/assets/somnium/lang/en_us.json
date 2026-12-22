@@ -7,5 +7,7 @@
   "biome.somnium.spectral_lavender_fields": "Spectral Lavender Fields",
   "biome.somnium.paralysis_forest": "Paralysis Forest",
   "biome.somnium.broken_clock_abyss": "Broken Clock Abyss",
-  "somnium.bed.already_dreaming": "You are already dreaming."
+  "somnium.bed.already_dreaming": "You are already dreaming.",
+  "block.somnium.awakening_frame": "Awakening Arch",
+  "block.somnium.awakening_portal": "Awakening Portal"
 }

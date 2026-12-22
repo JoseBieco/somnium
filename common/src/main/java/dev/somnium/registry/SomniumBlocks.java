@@ -3,6 +3,7 @@ package dev.somnium.registry;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
+import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,12 +14,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class SomniumBlocks {
     public static Block DREAM_GRASS_BLOCK;
     public static Block DREAM_DIRT;
     public static Block DREAM_STONE;
     public static Block INSOMNIA_STONE;
+    public static Block AWAKENING_FRAME;
+    public static Block AWAKENING_PORTAL;
 
     private SomniumBlocks() {}
 
@@ -31,6 +35,11 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
         INSOMNIA_STONE = withItem(registrar, "insomnia_stone", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
+        AWAKENING_FRAME = block(registrar, "awakening_frame", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE));
+        AWAKENING_PORTAL = block(registrar, "awakening_portal", AwakeningPortalBlock::new,
+            BlockBehaviour.Properties.of().noCollision().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS)
+                .lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
     }
 
     private static Block withItem(Registrar registrar, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

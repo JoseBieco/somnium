@@ -7,5 +7,7 @@
   "biome.somnium.spectral_lavender_fields": "Campos de Lavanda Espectral",
   "biome.somnium.paralysis_forest": "Floresta da Paralisia",
   "biome.somnium.broken_clock_abyss": "Abismo dos Relógios Quebrados",
-  "somnium.bed.already_dreaming": "Você já está dormindo."
+  "somnium.bed.already_dreaming": "Você já está dormindo.",
+  "block.somnium.awakening_frame": "Arco do Despertar",
+  "block.somnium.awakening_portal": "Portal do Despertar"
 }

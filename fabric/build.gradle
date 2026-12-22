@@ -66,3 +66,9 @@ sourceSets.configureEach {
         }
     }
 }
+
+// Cada execução começa em mundo novo: o anterior guarda a Clareira já construída e o que os testes mudaram.
+tasks.named('runGameTest') {
+    def world = layout.buildDirectory.dir('run/gameTest/world')
+    doFirst { world.get().asFile.deleteDir() }
+}

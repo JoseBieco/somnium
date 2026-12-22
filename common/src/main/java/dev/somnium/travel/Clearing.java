@@ -1,0 +1,45 @@
+package dev.somnium.travel;
+
+import dev.somnium.registry.SomniumBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/** Clareira do Despertar: ilha fixa no centro do Plano, com o arco de saída. */
+public final class Clearing {
+    public static final Vec3 ARRIVAL = new Vec3(0.5, 101, 8.5);
+
+    private static final int FLOOR = 100, RADIUS = 24, CLEAR_RADIUS = 28, CLEAR_TOP = 124;
+
+    private Clearing() {}
+
+    /** Constrói a Clareira na primeira visita do mundo. Depois disso, o que os jogadores mudarem fica. */
+    public static void ensurePlaced(ServerLevel plane) {
+        var data = SomniumSavedData.get(plane.getServer());
+        if (data.isClearingPlaced()) return;
+        for (BlockPos pos : BlockPos.betweenClosed(-CLEAR_RADIUS, FLOOR + 1, -CLEAR_RADIUS, CLEAR_RADIUS, CLEAR_TOP, CLEAR_RADIUS)) {
+            if (Math.hypot(pos.getX(), pos.getZ()) <= CLEAR_RADIUS && !plane.getBlockState(pos).isAir()) set(plane, pos, Blocks.AIR);
+        }
+        for (int x = -RADIUS; x <= RADIUS; x++) for (int z = -RADIUS; z <= RADIUS; z++) {
+            double d = Math.hypot(x, z) / RADIUS;
+            if (d > 1) continue;
+            long thickness = 1 + Math.round(10 * Math.sqrt(1 - d * d));
+            for (int depth = 0; depth < thickness; depth++) {
+                set(plane, new BlockPos(x, FLOOR - depth, z),
+                    depth == 0 ? SomniumBlocks.DREAM_GRASS_BLOCK : depth <= 2 ? SomniumBlocks.DREAM_DIRT : SomniumBlocks.DREAM_STONE);
+            }
+        }
+        for (int x = -2; x <= 2; x++) for (int y = 1; y <= 4; y++) {
+            set(plane, new BlockPos(x, FLOOR + y, 0), Math.abs(x) == 2 || y == 4 ? SomniumBlocks.AWAKENING_FRAME : SomniumBlocks.AWAKENING_PORTAL);
+        }
+        data.markClearingPlaced();
+    }
+
+    private static void set(ServerLevel level, BlockPos pos, Block block) {
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+}

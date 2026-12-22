@@ -1,0 +1,145 @@
+package dev.somnium.test;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.travel.Clearing;
+import dev.somnium.travel.DreamTransitions;
+import dev.somnium.travel.SomniumSavedData.ReturnPoint;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AbstractBedBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.phys.Vec3;
+
+public class ClearingGameTest {
+    private static final Vec3 IN_PORTAL = new Vec3(0.5, 101, 0.5);
+
+    private static ServerLevel plane(GameTestHelper helper) {
+        return helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+    }
+
+    private static Block arch(int x, int y, int z) {
+        if (z != 0 || y > 104 || Math.abs(x) > 2) return Blocks.AIR;
+        return Math.abs(x) == 2 || y == 104 ? SomniumBlocks.AWAKENING_FRAME : SomniumBlocks.AWAKENING_PORTAL;
+    }
+
+    @GameTest(maxTicks = 200)
+    public void formaUmaVezSoEIndestrutivel(GameTestHelper helper) {
+        ServerLevel level = plane(helper);
+        List<BlockPos> outside = List.of(new BlockPos(25, 100, 0), new BlockPos(-25, 100, 0), new BlockPos(0, 100, 25), new BlockPos(0, 100, -25));
+        var before = outside.stream().map(level::getBlockState).toList();
+        Clearing.ensurePlaced(level);
+        helper.assertTrue(outside.stream().map(level::getBlockState).toList().equals(before), "o piso passou do raio 24");
+        for (BlockPos pos : BlockPos.betweenClosed(-24, 101, -24, 24, 124, 24)) {
+            if (Math.hypot(pos.getX(), pos.getZ()) > 24) continue;
+            helper.assertTrue(level.getBlockState(pos).is(arch(pos.getX(), pos.getY(), pos.getZ())), "bloco errado em " + pos + ": " + level.getBlockState(pos));
+        }
+        for (int x : new int[] {-23, 0, 23}) helper.assertTrue(level.getBlockState(new BlockPos(x, 100, 0)).is(SomniumBlocks.DREAM_GRASS_BLOCK), "sem piso em x=" + x);
+        for (int y = 98; y <= 99; y++) helper.assertTrue(level.getBlockState(new BlockPos(0, y, 0)).is(SomniumBlocks.DREAM_DIRT), "terra em y=" + y);
+        for (int y = 90; y <= 97; y++) helper.assertTrue(level.getBlockState(new BlockPos(0, y, 0)).is(SomniumBlocks.DREAM_STONE), "pedra em y=" + y);
+
+        BlockPos chest = new BlockPos(5, 101, 5);
+        level.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
+        Clearing.ensurePlaced(level);
+        helper.assertTrue(level.getBlockState(chest).is(Blocks.CHEST), "a Clareira foi refeita");
+
+        // Os outros testes usam a mesma Clareira: o que a explosão quebrar volta no fim.
+        Map<BlockPos, BlockState> saved = new HashMap<>();
+        for (BlockPos pos : BlockPos.betweenClosed(-20, 82, -20, 20, 122, 20)) saved.put(pos.immutable(), level.getBlockState(pos));
+        level.explode(null, 0.5, 102, 1.5, 10, Level.ExplosionInteraction.TNT);
+        helper.assertTrue(level.getBlockState(new BlockPos(0, 100, 3)).isAir(), "a explosão não quebrou nada, teste inválido");
+        for (BlockPos pos : BlockPos.betweenClosed(-2, 101, 0, 2, 104, 0))
+            helper.assertTrue(level.getBlockState(pos).is(arch(pos.getX(), pos.getY(), 0)), "explosão mudou " + pos);
+        saved.forEach((pos, state) -> level.setBlock(pos, state, 2 | 16));
+        level.removeBlock(chest, false);
+        helper.succeed();
+    }
+
+    /** Sem a abertura no relevo, ilhas acima da Clareira a enterravam em 3 de cada 4 mundos. */
+    @GameTest
+    public void ceuAbertoSobreAClareira(GameTestHelper helper) {
+        ServerLevel level = plane(helper);
+        var generator = (NoiseBasedChunkGenerator) level.getChunkSource().getGenerator();
+        for (int seed = 0; seed < 20; seed++) {
+            var random = RandomState.createForTesting(level.registryAccess().lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+            for (int x = -24; x <= 24; x += 12) for (int z = -24; z <= 24; z += 12) {
+                var column = generator.getBaseColumn(x, z, level, random);
+                for (int y = 125; y < 180; y++) helper.assertTrue(!column.isSolid(y), "teto em " + x + "," + y + "," + z + " na seed " + seed);
+            }
+        }
+        helper.succeed();
+    }
+
+    private static final BlockPos BED = new BlockPos(3, 2, 3);
+
+    /** Jogador que entrou no Plano por uma cama da estrutura de teste. */
+    private static ServerPlayer enter(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 6, 1, 6)) helper.setBlock(pos, Blocks.STONE);
+        var bed = Blocks.BED.pick(DyeColor.RED).defaultBlockState().setValue(AbstractBedBlock.FACING, Direction.EAST);
+        helper.setBlock(BED, bed, 2 | 16);
+        helper.setBlock(BED.east(), bed.setValue(AbstractBedBlock.PART, BedPart.HEAD), 2 | 16);
+        var player = TestPlayers.join(helper, new Vec3(2.5, 2, 2.5));
+        player.fallDistance = 50;
+        DreamTransitions.enter(player, new ReturnPoint(Level.OVERWORLD, helper.absolutePos(BED)));
+        return player;
+    }
+
+    private static void standInPortal(ServerPlayer player, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            if (player.level().dimension() == Somnium.INSOMNIA_PLANE) player.setPos(IN_PORTAL);
+            player.doTick();
+        }
+    }
+
+    @GameTest(maxTicks = 200)
+    public void entraESaiPeloPortal(GameTestHelper helper) {
+        var player = enter(helper);
+        helper.assertTrue(player.level() == plane(helper), "não entrou no Plano");
+        helper.assertTrue(player.position().distanceTo(new Vec3(0.5, 101, 8.5)) < 0.01, "chegou em " + player.position());
+        helper.assertTrue(player.fallDistance == 0, "queda não foi zerada");
+
+        standInPortal(player, 39);
+        helper.assertTrue(player.level() == plane(helper), "saiu antes de 40 ticks");
+        player.setPos(0.5, 101, 5.5);
+        player.doTick();
+        standInPortal(player, 39);
+        helper.assertTrue(player.level() == plane(helper), "sair do portal não zerou a contagem");
+        standInPortal(player, 1);
+        helper.assertTrue(player.level() == helper.getLevel(), "não saiu do Plano");
+        helper.assertTrue(player.position().distanceTo(Vec3.atBottomCenterOf(helper.absolutePos(BED))) < 2.5, "longe da cama: " + player.position());
+        helper.assertTrue(player.fallDistance == 0, "queda não foi zerada na volta");
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void semCamaVoltaAoRenascimento(GameTestHelper helper) {
+        var player = enter(helper);
+        helper.setBlock(BED, Blocks.AIR, 2 | 16);
+        helper.setBlock(BED.east(), Blocks.AIR, 2 | 16);
+        DreamTransitions.leave(player);
+        var spawn = player.level().getRespawnData().pos();
+        helper.assertTrue(player.level() == helper.getLevel(), "não voltou ao mundo normal");
+        helper.assertTrue(player.position().distanceTo(Vec3.atBottomCenterOf(helper.absolutePos(BED))) > 2.5
+            || spawn.closerThan(helper.absolutePos(BED), 30), "voltou para a cama quebrada");
+        helper.assertTrue(Math.hypot(player.getX() - spawn.getX(), player.getZ() - spawn.getZ()) < 30, "longe do spawn: " + player.position() + " / " + spawn);
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+}

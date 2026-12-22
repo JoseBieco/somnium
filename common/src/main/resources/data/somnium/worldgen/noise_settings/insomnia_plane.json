@@ -49,12 +49,53 @@
                     "type": "minecraft:add",
                     "left": "minecraft:end/base_3d_noise",
                     "right": {
-                      "type": "minecraft:range_choice",
-                      "input": "somnium:radial_zone",
-                      "min_inclusive": 0.5,
-                      "max_exclusive": 1.0,
-                      "when_in_range": -0.15,
-                      "when_out_of_range": 0.0
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:range_choice",
+                        "input": "somnium:radial_zone",
+                        "min_inclusive": 0.5,
+                        "max_exclusive": 1.0,
+                        "when_in_range": -0.15,
+                        "when_out_of_range": 0.0
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": 96,
+                          "from_value": 0.0,
+                          "to_coordinate": 108,
+                          "to_value": -4.0
+                        },
+                        "right": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:add",
+                            "left": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:slice",
+                                "axis": "y",
+                                "coordinate": 0,
+                                "input": {
+                                  "type": "minecraft:distance_to_point",
+                                  "point": [
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "metric": "euclidean"
+                                }
+                              },
+                              "right": -0.027777777777777776
+                            },
+                            "right": 2.0
+                          },
+                          "min": 0.0,
+                          "max": 1.0
+                        }
+                      }
                     }
                   }
                 }
