@@ -1,0 +1,103 @@
+package dev.somnium.test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+import dev.somnium.Somnium;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.phys.AABB;
+
+/** O servidor de GameTest nasce com estruturas desligadas: aqui o teste acha o lugar e constrói na mão, chunk a chunk, como o jogo faria. */
+final class StructureSite {
+    private StructureSite() {}
+
+    static ServerLevel plane(GameTestHelper helper) { return helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE); }
+
+    static Holder<Structure> structure(ServerLevel plane, String id) {
+        return plane.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, id.contains(":") ? Identifier.parse(id) : Somnium.id(id)));
+    }
+
+    static RandomState randomState(ServerLevel plane, long seed) {
+        var generator = (NoiseBasedChunkGenerator) plane.getChunkSource().getGenerator();
+        return RandomState.createForTesting(plane.registryAccess().lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+    }
+
+    /** Só o cálculo, sem tocar no mundo. Nulo se o lugar não serve. */
+    static StructureStart start(ServerLevel plane, String id, RandomState state, long seed, ChunkPos chunk) {
+        var structure = structure(plane, id);
+        var generator = plane.getChunkSource().getGenerator();
+        return structure.value().generate(structure, plane.dimension(), plane.registryAccess(), generator, generator.getBiomeSource(), state.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), state,
+            plane.getStructureTemplateManager(), seed, chunk, plane, structure.value().biomes()::contains);
+    }
+
+    /** As primeiras {@code count} que servem, a partir de {@code from} blocos do centro, em grade de {@code step} chunks. */
+    static List<StructureStart> starts(ServerLevel plane, String id, RandomState state, long seed, int count, int from, int step) {
+        var found = new ArrayList<StructureStart>();
+        for (int r = from / 16 / step; r < 400 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+            if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
+            var start = start(plane, id, state, seed, new ChunkPos(x * step, z * step));
+            if (start != null) found.add(start);
+            if (found.size() == count) return found;
+        }
+        throw new AssertionError("só " + found.size() + " de " + id);
+    }
+
+    /** Uma por teste: dois testes não podem construir no mesmo lugar. */
+    static StructureStart build(GameTestHelper helper, String id, int index) {
+        ServerLevel plane = plane(helper);
+        return build(helper, id, plane.getSeed(), index, 1).getFirst();
+    }
+
+    static List<StructureStart> build(GameTestHelper helper, String id, long seed, int index, int count) {
+        ServerLevel plane = plane(helper);
+        var starts = starts(plane, id, plane.getChunkSource().randomState(), seed, index + count, 0, 7).subList(index, index + count);
+        for (var start : starts) for (ChunkPos chunk : chunks(start)) place(plane, start, chunk);
+        return starts;
+    }
+
+    static List<ChunkPos> chunks(StructureStart start) {
+        BoundingBox box = start.getBoundingBox();
+        return ChunkPos.rangeClosed(new ChunkPos(box.minX() >> 4, box.minZ() >> 4), new ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).toList();
+    }
+
+    static void place(ServerLevel plane, StructureStart start, ChunkPos chunk) {
+        plane.getChunk(chunk.x(), chunk.z());
+        plane.setChunkForced(chunk.x(), chunk.z(), true);
+        start.placeInChunk(plane, plane.structureManager(), plane.getChunkSource().getGenerator(), RandomSource.create(chunk.pack()),
+            new BoundingBox(chunk.getMinBlockX(), plane.getMinY() + 1, chunk.getMinBlockZ(), chunk.getMaxBlockX(), plane.getMaxY(), chunk.getMaxBlockZ()), chunk);
+    }
+
+    static void release(ServerLevel plane, StructureStart start) {
+        plane.getEntities((Entity) null, AABB.of(start.getBoundingBox()).inflate(20), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+        for (ChunkPos chunk : chunks(start)) plane.setChunkForced(chunk.x(), chunk.z(), false);
+    }
+
+    static <T extends Entity> List<T> entities(ServerLevel plane, StructureStart start, Class<T> type) {
+        return plane.getEntitiesOfClass(type, AABB.of(start.getBoundingBox()).inflate(6));
+    }
+
+    static List<BlockPos> find(ServerLevel plane, StructureStart start, Predicate<net.minecraft.world.level.block.state.BlockState> wanted) {
+        var found = new ArrayList<BlockPos>();
+        BoundingBox box = start.getBoundingBox();
+        for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) if (wanted.test(plane.getBlockState(pos))) found.add(pos.immutable());
+        return found;
+    }
+
+    static List<BlockPos> find(ServerLevel plane, StructureStart start, Block block) { return find(plane, start, state -> state.is(block)); }
+}

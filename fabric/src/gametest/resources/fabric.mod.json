@@ -28,6 +28,7 @@
             "dev.somnium.test.NightmareSpawnGameTest",
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",
+            "dev.somnium.test.StructureBaseGameTest",
             "dev.somnium.test.BootGameTest",
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",

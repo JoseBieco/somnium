@@ -1,0 +1,8 @@
+{
+  "type": "somnium:island_template",
+  "biomes": ["somnium:cloudgrove", "somnium:spectral_lavender_fields", "somnium:paralysis_forest", "somnium:broken_clock_abyss"],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "layers": [["somnium-test:marker"]],
+  "footprint": 9
+}

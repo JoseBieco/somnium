@@ -14,6 +14,7 @@ import dev.somnium.worldgen.MistBandFeature;
 import dev.somnium.worldgen.ParalysisTreeFeature;
 import dev.somnium.worldgen.RadialZoneFunction;
 import dev.somnium.worldgen.ShallowPondFeature;
+import dev.somnium.worldgen.structure.SomniumStructures;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -45,5 +46,6 @@ public final class Somnium {
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("giant_gear"), () -> GiantGearFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("dream_tree"), () -> DreamTreeFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("paralysis_tree"), () -> ParalysisTreeFeature.CODEC);
+        SomniumStructures.register(registrar);
     }
 }

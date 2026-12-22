@@ -1,0 +1,43 @@
+package dev.somnium.worldgen.structure;
+
+import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+
+/** {@code random_spread} só entre duas distâncias do centro. É subclasse porque {@code /locate} e os mapas só conhecem os tipos do jogo. */
+public class RadialSpreadPlacement extends RandomSpreadStructurePlacement {
+    public static final MapCodec<RadialSpreadPlacement> CODEC = RecordCodecBuilder.<RadialSpreadPlacement>mapCodec(i -> placementCodec(i).and(i.group(
+        Codec.intRange(1, 4096).fieldOf("spacing").forGetter(RandomSpreadStructurePlacement::spacing),
+        Codec.intRange(0, 4096).fieldOf("separation").forGetter(RandomSpreadStructurePlacement::separation),
+        Codec.intRange(0, 1_000_000).fieldOf("min_radius").forGetter(p -> p.minRadius),
+        Codec.intRange(0, 1_000_000).fieldOf("max_radius").forGetter(p -> p.maxRadius)
+    )).apply(i, RadialSpreadPlacement::new)).validate(p -> p.spacing() > p.separation() && p.maxRadius > p.minRadius
+        ? DataResult.success(p) : DataResult.error(() -> "spacing deve passar de separation, e max_radius de min_radius"));
+
+    private final int minRadius, maxRadius;
+
+    public RadialSpreadPlacement(Vec3i locateOffset, FrequencyReductionMethod method, float frequency, int salt, Optional<ExclusionZone> exclusion,
+            int spacing, int separation, int minRadius, int maxRadius) {
+        super(locateOffset, method, frequency, salt, exclusion, spacing, separation, RandomSpreadType.LINEAR);
+        this.minRadius = minRadius;
+        this.maxRadius = maxRadius;
+    }
+
+    /** O limite fica aqui, e não em {@code isPlacementChunk}: a busca do jogo só consulta este. */
+    @Override
+    public boolean applyAdditionalChunkRestrictions(int chunkX, int chunkZ, long seed) {
+        double x = chunkX * 16.0 + 8, z = chunkZ * 16.0 + 8, distance = x * x + z * z;
+        return distance >= (double) minRadius * minRadius && distance <= (double) maxRadius * maxRadius && super.applyAdditionalChunkRestrictions(chunkX, chunkZ, seed);
+    }
+
+    /** O jogo prende o tipo de retorno à classe-mãe, mas só usa este codec para gravar um objeto desta classe. */
+    @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public MapCodec<RandomSpreadStructurePlacement> codec() { return (MapCodec) CODEC; }
+}
