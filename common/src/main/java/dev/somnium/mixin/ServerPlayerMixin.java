@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.util.Either;
 
 import dev.somnium.Somnium;
+import dev.somnium.block.InsomniaStillness;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.RitualRules;
 import net.minecraft.core.BlockPos;
@@ -47,6 +48,8 @@ abstract class ServerPlayerMixin {
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
     @Inject(method = "doTick", at = @At("TAIL"))
     private void somnium$tickTransitions(CallbackInfo ci) {
-        DreamTransitions.tick((ServerPlayer) (Object) this);
+        ServerPlayer self = (ServerPlayer) (Object) this;
+        InsomniaStillness.tick(self);
+        DreamTransitions.tick(self);
     }
 }

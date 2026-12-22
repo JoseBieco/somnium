@@ -1,6 +1,13 @@
 {
   "values": [
     "somnium:dream_stone",
-    "somnium:insomnia_stone"
+    "somnium:insomnia_stone",
+    "somnium:polished_insomnia_stone",
+    "somnium:insomnia_bricks",
+    "somnium:insomnia_brick_stairs",
+    "somnium:insomnia_brick_slab",
+    "somnium:insomnia_brick_wall",
+    "somnium:stone_gear",
+    "somnium:wakefulness_ore"
   ]
 }

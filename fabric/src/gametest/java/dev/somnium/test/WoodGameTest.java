@@ -175,6 +175,12 @@ public class WoodGameTest {
         same.put(SomniumBlocks.DREAM_PRESSURE_PLATE, Blocks.OAK_PRESSURE_PLATE);
         same.put(SomniumBlocks.DREAM_LEAVES, Blocks.OAK_LEAVES);
         same.put(SomniumBlocks.DREAM_SAPLING, Blocks.OAK_SAPLING);
+        same.put(SomniumBlocks.PARALYSIS_LOG, Blocks.OAK_LOG);
+        same.put(SomniumBlocks.PARALYSIS_WOOD, Blocks.OAK_WOOD);
+        same.put(SomniumBlocks.PARALYSIS_PLANKS, Blocks.OAK_PLANKS);
+        same.put(SomniumBlocks.PARALYSIS_STAIRS, Blocks.OAK_STAIRS);
+        same.put(SomniumBlocks.PARALYSIS_SLAB, Blocks.OAK_SLAB);
+        same.put(SomniumBlocks.PARALYSIS_FENCE, Blocks.OAK_FENCE);
         same.put(SomniumBlocks.DREAM_WOOL, Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE));
         same.put(SomniumBlocks.SPECTRAL_LAVENDER, Blocks.DANDELION);
         same.put(SomniumBlocks.GIANT_SPECTRAL_LAVENDER, Blocks.SUNFLOWER);

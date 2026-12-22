@@ -1,4 +1,4 @@
-"""Gera as texturas 16x16 dos blocos e itens do Sonho. Rodar da raiz do projeto: python docs/ferramentas/texturas.py"""
+"""Gera as texturas 16x16 dos blocos e itens. Rodar da raiz do projeto: python docs/ferramentas/texturas.py"""
 import random
 from PIL import Image
 
@@ -15,6 +15,9 @@ STEM = [(70, 104, 118), (92, 132, 142), (120, 160, 166)]
 BLOOM = [(118, 84, 196), (150, 112, 226), (184, 150, 245), (220, 200, 255)]
 SILVER = [(96, 100, 128), (150, 156, 184), (200, 206, 226), (240, 244, 255)]
 GOLD = [(150, 112, 60), (206, 164, 92), (243, 214, 140)]
+DEAD = [(24, 21, 32), (34, 30, 44), (46, 41, 58), (60, 54, 74), (78, 71, 94)]
+GEAR = [(44, 42, 56), (68, 66, 84), (94, 92, 112), (124, 122, 144)]
+AWAKE = [(38, 96, 120), (62, 150, 172), (112, 208, 214), (196, 246, 240)]
 
 
 def rgba(c, a=255): return (*c, a)
@@ -39,7 +42,7 @@ def noise(pal, seed, weights=None, clump=2):
 def save(im, name): im.save(OUT + name + '.png')
 
 
-def planks():
+def planks(WOOD=WOOD):
     r = random.Random(3); im = new()
     for y in range(16):
         row = y // 4
@@ -196,6 +199,80 @@ def bell():
         '.....dmlwmd.....', '.....dmlwmd.....', '.....dmlwmd.....', '....dvVlVvmd....', '....dmllwlmd....', '...dmmllwllmd...', '...dddddddddd...', '.......vV.......', '................'], p)
 
 
+def dead_bark():
+    r = random.Random(61); im = new()
+    cols = [r.randrange(4) for _ in range(16)]
+    for x in range(16):
+        for y in range(16): im.putpixel((x, y), rgba(DEAD[max(0, min(3, cols[x] + r.choice([-1, 0, 0, 0, 1])))]))
+    for x, y0, n in ((2, 9, 5), (6, 1, 6), (11, 6, 7), (14, 0, 4)):  # rachaduras fundas
+        for y in range(y0, y0 + n): im.putpixel((x + (y % 3 == 0), y), rgba((12, 10, 18)))
+    return im
+
+
+def dead_top():
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            d = max(abs(x - 7.5), abs(y - 7.5)); im.putpixel((x, y), rgba(DEAD[1] if d > 7 else DEAD[4 - int(d) % 2 - (d < 2)]))
+    return im
+
+
+def polished():
+    im = noise(INSOMNIA[1:3], 62, clump=4)
+    for i in range(16):
+        for p in ((i, 0), (0, i)): im.putpixel(p, rgba(INSOMNIA[3]))
+        for p in ((i, 15), (15, i)): im.putpixel(p, rgba(INSOMNIA[0]))
+    return im
+
+
+def bricks():
+    im = noise(INSOMNIA[1:4], 63, clump=3)
+    for y in range(16):
+        for x in range(16):
+            if y % 8 == 7 or (x + (8 if y > 7 else 0)) % 16 == 7: im.putpixel((x, y), rgba((32, 26, 40)))
+            elif y % 8 == 0: im.putpixel((x, y), rgba(INSOMNIA[3]))
+    return im
+
+
+def cobweb():
+    import math
+    im = new()
+    for i in range(16):
+        for p in ((i, i), (15 - i, i), (7, i), (i, 7)): im.putpixel(p, (*SILVER[2], 255))
+    for rad in (3, 5.5, 7.5):
+        for a in range(0, 360, 5):
+            k = 1 - .16 * abs(math.sin(math.radians(a * 4)))
+            x, y = round(7.5 + rad * k * math.cos(math.radians(a))), round(7.5 + rad * k * math.sin(math.radians(a)))
+            if 0 <= x < 16 and 0 <= y < 16: im.putpixel((x, y), (*BLOOM[2 if a % 15 else 3], 255))
+    return im
+
+
+def gear(front):
+    import math
+    im = noise(GEAR[:2], 64)
+    for y in range(16):
+        for x in range(16):
+            if front:
+                d = math.hypot(x - 7.5, y - 7.5); a = math.atan2(y - 7.5, x - 7.5)
+                if 2 < d < (7.6 if math.cos(a * 8) > 0 else 6): im.putpixel((x, y), rgba(GEAR[3 if d > 5 or d < 3 else 2]))
+            elif x % 4 < 2: im.putpixel((x, y), rgba(GEAR[2 + (x % 4 == 0)]))
+    return im
+
+
+def ore():
+    im = noise(INSOMNIA, 15, clump=4); r = random.Random(65)
+    for cx, cy in ((3, 3), (11, 2), (7, 8), (2, 12), (12, 12)):
+        for dx, dy, c in ((0, 0, 3), (1, 0, 2), (0, 1, 2), (-1, 0, 1), (0, -1, 1), (1, 1, 0), (r.choice([-1, 2]), r.choice([1, -1]), 1)):
+            im.putpixel(((cx + dx) % 16, (cy + dy) % 16), rgba(AWAKE[c]))
+    return im
+
+
+def crystal():
+    p = {'a': AWAKE[0], 'b': AWAKE[1], 'c': AWAKE[2], 'd': AWAKE[3]}
+    return pixels(['................', '........d.......', '.......dcb......', '.......dcb......', '......ddcbb.....', '......dccba.....', '...d..dccba.....', '..dcb.dccba..d..',
+        '..dcb.dccba.dcb.', '..dcbadccba.dcb.', '..dcbadccbadcba.', '...cbadccbadcba.', '....badccbacba..', '.....aaccbaaa...', '.......aaa......', '................'], p)
+
+
 def main():
     save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
     save(log_top(False), 'block/dream_log_top'); save(log_top(True), 'block/stripped_dream_log_top')
@@ -206,6 +283,10 @@ def main():
     for i, n in enumerate(('bottom', 'middle', 'top')): save(giant(i), 'block/giant_spectral_lavender_' + n)
     save(door(True), 'block/dream_door_top'); save(door(False), 'block/dream_door_bottom'); save(door_item(), 'item/dream_door'); save(trapdoor(), 'block/dream_trapdoor')
     save(catcher(), 'block/dream_catcher'); save(bell(), 'item/spectral_hand_bell')
+
+    save(dead_bark(), 'block/paralysis_log'); save(dead_top(), 'block/paralysis_log_top'); save(planks(DEAD), 'block/paralysis_planks')
+    save(polished(), 'block/polished_insomnia_stone'); save(bricks(), 'block/insomnia_bricks'); save(cobweb(), 'block/spectral_cobweb')
+    save(gear(True), 'block/stone_gear_front'); save(gear(False), 'block/stone_gear_side'); save(ore(), 'block/wakefulness_ore'); save(crystal(), 'item/wakefulness_crystal')
 
 
 if __name__ == '__main__': main()

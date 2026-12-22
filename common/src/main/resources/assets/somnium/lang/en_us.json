@@ -41,5 +41,20 @@
   "item.somnium.memory_firefly_spawn_egg": "Memory Firefly Spawn Egg",
   "block.somnium.dream_catcher": "Dream Catcher",
   "item.somnium.spectral_hand_bell": "Spectral Hand Bell",
-  "subtitles.somnium.spectral_hand_bell": "Hand bell rings"
+  "subtitles.somnium.spectral_hand_bell": "Hand bell rings",
+  "block.somnium.paralysis_log": "Paralysis Log",
+  "block.somnium.paralysis_wood": "Paralysis Wood",
+  "block.somnium.paralysis_planks": "Paralysis Planks",
+  "block.somnium.paralysis_stairs": "Paralysis Stairs",
+  "block.somnium.paralysis_slab": "Paralysis Slab",
+  "block.somnium.paralysis_fence": "Paralysis Fence",
+  "block.somnium.polished_insomnia_stone": "Polished Insomnia Stone",
+  "block.somnium.insomnia_bricks": "Insomnia Bricks",
+  "block.somnium.insomnia_brick_stairs": "Insomnia Brick Stairs",
+  "block.somnium.insomnia_brick_slab": "Insomnia Brick Slab",
+  "block.somnium.insomnia_brick_wall": "Insomnia Brick Wall",
+  "block.somnium.spectral_cobweb": "Spectral Cobweb",
+  "block.somnium.stone_gear": "Stone Gear",
+  "block.somnium.wakefulness_ore": "Wakefulness Ore",
+  "item.somnium.wakefulness_crystal": "Wakefulness Crystal"
 }

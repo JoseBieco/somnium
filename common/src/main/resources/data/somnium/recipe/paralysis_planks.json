@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#somnium:paralysis_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium:paralysis_planks"
+  }
+}

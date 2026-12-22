@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "somnium:insomnia_stone",
+  "result": {
+    "count": 1,
+    "id": "somnium:insomnia_brick_wall"
+  }
+}

@@ -10,6 +10,7 @@
             "dev.somnium.test.TravelClientTest"
         ],
         "fabric-gametest": [
+            "dev.somnium.test.NightmareBlocksGameTest",
             "dev.somnium.test.BootGameTest",
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",

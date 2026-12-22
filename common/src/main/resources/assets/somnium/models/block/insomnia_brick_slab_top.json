@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "somnium:block/insomnia_bricks",
+    "side": "somnium:block/insomnia_bricks",
+    "top": "somnium:block/insomnia_bricks"
+  }
+}

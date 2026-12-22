@@ -10,7 +10,17 @@
   "effects": {
     "water_color": "#3f76e4"
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "somnium:wakefulness_ore"
+    ]
+  ],
   "has_precipitation": false,
   "temperature": 0.5
 }

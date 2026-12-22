@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "somnium:block/paralysis_planks",
+    "side": "somnium:block/paralysis_planks",
+    "top": "somnium:block/paralysis_planks"
+  }
+}

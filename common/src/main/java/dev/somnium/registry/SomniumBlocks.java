@@ -11,6 +11,7 @@ import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
 import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.NightmareBedBlock;
+import dev.somnium.block.SpectralCobwebBlock;
 import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.platform.Registrar;
@@ -19,11 +20,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
@@ -33,6 +36,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -75,6 +79,21 @@ public final class SomniumBlocks {
     public static Block DREAM_LEAVES;
     public static Block DREAM_SAPLING;
 
+    public static Block PARALYSIS_LOG;
+    public static Block PARALYSIS_WOOD;
+    public static Block PARALYSIS_PLANKS;
+    public static Block PARALYSIS_STAIRS;
+    public static Block PARALYSIS_SLAB;
+    public static Block PARALYSIS_FENCE;
+    public static Block POLISHED_INSOMNIA_STONE;
+    public static Block INSOMNIA_BRICKS;
+    public static Block INSOMNIA_BRICK_STAIRS;
+    public static Block INSOMNIA_BRICK_SLAB;
+    public static Block INSOMNIA_BRICK_WALL;
+    public static Block SPECTRAL_COBWEB;
+    public static Block STONE_GEAR;
+    public static Block WAKEFULNESS_ORE;
+
     public static final ResourceKey<Feature> DREAM_TREE = ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"));
     private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
         WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
@@ -88,8 +107,7 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).strength(0.5F).sound(BlockSoundSets.GRAVEL));
         DREAM_STONE = withItem(registrar, "dream_stone", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
-        INSOMNIA_STONE = withItem(registrar, "insomnia_stone", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
+        INSOMNIA_STONE = withItem(registrar, "insomnia_stone", Block::new, insomnia());
         DREAM_PLANKS = withItem(registrar, "dream_planks", DreamPlanksBlock::new, wood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         DREAM_WOOL = withItem(registrar, "dream_wool", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava(), fuel(ContextIntProviders.COOKING_TIME_WOOL));
@@ -134,6 +152,25 @@ public final class SomniumBlocks {
             wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED));
         registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
 
+        PARALYSIS_LOG = withItem(registrar, "paralysis_log", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        PARALYSIS_WOOD = withItem(registrar, "paralysis_wood", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        PARALYSIS_PLANKS = withItem(registrar, "paralysis_planks", Block::new, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        PARALYSIS_STAIRS = withItem(registrar, "paralysis_stairs", p -> new StairBlock(PARALYSIS_PLANKS.defaultBlockState(), p) {}, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        PARALYSIS_SLAB = withItem(registrar, "paralysis_slab", SlabBlock::new, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
+        PARALYSIS_FENCE = withItem(registrar, "paralysis_fence", FenceBlock::new, deadWood().forceSolidOn().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+
+        POLISHED_INSOMNIA_STONE = withItem(registrar, "polished_insomnia_stone", Block::new, insomnia());
+        INSOMNIA_BRICKS = withItem(registrar, "insomnia_bricks", Block::new, insomnia());
+        INSOMNIA_BRICK_STAIRS = withItem(registrar, "insomnia_brick_stairs", p -> new StairBlock(INSOMNIA_BRICKS.defaultBlockState(), p) {}, insomnia());
+        INSOMNIA_BRICK_SLAB = withItem(registrar, "insomnia_brick_slab", SlabBlock::new, insomnia());
+        INSOMNIA_BRICK_WALL = withItem(registrar, "insomnia_brick_wall", WallBlock::new, insomnia().forceSolidOn());
+        STONE_GEAR = withItem(registrar, "stone_gear", RotatedPillarBlock::new, insomnia().mapColor(MapColor.COLOR_GRAY));
+        WAKEFULNESS_ORE = withItem(registrar, "wakefulness_ore", p -> new DropExperienceBlock(UniformInt.of(3, 7), p), insomnia().strength(3.0F, 3.0F));
+        SPECTRAL_COBWEB = withItem(registrar, "spectral_cobweb", SpectralCobwebBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().strength(4.0F).pushReaction(PushReaction.POPPED));
+
+        for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
+        for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         registrar.flammable(DREAM_LEAVES, 30, 60);
@@ -146,6 +183,12 @@ public final class SomniumBlocks {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).lightLevel(state -> 12)
             .pushReaction(PushReaction.POPPED);
     }
+
+    private static BlockBehaviour.Properties insomnia() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
+    }
+
+    private static BlockBehaviour.Properties deadWood() { return wood().mapColor(MapColor.COLOR_BLACK); }
 
     private static BlockBehaviour.Properties wood() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.WOOD).ignitedByLava();

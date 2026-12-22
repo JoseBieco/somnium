@@ -1,5 +1,7 @@
 package dev.somnium.registry;
 
+import java.util.function.Function;
+
 import dev.somnium.Somnium;
 import dev.somnium.item.SpectralHandBellItem;
 import dev.somnium.platform.Registrar;
@@ -14,6 +16,7 @@ public final class SomniumItems {
     private static final float HAND_BELL_COOLDOWN_SECONDS = 6; // 120 ticks
 
     public static Item SPECTRAL_HAND_BELL;
+    public static Item WAKEFULNESS_CRYSTAL;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -21,9 +24,13 @@ public final class SomniumItems {
     public static void register(Registrar registrar) {
         var ring = Somnium.id("item.spectral_hand_bell.ring");
         HAND_BELL_RING = registrar.register(BuiltInRegistries.SOUND_EVENT, ring, () -> SoundEvent.createVariableRangeEvent(ring));
-        var bell = Somnium.id("spectral_hand_bell");
-        SPECTRAL_HAND_BELL = registrar.<Item, Item>register(BuiltInRegistries.ITEM, bell, () -> new SpectralHandBellItem(
-            new Item.Properties().setId(ResourceKey.create(Registries.ITEM, bell)).stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS)));
+        SPECTRAL_HAND_BELL = item(registrar, "spectral_hand_bell", SpectralHandBellItem::new, new Item.Properties().stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS));
+        WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
+    }
+
+    static Item item(Registrar registrar, String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+        var id = Somnium.id(name);
+        return registrar.<Item, Item>register(BuiltInRegistries.ITEM, id, () -> factory.apply(properties.setId(ResourceKey.create(Registries.ITEM, id))));
     }
 }

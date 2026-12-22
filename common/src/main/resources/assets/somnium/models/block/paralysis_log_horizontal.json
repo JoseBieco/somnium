@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "somnium:block/paralysis_log_top",
+    "side": "somnium:block/paralysis_log"
+  }
+}

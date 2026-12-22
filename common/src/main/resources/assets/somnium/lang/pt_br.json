@@ -41,5 +41,20 @@
   "item.somnium.memory_firefly_spawn_egg": "Ovo de Vagalume de Memória",
   "block.somnium.dream_catcher": "Apanhador de Sonhos",
   "item.somnium.spectral_hand_bell": "Sino de Mão Espectral",
-  "subtitles.somnium.spectral_hand_bell": "Sino de mão toca"
+  "subtitles.somnium.spectral_hand_bell": "Sino de mão toca",
+  "block.somnium.paralysis_log": "Tronco Paralisado",
+  "block.somnium.paralysis_wood": "Madeira Paralisada",
+  "block.somnium.paralysis_planks": "Tábuas Paralisadas",
+  "block.somnium.paralysis_stairs": "Escadas Paralisadas",
+  "block.somnium.paralysis_slab": "Laje Paralisada",
+  "block.somnium.paralysis_fence": "Cerca Paralisada",
+  "block.somnium.polished_insomnia_stone": "Pedra de Insônia Polida",
+  "block.somnium.insomnia_bricks": "Tijolos de Insônia",
+  "block.somnium.insomnia_brick_stairs": "Escadas de Tijolos de Insônia",
+  "block.somnium.insomnia_brick_slab": "Laje de Tijolos de Insônia",
+  "block.somnium.insomnia_brick_wall": "Muro de Tijolos de Insônia",
+  "block.somnium.spectral_cobweb": "Teia Espectral",
+  "block.somnium.stone_gear": "Engrenagem de Pedra",
+  "block.somnium.wakefulness_ore": "Minério de Vigília",
+  "item.somnium.wakefulness_crystal": "Cristal de Vigília"
 }
