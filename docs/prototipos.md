@@ -98,3 +98,17 @@ Vistas de y=200 em r = 0, 900 e 2.000:
 ![r=2000](prototipos/p1-r2000.png)
 
 **Ajuste em relação ao plano.** A dimensão copia a luz do End, que deixava o Sonho quase preto contra o céu claro. Cada bioma define também `sky_light_color` e `sky_light_factor` (0,8 no Sonho, 0,25 no Pesadelo). As capturas são anteriores a um leve clareamento da textura da Pedra de Insônia.
+
+## P4, insônia lida antes de o jogo zerar: APROVADO
+
+Feito direto em `main` (Tarefa 8), 22/12/2026, Minecraft 26.4.1. Repetível com `./gradlew :fabric:runClientGameTest`.
+
+**Abordagem.** `@WrapMethod` em `ServerPlayer#startSleepInBed`: lê `time_since_rest`, deixa o jogo deitar o jogador e só então decide se o ritual começa. A contagem usa o `sleepTimer` do próprio jogo, conferido no fim de `ServerPlayer#doTick`.
+
+| Verificação | Resultado |
+|---|---|
+| 72.000 ticks + Relógio, em qualquer mão | transporta em até 140 ticks, e continua noite |
+| 71.999 ticks, ou sem Relógio | dorme normalmente |
+| Levantar, sofrer dano ou sair do jogo no meio | cancela |
+
+**Cuidado.** O gancho precisa ser em `doTick`, não em `tick`. O jogo aumenta o contador em `doTick` e checa se todos dormiram antes do `tick` seguinte: com o gancho em `tick`, a noite passaria.

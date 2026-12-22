@@ -5,6 +5,9 @@
     "name": "Somnium Tests",
     "environment": "*",
     "entrypoints": {
+        "fabric-client-gametest": [
+            "dev.somnium.test.TravelClientTest"
+        ],
         "fabric-gametest": [
             "dev.somnium.test.BootGameTest",
             "dev.somnium.test.ClearingGameTest",

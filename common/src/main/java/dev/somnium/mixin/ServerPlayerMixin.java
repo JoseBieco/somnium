@@ -1,14 +1,49 @@
 package dev.somnium.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mojang.datafixers.util.Either;
+
+import dev.somnium.Somnium;
 import dev.somnium.travel.DreamTransitions;
+import dev.somnium.travel.RitualRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Unit;
+import net.minecraft.world.attribute.BedRule;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AbstractBedBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerPlayer.class)
 abstract class ServerPlayerMixin {
+    @Unique
+    private static final TagKey<Item> SOMNIUM$RITUAL_FOCUS = TagKey.create(Registries.ITEM, Somnium.id("ritual_focus"));
+
+    @WrapMethod(method = "startSleepInBed")
+    private Either<Player.BedSleepingProblem, Unit> somnium$beginRitual(AbstractBedBlock bed, BlockState state, BedRule rule, BlockPos pos,
+            Operation<Either<Player.BedSleepingProblem, Unit>> original) {
+        ServerPlayer self = (ServerPlayer) (Object) this;
+        // Lido antes: deitar zera esta estatística.
+        int ticksSinceRest = self.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
+        var result = original.call(bed, state, rule, pos);
+        boolean holdingFocus = self.getMainHandItem().is(SOMNIUM$RITUAL_FOCUS) || self.getOffhandItem().is(SOMNIUM$RITUAL_FOCUS);
+        if (result.right().isPresent() && RitualRules.canBegin(self.level().dimension() == Level.OVERWORLD, ticksSinceRest, holdingFocus)) {
+            DreamTransitions.beginRitual(self, pos);
+        }
+        return result;
+    }
+
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
     @Inject(method = "doTick", at = @At("TAIL"))
     private void somnium$tickTransitions(CallbackInfo ci) {
