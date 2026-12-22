@@ -43,3 +43,24 @@ Branch `spike/p3-areia`, 22/12/2026, Minecraft 26.4.1.
 **Custo.** Pico de 600 entidades ao mesmo tempo. Tick: média 2,12 ms, p95 6,66 ms, máximo 28,56 ms. O limite de 18 TPS equivale a 55 ms. Medido no servidor de GameTest, sem cliente conectado.
 
 **Para a Entrega 3.** Falta o renderizador no cliente (o de `FallingBlock` exige `FallingBlockEntity`, então será preciso um próprio, pequeno) e enviar o `BlockState` no pacote de criação.
+
+## P5, projéteis lentos e congelados: APROVADO
+
+Branch `spike/p5-tempo`, 22/12/2026, Minecraft 26.4.1. Vídeo (metade da velocidade): `prototipos/p5-flecha.mp4`.
+
+**Abordagem.** Injeção no início de `ServerLevel#tickNonPassenger`, para qualquer `Projectile`. Ao entrar na bolha, guarda a velocidade e desliga a gravidade. A cada tick aplica `velocidade guardada × fator`. Ao sair, restaura as duas.
+
+| Verificação | Resultado |
+|---|---|
+| Fator 0, 40 ticks | menos de 0,1 bloco |
+| Direção ao soltar | produto escalar 0,992 (já inclui 2 ticks de gravidade) |
+| Fator 0,15, 10 ticks | 14,8% do percurso livre |
+| Cliente, fator 0 | nenhum giro, passo máximo de 0,02 bloco, desvio do servidor até 0,02 |
+| Cliente, ao soltar | sem recuo. No primeiro tick avança 2,9 blocos em vez de 1,5 |
+| Cliente, fator 0,15 | desvio do servidor até 0,34 bloco, com um ajuste de 0,5 bloco quando a posição é sincronizada |
+
+**Para a Entrega 3.**
+- Velocidade exatamente zero faz o jogo recalcular a rotação da flecha como `atan2(0, 0)` e virá-la. Por isso a velocidade mínima é 0,002.
+- `hurtMarked` não existe mais na 26.4. O equivalente é `needsSync = true`, que envia posição e velocidade.
+- O avanço extra ao soltar vem de o cliente simular a flecha um tick à frente do servidor.
+- Com fator diferente de zero, o cliente aplica arrasto sobre a velocidade recebida e se atrasa até a próxima sincronização, a cada 20 ticks. Sincronizar a cada 5 ticks dentro da bolha deve bastar. Não foi testado.
