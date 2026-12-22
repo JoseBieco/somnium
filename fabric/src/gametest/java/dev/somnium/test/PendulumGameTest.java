@@ -210,4 +210,16 @@ public class PendulumGameTest {
         helper.assertTrue(new ItemStack(SomniumItems.RETURN_PENDULUM).isValidRepairItem(new ItemStack(gear)), "reparo do Pêndulo");
         helper.succeed();
     }
+
+    @GameTest
+    public void emChamas(GameTestHelper helper) {
+        var player = ready(helper);
+        saveAndLeave(helper, player);
+        player.setRemainingFireTicks(300);
+        die(player, player.damageSources().lava());
+        boolean alive = player.isAlive(), burning = player.getRemainingFireTicks() > 0;
+        TestPlayers.leave(player);
+        helper.assertTrue(alive && !burning, "vivo " + alive + ", ainda em chamas " + burning);
+        helper.succeed();
+    }
 }

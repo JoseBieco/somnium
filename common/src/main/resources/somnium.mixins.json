@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.somnium.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["AbstractArrowAccessor", "BellBlockMixin", "EntityMixin", "FallingBlockEntityAccessor", "ItemMixin", "LivingEntityMixin", "NoteBlockMixin", "PhantomSpawnerMixin", "ServerLevelMixin", "ServerPlayerMixin", "VexMixin"],
+  "mixins": ["AbstractArrowAccessor", "BellBlockMixin", "EntityMixin", "FallingBlockEntityAccessor", "FireworkRocketEntityAccessor", "ItemMixin", "LivingEntityMixin", "NoteBlockMixin", "PhantomSpawnerMixin", "ServerLevelMixin", "ServerPlayerMixin", "VexMixin"],
   "client": ["client.LocalPlayerMixin", "client.MinecraftMixin"],
   "injectors": {
     "defaultRequire": 1

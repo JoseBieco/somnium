@@ -114,4 +114,24 @@ public class CrawlingPhantomGameTest {
     public void saque(GameTestHelper helper) {
         AbyssalPhantomGameTest.loot(helper, 18, SomniumEntities.CRAWLING_PHANTOM, Items.PHANTOM_MEMBRANE, 100, (min, max) -> min == 0 && max >= 1 && max <= 4);
     }
+
+    /** Apanhar sem parar o deixa à vista, mas não o impede de atacar. */
+    @GameTest(maxTicks = 160)
+    public void revidaApanhando(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 59);
+        var phantom = arena.spawn(SomniumEntities.CRAWLING_PHANTOM, 0, 1, 0);
+        ServerPlayer[] player = {null};
+        int[] tick = {0};
+        helper.onEachTick(() -> {
+            tick[0]++;
+            if (tick[0] == 20) player[0] = arena.player(helper, 3, 0);
+            if (tick[0] >= 20 && tick[0] % 20 == 0) phantom.hurtServer(arena.level(), player[0].damageSources().playerAttack(player[0]), 1);
+            if (tick[0] < 130) return;
+            float health = player[0].getHealth();
+            TestPlayers.leave(player[0]);
+            arena.close();
+            helper.assertTrue(health < 20, "não atacou enquanto apanhava");
+            helper.succeed();
+        });
+    }
 }

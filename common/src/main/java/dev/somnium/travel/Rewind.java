@@ -42,6 +42,7 @@ public final class Rewind {
         for (ItemStack stack : player.getInventory()) if (stack.is(SomniumItems.RETURN_PENDULUM)) {
             if (!rewind(player, stack, RESCUE_COST)) return false;
             player.setHealth(Math.max(player.getHealth(), RESCUE_HEALTH));
+            player.clearFire(); // o fogo da lava mataria em seguida
             return true;
         }
         return false;

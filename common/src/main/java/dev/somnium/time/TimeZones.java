@@ -8,6 +8,7 @@ import com.google.common.collect.MapMaker;
 import dev.somnium.Somnium;
 import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.mixin.AbstractArrowAccessor;
+import dev.somnium.mixin.FireworkRocketEntityAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.Identifier;
@@ -18,9 +19,11 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -43,8 +46,8 @@ public final class TimeZones {
         @Nullable Flight flight;
     }
 
-    /** O voo original do projétil e a última velocidade que demos a ele. */
-    private record Flight(Vec3 velocity, boolean noGravity, Vec3 given) {}
+    /** O voo original do projétil, com o impulso próprio das bolas de fogo, e a última velocidade que demos a ele. */
+    private record Flight(Vec3 velocity, boolean noGravity, double power, Vec3 given) {}
 
     private static final class Placed {
         final Vec3 center;
@@ -68,12 +71,17 @@ public final class TimeZones {
     public static void apply(ServerLevel level, Vec3 center, TimeZone zone) {
         double r = zone.radius();
         for (Entity entity : level.getEntities((Entity) null, AABB.ofSize(center, r * 2, r * 2, r * 2).inflate(1),
-            e -> (e instanceof LivingEntity || e instanceof Projectile && !(e instanceof FishingHook)) && e.position().distanceToSqr(center) <= r * r && zone.affects().test(e))) {
+            e -> (e instanceof LivingEntity || isFreeProjectile(e)) && e.position().distanceToSqr(center) <= r * r && zone.affects().test(e))) {
             State state = STATES.computeIfAbsent(entity, e -> new State());
             double factor = entity instanceof LivingEntity living ? SomniumEnchantments.anchored(living, zone.entityFactor()) : zone.projectileFactor();
             state.pending = state.pendingLevel == level && state.pending < factor ? state.pending : factor;
             state.pendingLevel = level;
         }
+    }
+
+    /** Boia de pesca e foguete de Elytra pertencem ao jogador, que a zona não prende. */
+    private static boolean isFreeProjectile(Entity entity) {
+        return entity instanceof Projectile && !(entity instanceof FishingHook) && !(entity instanceof FireworkRocketEntity && ((FireworkRocketEntityAccessor) entity).somnium$attachedTo() != null);
     }
 
     /** Zona parada, que o mundo renova sozinho por {@code ticks} ticks. */
@@ -142,14 +150,13 @@ public final class TimeZones {
         Flight flight = state.flight;
         Vec3 now = projectile.getDeltaMovement();
         if (projectile instanceof AbstractArrow arrow && ((AbstractArrowAccessor) arrow).somnium$isInGround()) {
-            if (flight != null) projectile.setNoGravity(flight.noGravity);
+            if (flight != null) restore(projectile, flight, now);
             state.flight = null;
             return;
         }
         if (state.factor == 1) {
             if (flight == null) return;
-            projectile.setNoGravity(flight.noGravity);
-            projectile.setDeltaMovement(original(flight, now));
+            restore(projectile, flight, original(flight, now));
             projectile.needsSync = true;
             state.flight = null;
             return;
@@ -158,11 +165,50 @@ public final class TimeZones {
         Vec3 velocity = flight == null ? now : original(flight, now);
         Vec3 given = velocity.normalize().scale(Math.max(velocity.length() * state.factor, MIN_SPEED));
         boolean noGravity = flight == null ? projectile.isNoGravity() : flight.noGravity;
+        double power = flight == null ? power(projectile) : flight.power;
         projectile.setDeltaMovement(given);
         projectile.setNoGravity(true);
+        setPower(projectile, power * state.factor);
         if (flight == null || projectile.tickCount % SYNC_INTERVAL == 0 || !given.equals(flight.given)) projectile.needsSync = true;
-        state.flight = new Flight(velocity, noGravity, given);
+        state.flight = new Flight(velocity, noGravity, power, given);
     }
+
+    /** Fator 0: o projétil nem roda o próprio tick, senão o de Shulker aceleraria sozinho. */
+    public static boolean isFrozen(Entity entity) {
+        State state = STATES.get(entity);
+        return state != null && state.factor == 0 && state.flight != null;
+    }
+
+    /** Salva o projétil com o voo original: o que a zona mudou não pode ir para o disco nem para outra dimensão. */
+    public static void saveOriginal(Entity entity, Runnable save) {
+        State state = STATES.get(entity);
+        if (state == null || state.flight == null) {
+            save.run();
+            return;
+        }
+        Projectile projectile = (Projectile) entity;
+        Vec3 now = projectile.getDeltaMovement();
+        boolean noGravity = projectile.isNoGravity();
+        double power = power(projectile);
+        restore(projectile, state.flight, original(state.flight, now));
+        try {
+            save.run();
+        } finally {
+            projectile.setDeltaMovement(now);
+            projectile.setNoGravity(noGravity);
+            setPower(projectile, power);
+        }
+    }
+
+    private static void restore(Projectile projectile, Flight flight, Vec3 velocity) {
+        projectile.setDeltaMovement(velocity);
+        projectile.setNoGravity(flight.noGravity);
+        setPower(projectile, flight.power);
+    }
+
+    private static double power(Projectile projectile) { return projectile instanceof AbstractHurtingProjectile hurting ? hurting.accelerationPower : 0; }
+
+    private static void setPower(Projectile projectile, double power) { if (projectile instanceof AbstractHurtingProjectile hurting) hurting.accelerationPower = power; }
 
     /** A velocidade que o projétil teria fora da zona. Se algo o rebateu lá dentro, a direção e a perda de força valem. */
     private static Vec3 original(Flight flight, Vec3 now) {

@@ -1,5 +1,10 @@
 package dev.somnium.test;
 
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
+import net.minecraft.world.entity.projectile.ShulkerBullet;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.core.Direction;
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
@@ -212,6 +217,67 @@ public class TimeZoneGameTest {
             helper.assertTrue(factor == (now >= 1 && now <= 20 ? 0.2 : 1), "no tick " + now + ": " + factor);
             if (now < 25) return;
             arena.close();
+            helper.succeed();
+        });
+    }
+
+    /** Bola de fogo e projétil de Shulker aceleram sozinhos a cada tick. Congelados, não podem; soltos, voltam a voar. */
+    @GameTest(maxTicks = 120)
+    public void projeteisQueAceleram(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 60);
+        var level = arena.level();
+        var husk = arena.spawn(EntityTypes.HUSK, 9, 1, 9);
+        husk.setNoAi(true);
+        Projectile[] shots = new Projectile[2];
+        Vec3[] spots = new Vec3[2];
+        int[] tick = {-10};
+        helper.onEachTick(() -> {
+            int now = tick[0]++;
+            if (now < 0) return;
+            if (now == 0) {
+                shots[0] = new SmallFireball(level, husk, new Vec3(1, 0, 0));
+                shots[1] = new ShulkerBullet(level, husk, husk, Direction.Axis.Y);
+                for (int i = 0; i < 2; i++) {
+                    shots[i].setPos(arena.at(-6, 3, i * 3 - 6));
+                    level.addFreshEntity(shots[i]);
+                }
+            }
+            if (now < 60) for (Projectile shot : shots) TimeZones.apply(level, shot.position(), zone(1, 0));
+            if (now == 3) for (int i = 0; i < 2; i++) spots[i] = shots[i].position();
+            if (now == 55) for (int i = 0; i < 2; i++) helper.assertTrue(shots[i].isAlive() && shots[i].position().distanceTo(spots[i]) < 0.2, shots[i] + " andou " + shots[i].position().distanceTo(spots[i]));
+            if (now < 75) return;
+            double[] moved = {shots[0].position().distanceTo(spots[0]), shots[1].position().distanceTo(spots[1])};
+            for (Projectile shot : shots) shot.discard();
+            arena.close();
+            helper.assertTrue(moved[0] > 1 && moved[1] > 1, "não retomaram o voo: " + java.util.Arrays.toString(moved));
+            helper.succeed();
+        });
+    }
+
+    /** Sair do mundo com a flecha presa não pode deixá-la flutuando para sempre. */
+    @GameTest(maxTicks = 60)
+    public void salvaOVooOriginal(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 61);
+        var arrow = new Arrow(EntityTypes.ARROW, arena.level());
+        int[] tick = {-10};
+        helper.onEachTick(() -> {
+            int now = tick[0]++;
+            if (now < 0) return;
+            if (now == 0) {
+                arrow.setPos(arena.at(-5, 5, 0));
+                arrow.setDeltaMovement(1, 0, 0);
+                arena.level().addFreshEntity(arrow);
+            }
+            TimeZones.apply(arena.level(), arrow.position(), zone(1, 0));
+            if (now < 5) return;
+            var saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, arena.level().registryAccess());
+            arrow.saveWithoutId(saved);
+            var copy = new Arrow(EntityTypes.ARROW, arena.level());
+            copy.load(TagValueInput.create(ProblemReporter.DISCARDING, arena.level().registryAccess(), saved.buildResult()));
+            double speed = arrow.getDeltaMovement().length();
+            arrow.discard();
+            arena.close();
+            helper.assertTrue(!copy.isNoGravity() && copy.getDeltaMovement().length() > 0.9 && speed < 0.01, "salvou sem gravidade " + copy.isNoGravity() + ", velocidade " + copy.getDeltaMovement() + "; a original ficou com " + speed);
             helper.succeed();
         });
     }

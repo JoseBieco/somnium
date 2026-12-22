@@ -33,11 +33,11 @@ import org.jspecify.annotations.Nullable;
 public class CrawlingPhantom extends NightmareMonster {
     public static final double WARD = 8;
     private static final double REACH = 4, REACH_CROUCHING = 1.5;
-    private static final int REVEALED_TICKS = 60, STROLL_INTERVAL = 400;
+    private static final int REVEALED_TICKS = 60, POUNCE_INTERVAL = 60, STROLL_INTERVAL = 400;
     private static final EntityDataAccessor<Boolean> CAMOUFLAGED = SynchedEntityData.defineId(CrawlingPhantom.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), CRAWL = RawAnimation.begin().thenLoop("crawl");
 
-    private int revealed;
+    private int revealed, nextPounce;
     private Vec3 lastPosition = Vec3.ZERO;
 
     public CrawlingPhantom(EntityType<? extends CrawlingPhantom> type, Level level) {
@@ -74,6 +74,7 @@ public class CrawlingPhantom extends NightmareMonster {
         super.tick();
         if (level().isClientSide()) return;
         if (revealed > 0) revealed--;
+        if (nextPounce > 0) nextPounce--;
         entityData.set(CAMOUFLAGED, revealed == 0 && isAlive() && position().distanceToSqr(lastPosition) < 1.0E-5);
         lastPosition = position();
     }
@@ -111,7 +112,7 @@ public class CrawlingPhantom extends NightmareMonster {
 
         @Override
         public boolean canUse() {
-            if (revealed > 0 || !onGround()) return false;
+            if (nextPounce > 0 || !onGround()) return false;
             ServerLevel level = (ServerLevel) level();
             prey = level.getNearestPlayer(getX(), getY(), getZ(), REACH, entity -> entity instanceof Player player && canAttack(player)
                 && distanceTo(player) < (player.isDiscrete() ? REACH_CROUCHING : REACH) && !LavenderWard.blocks(level, player.position(), WARD) && hasLineOfSight(player));
@@ -146,6 +147,9 @@ public class CrawlingPhantom extends NightmareMonster {
         }
 
         @Override
-        public void stop() { prey = null; }
+        public void stop() {
+            prey = null;
+            nextPounce = POUNCE_INTERVAL;
+        }
     }
 }
