@@ -4,6 +4,8 @@ Continua `plano-entregas-0-e-1.md`. A referência de valores é `somnium-especif
 
 ## Como usar
 
+Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. O plano detalhado da Entrega 2 está em `plano-entrega-2.md`.
+
 Este documento define **o quê, em que ordem e como provar**. Não traz passo a passo de código. Ao começar uma entrega, transformar as tarefas dela em um plano detalhado, no formato do plano das Entregas 0 e 1, já com o que a entrega anterior ensinou.
 
 - **Tamanho:** P, M ou G, relativo entre tarefas. Não é prazo.
@@ -28,13 +30,15 @@ Entrega 1 ─► 2 Sonho ─► 3 Pesadelo ─► 4 Estruturas ─► 5 Chefe �
 | 5. Chefe | 0.5.0 | 8 | Vencer o Tecelão e usar o Fuso |
 | 6. Acabamento | 1.0.0 | 6 | Jogar do início ao fim com conquistas, som e música |
 
-### O que os protótipos mudam
+### O que os protótipos ensinaram
 
-| Se falhar | Tarefas afetadas | O que muda |
+P1 a P5 foram aprovados. Nenhum plano alternativo é necessário. Sobra trabalho para a Entrega 3:
+
+| Protótipo | Tarefas | O que falta |
 |---|---|---|
-| P2, Névoa | 3.2, 4.5 | A Névoa passa a reduzir a detecção por efeito. A Cripta precisa de mais curvas e menos Névoa |
-| P3, Areia | 3.2, 4.6 | Bloco estático que empurra para cima. As colunas da Torre viram elevadores fixos |
-| P5, tempo | 3.8, 3.10, 5.5 | Projéteis são destruídos na bolha. A aura do Espectro deixa de afetar flechas |
+| P2, Névoa | 3.2, 4.5 | Nada. Perder o alvo em 60 ticks já é do jogo. Zumbi continua perseguindo aldeão através dela, porque esse alvo não exige visão |
+| P3, Areia | 3.2, 4.6 | Renderizador da areia em movimento e envio do bloco ao cliente. Hoje ela sobe invisível |
+| P5, tempo | 3.8, 3.10, 5.5 | Sincronizar a cada 5 ticks dentro da zona. Fator acima de 1 (projéteis ×1,3 do Espectro) não foi testado |
 
 ---
 
@@ -46,7 +50,7 @@ Entrega 1 ─► 2 Sonho ─► 3 Pesadelo ─► 4 Estruturas ─► 5 Chefe �
 | Paleta e estilo | Tarefa 2.1 | 16×16, uma paleta para Sonho e outra para Pesadelo, uma página de referência antes de produzir em série |
 | Música (3 temas e o disco) | Entrega 6 | Encomendar, compor ou licenciar. Conferir se a licença permite redistribuir dentro do mod e em modpacks |
 | Efeitos sonoros | Entrega 3 | Banco CC0 editado. Guardar origem e licença de cada arquivo em `docs/creditos-audio.md` |
-| Licença do mod e onde publicar | Entrega 6 | Definir antes de aceitar contribuição de terceiros |
+| Licença do mod e onde publicar | Entrega 6 | Definir antes de aceitar contribuição de terceiros. Hoje o projeto tem a CC0 do template, que libera tudo |
 
 A produção de assets corre em paralelo ao código. Enquanto o definitivo não chega, a tarefa usa um provisório e pode ser aceita. A **entrega** só é aceita com os assets marcados como obrigatórios nela.
 
@@ -75,14 +79,14 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
   - GT: a muda com farinha de osso gera árvore com 12 a 20 troncos de altura.
   - GT: uma Clareira nova tem as 4 árvores. Uma Clareira já marcada como construída não é alterada.
   - Manual: voo de 600 blocos em cada bioma, sem árvores cortadas em bordas de chunk nem lagos derramando no vazio.
-- **Risco:** água na borda de ilha escorre e gera atualização constante. Lagos só onde houver 2 blocos sólidos em toda a volta.
+- **Risco:** água na borda de ilha escorre e gera atualização constante. Lagos só onde houver 2 blocos sólidos em toda a volta e embaixo.
 
-### 2.3 Base das criaturas (P)
+### 2.3 Base das criaturas (P), feita junto com a 2.4
 
 - **Depende de:** Entrega 1
 - **Faz:** GeckoLib como dependência. Ponte para registrar atributos de entidade e renderizadores, prevista na especificação 13.2. Padrão de ovo de criatura, loot e tradução por mob. Tag `#somnium:oneiric` com os mobs do jogo.
-- **Prova:** uma entidade vazia de teste aparece no cliente com animação de repouso, inclusive em servidor dedicado. `:common:compileJava` continua sem Fabric.
-- **Ponto a confirmar:** o GeckoLib em `common/` precisa do artefato comum dele, não do artefato Fabric.
+- **Prova:** o Carneiro, primeira criatura real, aparece no cliente com animação de repouso, inclusive em servidor dedicado. Uma entidade vazia só para teste seria descartada em seguida. `:common:compileJava` continua sem Fabric.
+- **Confirmado:** o GeckoLib 5.6 tem artefato comum para a 26.4.1, no grupo `com.geckolib`.
 
 ### 2.4 Carneiro de Névoa (M)
 
@@ -103,7 +107,9 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
   - GT: a coluna tem 24 blocos e dura 160 ticks.
   - CT: o jogador sobe pela coluna, sai no topo e não sofre dano ao cair de volta nela.
   - A fuga do Vex Distorcido só é testada na tarefa 3.6, quando ele existir.
-- **Risco:** o movimento do jogador é calculado no cliente. A coluna precisa existir nos dois lados, ou a subida treme.
+- **Como fazer:** a coluna é uma entidade própria. Assim ela existe nos dois lados sem pacote de rede, que só chega na 3.11.
+- **Risco:** o movimento do jogador é calculado no cliente. A coluna precisa agir nos dois lados, ou a subida treme.
+- **Risco:** a coluna some com alguém a 24 blocos do chão. Quem estiver nela ao acabar recebe Queda Lenta por 120 ticks.
 - **Assets obrigatórios:** modelo, partículas da coluna.
 
 ### 2.6 Vagalume de Memória (M)
@@ -118,7 +124,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Depende de:** 2.1, 2.5
 - **Faz:** `dream_catcher` como bloco de parede que bloqueia o surgimento natural de Phantoms, e sua entrada na tag `ritual_focus`. `spectral_hand_bell`, com o efeito nos Allays. Os efeitos em Vex, Rastejante e clones entram em 3.5, 3.6 e 5.5.
 - **Prova:**
-  - GT: Phantom não nasce naturalmente a 64 blocos, nasce a 65. Por ovo ou comando, nasce sempre.
+  - GT: Phantom não nasce naturalmente a 64 blocos do Apanhador, nasce a 65. A distância é medida do ponto de nascimento, não do jogador. Por ovo ou comando, nasce sempre.
   - GT: o Apanhador fora do Overworld não tem efeito.
   - CT: o ritual funciona segurando o Apanhador.
   - GT: recarga de 120 ticks do Sino de Mão.
@@ -129,7 +135,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 
 - **Depende de:** 2.2 a 2.7
 - **Faz:** pesos de surgimento em Sonho pelo atributo `gameplay/natural_mob_spawns` dos biomas. Receita e materiais da Cama revisados em jogo.
-- **Prova:** partida real, sem comandos, do ritual até usar a Cama construída. Anotar o tempo gasto e o que travou. Meta inicial: menos de 40 minutos depois de chegar à dimensão.
+- **Prova:** partida real, sem comandos, do ritual até usar a Cama construída. Anotar o tempo gasto e o que travou. Meta inicial: menos de 40 minutos depois de chegar à dimensão. A Membrana de Phantom da receita vem do Overworld: o tempo de consegui-la conta à parte.
 
 ---
 
@@ -137,7 +143,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 
 **Pronta quando:** um jogador monta em sobrevivência o conjunto de Vigília, a espada, a picareta, a Ampulheta, o Pêndulo e o Manto.
 
-**Antes de começar:** resultados de P2, P3 e P5 registrados e a especificação ajustada, se for o caso.
+**Antes de começar:** ler `prototipos.md`. P2, P3 e P5 estão aprovados.
 
 ### 3.1 Blocos de Pesadelo e minério (M)
 
@@ -146,14 +152,15 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Prova (GT):**
   - Parado 60 ticks em Pedra de Insônia: Lentidão I. Em `insomnia_bricks`: nada. Andando: nada.
   - Picareta de pedra no minério: não dropa. De ferro: 1 Cristal.
-  - Em 200 chunks de Pesadelo, média de 2 a 5 minérios por chunk. Em Sonho, 0.
+  - Em 200 chunks de Pesadelo, média de 2 a 5 minérios por chunk. Em Sonho, 0. Só cerca de 28% do volume entre Y 70 e 170 é pedra (medido em 47 chunks), então as 2 tentativas da versão anterior dariam de 0,6 a 1,7. Partir de 6 e ajustar pelo teste.
 - **Assets obrigatórios:** texturas de todos os blocos.
 
 ### 3.2 Névoa e Areia do Tempo (M)
 
 - **Depende de:** 3.1, **P2 e P3**
 - **Faz:** `solid_mist` e `time_sand` definitivos, reescritos a partir do que os protótipos ensinaram, não copiados deles. Faixas de Névoa na fronteira e colunas de Areia no Abismo.
-- **Prova:** os testes dos protótipos, mais: mob que já persegue perde o alvo após 60 ticks sem visão; quebrar a base de uma coluna de 40 blocos conserva os 40.
+- **Prova:** os testes dos protótipos, mais: mob que já persegue perde o alvo após 60 ticks sem visão; quebrar a **ponta de cima** de uma coluna de 40 blocos dá 1 item e faz os outros 39 subirem 1 bloco, sem perda (a Areia se apoia no teto, não na base). A areia aparece em movimento no cliente.
+- **Geração:** colunas só penduradas sob uma ilha. Sem teto elas sobem e viram item assim que o chunk carrega.
 
 ### 3.3 Vegetação e surgimento em Pesadelo (P)
 
@@ -165,7 +172,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 
 - **Depende de:** 3.3
 - **Faz:** `abyssal_phantom`, projétil de areia, `stellar_membrane`. Repulsão da Lavanda como peça comum aos dois Phantoms.
-- **Prova (GT):** projétil causa 5 e Lentidão I por 60 ticks. Escudo bloqueia. Com Lavanda a 12 blocos do alvo, ele não entra no raio em 600 ticks. Saque III: no máximo 5 Membranas.
+- **Prova (GT):** projétil causa 5 e Lentidão I por 60 ticks. Escudo bloqueia. Com Lavanda a 12 blocos do alvo, ele não entra no raio em 600 ticks. Saque III: no máximo 5 Membranas. Exposto ao sol por 200 ticks: não queima.
 - **Assets obrigatórios:** modelo e animações de voo, disparo e morte.
 
 ### 3.5 Phantom Rastejante (M)
@@ -187,7 +194,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Faz:** `paralysis_sentinel`, `wakefulness_essence`. Regra de observação em uma função pura, `GazeRules.isSeen(...)`, testada sem abrir o jogo.
 - **Prova:**
   - JUnit: alvo a 34° do centro do olhar é visto, a 36° não. A 32 blocos sim, a 33 não.
-  - GT: com um jogador olhando e outro de costas, congela. Atrás de Névoa ou parede, não congela. Jogador em Espectador não conta.
+  - GT: com um jogador olhando e outro de costas, congela. Atrás de parede, não congela. Atrás de Névoa, congela, porque o jogador vê através dela. Jogador em Espectador não conta.
   - GT: congelada, 10 de dano viram 2,5. Nos 30 ticks após atacar, 10 continuam 10.
   - Manual: a primeira Sentinela pode ser morta com espada de ferro e escudo.
 - **Risco:** a direção do olhar chega ao servidor com atraso. Manter o congelamento por 3 ticks depois do último olhar evita tremor. É a única folga permitida.
@@ -206,9 +213,10 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Faz:** as 6 peças, receitas de ferraria, efeitos por peça e de conjunto, tradução das descrições.
 - **Prova (GT):**
   - Ferraria mantém encantamentos, nome e desgaste.
-  - Espada: 7 em zumbi, 10 em Phantom. Vex atingido não atravessa blocos por 40 ticks.
+  - Espada: 7 em porco, 10 em Phantom. (Zumbi não serve de alvo: tem 2 de armadura e receberia 6,9.) Vex atingido não atravessa blocos por 40 ticks.
   - Elmo bloqueia Cegueira e Escuridão. Peitoral: 10 de um mob onírico viram 8 antes da armadura. Calças: Lentidão de 100 ticks dura 50. Botas: imunes à Pedra de Insônia, queda −30%.
-  - Conjunto: +10% com luz 7, nada com luz 8. Tirar uma peça remove o bônus no mesmo tick.
+  - Picareta: minerar na penumbra dá Pressa I por 60 ticks; em bioma de Sonho com luz 8, não dá.
+  - Conjunto, em bioma de Sonho: +10% com luz 7, nada com luz 8. Em Pesadelo a céu aberto: +10%. Tirar uma peça remove o bônus no mesmo tick.
   - Sentinela congelada recebe dano cheio de arma de Vigília.
 - **Assets obrigatórios:** 6 ícones e o modelo vestido.
 
@@ -220,11 +228,11 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
   - Ampulheta: 8 usos e quebra. Não afeta jogadores nem mobs da tag `#c:bosses`.
   - Pêndulo manual: volta ao ponto e gasta 1. Fora dos 100 ticks: não volta.
   - Golpe fatal com ponto ativo: sobrevive com no mínimo 4 HP e gasta 4. Sem ponto ativo: morre.
-  - Queda no vazio com ponto ativo: volta. `/kill`: morre. Mudou de dimensão: não volta.
+  - Queda no vazio com ponto ativo, a partir de Y 170 e com vida cheia: volta. `/kill`: morre. Mudou de dimensão: não volta.
   - Com 3 de durabilidade ou menos, o disparo automático salva e o item quebra.
   - Totem da Imortalidade na mão e Pêndulo ativo: só o Pêndulo é gasto.
   - Ponto salvo que ficou obstruído: usa posição segura próxima. Se não houver, não dispara.
-- **Atenção:** o vazio ignora a proteção comum contra morte. Precisa ser verificado pela altura, antes do dano.
+- **Atenção:** o vazio ignora a proteção comum contra morte. Verificar pela altura: disparar ao passar abaixo do Y mínimo (0). Caindo de Y 100, isso acontece no tick 61 e a morte só no 123, quando os 100 ticks do ponto já acabaram. De Y 170, são 85 e 144.
 
 ### 3.11 Manto de Nuvem (M)
 
@@ -239,9 +247,9 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 ### 3.12 Encantamentos e aceite (M)
 
 - **Depende de:** 3.9
-- **Faz:** `lucidity`, `cloud_step`, `awakening`, `temporal_anchor`, todos na tag de tesouro e fora das tags da mesa e dos aldeões. `awakening` só com dados, no formato de `smite.json`. Os outros precisam de código.
+- **Faz:** `lucidity`, `cloud_step`, `awakening`, `temporal_anchor`, todos na tag de tesouro e fora das tags da mesa e dos aldeões. `awakening` só com dados, com duas entradas em `minecraft:damage`: +2,5 por nível quando o atacante direto não é flecha, +1,5 quando é (`#minecraft:arrows`, como em `power.json`). As duas excluem `#somnium:no_flat_bonus`. Conjunto de exclusão próprio, porque Força não está em `exclusive_set/damage`. A resistência a empurrão da Âncora também é só dado. O resto precisa de código.
 - **Prova:**
-  - GT: Despertar V soma 12,5 na espada contra Phantom e 0 contra zumbi. Não combina com Afiação nem Força.
+  - GT: Despertar V soma 12,5 na espada e 7,5 na flecha contra Phantom, e 0 contra porco. Lucidez II: Lentidão de 100 ticks dura 50. Não combina com Afiação nem Força.
   - GT: Âncora III anula a zona de tempo do Espectro.
   - CT: Passo de Nuvem II dá 12 ticks. Pular da borda não ativa.
   - CT: com dois jogadores, só quem usa Lucidez vê o contorno.
@@ -257,8 +265,10 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 
 - **Depende de:** Entrega 3
 - **Faz:** tags de bioma por estrutura, conjuntos com espaçamento, a distribuição própria com limite de raio usada pelo Observatório, e o fluxo de trabalho: construir no jogo, salvar com bloco de estrutura, versionar o `.nbt`.
-- **Prova (GT):** a distribuição nunca devolve chunk fora de r = 600 a 1.200. `/locate` encontra cada estrutura de teste.
-- **Nota:** na 26.3, `StructurePlacement` virou interface. Exemplos anteriores não compilam.
+- **Faz também:** a checagem de chão da especificação 10, comum a todas menos à arena. O tipo `jigsaw` do jogo não a tem: no vazio, geraria em Y 0.
+- **Prova (GT):** a distribuição nunca devolve chunk fora de r = 600 a 1.200. `/locate` encontra cada estrutura de teste. Em 200 candidatos, nenhuma peça abaixo de Y 40.
+- **Nota:** `StructurePlacement` é interface na 26.4. A distribuição do Observatório precisa **estender `RandomSpreadStructurePlacement`**: a busca do jogo só reconhece essa classe e a dos anéis, e `/locate` não acharia outra.
+- **Medir antes de construir:** quantos lugares servem para 40×40 com 90% de chão na Floresta. Na amostra, 61% dos pontos servem para 17×17, mas não havia área gerada para medir a Cripta. Se forem raros, reduzir a planta.
 
 ### 4.2 Gazebo dos Allays (P)
 
@@ -272,11 +282,11 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Faz:** `hanging_windmill`, 13×13×24, pás que giram só na aparência, livro Passo de Nuvem I.
 - **Prova:** as pás não têm colisão nem custo no servidor. Do topo se avista pelo menos 128 blocos com a distância de visão padrão.
 
-### 4.4 Observatório e mapa (M)
+### 4.4 Observatório e mapa (M), feito depois da 4.7
 
 - **Depende de:** 4.1, 4.7
-- **Faz:** `forgotten_observatory`, 17×17, e o Mapa do Mostrador Partido, com a função de loot `exploration_map` do jogo apontando para a tag `#somnium:on_dial_maps`.
-- **Prova:** em 10 seeds, abrir o baú leva menos de 2 segundos em servidor dedicado, e o marcador fica a até 16 blocos do centro de uma arena real.
+- **Faz:** `forgotten_observatory`, 17×17, e o Mapa do Mostrador Partido, com a função de loot `exploration_map` do jogo apontando para a tag `#somnium:on_dial_maps`, com `skip_existing_chunks: false`. O padrão do jogo é `true` e faria cada mapa novo pular as arenas já marcadas, mandando o quarto jogador para o segundo anel.
+- **Prova:** em 10 seeds, abrir o baú leva menos de 2 segundos em servidor dedicado, e o marcador fica a até 16 blocos do centro de uma arena real. Dois mapas do mesmo baú marcam a mesma arena.
 - **Risco:** a busca pode travar o servidor na primeira abertura. Se passar de 2 segundos, reduzir o `count` das arenas ou gerar o mapa com antecedência.
 
 ### 4.5 Cripta da Paralisia (G)
@@ -296,7 +306,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Prova:**
   - Só gera com 48 blocos livres abaixo. Em 20 geradas, nenhuma atravessa outra ilha.
   - Descer e **voltar a subir** é possível só com o que a Torre oferece.
-  - Pelo menos 1 Torre a cada 1.500×1.500 blocos de Abismo, em média de 5 seeds. Se for mais rara, afrouxar a regra dos 48 blocos.
+  - Pelo menos 1 Torre a cada 1.500×1.500 blocos de Abismo, em média de 5 seeds. Se for mais rara, afrouxar a regra dos 48 blocos. Na amostra, 16 de 27 chunks de Abismo já cumprem os 48 blocos.
 - **Peças:** 5 andares com 2 variações cada, mais o topo e a sala final.
 
 ### 4.7 Mostrador Partido, sem chefe (G)
@@ -304,8 +314,8 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Depende de:** 4.1, 2.5
 - **Faz:** `broken_dial`, em anéis concêntricos, com `dial_stone`, `weaver_altar` ainda inerte, casulo decorativo, 12 pilares, 6 ilhas de Nuvem Densa com `Updraft` permanente.
 - **Prova:**
-  - 3 arenas entre 1.400 e 2.700 blocos em cada uma de 10 seeds. Nenhuma a menos de 1.300 blocos do centro.
-  - 24 blocos livres acima do piso. Explosão, pistão e Wither não removem blocos dela.
+  - 3 arenas entre 1.250 e 2.850 blocos em cada uma de 10 seeds. Nenhuma a menos de 1.230 blocos do centro.
+  - 24 blocos livres acima do piso, também quando a arena cai no meio de uma ilha: a estrutura limpa o cilindro da especificação 11.1. Explosão, pistão e Wither não removem blocos dela.
   - CT: cair da borda sobre qualquer das 6 ilhas e voltar pela corrente de ar.
 
 ### 4.8 Loot e aceite (M)
@@ -350,7 +360,8 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Depende de:** 5.2
 - **Faz:** `nightmare_weaver` com modelo provisório de tamanho final, órbita, barra de chefe, imunidades, bônus de 25%, entrada na tag `#c:bosses` e em `#somnium:oneiric`.
 - **Prova (GT):** não sai do raio da arena. Não fica preso em pilar durante 5 minutos de órbita. Dano de Vigília com Despertar V: ×1,25, sem somar os bônus fixos. A Ampulheta não o afeta.
-- **Risco:** a caixa de colisão de um mob é um cubo, e a dele é larga e baixa. Definir cedo se haverá partes separadas, como no Ender Dragon. Recomendação: uma caixa única só do corpo, com asas sem colisão, porque é mais previsível para quem mira.
+- **Tags:** entra também em `#somnium:no_flat_bonus`. Sem isso, Despertar V somaria 12,5 por golpe além dos 25%.
+- **Risco:** a caixa de colisão de um mob tem base quadrada, e o Tecelão é mais largo que comprido. Definir cedo se haverá partes separadas, como no Ender Dragon. Recomendação: uma caixa única só do corpo, com asas sem colisão, porque é mais previsível para quem mira.
 
 ### 5.4 Fase 1 (G)
 
@@ -380,6 +391,8 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Prova (GT):**
   - 3 participantes: 3 Fusos. Quem só assistiu a 60 blocos: nenhum.
   - Quem lutou, morreu e renasceu longe **recebe**, porque causou dano. O item fica na arena com a reserva dele. 🔷 Se o dono não voltar, qualquer um pega depois dos 60 segundos.
+  - Funil não pega item reservado, e a reserva acaba aos 1.200 ticks. Os dois precisam de código: o jogo só aplica a reserva a jogadores, e ela não expira sozinha.
+  - Experiência: 500 se alguém venceu pela primeira vez, 150 se não.
   - Segunda vitória do mesmo jogador: disco a 15% e cabeça a 25%, em 10.000 simulações.
   - Depois da morte: zero clones, Vexes invocados, teias e bolsões.
 
@@ -389,7 +402,9 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Faz:** `astral_clock`, com a regra de jogo `somnium:astral_clock`, e `twilight_wings`. Ponte de rede do impulso.
 - **Prova:**
   - GT: sem 5 níveis, não funciona e não gasta. Fora do Overworld, não funciona. Regra desligada: não funciona e avisa.
+  - GT: agachado, encerra a chuva e gasta 3 níveis. Sem chuva: não gasta.
   - GT: a ferraria mantém os encantamentos da Elytra.
+  - CT: segurar agachar em voo desce 40% mais devagar.
   - CT: impulso de cerca de 8 blocos. O servidor recusa se estiver no ar ou em recarga.
   - Manual: abrir a Elytra logo após o impulso funciona sem foguete.
 - **Atenção:** na 26.x o horário é controlado por relógios de mundo. Conferir como o comando `/time` faz antes de alterar.
@@ -450,7 +465,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 ## Depois da 1.0: NeoForge
 
 1. Conferir se o NeoForge para a versão do jogo já é estável.
-2. Criar `neoforge/` a partir do template e implementar as quatro pontes da especificação 13.2.
+2. Criar `neoforge/` a partir do template e implementar as pontes da especificação 13.2. Conferir se precisa de `pack.mcmeta`, removido na Entrega 1.
 3. Rodar a mesma suíte. Todo teste que só passa em um loader é erro de fronteira e se corrige em `common/`.
 4. Conferir à mão os três pontos em que os loaders mais diferem: rede, atributos de entidade e surgimento de mobs.
 
@@ -462,6 +477,30 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 |---|---|---|---|
 | 11.3 | Escala do chefe até ×3 (1.050 HP) | Até 1.024 HP | O jogo limita a vida máxima a 1.024 |
 | 6.3 | Clones "seção 9" | "seção 11" | Referência errada |
+
+## Correções da revisão de 22/12/2026
+
+"Código" quer dizer lido no Minecraft 26.4.1. "Medido" vem do terreno já gerado pelos testes, uma amostra pequena. "Conta" é simulação da física do jogo.
+
+| Onde | Problema | Correção | Como sei |
+|---|---|---|---|
+| 3.10 | O Pêndulo nunca salvaria do vazio: o ponto expira em 100 ticks e a morte chega depois | Dispara ao cruzar o Y mínimo | Conta |
+| 3.9 | O bônus do conjunto não funcionaria a céu aberto no Pesadelo | "Penumbra" inclui o bioma | Código |
+| 5.3 | Tecelão na tag onírica somaria os bônus fixos que a 11.3 proíbe | Tag `#somnium:no_flat_bonus` | Código |
+| 3.7 | A Névoa escondia a Sentinela do jogador, contra a 5.1 | Olhar através da Névoa congela | Especificação |
+| 3.1 | 2 tentativas dariam 0,6 a 1,7 minério por chunk, não 2 a 5 | 6 tentativas, ajustadas pelo teste | Medido |
+| 4.1 | `/locate`, mapas e Vagalumes não achariam o Observatório | Estender `RandomSpreadStructurePlacement` | Código |
+| 4.1 | Estruturas gerariam no vazio | Checagem de chão | Código |
+| 4.4 | Cada mapa apontaria para uma arena diferente | `skip_existing_chunks: false` | Código |
+| 4.7 | Arena pode ficar a 1.250 blocos, e a prova exigia 1.300 | Faixa corrigida | Código |
+| 4.7 | O terreno das ilhas passa pela altura da arena | Limpar o cilindro | Especificação |
+| 2.6 | "Raio de 32 chunks" vira 32 células de busca | Raio 1 e filtro de 512 blocos | Código |
+| 2.1, 2.3 | Vários registros são privados em `common/` | Entram na ponte | Código |
+| 3.9 | Zumbi tem armadura e não recebe 7 | Porco no teste | Conta |
+| 3.12 | O formato de `smite.json` não separa espada de arco | Duas entradas | Código |
+| 3.2 | "Quebrar a base" não solta areia que se apoia no teto | Quebrar a ponta de cima | Protótipo P3 |
+| Ordem | A 4.4 depende da 4.7 | Dito no título | Leitura |
+| Provas | Faltavam: picareta, Lucidez, flecha com Despertar, chuva, planar das Asas, experiência | Acrescentadas | Leitura |
 
 ## Riscos do conjunto, do maior para o menor
 

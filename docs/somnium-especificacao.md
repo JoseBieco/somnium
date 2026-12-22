@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.2 do documento, 22/12/2026. As versões 1.1 e 1.2 ajustam pontos técnicos encontrados ao planejar as entregas. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.3 do documento, 22/12/2026. As versões 1.1 a 1.3 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -197,7 +197,7 @@ Névoa Solidificada aparece em faixas nos pontos em que Sonho e Pesadelo se enco
 | `spectral_cobweb` | Teia Espectral | 4,0 / espada ou tesoura | Como a teia comum. Dropa Barbante, ou a si mesma com tesoura |
 | `wakefulness_ore` | Minério de Vigília | 3,0 / picareta de ferro ou melhor | Dropa 1 Cristal, afetado por Fortuna. 3 a 7 XP |
 
-**Geração do Minério de Vigília:** só em Pesadelo, dentro de Pedra de Insônia, veios de até 3 blocos, 2 tentativas por chunk, em toda a altura das ilhas.
+**Geração do Minério de Vigília:** só em Pesadelo, dentro de Pedra de Insônia, veios de até 3 blocos, 🔷 6 tentativas por chunk, em toda a altura das ilhas. O alvo é a média de 2 a 5 minérios por chunk; o número de tentativas se ajusta a ele.
 
 A Lavanda pode ser plantada em Grama ou Terra Onírica, terra comum e Pedra de Insônia. É isso que permite criar zonas seguras no Pesadelo.
 
@@ -229,7 +229,7 @@ As tábuas oníricas deixam a luz passar. As receitas desses conjuntos seguem o 
 
 **Areia do Tempo.** Sem bloco sólido em cima, sobe como a areia comum desce, até encontrar um teto. 🔷 Se subir 64 blocos ou chegar ao limite do mundo sem encontrar teto, vira item.
 
-**Névoa Solidificada.** Mobs hostis não enxergam através dela para escolher ou manter alvo. Mobs que já perseguem perdem o alvo após 60 ticks sem visão. Projéteis atravessam.
+**Névoa Solidificada.** Mobs hostis não enxergam através dela para escolher ou manter alvo. Mobs que já perseguem perdem o alvo após 60 ticks sem visão. Projéteis atravessam. 🔷 A regra vale num sentido só: o jogador enxerga através da Névoa, então olhar para a Sentinela através dela a congela.
 
 ---
 
@@ -253,13 +253,15 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 
 | Peça | Atributos | Efeito próprio |
 |---|---|---|
-| `wakefulness_sword` | 7 de dano, 1,6 de velocidade, 1.561 de durabilidade | +3 de dano contra `#somnium:oneiric`. O alvo atingido não atravessa blocos por 40 ticks |
-| `wakefulness_pickaxe` | Igual à de Diamante | Quebra Pedra de Insônia e Areia do Tempo na velocidade máxima. Minerar com luz 7 ou menos concede Pressa I por 60 ticks |
+| `wakefulness_sword` | 7 de dano, 1,6 de velocidade, 1.561 de durabilidade | +3 de dano contra `#somnium:oneiric`, exceto o Tecelão (11.3). O alvo atingido não atravessa blocos por 40 ticks |
+| `wakefulness_pickaxe` | Igual à de Diamante | Quebra Pedra de Insônia e Areia do Tempo na velocidade máxima. Minerar na penumbra concede Pressa I por 60 ticks |
 | `wakefulness_helmet` | 3 de defesa | Imune a Cegueira e Escuridão |
 | `wakefulness_chestplate` | 8 de defesa | 🔷 −20% de dano recebido de `#somnium:oneiric` |
 | `wakefulness_leggings` | 6 de defesa | 🔷 Lentidão e Levitação duram metade |
 | `wakefulness_boots` | 3 de defesa | Imune à Lentidão da Pedra de Insônia. −30% de dano de queda |
-| **Conjunto completo** | n/a | 🔷 +10% de velocidade com luz 7 ou menos |
+| **Conjunto completo** | n/a | 🔷 +10% de velocidade na penumbra |
+
+🔷 **Penumbra** é luz 7 ou menos, **ou** estar em um bioma de Pesadelo (tag `#somnium:nightmare`). Sem a segunda parte o efeito nunca funcionaria a céu aberto no Pesadelo: para o jogo, a luz do céu na dimensão é sempre 15, mesmo parecendo noite.
 
 🔷 Defesa, resistência (2), durabilidade e encantabilidade iguais às do Diamante. Sem resistência a empurrão nem a fogo, que continuam exclusivas da Netherite. Reparo com Cristal de Vigília.
 
@@ -270,7 +272,7 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 **Pêndulo de Retorno** (`return_pendulum`), durabilidade 64, reparo com Engrenagem Espectral.
 - Primeiro uso: salva posição e dimensão por 100 ticks.
 - Segundo uso, dentro desse tempo: volta ao ponto salvo. Gasta 1 de durabilidade.
-- 🔷 **Disparo automático:** com ponto salvo ativo e o item em qualquer lugar do inventário, um golpe fatal ou a queda no vazio rebobina o jogador, que fica com no mínimo 4 HP. Gasta 4 de durabilidade.
+- 🔷 **Disparo automático:** com ponto salvo ativo e o item em qualquer lugar do inventário, um golpe fatal ou a queda no vazio rebobina o jogador, que fica com no mínimo 4 HP. Gasta 4 de durabilidade. A queda no vazio conta ao passar abaixo do Y mínimo da dimensão, antes de qualquer dano: esperar o golpe fatal levaria mais de 100 ticks, e o ponto salvo já teria expirado.
 - Recarga de 600 ticks, a partir da volta ou do fim do tempo. A queda acumulada é zerada na volta.
 - Não funciona se o jogador mudou de dimensão, nem contra `/kill`.
 
@@ -390,7 +392,7 @@ Conjunto completo com espada e picareta: 6 Essências e 6 Cristais.
 |---|---|---|---|---|
 | `lucidity` | Lucidez | I a II | Elmo | Náusea, Lentidão e Escuridão duram 25% / 50% menos. Contorno em mobs invisíveis ou camuflados a 8 / 16 blocos, visível só para quem usa |
 | `cloud_step` | Passo de Nuvem | I a II | Botas | Ao sair andando de uma borda, 6 / 12 ticks sem cair. Pular encerra o efeito. Recarrega ao tocar o chão |
-| `awakening` | Despertar | I a V | Espada, arco | +2,5 de dano por nível na espada e +1,5 no arco contra `#somnium:oneiric`. Incompatível com Afiação, Julgamento, Ruína dos Artrópodes e Força |
+| `awakening` | Despertar | I a V | Espada, arco | +2,5 de dano por nível na espada e +1,5 no arco contra `#somnium:oneiric`, exceto o Tecelão (11.3). Incompatível com Afiação, Julgamento, Ruína dos Artrópodes e Força |
 | `temporal_anchor` | Âncora Temporal | I a III | Calças | 20% / 40% / 60% de resistência a empurrão. Ignora 33% / 66% / 100% das alterações de velocidade do Espectro e do chefe |
 
 ---
@@ -414,11 +416,11 @@ Saque soma até +1 por nível nos drops de mobs hostis. Hostis nascem com luz de
 
 ### 9.2 Comportamentos
 
-**Allay de Nuvem.** Ao ouvir Sino, Sino de Mão ou Bloco Musical a até 16 blocos, cria uma corrente de ar: coluna de raio 1,5 e 24 blocos de altura, por 160 ticks. Recarga de 600 ticks por Allay. Quem está na coluna sobe e não acumula queda. Foge de Vexes Distorcidos a menos de 16 blocos.
+**Allay de Nuvem.** Ao ouvir Sino, Sino de Mão ou Bloco Musical a até 16 blocos, cria uma corrente de ar: coluna de raio 1,5 e 24 blocos de altura, por 160 ticks. Recarga de 600 ticks por Allay. Quem está na coluna sobe e não acumula queda. 🔷 A coluna nasce no chão sob o Allay, ou na altura dele se não houver chão a até 8 blocos. Quem estiver nela quando acabar recebe Queda Lenta por 120 ticks, para não cair de 24 blocos. Foge de Vexes Distorcidos a menos de 16 blocos.
 
 **Carneiro de Névoa.** Tosado, dá 1 a 3 Lãs Oníricas e recupera a lã comendo Grama Onírica. Reproduz com Lavanda Espectral. Se atacado, reaparece de 4 a 8 blocos adiante, sempre em chão firme, no máximo uma vez a cada 100 ticks.
 
-**Vagalume de Memória.** 🔷 Um bando é uma única entidade, por desempenho. Se um jogador a até 12 blocos tem um Relógio na mão secundária, o bando o guia ao Portal do Despertar. Se ele já estiver a menos de 64 blocos do portal, guia à estrutura mais próxima. A busca de estrutura roda no máximo uma vez a cada 200 ticks por bando, em raio de 32 chunks.
+**Vagalume de Memória.** 🔷 Um bando é uma única entidade, por desempenho. Se um jogador a até 12 blocos tem um Relógio na mão secundária, o bando o guia ao Portal do Despertar. Se ele já estiver a menos de 64 blocos do portal, guia à estrutura mais próxima. A busca de estrutura roda no máximo uma vez a cada 200 ticks por bando, e só vale resultado a até 512 blocos (32 chunks).
 
 **Phantom Abissal.** Orbita a ilha do alvo e, a cada 60 ticks, dispara areia prateada: 5 de dano e Lentidão I por 60 ticks. Não entra no raio da Lavanda. Não queima.
 
@@ -427,7 +429,7 @@ Saque soma até +1 por nível nos drops de mobs hostis. Hostis nascem com luz de
 **Vex Distorcido.** Atravessa blocos. Não tem tempo de vida limitado. Atordoado por sino ou ametista, cai ao chão, não ataca e não atravessa blocos por 60 ticks.
 
 **Sentinela da Paralisia.**
-- Congela enquanto **qualquer** jogador em Sobrevivência ou Aventura, a até 32 blocos e com visão livre, a tiver dentro de um cone de 70° à frente dos olhos.
+- Congela enquanto **qualquer** jogador em Sobrevivência ou Aventura, a até 32 blocos e com visão livre, a tiver dentro de um cone de 70° à frente dos olhos. Blocos sólidos tiram a visão; a Névoa não.
 - Sem ninguém olhando, avança rápido (velocidade 0,42) e ataca corpo a corpo.
 - 🔷 Congelada, recebe 75% menos dano. Armas de Vigília ignoram essa redução.
 - 🔷 Depois de atacar, fica 30 ticks parada e vulnerável, mesmo sem ser observada.
@@ -457,6 +459,8 @@ A cor da aura avisa a troca 20 ticks antes. A cada troca, emite um pulso de 6 de
 
 Espaçamento em chunks: distância média / separação mínima.
 
+🔷 **Chão obrigatório.** Entre as ilhas só há vazio, e o jogo colocaria a estrutura no fundo dele. Toda estrutura, menos a arena, só gera se pelo menos 90% da base tiver terra embaixo e o desnível for de até 6 blocos. O que falta é preenchido com o bloco da ilha.
+
 | ID | Nome | Bioma | Espaçamento | Papel |
 |---|---|---|---|---|
 | `allay_gazebo` | Gazebo dos Allays | Bosque | 12 / 5 | Suprimentos e subida para ilhas altas |
@@ -472,7 +476,7 @@ Espaçamento em chunks: distância média / separação mínima.
 
 **Moinho de Vento Suspenso.** 13×13, 24 de altura, pás giratórias só visuais, plataformas de Nuvem Densa em volta. 1 baú no topo: 1 a 2 Poções de Queda Lenta, 1 a 3 Membranas de Phantom; 40% de livro Passo de Nuvem I.
 
-**Observatório Esquecido.** 17×17, metade com lavanda, metade tomada por Pedra de Insônia. Relógios parados, estantes e um Apanhador quebrado. 1 baú: **Mapa do Mostrador Partido, 100%**, que marca a arena mais próxima; 1 a 3 livros comuns.
+**Observatório Esquecido.** 17×17, metade com lavanda, metade tomada por Pedra de Insônia. Relógios parados, estantes e um Apanhador quebrado. 1 baú: **Mapa do Mostrador Partido, 100%**, que marca a arena mais próxima, mesmo que outro mapa já aponte para ela; 1 a 3 livros comuns.
 
 **Cripta da Paralisia.** Labirinto semienterrado de 40×40 em um andar, corredores de 2 blocos divididos por Névoa. Construída com Tijolos de Insônia e trechos de pedra natural, que mantêm a pressão para não parar. 4 a 6 Sentinelas e 3 a 5 Rastejantes, gerados uma vez. 4 baús, cada um com 1 a 3 Cristais; 50% de 1 Essência; 25% de livro Lucidez I ou Despertar I a III.
 
@@ -480,7 +484,7 @@ Espaçamento em chunks: distância média / separação mínima.
 
 ### 10.2 Distribuição das arenas
 
-🔷 Várias arenas, em anéis concêntricos, com o mesmo sistema das fortalezas do jogo: `distance` 32, `spread` 3, `count` 19, bioma preferido Abismo. O primeiro anel tem 3 arenas, entre cerca de 1.400 e 2.700 blocos do centro. A arena aceita qualquer bioma do Plano, para nunca deixar de gerar, e traz a própria ilha.
+🔷 Várias arenas, em anéis concêntricos, com o mesmo sistema das fortalezas do jogo: `distance` 32, `spread` 3, `count` 19, bioma preferido Abismo. O primeiro anel tem 3 arenas, entre cerca de 1.250 e 2.850 blocos do centro: a faixa do anel é 1.408 a 2.688, e o jogo ainda desloca cada uma em até 112 blocos por eixo para achar o Abismo. A arena aceita qualquer bioma do Plano, para nunca deixar de gerar, e traz a própria ilha.
 
 ---
 
@@ -494,6 +498,7 @@ Espaçamento em chunks: distância média / separação mínima.
 - 12 pilares no raio 15, com 4 a 7 blocos de altura. Servem de cobertura.
 - 6 ilhas de Nuvem Densa de 4×4, 6 blocos abaixo da borda, cada uma com corrente de ar permanente que devolve à plataforma.
 - Espaço livre de 24 blocos acima do piso.
+- 🔷 O piso fica no meio da faixa das ilhas (Y 70 a 170). A estrutura limpa o terreno num cilindro de raio 28, de Y 90 a 124, antes de construir.
 - 🔷 Piso, pilares e altar são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram.
 
 ### 11.2 Invocação e tentativas
@@ -510,6 +515,7 @@ Espaçamento em chunks: distância média / separação mínima.
 | Escala 🔷 | +50% por jogador adicional a até 48 blocos na invocação, até o teto de 1.024 HP que o jogo permite (5 jogadores ou mais) |
 | Armadura | 6 |
 | Imune a | Queda, sufocamento, Lentidão, Levitação, empurrão |
+| 🔷 Tag | Está em `#somnium:oneiric` (vale o Peitoral) e em `#somnium:no_flat_bonus`, que a espada e Despertar consultam para não somar bônus fixo |
 | Vulnerável a | +25% de dano de arma de Vigília **ou** com Despertar. Não acumula entre si nem soma os bônus fixos da espada e do encantamento 🔷 |
 
 **Limite da luta.** Se nenhum jogador vivo ficar a até 48 blocos do centro por 200 ticks, o chefe volta ao casulo e regenera 5% da vida por segundo. Quem tocar o altar antes do fim retoma a luta com a vida atual.
@@ -619,7 +625,7 @@ O que passa por ponte específica de cada loader, e só isto:
 1. Registro de conteúdo.
 2. Pacotes de rede (pulo duplo do Manto, impulso das Asas).
 3. Eventos sem equivalente no jogo base.
-4. Registro de atributos de entidades e de renderizadores.
+4. Registros que o jogo mantém privados: atributos e regras de nascimento de entidades, renderizadores, pontos de interesse e inflamabilidade. No módulo Fabric parte deles aparece como pública, mas em `common/` não compila.
 
 Os dados por jogador (destino da volta, última Cama, primeira vitória) usam o `SavedData` do próprio jogo, sem ponte.
 
@@ -633,7 +639,7 @@ Ponto de partida: MultiLoader-Template, que já tem versão para a 26.4.1, sem o
 | Fabric Loader | 0.20.1 |
 | Fabric API | 0.170.0+26.4.1 |
 | Loom / Gradle | 1.20.2 / 9.9.4 (as do template) |
-| GeckoLib | 5.6 (Fabric 26.4.1) |
+| GeckoLib | 5.6. `com.geckolib:geckolib-common-26.4.1` em `common/`, `com.geckolib:geckolib-fabric-26.4.1` em `fabric/` |
 | Nomes | Os oficiais da Mojang: o jogo não é mais ofuscado |
 
 ### 13.4 Preferir dados a código
@@ -641,7 +647,8 @@ Ponto de partida: MultiLoader-Template, que já tem versão para a 26.4.1, sem o
 Em JSON: receitas, loot, tags, conquistas, encantamentos, biomas, ruído, estruturas, sons de blocos e tipo de dimensão. Código só para o que o jogo não oferece:
 
 - uma função de densidade radial, usada tanto pela fonte de biomas `multi_noise` do jogo quanto pelo relevo;
-- distribuição de estrutura com limite de raio, usada pelo Observatório;
+- distribuição de estrutura com limite de raio, usada pelo Observatório. Precisa estender `RandomSpreadStructurePlacement`: `/locate`, mapas e Vagalumes ignoram qualquer outra classe;
+- a checagem de chão das estruturas (seção 10);
 - entidades, itens com lógica, ritual, portal e chefe.
 
 ### 13.5 Cuidados específicos da 26.4
@@ -649,11 +656,14 @@ Em JSON: receitas, loot, tags, conquistas, encantamentos, biomas, ruído, estrut
 - `SoundType` foi removido. Os sons de blocos são dados (`block_sound_set`).
 - Renderizadores são registrados nos registros de cliente do próprio jogo. A Fabric API retirou os dela.
 - O comportamento das camas vem dos atributos `gameplay/bed_rule` e `gameplay/straw_bed_rule` da dimensão, os dois com: dormir nunca, renascimento nunca, sem explosão, com a mensagem da seção 3.5.
+- Descascar tronco virou dado (`block_transformer/axe`). Sobrescrever esse arquivo quebraria outros mods; o tronco trata o machado no próprio bloco.
+- O raio de busca de estruturas é contado em células de espaçamento, não em chunks. Raio 32 com espaçamento 12 varreria mais de 4.000 células.
+- Árvores trocam o bloco sob o tronco por terra comum, a menos que `below_trunk_provider` diga outra coisa.
 - Muitos tutoriais e exemplos são anteriores a essas mudanças. Conferir cada API no código do jogo antes de usar.
 
 ### 13.6 Riscos e protótipos
 
-Fazer antes da Entrega 1. São descartáveis e servem para provar a viabilidade.
+**Todos aprovados em 22/12/2026**, sem usar nenhuma alternativa. Medições em `prototipos.md`, no projeto.
 
 | # | Risco | Prova de sucesso | Alternativa se falhar |
 |---|---|---|---|
@@ -720,5 +730,9 @@ Tudo aqui pode mudar. As primeiras têm mais impacto.
 | 8 | Efeitos do Peitoral, das Calças e do conjunto de Vigília | Estavam sem definição | 6.2 |
 | 9 | Ampulheta com 8 usos em combate | Ser descartável não compensaria o custo | 6.3 |
 | 10 | Conteúdos cortados da 1.0 | Citados sem definição | 1 |
+| 11 | A Sentinela congela mesmo vista através da Névoa | O roteiro dizia o contrário, mas a Névoa não tira a visão do jogador | 5.4 |
+| 12 | "Penumbra" inclui os biomas de Pesadelo | Só por luz, o bônus do conjunto não funcionaria lá fora | 6.2 |
+| 13 | O Pêndulo salva do vazio ao cruzar o Y mínimo | Pelo golpe fatal, o tempo do ponto sempre acabaria antes | 6.3 |
+| 14 | Estruturas exigem 90% de chão | Evita estruturas no vazio | 10 |
 
 Os números de vida, dano, loot e espaçamento são ponto de partida e só se confirmam jogando.
