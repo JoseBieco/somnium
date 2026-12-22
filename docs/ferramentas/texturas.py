@@ -177,7 +177,7 @@ def catcher():
     im = new()
     for a in range(0, 360, 6):
         x = 7.5 + 5.2 * math.cos(math.radians(a)); y = 5.7 + 5.2 * math.sin(math.radians(a))
-        im.putpixel((round(x), round(y)), rgba(WOOD[3 if a % 24 < 12 else 1]))
+        im.putpixel((round(x), round(y)), rgba(BLOOM[3 if a % 24 < 12 else 1]))
     for t in range(-4, 5):
         for p in ((7 + t, 6), (7, 6 + t), (7 + t * 3 // 4, 6 + t * 3 // 4), (7 + t * 3 // 4, 6 - t * 3 // 4)):
             if 0 <= p[1] < 16 and im.getpixel(p)[3] == 0: im.putpixel(p, rgba(SILVER[2]))
