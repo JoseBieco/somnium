@@ -44,6 +44,7 @@ public class CreatureClientTest implements FabricClientGameTest {
         assets("crawling_phantom");
         assets("distorted_vex");
         assets("paralysis_sentinel");
+        assets("pendulum_specter");
         world = context.worldBuilder().create();
         try {
             world.getServer().runCommand("gamerule send_command_feedback false");
@@ -171,6 +172,14 @@ public class CreatureClientTest implements FabricClientGameTest {
         });
         client.waitTicks(25);
         shot("sentinela_e_vex");
+        server(p -> {
+            p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard());
+            spawn(p.level(), SomniumEntities.PENDULUM_SPECTER, 0, 5, 165);
+        });
+        client.waitTicks(70);
+        shot("espectro_aviso");
+        client.waitTicks(20);
+        shot("espectro_rapido");
         server(p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
         world.getServer().runCommand("difficulty peaceful");
     }

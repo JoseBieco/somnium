@@ -57,7 +57,7 @@ public class NightmareSpawnGameTest {
     @GameTest
     public void listas(GameTestHelper helper) {
         DreamSpawnGameTest.expect(helper, "paralysis_forest", MobCategory.MONSTER, Map.of("crawling_phantom", "1-1", "distorted_vex", "2-4", "paralysis_sentinel", "1-1"));
-        DreamSpawnGameTest.expect(helper, "broken_clock_abyss", MobCategory.MONSTER, Map.of("abyssal_phantom", "1-2"));
+        DreamSpawnGameTest.expect(helper, "broken_clock_abyss", MobCategory.MONSTER, Map.of("abyssal_phantom", "1-2", "pendulum_specter", "1-1"));
         for (String dream : List.of("cloudgrove", "spectral_lavender_fields")) DreamSpawnGameTest.expect(helper, dream, MobCategory.MONSTER, Map.of());
         helper.succeed();
     }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "somnium:item/pendulum_specter_spawn_egg"
+  }
+}

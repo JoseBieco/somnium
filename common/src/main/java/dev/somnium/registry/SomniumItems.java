@@ -18,6 +18,7 @@ public final class SomniumItems {
     public static Item SPECTRAL_HAND_BELL;
     public static Item WAKEFULNESS_CRYSTAL;
     public static Item STELLAR_MEMBRANE;
+    public static Item SPECTRAL_GEAR;
     public static Item WAKEFULNESS_ESSENCE;
     public static SoundEvent HAND_BELL_RING;
 
@@ -29,6 +30,7 @@ public final class SomniumItems {
         SPECTRAL_HAND_BELL = item(registrar, "spectral_hand_bell", SpectralHandBellItem::new, new Item.Properties().stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS));
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
         WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+        SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
     }

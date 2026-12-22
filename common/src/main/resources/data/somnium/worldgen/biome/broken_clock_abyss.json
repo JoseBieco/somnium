@@ -18,6 +18,11 @@
                 "min_inclusive": 1,
                 "max_inclusive": 2
               }
+            },
+            {
+              "type": "somnium:pendulum_specter",
+              "weight": 5,
+              "count": 1
             }
           ]
         }

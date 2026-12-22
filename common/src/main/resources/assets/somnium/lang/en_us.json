@@ -71,5 +71,8 @@
   "entity.somnium.paralysis_sentinel": "Paralysis Sentinel",
   "item.somnium.paralysis_sentinel_spawn_egg": "Paralysis Sentinel Spawn Egg",
   "item.somnium.wakefulness_essence": "Wakefulness Essence",
-  "subtitles.somnium.sentinel_step": "Stone footsteps"
+  "subtitles.somnium.sentinel_step": "Stone footsteps",
+  "entity.somnium.pendulum_specter": "Pendulum Specter",
+  "item.somnium.pendulum_specter_spawn_egg": "Pendulum Specter Spawn Egg",
+  "item.somnium.spectral_gear": "Spectral Gear"
 }

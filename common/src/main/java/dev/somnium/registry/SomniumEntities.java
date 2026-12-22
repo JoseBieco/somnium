@@ -8,6 +8,7 @@ import dev.somnium.entity.DistortedVex;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.entity.MistRam;
 import dev.somnium.entity.ParalysisSentinel;
+import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
 import dev.somnium.entity.Updraft;
@@ -40,6 +41,7 @@ public final class SomniumEntities {
     public static EntityType<SandBolt> SAND_BOLT;
     public static EntityType<DistortedVex> DISTORTED_VEX;
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
+    public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
     public static SoundEvent SENTINEL_STEP;
 
     private SomniumEntities() {}
@@ -52,6 +54,7 @@ public final class SomniumEntities {
         CRAWLING_PHANTOM = monster(registrar, "crawling_phantom", EntityType.Builder.of(CrawlingPhantom::new, MobCategory.MONSTER).sized(1.1F, 0.6F).eyeHeight(0.4F).clientTrackingRange(8), CrawlingPhantom.createAttributes());
         DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
         PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
+        PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 

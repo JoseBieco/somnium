@@ -71,5 +71,8 @@
   "entity.somnium.paralysis_sentinel": "Sentinela da Paralisia",
   "item.somnium.paralysis_sentinel_spawn_egg": "Ovo de Sentinela da Paralisia",
   "item.somnium.wakefulness_essence": "Essência de Vigília",
-  "subtitles.somnium.sentinel_step": "Passos de pedra"
+  "subtitles.somnium.sentinel_step": "Passos de pedra",
+  "entity.somnium.pendulum_specter": "Espectro do Pêndulo",
+  "item.somnium.pendulum_specter_spawn_egg": "Ovo de Espectro do Pêndulo",
+  "item.somnium.spectral_gear": "Engrenagem Espectral"
 }

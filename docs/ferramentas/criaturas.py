@@ -457,11 +457,71 @@ def paralysis_sentinel():
     egg('paralysis_sentinel', CLAY, CLOTH)
 
 
+def pendulum_specter():
+    sp = Creature('pendulum_specter', 128, 128, (2, 3))
+    VEIL = [(34, 44, 74), (46, 60, 96), (62, 80, 122), (84, 106, 150)]
+    BRASS = [(104, 74, 34), (150, 110, 50), (192, 148, 74), (226, 188, 112)]
+    DIAL = [(214, 208, 188), (232, 227, 210), (244, 240, 228)]
+
+    def folds(face, x, y, w, h, color):
+        if face in ('top', 'bottom'): return color
+        return (*VEIL[(x + (x // 3) + y // 7) % 4], 235)
+
+    def rags(face, x, y, w, h, color):
+        if face not in ('top', 'bottom') and y >= h - 5 and (x * 7 + w) % 5 > h - 1 - y: return None
+        return folds(face, x, y, w, h, color)
+
+    def dial(face, x, y, w, h, color):
+        if face not in ('front', 'back'): return (*BRASS[1], 255)
+        cx, cy = x - (w - 1) / 2, y - (h - 1) / 2
+        r = math.hypot(cx, cy)
+        if r > 5.4: return None
+        if r > 4.3: return (*BRASS[2 if cx + cy < 0 else 0], 255)
+        # Ponteiros parados em 11h50 e as quatro marcas.
+        if face == 'front' and ((abs(cx) < .8 and -4 < cy < .6) or (-3 < cx < .6 and abs(cx - cy) < .8 and cy < .6)): return (*VEIL[0], 255)
+        if r > 3.4 and (abs(cx) < .8 or abs(cy) < .8): return (*BRASS[0], 255)
+        return (*DIAL[1], 255)
+
+    def bob(face, x, y, w, h, color):
+        if face in ('front', 'back') and math.hypot(x - (w - 1) / 2, y - (h - 1) / 2) > w / 2: return None
+        return color
+
+    root = sp.bone('root')
+    body = sp.bone('body', 'root', (0, 18, 0))
+    # O peito é oco: o pêndulo balança entre as costas e as duas abas da frente.
+    sp.cube(body, (-5, 10, 2), (10, 16, 1), VEIL, folds)
+    sp.pair(body, body, (3, 10, -3), (2, 16, 5), VEIL, folds)
+    sp.cube(body, (-6, 25, -3.5), (12, 3, 7), VEIL, folds)
+    robe = sp.bone('robe', 'body', (0, 11, 0))
+    sp.cube(robe, (-5.5, 1, -3.5), (11, 10, 7), VEIL, rags)
+    head = sp.bone('head', 'body', (0, 28, 0))
+    sp.cube(head, (-6, 27.5, -2), (12, 12, 3), DIAL, dial)
+    sp.cube(head, (-5, 36, -1.5), (10, 5, 4.5), VEIL, folds)
+    sp.pair(head, head, (4.6, 29, -1), (1.5, 9, 4), VEIL, folds)
+    pendulum = sp.bone('pendulum', 'body', (0, 25, 0))
+    sp.cube(pendulum, (-.5, 14, -.5), (1, 11, 1), BRASS)
+    sp.cube(pendulum, (-2.5, 10, -1), (5, 5, 1.6), BRASS, bob)
+    left, right = sp.bone('left_arm', 'body', (6, 26, 0)), sp.bone('right_arm', 'body', (-6, 26, 0))
+    sp.pair(left, right, (5.5, 15, -1.5), (3, 12, 3), VEIL, rags)
+    sp.pair(left, right, (6.25, 11.5, -.75), (1.5, 4, 1.5), BRASS)
+
+    def swinging(length):
+        tick = {'rotation': {0: [0, 0, 24], length / 2: [0, 0, -24], length: [0, 0, 24]}}
+        return {'pendulum': tick, 'robe': {'rotation': swing(5, length, 1)}, 'body': {'position': {0: [0, 0, 0], length / 2: [0, 1, 0], length: [0, 0, 0]}},
+                'head': {'rotation': {0: [0, 0, -4], length / 2: [0, 0, 4], length: [0, 0, -4]}}, 'left_arm': {'rotation': {0: [-12, 0, 6]}}, 'right_arm': {'rotation': {0: [-12, 0, -6]}}}
+    sp.animate('swing', 4, swinging(4), loop=True)
+    sp.animate('swing_fast', 1, swinging(1), loop=True)
+    sp.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], 1: [.6, .1, .6]}}, 'head': {'rotation': {0: [0, 0, 0], 1: [0, 0, 360]}}, 'pendulum': {'position': {0: [0, 0, 0], .5: [0, -8, 0]}}})
+    sp.save()
+    egg('pendulum_specter', VEIL, BRASS)
+
+
 if __name__ == '__main__':
     abyssal_phantom()
     crawling_phantom()
     distorted_vex()
     paralysis_sentinel()
+    pendulum_specter()
     mist_ram()
     cloud_allay()
     memory_firefly()
