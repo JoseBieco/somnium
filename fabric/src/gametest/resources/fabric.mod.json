@@ -8,6 +8,7 @@
         "fabric-client-gametest": [
             "dev.somnium.test.MovementClientTest",
             "dev.somnium.test.CreatureClientTest",
+            "dev.somnium.test.ForestClientTest",
             "dev.somnium.test.TravelClientTest"
         ],
         "fabric-gametest": [
