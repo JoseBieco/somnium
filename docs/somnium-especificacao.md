@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.5 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.6 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -238,6 +238,7 @@ As tábuas oníricas deixam a luz passar. As receitas desses conjuntos seguem o 
 | `awakening_portal`, `awakening_frame` | Portal do Despertar | Seção 3.3. Indestrutíveis, sem item |
 | `dial_stone` | Pedra do Mostrador | Piso e pilares da arena. Indestrutível, sem item |
 | `weaver_altar` | Altar do Tecelão | Invoca o chefe. Indestrutível |
+| `weaver_cocoon` | Casulo do Tecelão 🔷 | Onde o chefe dorme. Indestrutível, sem item |
 | `weaver_head` | Cabeça do Tecelão | Troféu com partículas. Também usável na cabeça |
 
 ### 5.4 Regras especiais
@@ -437,7 +438,7 @@ Saque soma até +1 por nível nos drops de mobs hostis. Hostis nascem com luz de
 
 **Carneiro de Névoa.** Tosado, dá 1 a 3 Lãs Oníricas e recupera a lã comendo Grama Onírica. Reproduz com Lavanda Espectral. Se atacado, reaparece de 4 a 8 blocos adiante, sempre em chão firme, no máximo uma vez a cada 100 ticks.
 
-**Vagalume de Memória.** 🔷 Um bando é uma única entidade, por desempenho. Se um jogador a até 12 blocos tem um Relógio na mão secundária, o bando o guia ao Portal do Despertar. Se ele já estiver a menos de 64 blocos do portal, guia à estrutura mais próxima. A busca de estrutura roda no máximo uma vez a cada 200 ticks por bando, e só vale resultado a até 512 blocos (32 chunks).
+**Vagalume de Memória.** 🔷 Um bando é uma única entidade, por desempenho. Se um jogador a até 12 blocos tem um Relógio na mão secundária, o bando o guia ao Portal do Despertar. Se ele já estiver a menos de 64 blocos do portal, guia ao Gazebo ou Moinho mais próximo 🔷. A busca de estrutura roda no máximo uma vez a cada 200 ticks por bando, e só vale resultado a até 512 blocos (32 chunks).
 
 **Phantom Abissal.** Orbita a ilha do alvo e, a cada 60 ticks, dispara areia prateada: 5 de dano e Lentidão I por 60 ticks. Não entra no raio da Lavanda. Não queima.
 
@@ -478,6 +479,10 @@ Espaçamento em chunks: distância média / separação mínima.
 
 🔷 **Chão obrigatório.** Entre as ilhas só há vazio, e o jogo colocaria a estrutura no fundo dele. Toda estrutura, menos a arena, só gera se pelo menos 90% da base tiver terra embaixo e o desnível for de até 6 blocos. O que falta é preenchido com o bloco da ilha.
 
+🔷 **Procura de lugar.** Cada estrutura, menos a arena, tenta 9 pontos: o sorteado e os 8 vizinhos a 16 blocos. Nenhuma fica a menos de 64 blocos do centro, para não ser cortada pela Clareira.
+
+🔷 **Hostis.** Dentro da Cripta, da Torre e da arena não há nascimento natural de hostis. Os que vêm com a estrutura não somem com a distância e, mortos, não voltam.
+
 | ID | Nome | Bioma | Espaçamento | Papel |
 |---|---|---|---|---|
 | `allay_gazebo` | Gazebo dos Allays | Bosque | 12 / 5 | Suprimentos e subida para ilhas altas |
@@ -489,7 +494,7 @@ Espaçamento em chunks: distância média / separação mínima.
 
 ### 10.1 Descrição e loot
 
-**Gazebo dos Allays.** 9×9, pavilhão aberto de Madeira Onírica, Sino central, lanternas e 2 Allays de Nuvem garantidos. 1 baú: 2 a 5 Lã Onírica, 1 a 4 Fragmento de Ametista, comida; 25% de Relógio.
+**Gazebo dos Allays.** 9×9, pavilhão aberto de Madeira Onírica, Sino central, lanternas e 2 Allays de Nuvem garantidos. 1 baú: 2 a 5 Lã Onírica, 1 a 4 Fragmento de Ametista, 3 a 6 Frutas Brilhantes 🔷; 25% de Relógio.
 
 **Moinho de Vento Suspenso.** 13×13, 24 de altura, pás giratórias só visuais, plataformas de Nuvem Densa em volta. 1 baú no topo: 1 a 2 Poções de Queda Lenta, 1 a 3 Membranas de Phantom; 40% de livro Passo de Nuvem I.
 
@@ -497,7 +502,7 @@ Espaçamento em chunks: distância média / separação mínima.
 
 **Cripta da Paralisia.** Labirinto semienterrado de 40×40 em um andar, corredores de 2 blocos divididos por Névoa. Construída com Tijolos de Insônia e trechos de pedra natural, que mantêm a pressão para não parar. 4 a 6 Sentinelas e 3 a 5 Rastejantes, gerados uma vez. 4 baús, cada um com 1 a 3 Cristais; 50% de 1 Essência; 25% de livro Lucidez I ou Despertar I a III.
 
-**Torre do Pêndulo Invertida.** Pendurada sob uma ilha grande, 5 andares de 9 blocos, 45 no total, percorrida de cima para baixo. Colunas de Areia do Tempo e engrenagens. 1 Espectro por andar a partir do 2º e grupos de Vex no 3º e no 5º. Só gera se houver 48 blocos livres abaixo da ilha. 1 baú por andar: 1 a 2 Engrenagens, 0 a 2 Membranas Estelares; 20% de Âncora Temporal I a II. Baú final: 50% de Ampulheta pronta e 1 livro Âncora Temporal garantido.
+**Torre do Pêndulo Invertida.** Pendurada sob uma ilha grande, 5 andares de 9 blocos, 45 no total, percorrida de cima para baixo. Colunas de Areia do Tempo e engrenagens. 1 Espectro por andar a partir do 2º e grupos de Vex no 3º e no 5º. Só gera se houver 48 blocos livres abaixo da ilha e se ela tiver de 4 a 40 blocos de espessura 🔷. Desce-se por furos com escada de mão, em cantos alternados, e dá para voltar pelo mesmo caminho 🔷. 1 baú por andar: 1 a 2 Engrenagens, 0 a 2 Membranas Estelares; 20% de Âncora Temporal I a II. Baú final: 50% de Ampulheta pronta e 1 livro Âncora Temporal I a III garantido 🔷.
 
 ### 10.2 Distribuição das arenas
 
@@ -515,8 +520,8 @@ Espaçamento em chunks: distância média / separação mínima.
 - 12 pilares no raio 15, com 4 a 7 blocos de altura. Servem de cobertura.
 - 6 ilhas de Nuvem Densa de 4×4, 6 blocos abaixo da borda, cada uma com corrente de ar permanente que devolve à plataforma.
 - Espaço livre de 24 blocos acima do piso.
-- 🔷 O piso fica no meio da faixa das ilhas (Y 70 a 170). A estrutura limpa o terreno num cilindro de raio 28, de Y 90 a 124, antes de construir.
-- 🔷 Piso, pilares e altar são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram.
+- 🔷 O piso fica no meio da faixa das ilhas (Y 70 a 170). A estrutura limpa o terreno num cilindro de raio 28, de Y 90 a 148, antes de construir: o relevo vai até 124, e uma árvore passa mais 20.
+- 🔷 Piso, pilares, altar e casulo são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram.
 
 ### 11.2 Invocação e tentativas
 
@@ -754,5 +759,7 @@ Tudo aqui pode mudar. As primeiras têm mais impacto.
 | 14 | Estruturas exigem 90% de chão | Evita estruturas no vazio | 10 |
 | 15 | A Picareta de Vigília quebra Pedra de Insônia e Areia na hora | "Velocidade máxima" não dizia quanto | 6.2 |
 | 16 | O pulo extra do Manto zera a queda, e planar desce 0,1 bloco por tick | Faltavam os valores | 6.3 |
+| 17 | Baú final da Torre dá Âncora Temporal I a III | O nível não estava escrito, e o III não existia em lugar nenhum | 10.1 |
+| 18 | Vagalumes guiam a Gazebo e Moinho | As outras estruturas ficam fora do alcance da busca deles | 9.2 |
 
 Os números de vida, dano, loot e espaçamento são ponto de partida e só se confirmam jogando.

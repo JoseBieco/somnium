@@ -4,7 +4,7 @@ Continua `plano-entregas-0-e-1.md`. A referência de valores é `somnium-especif
 
 ## Como usar
 
-Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados das Entregas 2 e 3 estão em `plano-entrega-2.md` e `plano-entrega-3.md`.
+Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados estão em `plano-entrega-2.md`, `plano-entrega-3.md` e `plano-entrega-4.md`. Onde divergirem deste roteiro, valem eles.
 
 Este documento define **o quê, em que ordem e como provar**. Não traz passo a passo de código. Ao começar uma entrega, transformar as tarefas dela em um plano detalhado, no formato do plano das Entregas 0 e 1, já com o que a entrega anterior ensinou.
 
@@ -512,6 +512,21 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 | 3.10 | Ponto salvo no ar não tem chão, e o disparo falharia | Tentar primeiro o ponto exato | Código |
 | 3.1 | A teia não reconheceria espada nem tesoura | Regra no próprio bloco | Código |
 | 3.11, Asas | Ponte de rede desnecessária | Removida | Código |
+
+### Ao detalhar a Entrega 4
+
+| Onde | Problema | Correção | Como sei |
+|---|---|---|---|
+| 4.1 | Só 24% dos pontos servem para a Cripta e 11% para a Torre | Tentar 9 posições: 41% e 28% | Medido em 6 mundos |
+| 4.1 | Um Gazebo pode cair a 25 blocos do centro, e a Clareira o cortaria | Nada a menos de 64 blocos | Medido |
+| 4.1 | O servidor de GameTest desliga estruturas: `/locate`, mapa e Vagalume não têm o que achar | Essas provas vão para o teste de cliente | Código |
+| 4.1 | Limite de raio em `isPlacementChunk` seria ignorado pelas buscas | `applyAdditionalChunkRestrictions` | Código |
+| 4.5 | Peças jigsaw não garantem 4 baús alcançáveis, nem conferem o chão | Labirinto em código | Código e 2.000 simulações |
+| 4.5, 4.6 | "Não voltam" falharia: o bioma continuaria gerando hostis lá dentro | `spawn_overrides` vazio | Código |
+| 4.6 | Ilhas chegam a 80 blocos de espessura | Limite de 40 | Medido |
+| 4.7 | Limpar até Y 124 deixaria árvores cortadas no ar | Até Y 148 | Especificação e código |
+| 4.8 | 10.000 aberturas falhariam por acaso cerca de 1 vez em 20 numa chance de 50% | 40.000 | Conta |
+| 4.8 | Vagalumes não alcançam Observatório, Cripta nem Torre | Só Gazebo e Moinho | Medido |
 
 ## Riscos do conjunto, do maior para o menor
 
