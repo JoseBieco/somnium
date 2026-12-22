@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.1 do documento, 22/12/2026. A 1.1 ajusta pontos técnicos encontrados ao planejar as Entregas 0 e 1. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.2 do documento, 22/12/2026. As versões 1.1 e 1.2 ajustam pontos técnicos encontrados ao planejar as entregas. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -507,7 +507,7 @@ Espaçamento em chunks: distância média / separação mínima.
 | Atributo | Valor |
 |---|---|
 | Vida | 350 HP com 1 jogador |
-| Escala 🔷 | +50% por jogador adicional a até 48 blocos na invocação, no máximo ×3 |
+| Escala 🔷 | +50% por jogador adicional a até 48 blocos na invocação, até o teto de 1.024 HP que o jogo permite (5 jogadores ou mais) |
 | Armadura | 6 |
 | Imune a | Queda, sufocamento, Lentidão, Levitação, empurrão |
 | Vulnerável a | +25% de dano de arma de Vigília **ou** com Despertar. Não acumula entre si nem soma os bônus fixos da espada e do encantamento 🔷 |
