@@ -9,5 +9,9 @@
   "biome.somnium.broken_clock_abyss": "Abismo dos Relógios Quebrados",
   "somnium.bed.already_dreaming": "Você já está dormindo.",
   "block.somnium.awakening_frame": "Arco do Despertar",
-  "block.somnium.awakening_portal": "Portal do Despertar"
+  "block.somnium.awakening_portal": "Portal do Despertar",
+  "block.somnium.dream_planks": "Tábuas Oníricas",
+  "block.somnium.dream_wool": "Lã Onírica",
+  "block.somnium.nightmare_bed": "Cama do Pesadelo",
+  "somnium.nightmare_bed.wrong_dimension": "Aqui os sonhos não alcançam."
 }

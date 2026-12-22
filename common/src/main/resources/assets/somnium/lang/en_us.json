@@ -9,5 +9,9 @@
   "biome.somnium.broken_clock_abyss": "Broken Clock Abyss",
   "somnium.bed.already_dreaming": "You are already dreaming.",
   "block.somnium.awakening_frame": "Awakening Arch",
-  "block.somnium.awakening_portal": "Awakening Portal"
+  "block.somnium.awakening_portal": "Awakening Portal",
+  "block.somnium.dream_planks": "Dream Planks",
+  "block.somnium.dream_wool": "Dream Wool",
+  "block.somnium.nightmare_bed": "Nightmare Bed",
+  "somnium.nightmare_bed.wrong_dimension": "Dreams cannot reach this place."
 }

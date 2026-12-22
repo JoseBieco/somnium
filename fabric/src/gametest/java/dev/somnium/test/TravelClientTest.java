@@ -3,6 +3,7 @@ package dev.somnium.test;
 import java.util.function.Consumer;
 
 import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.travel.Clearing;
 import dev.somnium.travel.DreamTransitions;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -19,10 +20,10 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -30,6 +31,9 @@ import net.minecraft.world.phys.Vec3;
 public class TravelClientTest implements FabricClientGameTest {
     /** Pé da cama. Fica longe do spawn, para distinguir os dois destinos da volta. */
     private static final BlockPos FOOT = new BlockPos(200, 100, 0), HEAD = FOOT.east();
+    private static final BlockPos PLANE_BED = new BlockPos(10, 101, 10);
+    /** Acima do relevo, que vai até y=176. */
+    private static final BlockPos FAR_BED = new BlockPos(300, 180, 0);
     private static final Block RED_BED = Blocks.BED.pick(DyeColor.RED);
 
     private ClientGameTestContext client;
@@ -42,6 +46,7 @@ public class TravelClientTest implements FabricClientGameTest {
         world = context.worldBuilder().create();
         try {
             setUpWorld();
+            nightmareBed();
             ritual();
         } finally {
             world.close();
@@ -108,7 +113,86 @@ public class TravelClientTest implements FabricClientGameTest {
         staysInOverworld("g)");
     }
 
+    private void nightmareBed() {
+        // a) de dia, com o botão direito segurado; f) sem mexer na insônia nem no renascimento
+        prepare(SomniumBlocks.NIGHTMARE_BED, "noon");
+        world.getServer().runCommand("execute in overworld run spawnpoint @p 205 100 8");
+        server(p -> p.getStats().setValue(p, Stats.CUSTOM.get(Stats.TIME_SINCE_REST), 5000));
+        for (int i = 0; i < 10; i++) {
+            server(p -> { if (p.level().dimension() == Level.OVERWORLD) use(p, FOOT); });
+            client.waitTicks(4);
+        }
+        waitForPlane(20);
+        server(p -> {
+            check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "a) chegou em " + p.position());
+            check(p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) >= 5000, "f) zerou a insônia");
+            check(p.getRespawnConfig().respawnData().pos().equals(new BlockPos(205, 100, 8)), "f) mudou o renascimento");
+        });
+
+        // b) a volta, por uma Cama dentro do Plano
+        placeBed(PLANE_BED);
+        server(p -> { p.teleportTo(10.5, 101, 11.5); use(p, PLANE_BED); });
+        client.waitTicks(30);
+        server(p -> check(p.level().dimension() == Somnium.INSOMNIA_PLANE, "b) saiu antes de 40 ticks"));
+        client.waitTicks(20);
+        server(p -> check(nearBed(p), "b) voltou para " + p.position()));
+
+        // c) dano, d) afastar-se, e a Cama quebrada no meio
+        interrupted("c)", p -> p.hurtServer(p.level(), p.damageSources().generic(), 1));
+        interrupted("d)", p -> p.teleportTo(p.getX(), p.getY(), p.getZ() + 2.5));
+        interrupted("Cama quebrada:", p -> p.level().destroyBlock(HEAD, false));
+
+        // e) no Nether
+        world.getServer().runCommand("execute in the_nether run tp @p 0.5 100 2.5");
+        client.waitTicks(20);
+        world.getServer().runCommand("execute in the_nether run fill -4 99 -4 4 99 4 stone");
+        world.getServer().runCommand("execute in the_nether run fill -4 100 -4 4 103 4 air");
+        BlockPos nether = new BlockPos(0, 100, 0);
+        placeBed(nether);
+        server(p -> { p.teleportTo(0.5, 100, 2.5); use(p, nether); });
+        client.waitTicks(60);
+        server(p -> {
+            check(p.level().dimension() == Level.NETHER, "e) foi transportado");
+            check(p.level().getBlockState(nether).is(SomniumBlocks.NIGHTMARE_BED) && p.level().getBlockState(nether.below()).is(Blocks.STONE), "e) a Cama sumiu ou explodiu");
+        });
+    }
+
+    private void enterByBed() {
+        prepare(SomniumBlocks.NIGHTMARE_BED, "noon");
+        server(p -> use(p, FOOT));
+        waitForPlane(60);
+    }
+
+    private void goToFarBed() {
+        world.getServer().runCommand("execute in somnium:insomnia_plane run tp @p 300.5 190 2.5");
+        client.waitTicks(20);
+    }
+
+    private static boolean nearFarBed(ServerPlayer player) {
+        return player.level().dimension() == Somnium.INSOMNIA_PLANE && player.position().distanceTo(Vec3.atBottomCenterOf(FAR_BED)) < 3;
+    }
+
+    private void interrupted(String name, Consumer<ServerPlayer> interruption) {
+        prepare(SomniumBlocks.NIGHTMARE_BED, "noon");
+        server(p -> use(p, FOOT));
+        client.waitTicks(20);
+        server(interruption);
+        client.waitTicks(60);
+        server(p -> check(p.level().dimension() == Level.OVERWORLD, name + " foi transportado"));
+    }
+
     // ---- apoio ----
+
+    /** Coloca uma Cama do Pesadelo na dimensão em que o jogador está. */
+    private void placeBed(BlockPos foot) {
+        server(p -> placeBed(p, foot, SomniumBlocks.NIGHTMARE_BED));
+    }
+
+    private static void placeBed(ServerPlayer player, BlockPos foot, Block bed) {
+        var state = bed.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
+        player.level().setBlock(foot, state, 2 | 16);
+        player.level().setBlock(foot.east(), state.setValue(BlockStateProperties.BED_PART, BedPart.HEAD), 2 | 16);
+    }
 
     /** O cliente de teste anda junto com o servidor, a 20 ticks por segundo. Aqui os dois vão a até 200. */
     private void speedUp() {
@@ -163,10 +247,7 @@ public class TravelClientTest implements FabricClientGameTest {
         s.runCommand("execute in overworld run fill 190 99 -10 210 99 10 stone");
         s.runCommand("execute in overworld run fill 190 100 -10 210 104 10 air");
         server(p -> {
-            var level = p.level();
-            var state = bed.defaultBlockState().setValue(AbstractBedBlock.FACING, Direction.EAST);
-            level.setBlock(FOOT, state, 2 | 16);
-            level.setBlock(HEAD, state.setValue(AbstractBedBlock.PART, BedPart.HEAD), 2 | 16);
+            placeBed(p, FOOT, bed);
             p.setRespawnPosition(null, false);
             p.setHealth(p.getMaxHealth());
         });
