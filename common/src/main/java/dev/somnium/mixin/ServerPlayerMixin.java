@@ -6,6 +6,7 @@ import com.mojang.datafixers.util.Either;
 
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
+import dev.somnium.item.CloudMantle;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.Rewind;
@@ -33,6 +34,9 @@ abstract class ServerPlayerMixin {
     @Unique
     private static final TagKey<Item> SOMNIUM$RITUAL_FOCUS = TagKey.create(Registries.ITEM, Somnium.id("ritual_focus"));
 
+    @Unique
+    private int somnium$glided;
+
     @WrapMethod(method = "startSleepInBed")
     private Either<Player.BedSleepingProblem, Unit> somnium$beginRitual(AbstractBedBlock bed, BlockState state, BedRule rule, BlockPos pos,
             Operation<Either<Player.BedSleepingProblem, Unit>> original) {
@@ -53,6 +57,7 @@ abstract class ServerPlayerMixin {
         ServerPlayer self = (ServerPlayer) (Object) this;
         WakefulnessItems.tick(self);
         Rewind.tick(self);
+        somnium$glided = CloudMantle.tick(self, somnium$glided);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
     }

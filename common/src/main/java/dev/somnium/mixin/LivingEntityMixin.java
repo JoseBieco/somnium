@@ -1,6 +1,7 @@
 package dev.somnium.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.travel.Rewind;
@@ -38,7 +39,10 @@ public abstract class LivingEntityMixin {
     }
 
     @ModifyVariable(method = SOMNIUM$ADD_EFFECT, at = @At("HEAD"), argsOnly = true)
-    private MobEffectInstance somnium$leggings(MobEffectInstance effect) { return WakefulnessItems.shorten((LivingEntity) (Object) this, effect); }
+    private MobEffectInstance somnium$shorterEffect(MobEffectInstance effect) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        return SomniumEnchantments.shorten(self, WakefulnessItems.shorten(self, effect));
+    }
 
     @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
     private float somnium$chestplate(float damage, DamageSource source) { return WakefulnessItems.protect((LivingEntity) (Object) this, source, damage); }

@@ -1,5 +1,6 @@
 package dev.somnium.registry;
 
+import java.util.Map;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
@@ -14,9 +15,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class SomniumItems {
     private static final float HAND_BELL_COOLDOWN_SECONDS = 6; // 120 ticks
@@ -24,6 +30,7 @@ public final class SomniumItems {
     public static Item SPECTRAL_HAND_BELL;
     public static Item WAKEFULNESS_CRYSTAL;
     public static Item STELLAR_MEMBRANE;
+    public static Item CLOUD_MANTLE;
     public static Item DREAM_HOURGLASS;
     public static Item RETURN_PENDULUM;
     public static DataComponentType<Integer> HOURGLASS_USES;
@@ -41,6 +48,8 @@ public final class SomniumItems {
         DREAM_HOURGLASS = item(registrar, "dream_hourglass", DreamHourglass::new, new Item.Properties().stacksTo(1).component(HOURGLASS_USES, DreamHourglass.USES).useCooldown(DreamHourglass.COOLDOWN_SECONDS));
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
         WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+        CLOUD_MANTLE = item(registrar, "cloud_mantle", Item::new, new Item.Properties().humanoidArmor(new ArmorMaterial(15, Map.of(ArmorType.CHESTPLATE, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0,
+            TagKey.create(Registries.ITEM, Somnium.id("repairs_cloud_mantle")), ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("cloud_mantle"))), ArmorType.CHESTPLATE));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
         RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, new Item.Properties().durability(64).repairable(SPECTRAL_GEAR));
         WakefulnessItems.register(registrar);

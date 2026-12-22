@@ -82,5 +82,10 @@
   "item.somnium.wakefulness_leggings": "Calças de Vigília",
   "item.somnium.wakefulness_boots": "Botas de Vigília",
   "item.somnium.dream_hourglass": "Ampulheta Onírica",
-  "item.somnium.return_pendulum": "Pêndulo de Retorno"
+  "item.somnium.return_pendulum": "Pêndulo de Retorno",
+  "item.somnium.cloud_mantle": "Manto de Nuvem",
+  "enchantment.somnium.lucidity": "Lucidez",
+  "enchantment.somnium.cloud_step": "Passo de Nuvem",
+  "enchantment.somnium.awakening": "Despertar",
+  "enchantment.somnium.temporal_anchor": "Âncora Temporal"
 }

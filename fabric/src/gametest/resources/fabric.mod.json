@@ -6,6 +6,7 @@
     "environment": "*",
     "entrypoints": {
         "fabric-client-gametest": [
+            "dev.somnium.test.MovementClientTest",
             "dev.somnium.test.CreatureClientTest",
             "dev.somnium.test.TravelClientTest"
         ],
@@ -21,6 +22,8 @@
       "dev.somnium.test.WakefulnessGameTest",
       "dev.somnium.test.HourglassGameTest",
       "dev.somnium.test.PendulumGameTest",
+      "dev.somnium.test.MantleGameTest",
+      "dev.somnium.test.EnchantmentGameTest",
             "dev.somnium.test.NightmareSpawnGameTest",
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",

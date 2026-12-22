@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.google.common.collect.MapMaker;
 import dev.somnium.Somnium;
+import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.mixin.AbstractArrowAccessor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -69,7 +70,7 @@ public final class TimeZones {
         for (Entity entity : level.getEntities((Entity) null, AABB.ofSize(center, r * 2, r * 2, r * 2).inflate(1),
             e -> (e instanceof LivingEntity || e instanceof Projectile && !(e instanceof FishingHook)) && e.position().distanceToSqr(center) <= r * r && zone.affects().test(e))) {
             State state = STATES.computeIfAbsent(entity, e -> new State());
-            double factor = entity instanceof Projectile ? zone.projectileFactor() : zone.entityFactor();
+            double factor = entity instanceof LivingEntity living ? SomniumEnchantments.anchored(living, zone.entityFactor()) : zone.projectileFactor();
             state.pending = state.pendingLevel == level && state.pending < factor ? state.pending : factor;
             state.pendingLevel = level;
         }

@@ -353,7 +353,31 @@ def pendulum():
         '.......gy.......', '......dggd......', '.....dbbbbd.....', '....dbwwgwbd....', '....dbwggwbd....', '....dbwwwwbd....', '.....dbbbbd.....', '......dddd......'], p)
 
 
+MANTLE = {'o': (120, 132, 170), 'd': (176, 188, 220), 'm': (212, 222, 242), 'l': (236, 242, 252), 'w': (255, 255, 255), 's': (62, 54, 104), 'v': (110, 98, 168), 'c': (112, 208, 214)}
+
+
+def cloud_mantle():
+    return pixels(['................', '....oo....oo....', '..oolwooooowoo..', '.olwllssssllwlo.', '.olwlsvccvslwmo.', 'olllmlsvvslmlmdo', 'olmmlwlsslwlmmdo', 'oldmolwllwlodmdo',
+        '.oo.olllmlmo.oo.', '....ollmllmo....', '...olwlmlwmdo...', '...ollmmlmmdo...', '..olwlmdlwmddo..', '..olmdollmodmo..', '...oo.oddo.oo...', '.......oo.......'], MANTLE)
+
+
+def cloud_mantle_worn():
+    im = Image.new('RGBA', (64, 32)); r = random.Random(72)
+    def box(x, y, w, h, d, bottom, top):
+        for i in range(2 * (w + d)):
+            edge = bottom - (0, 1, 2, 1)[i % 4]
+            for j in range(edge):
+                c = 'sv'[r.randrange(4) == 0] if j == 0 and top == 's' else 'd' if j >= edge - 1 else 'lwmlwl'[r.randrange(6)]
+                im.putpixel((x + i, y + d + j), rgba(MANTLE[c]))
+        for i in range(w):
+            for j in range(d): im.putpixel((x + d + i, y + j), rgba(MANTLE[top if top == 's' else 'lw'[r.randrange(2)]]))
+    box(16, 16, 8, 12, 4, 12, 's'); box(40, 16, 4, 12, 4, 7, 'l')
+    for x, y, c in ((23, 20, 'c'), (24, 20, 'c'), (23, 21, 'v'), (24, 21, 'v')): im.putpixel((x, y), rgba(MANTLE[c]))
+    return im
+
+
 def main():
+    save(cloud_mantle(), 'item/cloud_mantle'); save(cloud_mantle_worn(), 'entity/equipment/humanoid/cloud_mantle')
     save(hourglass(), 'item/dream_hourglass'); save(pendulum(), 'item/return_pendulum')
     for name, rows in VIGIL_ICONS.items(): save(pixels([row.ljust(16, '.')[:16] for row in rows], VIGIL), f'item/wakefulness_{name}')
     save(vigil_armor(False), 'entity/equipment/humanoid/wakefulness'); save(vigil_armor(True), 'entity/equipment/humanoid_leggings/wakefulness')
