@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "id": "somnium-test",
+    "version": "1.0.0",
+    "name": "Somnium Tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": [
+            "dev.somnium.test.BootGameTest"
+        ]
+    },
+    "depends": {
+        "somnium": "*"
+    }
+}
