@@ -1,0 +1,36 @@
+package dev.somnium.test;
+
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
+
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
+
+/** Jogador de servidor com conexão falsa, em Sobrevivência. Quem usa precisa chamar {@link #leave}. */
+final class TestPlayers {
+    private TestPlayers() {}
+
+    static ServerPlayer join(GameTestHelper helper, Vec3 relative) {
+        var level = helper.getLevel();
+        var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "somnium-test"), false);
+        var player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+        var connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL);
+        Vec3 pos = helper.absoluteVec(relative);
+        player.teleportTo(level, pos.x, pos.y, pos.z, java.util.Set.of(), 0, 0, true);
+        return player;
+    }
+
+    static void leave(ServerPlayer player) {
+        player.level().getServer().getPlayerList().remove(player);
+    }
+}

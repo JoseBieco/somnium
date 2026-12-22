@@ -1,0 +1,22 @@
+{
+  "type": "somnium:radial_zone",
+  "nightmare": {
+    "type": "minecraft:noise",
+    "noise": "somnium:nightmare_zone",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  },
+  "abyss": {
+    "type": "minecraft:noise",
+    "noise": "somnium:abyss_zone",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  },
+  "dream": {
+    "type": "minecraft:noise",
+    "noise": "somnium:dream_zone",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  },
+  "sigma": 0.3275
+}

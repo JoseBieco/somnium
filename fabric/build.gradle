@@ -39,6 +39,15 @@ fabricApi {
     }
 }
 
+// O servidor de GameTest ignora dimensões de datapack: o preset de teste recebe a definição real da dimensão.
+tasks.named('processGametestResources') {
+    def dimension = project(':common').file('src/main/resources/data/somnium/dimension/insomnia_plane.json')
+    inputs.file(dimension)
+    filesMatching('**/flat_all_dimensions.json') {
+        filter { it.replace('"@insomnia_plane@"', dimension.text) }
+    }
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->

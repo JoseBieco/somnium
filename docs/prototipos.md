@@ -64,3 +64,37 @@ Branch `spike/p5-tempo`, 22/12/2026, Minecraft 26.4.1. Vídeo (metade da velocid
 - `hurtMarked` não existe mais na 26.4. O equivalente é `needsSync = true`, que envia posição e velocidade.
 - O avanço extra ao soltar vem de o cliente simular a flecha um tick à frente do servidor.
 - Com fator diferente de zero, o cliente aplica arrasto sobre a velocidade recebida e se atrasa até a próxima sincronização, a cada 20 ticks. Sincronizar a cada 5 ticks dentro da bolha deve bastar. Não foi testado.
+
+## P1, biomas radiais e ilhas: APROVADO
+
+Feito direto em `main` (Tarefa 5), 22/12/2026, Minecraft 26.4.1.
+
+**Abordagem.** Função de densidade própria `somnium:radial_zone`, usada em `noise_router.temperature` (biomas, via `multi_noise`) e no relevo.
+
+Porcentagens em cada anel, somando 200 seeds e 360 pontos por anel:
+
+| r | Pesadelo | Alvo | Abismo dentro do Pesadelo | Alvo |
+|---|---|---|---|---|
+| 590 | 0,0% | 0% | n/a | n/a |
+| 750 | 22,3% | 21,3% | 0,0% | 0% |
+| 900 | 41,9% | 42,5% | 0,0% | 0% |
+| 1.200 | 84,8% | 85,0% | 24,1% | 23,3% |
+| 1.400 | 84,9% | 85,0% | 48,2% | 46,7% |
+| 1.600 | 84,8% | 85,0% | 69,3% | 70,0% |
+| 2.000 | 84,2% | 85,0% | 68,8% | 70,0% |
+
+Bosque e Campos ficam entre 46% e 54% do Sonho em todos os anéis.
+
+**Calibração.** Desvio medido em 1 milhão de amostras: 0,3275, usado em `sigma`. Em 64 chunks até r=2.000, 55 têm terra e todo bloco fica entre y=64 e y=176.
+
+Mapa de 4.000×4.000, uma seed (azul: Bosque, lilás: Campos, preto: Floresta, vermelho: Abismo):
+
+![Mapa de biomas](prototipos/p1-mapa.png)
+
+Vistas de y=200 em r = 0, 900 e 2.000:
+
+![r=0](prototipos/p1-r0.png)
+![r=900](prototipos/p1-r900.png)
+![r=2000](prototipos/p1-r2000.png)
+
+**Ajuste em relação ao plano.** A dimensão copia a luz do End, que deixava o Sonho quase preto contra o céu claro. Cada bioma define também `sky_light_color` e `sky_light_factor` (0,8 no Sonho, 0,25 no Pesadelo). As capturas são anteriores a um leve clareamento da textura da Pedra de Insônia.

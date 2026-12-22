@@ -6,7 +6,8 @@
     "environment": "*",
     "entrypoints": {
         "fabric-gametest": [
-            "dev.somnium.test.BootGameTest"
+            "dev.somnium.test.BootGameTest",
+            "dev.somnium.test.DimensionGameTest"
         ]
     },
     "depends": {

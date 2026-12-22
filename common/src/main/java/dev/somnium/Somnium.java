@@ -4,11 +4,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import dev.somnium.platform.Registrar;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.worldgen.RadialZoneFunction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 
 public final class Somnium {
     public static final String MOD_ID = "somnium";
     public static final Logger LOG = LoggerFactory.getLogger("Somnium");
+    public static final ResourceKey<Level> INSOMNIA_PLANE = ResourceKey.create(Registries.DIMENSION, id("insomnia_plane"));
 
     private Somnium() {}
 
@@ -17,5 +24,7 @@ public final class Somnium {
     }
 
     public static void init(Registrar registrar) {
+        SomniumBlocks.register(registrar);
+        registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
     }
 }
