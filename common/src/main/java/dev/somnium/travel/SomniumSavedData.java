@@ -1,0 +1,78 @@
+package dev.somnium.travel;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import dev.somnium.Somnium;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+/** Dados de viagem do mundo inteiro, por jogador. */
+public class SomniumSavedData extends SavedData {
+    /** Cama pela qual o jogador entrou no Plano. */
+    public record ReturnPoint(ResourceKey<Level> dimension, BlockPos bed) {
+        static final Codec<ReturnPoint> CODEC = RecordCodecBuilder.create(i -> i.group(
+            ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(ReturnPoint::dimension),
+            BlockPos.CODEC.fieldOf("bed").forGetter(ReturnPoint::bed)
+        ).apply(i, ReturnPoint::new));
+    }
+
+    public static final Codec<SomniumSavedData> CODEC = RecordCodecBuilder.create(i -> i.group(
+        Codec.unboundedMap(UUIDUtil.STRING_CODEC, ReturnPoint.CODEC).optionalFieldOf("return_points", Map.of()).forGetter(d -> d.returnPoints),
+        Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("last_beds", Map.of()).forGetter(d -> d.lastBeds),
+        Codec.BOOL.optionalFieldOf("clearing_placed", false).forGetter(d -> d.clearingPlaced)
+    ).apply(i, SomniumSavedData::new));
+
+    // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
+    public static final SavedDataType<SomniumSavedData> TYPE =
+        new SavedDataType<>(Somnium.id("travel"), SomniumSavedData::new, CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
+
+    private final Map<UUID, ReturnPoint> returnPoints;
+    private final Map<UUID, BlockPos> lastBeds;
+    private boolean clearingPlaced;
+
+    public SomniumSavedData() { this(Map.of(), Map.of(), false); }
+
+    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, boolean clearingPlaced) {
+        this.returnPoints = new HashMap<>(returnPoints);
+        this.lastBeds = new HashMap<>(lastBeds);
+        this.clearingPlaced = clearingPlaced;
+    }
+
+    public static SomniumSavedData get(MinecraftServer server) {
+        return server.getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    public Optional<ReturnPoint> returnPoint(UUID player) { return Optional.ofNullable(returnPoints.get(player)); }
+
+    public void setReturnPoint(UUID player, ReturnPoint point) {
+        returnPoints.put(player, point);
+        setDirty();
+    }
+
+    public Optional<BlockPos> lastBed(UUID player) { return Optional.ofNullable(lastBeds.get(player)); }
+
+    public void setLastBed(UUID player, BlockPos bed) {
+        lastBeds.put(player, bed.immutable());
+        setDirty();
+    }
+
+    public boolean isClearingPlaced() { return clearingPlaced; }
+
+    public void markClearingPlaced() {
+        clearingPlaced = true;
+        setDirty();
+    }
+}
