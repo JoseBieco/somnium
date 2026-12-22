@@ -120,6 +120,8 @@ public class CrawlingPhantomGameTest {
     public void revidaApanhando(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 59);
         var phantom = arena.spawn(SomniumEntities.CRAWLING_PHANTOM, 0, 1, 0);
+        // Sem recuo: aqui só importa se ele ataca, não se o golpe o afasta.
+        phantom.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         ServerPlayer[] player = {null};
         int[] tick = {0};
         helper.onEachTick(() -> {
