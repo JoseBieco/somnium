@@ -14,6 +14,8 @@
             "dev.somnium.test.NightmareGenGameTest",
             "dev.somnium.test.AbyssalPhantomGameTest",
             "dev.somnium.test.CrawlingPhantomGameTest",
+      "dev.somnium.test.DistortedVexGameTest",
+      "dev.somnium.test.SentinelGameTest",
             "dev.somnium.test.NightmareSpawnGameTest",
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",

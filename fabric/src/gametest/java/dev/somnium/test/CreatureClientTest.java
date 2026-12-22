@@ -42,6 +42,8 @@ public class CreatureClientTest implements FabricClientGameTest {
         assets("memory_firefly");
         assets("abyssal_phantom");
         assets("crawling_phantom");
+        assets("distorted_vex");
+        assets("paralysis_sentinel");
         world = context.worldBuilder().create();
         try {
             world.getServer().runCommand("gamerule send_command_feedback false");
@@ -161,7 +163,15 @@ public class CreatureClientTest implements FabricClientGameTest {
         });
         client.waitTicks(25);
         shot("phantom_abissal");
-        server(p -> p.level().getEntitiesOfClass(dev.somnium.entity.NightmareMonster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
+        server(p -> {
+            p.level().getEntitiesOfClass(dev.somnium.entity.AbyssalPhantom.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard());
+            spawn(p.level(), SomniumEntities.PARALYSIS_SENTINEL, -2, 5, 160);
+            spawn(p.level(), SomniumEntities.DISTORTED_VEX, 1, 4, 200);
+            spawn(p.level(), SomniumEntities.DISTORTED_VEX, 3, 5, 180).stun(p.level(), 200);
+        });
+        client.waitTicks(25);
+        shot("sentinela_e_vex");
+        server(p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
         world.getServer().runCommand("difficulty peaceful");
     }
 

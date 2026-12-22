@@ -14,6 +14,20 @@
               "type": "somnium:crawling_phantom",
               "weight": 20,
               "count": 1
+            },
+            {
+              "type": "somnium:distorted_vex",
+              "weight": 10,
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              }
+            },
+            {
+              "type": "somnium:paralysis_sentinel",
+              "weight": 10,
+              "count": 1
             }
           ]
         }

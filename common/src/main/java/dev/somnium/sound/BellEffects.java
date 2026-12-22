@@ -4,6 +4,7 @@ import java.util.List;
 
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
+import dev.somnium.entity.DistortedVex;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,6 +25,7 @@ public final class BellEffects {
         for (CloudAllay allay : near(level, pos, CloudAllay.class)) allay.hearBell(level);
         if (source == Source.NOTE_BLOCK) return;
         for (CrawlingPhantom phantom : near(level, pos, CrawlingPhantom.class)) phantom.addEffect(new MobEffectInstance(MobEffects.GLOWING, REVEAL_TICKS));
+        for (DistortedVex vex : near(level, pos, DistortedVex.class)) vex.stun(level, DistortedVex.STUN_TICKS);
     }
 
     private static <T extends Entity> List<T> near(ServerLevel level, Vec3 pos, Class<T> type) {

@@ -1,0 +1,141 @@
+package dev.somnium.entity;
+
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.object.PlayState;
+import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** Congela enquanto alguém a olha. */
+public class ParalysisSentinel extends NightmareMonster {
+    public static final TagKey<Item> WAKEFULNESS_WEAPONS = TagKey.create(Registries.ITEM, Somnium.id("wakefulness_weapons"));
+    private static final int GRACE = 3, RECOVERY_TICKS = 30, STEP_INTERVAL = 10;
+    private static final float FROZEN_DAMAGE = 0.25F, STEP_VOLUME = 1.5F; // 24 blocos
+    private static final EntityDataAccessor<Boolean> FROZEN = SynchedEntityData.defineId(ParalysisSentinel.class, EntityDataSerializers.BOOLEAN);
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), RUN = RawAnimation.begin().thenLoop("run");
+
+    private int unseen = GRACE + 1;
+    private int recovering;
+
+    public ParalysisSentinel(EntityType<? extends ParalysisSentinel> type, Level level) {
+        super(type, level);
+        xpReward = 10;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.ATTACK_DAMAGE, 10).add(Attributes.MOVEMENT_SPEED, 0.42).add(Attributes.FOLLOW_RANGE, GazeRules.RANGE);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1, true));
+        goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.5));
+        goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder data) {
+        super.defineSynchedData(data);
+        data.define(FROZEN, false);
+    }
+
+    /** Vista por alguém agora ou nos últimos {@value #GRACE} ticks. */
+    public boolean isFrozen() { return entityData.get(FROZEN); }
+
+    /** Parada e vulnerável depois de atacar. */
+    public boolean isRecovering() { return recovering > 0; }
+
+    @Override
+    public void tick() {
+        if (level() instanceof ServerLevel level) {
+            if (recovering > 0) recovering--;
+            unseen = isWatched(level) ? 0 : Math.min(unseen + 1, GRACE + 1);
+            entityData.set(FROZEN, unseen <= GRACE);
+            if (isImmobile()) setDeltaMovement(0, getDeltaMovement().y, 0);
+        }
+        Vec3 before = position();
+        super.tick();
+        if (!level().isClientSide() && tickCount % STEP_INTERVAL == 0 && onGround() && position().subtract(before).horizontalDistanceSqr() > 1.0E-3)
+            playSound(SomniumEntities.SENTINEL_STEP, STEP_VOLUME, 0.9F + random.nextFloat() * 0.2F);
+    }
+
+    private boolean isWatched(ServerLevel level) {
+        Vec3[] points = {position().add(0, 0.1, 0), getBoundingBox().getCenter(), getEyePosition()};
+        for (Player player : level.players()) {
+            if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
+            Vec3 eye = player.getEyePosition(), look = player.getViewVector(1);
+            for (Vec3 point : points)
+                if (GazeRules.isSeen(eye, look, point) && level.clip(new ClipContext(eye, point, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) return true;
+        }
+        return false;
+    }
+
+    @Override
+    protected boolean isImmobile() { return super.isImmobile() || isFrozen() || isRecovering(); }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        recovering = RECOVERY_TICKS;
+        triggerAnim("action", "attack");
+        return super.doHurtTarget(level, target);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        var weapon = source.getWeaponItem();
+        boolean reduced = isFrozen() && !isRecovering() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && (weapon == null || !weapon.is(WAKEFULNESS_WEAPONS));
+        return super.hurtServer(level, source, reduced ? damage * FROZEN_DAMAGE : damage);
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {}
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.DEEPSLATE.hitSound().orElseThrow().value(); }
+
+    @Override
+    protected SoundEvent getDeathSound() { return SoundEvents.DEEPSLATE.breakSound().orElseThrow().value(); }
+
+    /** Congelada, ela para no meio do gesto em que foi vista. */
+    @Override
+    protected double animationSpeed() { return isFrozen() && isAlive() ? 0 : 1; }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(this.<ParalysisSentinel>movement(sentinel -> sentinel.walkAnimation.isMoving() ? RUN : IDLE),
+            new AnimationController<ParalysisSentinel>("action", 2, test -> PlayState.STOP).triggerableAnim("attack", RawAnimation.begin().thenPlay("attack")));
+    }
+}

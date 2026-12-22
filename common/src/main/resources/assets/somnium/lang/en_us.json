@@ -65,5 +65,11 @@
   "entity.somnium.crawling_phantom": "Crawling Phantom",
   "item.somnium.crawling_phantom_spawn_egg": "Crawling Phantom Spawn Egg",
   "entity.somnium.sand_bolt": "Silver Sand",
-  "item.somnium.stellar_membrane": "Stellar Membrane"
+  "item.somnium.stellar_membrane": "Stellar Membrane",
+  "entity.somnium.distorted_vex": "Distorted Vex",
+  "item.somnium.distorted_vex_spawn_egg": "Distorted Vex Spawn Egg",
+  "entity.somnium.paralysis_sentinel": "Paralysis Sentinel",
+  "item.somnium.paralysis_sentinel_spawn_egg": "Paralysis Sentinel Spawn Egg",
+  "item.somnium.wakefulness_essence": "Wakefulness Essence",
+  "subtitles.somnium.sentinel_step": "Stone footsteps"
 }

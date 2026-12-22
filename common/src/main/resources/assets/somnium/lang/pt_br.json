@@ -65,5 +65,11 @@
   "entity.somnium.crawling_phantom": "Phantom Rastejante",
   "item.somnium.crawling_phantom_spawn_egg": "Ovo de Phantom Rastejante",
   "entity.somnium.sand_bolt": "Areia Prateada",
-  "item.somnium.stellar_membrane": "Membrana Estelar"
+  "item.somnium.stellar_membrane": "Membrana Estelar",
+  "entity.somnium.distorted_vex": "Vex Distorcido",
+  "item.somnium.distorted_vex_spawn_egg": "Ovo de Vex Distorcido",
+  "entity.somnium.paralysis_sentinel": "Sentinela da Paralisia",
+  "item.somnium.paralysis_sentinel_spawn_egg": "Ovo de Sentinela da Paralisia",
+  "item.somnium.wakefulness_essence": "Essência de Vigília",
+  "subtitles.somnium.sentinel_step": "Passos de pedra"
 }

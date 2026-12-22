@@ -22,6 +22,8 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.RISING_BLOCK, FallingBlockRenderer::new);
         registrar.renderer(SomniumEntities.SAND_BOLT, ThrownItemRenderer::new);
         registrar.renderer(SomniumEntities.ABYSSAL_PHANTOM, context -> new NightmareRenderer<>(context, SomniumEntities.ABYSSAL_PHANTOM, 0.6F));
+        registrar.renderer(SomniumEntities.DISTORTED_VEX, context -> new NightmareRenderer<>(context, SomniumEntities.DISTORTED_VEX, 0.3F));
+        registrar.renderer(SomniumEntities.PARALYSIS_SENTINEL, context -> new NightmareRenderer<>(context, SomniumEntities.PARALYSIS_SENTINEL, 0.4F));
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);
     }
 }

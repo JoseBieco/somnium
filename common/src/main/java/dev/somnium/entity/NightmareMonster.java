@@ -21,8 +21,13 @@ public abstract class NightmareMonster extends Monster implements GeoEntity {
 
     /** Controlador principal: a animação pedida enquanto vivo, a de morte depois. */
     protected <T extends NightmareMonster> AnimationController<T> movement(java.util.function.Function<T, RawAnimation> alive) {
-        return new AnimationController<T>("move", 4, test -> test.setAndContinue(isDeadOrDying() ? DEATH : alive.apply(test.animatable())));
+        return new AnimationController<T>("move", 4, test -> {
+            test.controller().setAnimationSpeed(animationSpeed());
+            return test.setAndContinue(isDeadOrDying() ? DEATH : alive.apply(test.animatable()));
+        });
     }
+
+    protected double animationSpeed() { return 1; }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }

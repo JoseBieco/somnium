@@ -3,6 +3,8 @@
     "minecraft:phantom",
     "minecraft:vex",
     "somnium:abyssal_phantom",
-    "somnium:crawling_phantom"
+    "somnium:crawling_phantom",
+    "somnium:distorted_vex",
+    "somnium:paralysis_sentinel"
   ]
 }

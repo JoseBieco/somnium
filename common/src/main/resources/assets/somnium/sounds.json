@@ -13,5 +13,15 @@
         "volume": 0.8
       }
     ]
+  },
+  "entity.paralysis_sentinel.step": {
+    "subtitle": "subtitles.somnium.sentinel_step",
+    "sounds": [
+      {
+        "name": "minecraft:block.deepslate.step",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
   }
 }

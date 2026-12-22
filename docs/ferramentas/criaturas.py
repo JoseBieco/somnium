@@ -354,9 +354,114 @@ def crawling_phantom():
     egg('crawling_phantom', HIDE, EYE)
 
 
+def distorted_vex():
+    vex = Creature('distorted_vex', 64, 64, (2, 2))
+    BODY = [(74, 44, 104), (98, 58, 134), (124, 78, 164), (154, 106, 192)]
+    RIFT = [(66, 214, 206), (140, 246, 232), (214, 255, 250)]
+
+    def rift(face, x, y, w, h, color):
+        # A rachadura luminosa desce em zigue-zague pela frente e pelas costas.
+        if face in ('front', 'back') and x == w // 2 + (1 if y // 2 % 2 else -1): return (*RIFT[1], 255)
+        return color
+
+    def face_paint(face, x, y, w, h, color):
+        if face == 'front' and ((x == 1 and y in (2, 3)) or (x == w - 2 and y == 1)): return (*RIFT[2], 255)
+        if face == 'front' and y == h - 1 and 0 < x < w - 1: return (*BODY[0], 255)
+        return color
+
+    def tatter(face, x, y, w, h, color):
+        return None if face not in ('top', 'bottom') and y == h - 1 and x % 2 else color
+
+    def torn_wing(face, x, y, w, h, color):
+        if face in ('left', 'right', 'front', 'back') and (x * 5 + y * 3) % 11 == 0: return None
+        return (*RIFT[0], 200) if (x + y) % 4 == 0 else (*color[:3], 200)
+
+    root = vex.bone('root')
+    body = vex.bone('body', 'root', (0, 7, 0))
+    vex.cube(body, (-1.5, 3, -1), (3, 5, 2), BODY, rift)
+    vex.cube(body, (-2, .5, -1.5), (4, 3, 3), BODY, tatter)
+    head = vex.bone('head', 'body', (0, 8, 0))
+    # A cabeça foi partida e as duas metades não se encaixam mais.
+    vex.cube(head, (-2.5, 8, -2.5), (5, 5, 5), BODY, face_paint)
+    vex.cube(head, (.6, 13.2, -1.8), (2.6, 1, 3.6), BODY)
+    vex.cube(head, (2.6, 10, -.5), (1, 5, 1), RIFT)
+    left, right = vex.bone('left_arm', 'body', (2, 7.5, 0)), vex.bone('right_arm', 'body', (-2, 7.5, 0))
+    vex.cube(left, (1.5, 3.5, -.5), (1, 4, 1), BODY)
+    vex.cube(right, (-3, 0, -1), (1.5, 8, 2), BODY, rift)
+    vex.cube(right, (-3.2, -2, -.5), (2, 2, 1), RIFT)
+    left_wing, right_wing = vex.bone('left_wing', 'body', (.6, 7, 1)), vex.bone('right_wing', 'body', (-.6, 7, 1))
+    vex.cube(left_wing, (.6, 3, 1), (7, 6, .4), BODY, torn_wing)
+    vex.cube(right_wing, (-4.6, 5, 1), (4, 4, .4), BODY, torn_wing)
+
+    beat = lambda sign, wide, length: {'rotation': {round(length * i / 4, 3): [0, sign * (25 + wide * (1, 0, -1, 0, 1)[i]), 0] for i in range(5)}}
+    vex.animate('fly', .4, {'left_wing': beat(-1, 30, .4), 'right_wing': beat(1, 30, .4), 'body': {'rotation': {0: [12, 0, 0]}}}, loop=True)
+    vex.animate('charge', .2, {'left_wing': beat(-1, 35, .2), 'right_wing': beat(1, 35, .2), 'body': {'rotation': {0: [48, 0, 0]}}, 'head': {'rotation': {0: [-40, 0, 0]}}, 'right_arm': {'rotation': {0: [-120, 0, 0]}}}, loop=True)
+    vex.animate('stunned', .4, {'root': {'rotation': {0: [78, 0, 0]}, 'position': {0: [0, 1.5, 5]}}, 'left_wing': {'rotation': {0: [0, -8, 20]}}, 'right_wing': {'rotation': {0: [0, 8, -20]}},
+                                'head': {'rotation': {0: [0, 0, -7], .1: [0, 0, 7], .2: [0, 0, -7], .3: [0, 0, 7], .4: [0, 0, -7]}}}, loop=True)
+    vex.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], .3: [1.3, .8, 1.3], 1: [0, 0, 0]}}, 'head': {'position': {0: [0, 0, 0], 1: [0, 8, 0]}}, 'right_arm': {'position': {0: [0, 0, 0], 1: [-6, 0, 0]}}})
+    vex.save()
+    egg('distorted_vex', BODY, RIFT)
+
+
+def paralysis_sentinel():
+    st = Creature('paralysis_sentinel', 128, 128, (2, 3))
+    CLAY = [(150, 146, 156), (176, 172, 182), (200, 196, 204), (222, 219, 226), (238, 236, 241)]
+    CLOTH = [(44, 40, 58), (58, 53, 75), (74, 68, 94), (92, 85, 114)]
+
+    def cracks(face, x, y, w, h, color):
+        if (x * 3 + y * 7) % 23 == 0 or (x * 3 + y * 7) % 23 == 7 and y % 2: return (*CLAY[0], 255)
+        return color
+
+    def blank_face(face, x, y, w, h, color):
+        # Sem rosto: só a marca de dois polegares onde ficariam os olhos, e a rachadura.
+        if face == 'front' and y in (3, 4) and x in (1, 2, w - 3, w - 2): return (*CLAY[1 if y == 3 else 0], 255)
+        if face == 'front' and x == w // 2 + (y // 2) % 2 and y >= 5: return (*CLOTH[1], 255)
+        return color
+
+    def folds(face, x, y, w, h, color):
+        if face in ('top', 'bottom'): return color
+        return (*CLOTH[(x * 2 + (y // 6)) % 4], 255)
+
+    def hem(face, x, y, w, h, color):
+        if face not in ('top', 'bottom') and y >= h - 2 and (x * 5 + y) % 3 == 0: return None
+        return folds(face, x, y, w, h, color)
+
+    root = st.bone('root')
+    body = st.bone('body', 'root', (0, 16, 0))
+    st.cube(body, (-4, 16, -2.5), (8, 12, 5), CLAY, cracks)
+    st.cube(body, (-4.5, 21, -3), (9, 8, 6), CLOTH, folds)
+    st.cube(body, (-5, 27, -3.5), (10, 3, 7), CLOTH, folds)
+    skirt = st.bone('skirt', 'body', (0, 17, 0))
+    st.cube(skirt, (-4.6, 5, -3.1), (9.2, 13, 6.2), CLOTH, hem)
+    head = st.bone('head', 'body', (0, 29.5, 0))
+    st.cube(head, (-3.5, 30, -3.5), (7, 8, 7), CLAY, blank_face)
+    st.cube(head, (-4.2, 34, -3), (8.4, 5, 7.4), CLOTH, folds)
+    st.cube(head, (-4.2, 29.5, 1), (8.4, 5, 3.4), CLOTH, folds)
+    left, right = st.bone('left_arm', 'body', (5, 28, 0)), st.bone('right_arm', 'body', (-5, 28, 0))
+    st.pair(left, right, (4.5, 20, -1.5), (3, 9, 3), CLAY, cracks)
+    left_fore, right_fore = st.bone('left_forearm', 'left_arm', (6, 20, 0)), st.bone('right_forearm', 'right_arm', (-6, 20, 0))
+    st.pair(left_fore, right_fore, (4.75, 11, -1.25), (2.5, 9, 2.5), CLAY, cracks)
+    for i in range(3): st.pair(left_fore, right_fore, (4.75 + i * .85, 7.5, -1), (.7, 4, .8), CLAY)
+    left_leg, right_leg = st.bone('left_leg', 'root', (2, 16, 0)), st.bone('right_leg', 'root', (-2, 16, 0))
+    st.pair(left_leg, right_leg, (.6, 0, -1.6), (3, 16, 3), CLAY, cracks)
+
+    run = {'left_leg': {'rotation': swing(38, .6, 1)}, 'right_leg': {'rotation': swing(-38, .6, 1)}, 'skirt': {'rotation': swing(6, .3, 1)}, 'body': {'rotation': {0: [14, 0, 0]}}, 'head': {'rotation': {0: [-14, 0, 0]}},
+           'left_arm': {'rotation': {0: [-95, 12, 0], .3: [-80, 6, 0], .6: [-95, 12, 0]}}, 'right_arm': {'rotation': {0: [-80, -6, 0], .3: [-95, -12, 0], .6: [-80, -6, 0]}},
+           'left_forearm': {'rotation': {0: [-18, 0, 0]}}, 'right_forearm': {'rotation': {0: [-30, 0, 0]}}}
+    st.animate('idle', 4, {'head': {'rotation': {0: [0, 0, 0], 1.8: [0, 0, 0], 2: [0, 0, 14], 3.6: [0, 0, 14], 3.8: [0, 0, 0], 4: [0, 0, 0]}}, 'left_arm': {'rotation': {0: [0, 0, 3]}}, 'right_arm': {'rotation': {0: [0, 0, -3]}}}, loop=True)
+    st.animate('run', .6, run, loop=True)
+    st.animate('attack', .5, {'left_arm': {'rotation': {0: [0, 0, 0], .1: [-60, 0, 20], .25: [50, 0, -10], .5: [0, 0, 0]}}, 'right_arm': {'rotation': {0: [0, 0, 0], .1: [-60, 0, -20], .25: [50, 0, 10], .5: [0, 0, 0]}}})
+    st.animate('death', 1, {'root': {'rotation': {0: [0, 0, 0], .5: [70, 0, 0], .6: [84, 0, 0], .7: [80, 0, 0], .8: [84, 0, 0]}, 'position': {0: [0, 0, 0], .6: [0, 2, 0]}}, 'head': {'position': {0: [0, 0, 0], .6: [0, 0, 0], 1: [0, 5, 0]}},
+                            'left_forearm': {'position': {0: [0, 0, 0], .6: [0, 0, 0], 1: [4, 0, 0]}}})
+    st.save()
+    egg('paralysis_sentinel', CLAY, CLOTH)
+
+
 if __name__ == '__main__':
     abyssal_phantom()
     crawling_phantom()
+    distorted_vex()
+    paralysis_sentinel()
     mist_ram()
     cloud_allay()
     memory_firefly()

@@ -4,8 +4,10 @@ import dev.somnium.Somnium;
 import dev.somnium.entity.AbyssalPhantom;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
+import dev.somnium.entity.DistortedVex;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.entity.MistRam;
+import dev.somnium.entity.ParalysisSentinel;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
 import dev.somnium.entity.Updraft;
@@ -15,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -35,6 +38,9 @@ public final class SomniumEntities {
     public static EntityType<AbyssalPhantom> ABYSSAL_PHANTOM;
     public static EntityType<CrawlingPhantom> CRAWLING_PHANTOM;
     public static EntityType<SandBolt> SAND_BOLT;
+    public static EntityType<DistortedVex> DISTORTED_VEX;
+    public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
+    public static SoundEvent SENTINEL_STEP;
 
     private SomniumEntities() {}
 
@@ -44,6 +50,10 @@ public final class SomniumEntities {
         SAND_BOLT = entity(registrar, "sand_bolt", EntityType.Builder.<SandBolt>of(SandBolt::new, MobCategory.MISC).noLootTable().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
         ABYSSAL_PHANTOM = monster(registrar, "abyssal_phantom", EntityType.Builder.of(AbyssalPhantom::new, MobCategory.MONSTER).sized(1.4F, 0.7F).eyeHeight(0.4F).clientTrackingRange(10), AbyssalPhantom.createAttributes());
         CRAWLING_PHANTOM = monster(registrar, "crawling_phantom", EntityType.Builder.of(CrawlingPhantom::new, MobCategory.MONSTER).sized(1.1F, 0.6F).eyeHeight(0.4F).clientTrackingRange(8), CrawlingPhantom.createAttributes());
+        DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
+        PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
+        var step = Somnium.id("entity.paralysis_sentinel.step");
+        SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 
         MIST_RAM = entity(registrar, "mist_ram", EntityType.Builder.of(MistRam::new, MobCategory.CREATURE).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10));
         registrar.attributes(MIST_RAM, MistRam.createAttributes());

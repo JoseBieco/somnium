@@ -1,5 +1,8 @@
 package dev.somnium.entity;
 
+import java.util.Comparator;
+import java.util.EnumSet;
+
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -22,6 +25,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -29,6 +33,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.util.AirAndWaterRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Responde a sinos com uma corrente de ar. */
 public class CloudAllay extends PathfinderMob implements GeoEntity {
-    private static final int DRAFT_TICKS = 160, COOLDOWN = 600, GROUND_SEARCH = 8, HOME_RADIUS = 16;
+    private static final int DRAFT_TICKS = 160, COOLDOWN = 600, GROUND_SEARCH = 8, HOME_RADIUS = 16, VEX_FEAR = 16;
     private static final RawAnimation FLY = RawAnimation.begin().thenLoop("fly");
 
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
@@ -56,6 +61,7 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 2));
+        goalSelector.addGoal(1, new FleeVexGoal());
         goalSelector.addGoal(2, new MoveTowardsRestrictionGoal(this, 1));
         goalSelector.addGoal(3, new WaterAvoidingRandomFlyingGoal(this, 1));
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8));
@@ -138,4 +144,23 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+
+    /** O {@code AvoidEntityGoal} do jogo só acha destino para quem anda no chão. Preso na guia ele não foge, para não a arrebentar. */
+    private class FleeVexGoal extends Goal {
+        FleeVexGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
+
+        @Override
+        public boolean canUse() {
+            if (isLeashed()) return false;
+            var vex = level().getEntitiesOfClass(DistortedVex.class, getBoundingBox().inflate(VEX_FEAR), other -> other.isAlive() && distanceTo(other) < VEX_FEAR)
+                .stream().min(Comparator.comparingDouble(CloudAllay.this::distanceToSqr));
+            if (vex.isEmpty()) return false;
+            Vec3 away = position().subtract(vex.get().position());
+            Vec3 pos = AirAndWaterRandomPos.getPos(CloudAllay.this, 10, 4, 0, away.x, away.z, Math.PI / 2);
+            return pos != null && vex.get().distanceToSqr(pos) > distanceToSqr(vex.get()) && navigation.moveTo(pos.x, pos.y, pos.z, 2);
+        }
+
+        @Override
+        public boolean canContinueToUse() { return !navigation.isDone() && !isLeashed(); }
+    }
 }
