@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "somnium:block/giant_spectral_lavender_bottom"
+    },
+    "part=1": {
+      "model": "somnium:block/giant_spectral_lavender_middle"
+    },
+    "part=2": {
+      "model": "somnium:block/giant_spectral_lavender_top"
+    }
+  }
+}

@@ -94,16 +94,16 @@ public class WoodGameTest {
         });
     }
 
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 200)
     public void tabuasDeixamALuzPassar(GameTestHelper helper) {
         for (BlockPos pos : BlockPos.betweenClosed(1, 2, 1, 5, 6, 5)) helper.setBlock(pos, Blocks.STONE);
         helper.setBlock(new BlockPos(3, 3, 3), Blocks.AIR);
         helper.setBlock(new BlockPos(3, 4, 3), SomniumBlocks.DREAM_PLANKS);
         helper.setBlock(new BlockPos(3, 5, 3), Blocks.GLOWSTONE);
-        helper.runAfterDelay(20, () -> {
+        // A luz é calculada fora do tick, então o prazo é folgado; o valor não.
+        helper.succeedWhen(() -> {
             int light = helper.getLevel().getBrightness(LightLayer.BLOCK, helper.absolutePos(new BlockPos(3, 3, 3)));
             helper.assertTrue(light == 13, "luz sob a tábua: " + light);
-            helper.succeed();
         });
     }
 

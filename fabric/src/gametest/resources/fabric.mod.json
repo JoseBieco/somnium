@@ -12,6 +12,7 @@
             "dev.somnium.test.BootGameTest",
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",
+            "dev.somnium.test.NatureGameTest",
             "dev.somnium.test.NightmareBedGameTest",
             "dev.somnium.test.TravelDataGameTest",
             "dev.somnium.test.WoodGameTest"

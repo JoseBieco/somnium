@@ -28,5 +28,8 @@
   "block.somnium.dream_pressure_plate": "Dream Pressure Plate",
   "block.somnium.dream_leaves": "Dream Leaves",
   "block.somnium.dream_sapling": "Dream Sapling",
-  "itemGroup.somnium": "Somnium"
+  "itemGroup.somnium": "Somnium",
+  "block.somnium.dense_cloud": "Dense Cloud",
+  "block.somnium.spectral_lavender": "Spectral Lavender",
+  "block.somnium.giant_spectral_lavender": "Giant Spectral Lavender"
 }

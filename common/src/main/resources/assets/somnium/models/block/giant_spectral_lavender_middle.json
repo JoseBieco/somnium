@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "somnium:block/giant_spectral_lavender_middle"
+  }
+}

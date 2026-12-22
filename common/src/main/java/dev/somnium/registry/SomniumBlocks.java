@@ -5,8 +5,12 @@ import java.util.function.Function;
 
 import dev.somnium.Somnium;
 import dev.somnium.block.AwakeningPortalBlock;
+import dev.somnium.block.DenseCloudBlock;
+import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
+import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.NightmareBedBlock;
+import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
@@ -48,6 +52,9 @@ public final class SomniumBlocks {
     public static Block AWAKENING_FRAME;
     public static Block AWAKENING_PORTAL;
 
+    public static Block DENSE_CLOUD;
+    public static Block SPECTRAL_LAVENDER;
+    public static Block GIANT_SPECTRAL_LAVENDER;
     public static Block DREAM_LOG;
     public static Block STRIPPED_DREAM_LOG;
     public static Block DREAM_WOOD;
@@ -69,8 +76,8 @@ public final class SomniumBlocks {
     private SomniumBlocks() {}
 
     public static void register(Registrar registrar) {
-        DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).sound(BlockSoundSets.GRASS));
+        DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", p -> new DreamGrassBlock(p, ResourceKey.create(Registries.BLOCK, Somnium.id("dream_dirt"))),
+            BlockBehaviour.Properties.of().randomTicks().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).sound(BlockSoundSets.GRASS));
         DREAM_DIRT = withItem(registrar, "dream_dirt", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).strength(0.5F).sound(BlockSoundSets.GRAVEL));
         DREAM_STONE = withItem(registrar, "dream_stone", Block::new,
@@ -113,11 +120,20 @@ public final class SomniumBlocks {
         DREAM_SAPLING = withItem(registrar, "dream_sapling", p -> new SaplingBlock(DREAM_TREE, p) {},
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_LEAVES)
                 .pushReaction(PushReaction.POPPED));
+        DENSE_CLOUD = withItem(registrar, "dense_cloud", DenseCloudBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4F).sound(BlockSoundSets.WOOL));
+        SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower());
+        GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower());
 
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         registrar.flammable(DREAM_LEAVES, 30, 60);
         registrar.flammable(DREAM_WOOL, 30, 60);
+    }
+
+    private static BlockBehaviour.Properties flower() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).lightLevel(state -> 12)
+            .pushReaction(PushReaction.POPPED);
     }
 
     private static BlockBehaviour.Properties wood() {
