@@ -55,11 +55,13 @@ public class CreatureClientTest implements FabricClientGameTest {
                 p.setGameMode(GameType.CREATIVE);
             });
             world.getServer().runCommand("difficulty peaceful");
-            mistRam();
-            cloudAllay();
-            areiaVisivel();
-            pesadelo();
-            updraft();
+            if (System.getenv("SO_CENAS") == null) {
+                mistRam();
+                cloudAllay();
+                areiaVisivel();
+                pesadelo();
+                updraft();
+            }
             scenery("cloudgrove", "bosque");
             scenery("spectral_lavender_fields", "campos");
             scenery("broken_clock_abyss", "abismo");
@@ -268,13 +270,28 @@ public class CreatureClientTest implements FabricClientGameTest {
         server(p -> check(p.onGround() && p.getHealth() == 20 && Math.abs(p.getY() - floor) < 0.1, "chegou ao chão com " + p.getHealth() + " de vida em y " + p.getY()));
     }
 
-    /** Vista de cima de uma área do bioma, na borda entre ilha e vazio. */
+    /** Vista de quem está de pé no lugar mais aberto do bioma. */
     private void scenery(String biome, String name) {
         server(p -> {
             ServerLevel plane = p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE);
-            var area = VegetationGameTest.findArea(plane, biome);
+            var area = biome.equals("broken_clock_abyss") ? NightmareBlocksGameTest.chunks(plane, 1, 2000, biome::equals).getFirst() : VegetationGameTest.findArea(plane, biome);
+            BlockPos from = new BlockPos(area.x() * 16, 0, area.z() * 16), best = null;
+            int most = -1;
+            int[][] top = new int[96][96];
+            for (int x = 0; x < 96; x++) for (int z = 0; z < 96; z++) {
+                plane.getChunk((from.getX() + x) >> 4, (from.getZ() + z) >> 4);
+                top[x][z] = plane.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, from.getX() + x, from.getZ() + z);
+            }
+            for (int x = 14; x < 82; x += 2) for (int z = 2; z < 60; z += 2) {
+                if (top[x][z] < 64) continue;
+                int score = 0;
+                for (int dx = -12; dx <= 12; dx += 2) for (int dz = 2; dz <= 32; dz += 2) if (top[x + dx][z + dz] > 64 && Math.abs(top[x + dx][z + dz] - top[x][z]) <= 3) score++;
+                boolean open = true;
+                for (int dz = 0; dz < 7; dz++) for (int up = 0; up < 3; up++) open &= !plane.getBlockState(from.offset(x, top[x][z] + up, z + dz)).isSolidRender();
+                if (open && score > most) { most = score; best = from.offset(x, top[x][z], z); }
+            }
             p.setGameMode(GameType.SPECTATOR);
-            p.teleportTo(plane, area.x() * 16 - 12, 146, area.z() * 16 - 12, java.util.Set.of(), -45, 24, true);
+            p.teleportTo(plane, best.getX() + 0.5, best.getY() + 1, best.getZ() + 0.5, java.util.Set.of(), 0, 0, true);
         });
         world.getConnection().waitForChunksRender();
         client.waitTicks(40);

@@ -326,7 +326,7 @@ def cloud_mantle_worn():
 STONES = [(118, 110, 142), (142, 135, 164), (163, 156, 184), (182, 176, 201), (206, 201, 222)]
 FLEECE = [(178, 168, 212), (202, 194, 228), (222, 216, 240), (238, 234, 250), (252, 250, 255)]
 VAPOR = [(176, 188, 224), (202, 212, 238), (222, 229, 246), (240, 243, 252), (255, 255, 255)]
-CROWN = [(142, 118, 190), (174, 150, 214), (204, 184, 234), (228, 214, 246), (246, 240, 254)]
+CROWN = [(178, 138, 224), (204, 164, 240), (224, 190, 250), (240, 214, 255), (255, 240, 255)]
 BLADE = [(74, 104, 148), (102, 136, 174), (134, 166, 196), (168, 196, 216), (208, 228, 238)]
 RUNE, HALO = (255, 226, 150), (222, 164, 84)
 CLOCK = [(58, 40, 32), (104, 72, 40), (156, 112, 54), (204, 160, 84), (240, 210, 136)]
@@ -360,9 +360,9 @@ def blades(im, pal, seed, count, low, high, base=16):
 
 
 def grass_top():
-    im = puffs(BLADE[1:4], 12, 14, 4); r = random.Random(12)
-    for _ in range(26):
-        x, y, tone = r.randrange(16), r.randrange(16), r.choice((1, 3, 3, 4))
+    im = puffs([(118, 151, 186), (128, 160, 192), (138, 170, 199), (148, 179, 205)], 12, 14, 4); r = random.Random(12)
+    for _ in range(18):
+        x, y, tone = r.randrange(16), r.randrange(16), r.choice((2, 3, 3))
         for k in range(r.choice((2, 3))): im.putpixel((x, (y + k) % 16), rgba(BLADE[max(0, tone - k)]))
     for x, y in ((3, 4), (12, 10), (7, 14)): im.putpixel((x, y), rgba(LEAF[3]))
     return im
@@ -526,9 +526,10 @@ def portal(frames=32):
         for y in range(16):
             for x in range(16):
                 u, v = math.tau * x / 16, math.tau * y / 16
-                bent = u + 1.1 * math.sin(v + t) + .5 * math.sin(2 * v - t + u)
-                wave = .5 + .5 * math.sin(bent + v + t) * math.cos(v - u + math.sin(bent - t))
-                level = min(4, int(wave ** 1.3 * 5))
+                # Cortinas verticais: seguem de um bloco para o outro, sem mancha que se repita.
+                bent = u + .7 * math.sin(v + t) + .35 * math.sin(2 * v + 2 * t + 1)
+                wave = .5 + .34 * math.sin(bent) + .16 * math.sin(2 * bent - t + 1) * math.cos(v + t)
+                level = max(0, min(4, int(wave * 5)))
                 strip.putpixel((x, f * 16 + y), rgba(stops[level], (150, 168, 190, 214, 232)[level]))
     return strip
 
@@ -633,7 +634,7 @@ def main():
     save(rings(BARK), 'block/dream_log_top'); save(rings(WOOD), 'block/stripped_dream_log_top')
     save(facets(DIRT, 11, 10), 'block/dream_dirt'); save(grass_top(), 'block/dream_grass_block_top'); save(grass_side(), 'block/dream_grass_block_side')
     save(facets(STONES, 14, 8), 'block/dream_stone'); save(facets(INSOMNIA, 15), 'block/insomnia_stone'); save(facets(INSOMNIA, 28), 'block/insomnia_stone_2'); save(shut_eye(facets(INSOMNIA, 15), INSOMNIA[0], INSOMNIA[3]), 'block/insomnia_stone_eye')
-    save(puffs(CROWN, 21, 30, 2.7, True), 'block/dream_leaves'); save(sapling(), 'block/dream_sapling'); save(puffs(VAPOR, 17, 9, 5.5), 'block/dense_cloud'); save(puffs(FLEECE, 18, 20, 3), 'block/dream_wool')
+    save(puffs(CROWN, 21, 44, 2.8, True), 'block/dream_leaves'); save(sapling(), 'block/dream_sapling'); save(puffs(VAPOR, 17, 9, 5.5), 'block/dense_cloud'); save(puffs(FLEECE, 18, 20, 3), 'block/dream_wool')
     save(lavender(), 'block/spectral_lavender')
     for i, n in enumerate(('bottom', 'middle', 'top')): save(giant(i), 'block/giant_spectral_lavender_' + n)
     save(door(True), 'block/dream_door_top'); save(door(False), 'block/dream_door_bottom'); save(door_item(), 'item/dream_door'); save(trapdoor(), 'block/dream_trapdoor')

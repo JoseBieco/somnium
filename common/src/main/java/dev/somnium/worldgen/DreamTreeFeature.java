@@ -47,6 +47,7 @@ public record DreamTreeFeature() implements Feature {
             trunk.add(next);
             last = next;
         }
+        logs.replaceAll((pos, axis) -> Direction.Axis.Y); // na curva, tora deitada mostraria os anéis
         for (BlockPos pos : trunk) if (!free(level, pos)) return false;
 
         Set<BlockPos> crown = new HashSet<>();
