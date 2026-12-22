@@ -1,19 +1,39 @@
 package dev.somnium.registry;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
 import dev.somnium.block.AwakeningPortalBlock;
+import dev.somnium.block.DreamPlanksBlock;
 import dev.somnium.block.NightmareBedBlock;
+import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.platform.Registrar;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -28,6 +48,24 @@ public final class SomniumBlocks {
     public static Block AWAKENING_FRAME;
     public static Block AWAKENING_PORTAL;
 
+    public static Block DREAM_LOG;
+    public static Block STRIPPED_DREAM_LOG;
+    public static Block DREAM_WOOD;
+    public static Block STRIPPED_DREAM_WOOD;
+    public static Block DREAM_STAIRS;
+    public static Block DREAM_SLAB;
+    public static Block DREAM_FENCE;
+    public static Block DREAM_FENCE_GATE;
+    public static Block DREAM_DOOR;
+    public static Block DREAM_TRAPDOOR;
+    public static Block DREAM_BUTTON;
+    public static Block DREAM_PRESSURE_PLATE;
+    public static Block DREAM_LEAVES;
+    public static Block DREAM_SAPLING;
+
+    public static final TreeGrower DREAM_TREE = new TreeGrower(
+        WeightedList.of(ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"))), WeightedList.of(), WeightedList.of(), null);
+
     private SomniumBlocks() {}
 
     public static void register(Registrar registrar) {
@@ -39,8 +77,7 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
         INSOMNIA_STONE = withItem(registrar, "insomnia_stone", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
-        DREAM_PLANKS = withItem(registrar, "dream_planks", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava());
+        DREAM_PLANKS = withItem(registrar, "dream_planks", DreamPlanksBlock::new, wood().strength(2.0F, 3.0F));
         DREAM_WOOL = withItem(registrar, "dream_wool", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
         NIGHTMARE_BED = withItem(registrar, "nightmare_bed", NightmareBedBlock::new,
@@ -51,6 +88,40 @@ public final class SomniumBlocks {
         AWAKENING_PORTAL = block(registrar, "awakening_portal", AwakeningPortalBlock::new,
             BlockBehaviour.Properties.of().noCollision().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS)
                 .lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
+
+        STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F));
+        STRIPPED_DREAM_WOOD = withItem(registrar, "stripped_dream_wood", RotatedPillarBlock::new, wood().strength(2.0F));
+        DREAM_LOG = withItem(registrar, "dream_log", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_LOG, p), wood().strength(2.0F));
+        DREAM_WOOD = withItem(registrar, "dream_wood", p -> new StrippableLogBlock(() -> STRIPPED_DREAM_WOOD, p), wood().strength(2.0F));
+        // As chaves vazias criam subclasses: os construtores destes blocos são protegidos no jogo.
+        DREAM_STAIRS = withItem(registrar, "dream_stairs", p -> new StairBlock(DREAM_PLANKS.defaultBlockState(), p) {}, wood().strength(2.0F, 3.0F));
+        DREAM_SLAB = withItem(registrar, "dream_slab", SlabBlock::new, wood().strength(2.0F, 3.0F));
+        DREAM_FENCE = withItem(registrar, "dream_fence", FenceBlock::new, wood().forceSolidOn().strength(2.0F, 3.0F));
+        DREAM_FENCE_GATE = withItem(registrar, "dream_fence_gate", p -> new FenceGateBlock(WoodType.OAK, p), wood().forceSolidOn().strength(2.0F, 3.0F));
+        DREAM_DOOR = withItem(registrar, "dream_door", p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p) {},
+            wood().strength(3.0F).noOcclusion().pushReaction(PushReaction.POPPED));
+        DREAM_TRAPDOOR = withItem(registrar, "dream_trapdoor", p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p) {},
+            wood().strength(3.0F).noOcclusion().isValidSpawn((state, level, pos, type) -> false));
+        DREAM_BUTTON = withItem(registrar, "dream_button", p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p) {},
+            BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
+        DREAM_PRESSURE_PLATE = withItem(registrar, "dream_pressure_plate", p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p) {},
+            wood().forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
+        DREAM_LEAVES = withItem(registrar, "dream_leaves", p -> new UntintedParticleLeavesBlock(0.05F, ParticleTypes.CHERRY_LEAVES, Optional.empty(), p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.2F).randomTicks().sound(BlockSoundSets.CHERRY_LEAVES).noOcclusion()
+                .isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false)
+                .ignitedByLava().pushReaction(PushReaction.POPPED));
+        DREAM_SAPLING = withItem(registrar, "dream_sapling", p -> new SaplingBlock(DREAM_TREE, p) {},
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_LEAVES)
+                .pushReaction(PushReaction.POPPED));
+
+        for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
+        for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
+        registrar.flammable(DREAM_LEAVES, 30, 60);
+        registrar.flammable(DREAM_WOOL, 30, 60);
+    }
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.WOOD).ignitedByLava();
     }
 
     private static Block withItem(Registrar registrar, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

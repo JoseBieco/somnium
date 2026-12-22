@@ -13,5 +13,20 @@
   "block.somnium.dream_planks": "Tábuas Oníricas",
   "block.somnium.dream_wool": "Lã Onírica",
   "block.somnium.nightmare_bed": "Cama do Pesadelo",
-  "somnium.nightmare_bed.wrong_dimension": "Aqui os sonhos não alcançam."
+  "somnium.nightmare_bed.wrong_dimension": "Aqui os sonhos não alcançam.",
+  "block.somnium.dream_log": "Tronco Onírico",
+  "block.somnium.stripped_dream_log": "Tronco Onírico Descascado",
+  "block.somnium.dream_wood": "Madeira Onírica",
+  "block.somnium.stripped_dream_wood": "Madeira Onírica Descascada",
+  "block.somnium.dream_stairs": "Escadas Oníricas",
+  "block.somnium.dream_slab": "Laje Onírica",
+  "block.somnium.dream_fence": "Cerca Onírica",
+  "block.somnium.dream_fence_gate": "Portão Onírico",
+  "block.somnium.dream_door": "Porta Onírica",
+  "block.somnium.dream_trapdoor": "Alçapão Onírico",
+  "block.somnium.dream_button": "Botão Onírico",
+  "block.somnium.dream_pressure_plate": "Placa de Pressão Onírica",
+  "block.somnium.dream_leaves": "Folhas Oníricas",
+  "block.somnium.dream_sapling": "Muda Onírica",
+  "itemGroup.somnium": "Somnium"
 }

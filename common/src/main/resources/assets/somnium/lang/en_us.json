@@ -13,5 +13,20 @@
   "block.somnium.dream_planks": "Dream Planks",
   "block.somnium.dream_wool": "Dream Wool",
   "block.somnium.nightmare_bed": "Nightmare Bed",
-  "somnium.nightmare_bed.wrong_dimension": "Dreams cannot reach this place."
+  "somnium.nightmare_bed.wrong_dimension": "Dreams cannot reach this place.",
+  "block.somnium.dream_log": "Dream Log",
+  "block.somnium.stripped_dream_log": "Stripped Dream Log",
+  "block.somnium.dream_wood": "Dream Wood",
+  "block.somnium.stripped_dream_wood": "Stripped Dream Wood",
+  "block.somnium.dream_stairs": "Dream Stairs",
+  "block.somnium.dream_slab": "Dream Slab",
+  "block.somnium.dream_fence": "Dream Fence",
+  "block.somnium.dream_fence_gate": "Dream Fence Gate",
+  "block.somnium.dream_door": "Dream Door",
+  "block.somnium.dream_trapdoor": "Dream Trapdoor",
+  "block.somnium.dream_button": "Dream Button",
+  "block.somnium.dream_pressure_plate": "Dream Pressure Plate",
+  "block.somnium.dream_leaves": "Dream Leaves",
+  "block.somnium.dream_sapling": "Dream Sapling",
+  "itemGroup.somnium": "Somnium"
 }

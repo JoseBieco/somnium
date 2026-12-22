@@ -13,7 +13,8 @@
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",
             "dev.somnium.test.NightmareBedGameTest",
-            "dev.somnium.test.TravelDataGameTest"
+            "dev.somnium.test.TravelDataGameTest",
+            "dev.somnium.test.WoodGameTest"
         ]
     },
     "depends": {

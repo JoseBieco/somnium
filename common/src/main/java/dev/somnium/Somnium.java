@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumItems;
 import dev.somnium.worldgen.RadialZoneFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +26,7 @@ public final class Somnium {
 
     public static void init(Registrar registrar) {
         SomniumBlocks.register(registrar);
+        SomniumItems.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
     }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#somnium:dream_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium:dream_planks"
+  }
+}
