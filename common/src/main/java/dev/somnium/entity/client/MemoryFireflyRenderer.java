@@ -1,5 +1,6 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.geckolib.renderer.GeoEntityRenderer;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.registry.SomniumEntities;
@@ -10,6 +11,7 @@ import net.minecraft.core.BlockPos;
 public class MemoryFireflyRenderer extends GeoEntityRenderer<MemoryFirefly, LivingEntityRenderState> {
     public MemoryFireflyRenderer(EntityRendererProvider.Context context) {
         super(context, SomniumEntities.MEMORY_FIREFLY);
+        withRenderLayer(AutoGlowingGeoLayer::new);
     }
 
     /** Brilha no escuro. */

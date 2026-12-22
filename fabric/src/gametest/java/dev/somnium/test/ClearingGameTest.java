@@ -43,6 +43,13 @@ public class ClearingGameTest {
         return Math.abs(x) == 2 || y == 104 ? SomniumBlocks.AWAKENING_FRAME : SomniumBlocks.AWAKENING_PORTAL;
     }
 
+    /** Parte de uma das quatro árvores. A chegada e o arco, em |x| < 5, têm de ficar livres até acima do arco. */
+    private static boolean treetop(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return (state.is(SomniumBlocks.DREAM_LOG) || state.is(SomniumBlocks.DREAM_LEAVES) || state.is(SomniumBlocks.LIGHT_STRAND))
+            && Math.hypot(Math.abs(pos.getX()) - 14, Math.abs(pos.getZ()) - 14) <= 12 && (Math.abs(pos.getX()) >= 5 || pos.getY() > 104);
+    }
+
     @GameTest(maxTicks = 200)
     public void formaUmaVezSoEIndestrutivel(GameTestHelper helper) {
         ServerLevel level = plane(helper);
@@ -51,7 +58,7 @@ public class ClearingGameTest {
         Clearing.ensurePlaced(level);
         helper.assertTrue(outside.stream().map(level::getBlockState).toList().equals(before), "o piso passou do raio 24");
         for (BlockPos pos : BlockPos.betweenClosed(-24, 101, -24, 24, 124, 24)) {
-            if (Math.hypot(pos.getX(), pos.getZ()) > 24 || Math.abs(Math.abs(pos.getX()) - 14) <= 4 && Math.abs(Math.abs(pos.getZ()) - 14) <= 4) continue;
+            if (Math.hypot(pos.getX(), pos.getZ()) > 24 || treetop(level, pos)) continue;
             helper.assertTrue(level.getBlockState(pos).is(arch(pos.getX(), pos.getY(), pos.getZ())), "bloco errado em " + pos + ": " + level.getBlockState(pos));
         }
         for (int x : new int[] {-23, 0, 23}) helper.assertTrue(level.getBlockState(new BlockPos(x, 100, 0)).is(SomniumBlocks.DREAM_GRASS_BLOCK), "sem piso em x=" + x);

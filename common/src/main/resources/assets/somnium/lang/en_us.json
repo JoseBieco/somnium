@@ -90,5 +90,8 @@
   "enchantment.somnium.lucidity": "Lucidity",
   "enchantment.somnium.cloud_step": "Cloud Step",
   "enchantment.somnium.awakening": "Awakening",
-  "enchantment.somnium.temporal_anchor": "Temporal Anchor"
+  "enchantment.somnium.temporal_anchor": "Temporal Anchor",
+  "block.somnium.light_strand": "Light Strand",
+  "block.somnium.clock_hand": "Stuck Clock Hand",
+  "block.somnium.dream_tall_grass": "Dream Grass"
 }

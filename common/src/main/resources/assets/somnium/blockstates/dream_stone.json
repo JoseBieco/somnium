@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "somnium:block/dream_stone"
-    }
+    "": [
+      {
+        "model": "somnium:block/dream_stone"
+      },
+      {
+        "model": "somnium:block/dream_stone",
+        "y": 180
+      }
+    ]
   }
 }

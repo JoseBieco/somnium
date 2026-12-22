@@ -62,6 +62,15 @@ public class CreatureClientTest implements FabricClientGameTest {
             updraft();
             scenery("cloudgrove", "bosque");
             scenery("spectral_lavender_fields", "campos");
+            scenery("broken_clock_abyss", "abismo");
+            server(p -> {
+                ServerLevel plane = p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+                dev.somnium.travel.Clearing.ensurePlaced(plane);
+                p.teleportTo(plane, 3.5, 101.5, 9.5, java.util.Set.of(), 160, 0, true);
+            });
+            world.getConnection().waitForChunksRender();
+            client.waitTicks(40);
+            client.takeScreenshot("portal");
         } finally {
             world.close();
         }
@@ -137,6 +146,7 @@ public class CreatureClientTest implements FabricClientGameTest {
 
     /** Os monstros do Pesadelo e a camuflagem do Rastejante, medida contra o mesmo fundo vazio. */
     private void pesadelo() {
+        client.runOnClient(mc -> mc.options.particles().set(net.minecraft.server.level.ParticleStatus.MINIMAL)); // as pétalas do bioma estragariam a medida
         world.getServer().runCommand("difficulty normal"); // no Pacífico eles somem
         server(p -> {
             ServerLevel plane = stage(p);
@@ -264,7 +274,7 @@ public class CreatureClientTest implements FabricClientGameTest {
             ServerLevel plane = p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE);
             var area = VegetationGameTest.findArea(plane, biome);
             p.setGameMode(GameType.SPECTATOR);
-            p.teleportTo(plane, area.x() * 16 - 12, 190, area.z() * 16 - 12, java.util.Set.of(), -45, 38, true);
+            p.teleportTo(plane, area.x() * 16 - 12, 146, area.z() * 16 - 12, java.util.Set.of(), -45, 24, true);
         });
         world.getConnection().waitForChunksRender();
         client.waitTicks(40);

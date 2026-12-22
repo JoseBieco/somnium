@@ -1,5 +1,6 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.BoneSnapshots;
 import com.geckolib.renderer.base.RenderPassInfo;
@@ -12,6 +13,7 @@ import net.minecraft.util.Mth;
 public class CloudAllayRenderer extends GeoEntityRenderer<CloudAllay, LivingEntityRenderState> {
     public CloudAllayRenderer(EntityRendererProvider.Context context) {
         super(context, SomniumEntities.CLOUD_ALLAY);
+        withRenderLayer(AutoGlowingGeoLayer::new);
         shadowRadius = 0.3F;
     }
 

@@ -1,5 +1,6 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.geckolib.constant.dataticket.DataTicket;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.BoneSnapshots;
@@ -15,6 +16,7 @@ public class MistRamRenderer extends GeoEntityRenderer<MistRam, LivingEntityRend
 
     public MistRamRenderer(EntityRendererProvider.Context context) {
         super(context, SomniumEntities.MIST_RAM);
+        withRenderLayer(AutoGlowingGeoLayer::new);
         shadowRadius = 0.6F;
     }
 

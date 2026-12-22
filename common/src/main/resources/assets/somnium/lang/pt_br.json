@@ -90,5 +90,8 @@
   "enchantment.somnium.lucidity": "Lucidez",
   "enchantment.somnium.cloud_step": "Passo de Nuvem",
   "enchantment.somnium.awakening": "Despertar",
-  "enchantment.somnium.temporal_anchor": "Âncora Temporal"
+  "enchantment.somnium.temporal_anchor": "Âncora Temporal",
+  "block.somnium.light_strand": "Fio de Luz",
+  "block.somnium.clock_hand": "Ponteiro Cravado",
+  "block.somnium.dream_tall_grass": "Capim Onírico"
 }

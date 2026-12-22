@@ -12,27 +12,53 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public class VegetationGameTest {
-    @GameTest(skyAccess = true)
+    /** Três portes, tronco torto, copa que não apodrece e fios de luz presos nela. */
+    @GameTest(maxTicks = 200)
     public void mudaCresce(GameTestHelper helper) {
-        var level = helper.getLevel();
+        var level = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         var tree = level.registryAccess().lookupOrThrow(Registries.FEATURE).getValue(SomniumBlocks.DREAM_TREE);
         helper.assertTrue(tree != null, "a árvore não existe");
-        BlockPos ground = helper.absolutePos(new BlockPos(4, 1, 4)), base = ground.above();
-        int min = 99, max = 0;
+        BlockPos ground = new BlockPos(-400, 180, -400), base = ground.above();
+        int min = 99, max = 0, crooked = 0, strands = 0;
         for (int seed = 0; seed < 20; seed++) {
-            for (BlockPos pos : BlockPos.betweenClosed(base.offset(-5, 0, -5), base.offset(5, 26, 5))) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            for (BlockPos pos : BlockPos.betweenClosed(base.offset(-14, 0, -14), base.offset(14, 30, 14))) if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
             level.setBlock(ground, SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState(), 2);
             helper.assertTrue(tree.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), base), "não cresceu com a semente " + seed);
-            int height = 0;
-            while (level.getBlockState(base.above(height)).is(SomniumBlocks.DREAM_LOG)) height++;
-            min = Math.min(min, height);
-            max = Math.max(max, height);
+            int top = 0, aside = 0, leaves = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(base.offset(-14, 0, -14), base.offset(14, 30, 14))) {
+                var state = level.getBlockState(pos);
+                int up = pos.getY() - base.getY();
+                if (state.is(SomniumBlocks.DREAM_LOG)) {
+                    top = Math.max(top, up + 1);
+                    if (pos.getX() != base.getX() || pos.getZ() != base.getZ()) aside++;
+                } else if (state.is(SomniumBlocks.DREAM_LEAVES)) {
+                    leaves++;
+                    int distance = state.getValue(LeavesBlock.DISTANCE), nearest = 7;
+                    for (Direction side : Direction.values()) {
+                        var other = level.getBlockState(pos.relative(side));
+                        nearest = Math.min(nearest, other.is(SomniumBlocks.DREAM_LOG) ? 1 : other.is(SomniumBlocks.DREAM_LEAVES) ? other.getValue(LeavesBlock.DISTANCE) + 1 : 7);
+                    }
+                    helper.assertTrue(distance < 7 && distance == nearest, "folha a " + distance + ", vizinhos dizem " + nearest + ", em " + pos);
+                } else if (!state.isAir()) {
+                    strands++;
+                    helper.assertTrue(state.canSurvive(level, pos), "solto em " + pos + ": " + state);
+                }
+            }
+            helper.assertTrue(leaves > 30, "copa de " + leaves + " folhas");
+            if (aside > 0) crooked++;
+            min = Math.min(min, top);
+            max = Math.max(max, top);
             helper.assertTrue(level.getBlockState(ground).is(SomniumBlocks.DREAM_DIRT), "sob o tronco: " + level.getBlockState(ground));
         }
-        helper.assertTrue(min >= 12 && max <= 20 && max > min, "troncos de " + min + " a " + max);
+        System.out.println("ÁRVORE DO SONHO: de " + min + " a " + max + ", tortas " + crooked + ", fios " + strands);
+        helper.assertTrue(min <= 9 && max >= 15 && max <= 20, "troncos de " + min + " a " + max);
+        helper.assertTrue(crooked == 20 && strands > 20, "tortas " + crooked + ", fios " + strands);
+        level.setBlock(base, SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState(), 2);
+        helper.assertFalse(tree.place(level, level.getChunkSource().getGenerator(), RandomSource.create(1), base), "nasceu dentro de um bloco");
         helper.succeed();
     }
 

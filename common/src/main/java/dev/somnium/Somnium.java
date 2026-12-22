@@ -8,6 +8,7 @@ import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
 import dev.somnium.worldgen.CloudRimFeature;
+import dev.somnium.worldgen.DreamTreeFeature;
 import dev.somnium.worldgen.GiantGearFeature;
 import dev.somnium.worldgen.MistBandFeature;
 import dev.somnium.worldgen.ParalysisTreeFeature;
@@ -42,6 +43,7 @@ public final class Somnium {
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("cloud_rim"), () -> CloudRimFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("mist_band"), () -> MistBandFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("giant_gear"), () -> GiantGearFeature.CODEC);
+        registrar.register(BuiltInRegistries.FEATURE_TYPE, id("dream_tree"), () -> DreamTreeFeature.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("paralysis_tree"), () -> ParalysisTreeFeature.CODEC);
     }
 }

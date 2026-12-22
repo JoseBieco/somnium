@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross_emissive",
+  "textures": {
+    "cross": "somnium:block/clock_hand",
+    "cross_emissive": "somnium:block/clock_hand_light"
+  }
+}

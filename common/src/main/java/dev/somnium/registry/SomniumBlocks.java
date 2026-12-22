@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
+import dev.somnium.block.LightStrandBlock;
 import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.block.DenseCloudBlock;
 import dev.somnium.block.DreamCatcherBlock;
@@ -98,6 +99,9 @@ public final class SomniumBlocks {
     public static Block SPECTRAL_COBWEB;
     public static Block PALE_FINGERS;
     public static Block SLEEPLESS_EYE;
+    public static Block LIGHT_STRAND;
+    public static Block DREAM_TALL_GRASS;
+    public static Block CLOCK_HAND;
     public static Block STONE_GEAR;
     public static Block WAKEFULNESS_ORE;
     public static Block SOLID_MIST;
@@ -183,6 +187,10 @@ public final class SomniumBlocks {
         // Crescem onde a Lavanda cresce. Sem luz de verdade: qualquer luz impediria os mobs de nascer.
         PALE_FINGERS = withItem(registrar, "pale_fingers", SpectralLavenderBlock::new, flower().lightLevel(state -> 0), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         SLEEPLESS_EYE = withItem(registrar, "sleepless_eye", SpectralLavenderBlock::new, flower().lightLevel(state -> 0), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+        CLOCK_HAND = withItem(registrar, "clock_hand", SpectralLavenderBlock::new, flower().lightLevel(state -> 0).mapColor(MapColor.GOLD).sound(BlockSoundSets.CHAIN));
+        DREAM_TALL_GRASS = withItem(registrar, "dream_tall_grass", SpectralLavenderBlock::new, flower().lightLevel(state -> 0).mapColor(MapColor.COLOR_LIGHT_BLUE).replaceable(),
+            new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+        LIGHT_STRAND = withItem(registrar, "light_strand", LightStrandBlock::new, flower().lightLevel(state -> 6).sound(BlockSoundSets.CHERRY_LEAVES), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
         SPECTRAL_COBWEB = withItem(registrar, "spectral_cobweb", SpectralCobwebBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().strength(4.0F).pushReaction(PushReaction.POPPED));
 
@@ -190,6 +198,7 @@ public final class SomniumBlocks {
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
+        for (Block block : new Block[] {DREAM_TALL_GRASS, LIGHT_STRAND}) registrar.flammable(block, 60, 100);
         registrar.flammable(DREAM_LEAVES, 30, 60);
         registrar.flammable(DREAM_WOOL, 30, 60);
     }

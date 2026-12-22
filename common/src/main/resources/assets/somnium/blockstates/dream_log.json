@@ -5,9 +5,15 @@
       "x": 90,
       "y": 90
     },
-    "axis=y": {
-      "model": "somnium:block/dream_log"
-    },
+    "axis=y": [
+      {
+        "model": "somnium:block/dream_log",
+        "weight": 3
+      },
+      {
+        "model": "somnium:block/dream_log_vein"
+      }
+    ],
     "axis=z": {
       "model": "somnium:block/dream_log_horizontal",
       "x": 90

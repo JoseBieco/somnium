@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "somnium:block/dream_tall_grass_bloom"
+  }
+}

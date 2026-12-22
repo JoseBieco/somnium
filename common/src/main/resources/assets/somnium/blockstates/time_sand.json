@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "somnium:block/time_sand"
-    }
+    "": [
+      {
+        "model": "somnium:block/time_sand"
+      },
+      {
+        "model": "somnium:block/time_sand",
+        "y": 180
+      }
+    ]
   }
 }

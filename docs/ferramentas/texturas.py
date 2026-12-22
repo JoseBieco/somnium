@@ -1,4 +1,5 @@
 """Gera as texturas 16x16 dos blocos e itens. Rodar da raiz do projeto: python docs/ferramentas/texturas.py"""
+import math
 import random
 from PIL import Image
 
@@ -60,108 +61,11 @@ def planks(WOOD=WOOD):
     return im
 
 
-def bark(stripped):
-    r = random.Random(7 if stripped else 5); pal = WOOD[1:] if stripped else BARK; im = new()
-    cols = [r.randrange(len(pal)) for _ in range(16)]
-    for x in range(16):
-        c = cols[x]
-        for y in range(16):
-            if r.random() < .22: c = max(0, min(len(pal) - 1, c + r.choice([-1, 1])))
-            im.putpixel((x, y), rgba(pal[c]))
-    if not stripped:  # veios claros, como luz por baixo da casca
-        for x, y0, n in ((3, 2, 5), (8, 8, 6), (13, 0, 4)):
-            for y in range(y0, y0 + n): im.putpixel((x, y), rgba((176, 150, 226)))
-    return im
-
-
-def log_top(stripped):
-    im = new()
-    for y in range(16):
-        for x in range(16):
-            d = max(abs(x - 7.5), abs(y - 7.5))
-            c = WOOD[4 - int(d) % 2 - (1 if d < 2 else 0)]
-            if d > 7: c = WOOD[1] if stripped else BARK[2]
-            im.putpixel((x, y), rgba(c))
-    return im
-
-
-def grass_side():
-    im = noise(DIRT, 11); g = noise(GRASS, 12); r = random.Random(13)
-    for x in range(16):
-        for y in range(r.choice([2, 3, 3, 4, 5])): im.putpixel((x, y), g.getpixel((x, y)))
-    return im
-
-
-def leaves():
-    im = noise(LEAF, 21, clump=1); r = random.Random(22)
-    # Os furos têm cor: no modo gráfico rápido o jogo ignora a transparência.
-    for _ in range(26): im.putpixel((r.randrange(16), r.randrange(16)), (*LEAF[1], 0))
-    return im
-
-
 def pixels(rows, pal):
     im = new()
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if pal.get(ch): im.putpixel((x, y), rgba(pal[ch]))
-    return im
-
-
-def sapling():
-    im = new(); r = random.Random(31)
-    for y in range(8, 16): im.putpixel((7, y), rgba(WOOD[1])); im.putpixel((8, y), rgba(WOOD[3]))
-    for y in range(1, 11):
-        w = (2, 4, 5, 6, 6, 6, 5, 5, 3, 2)[y - 1]
-        for x in range(8 - w, 8 + w):
-            if r.random() < .82: im.putpixel((x, y), rgba(r.choice(LEAF[1:])))
-    return im
-
-
-def lavender():
-    im = new(); r = random.Random(41)
-    for cx, top in ((4, 5), (8, 1), (12, 4)):
-        for y in range(top + 6, 16): im.putpixel((cx, y), rgba(STEM[r.randrange(3)]))
-        for i, y in enumerate(range(top, top + 7)):
-            for dx in ((0,) if i == 0 else (-1, 0, 1)):
-                if dx == 0 or i % 2: im.putpixel((cx + dx, y), rgba(BLOOM[r.randrange(1, 4)]))
-    for x, y in ((3, 13), (5, 12), (7, 12), (9, 13), (11, 12), (13, 13)): im.putpixel((x, y), rgba(STEM[2]))
-    return im
-
-
-def giant(part):
-    im = new(); r = random.Random(50 + part)
-    if part == 0:
-        for y in range(16):
-            for x in (7, 8): im.putpixel((x, y), rgba(STEM[(x + y) % 2 + (x == 8)]))
-        for i in range(6):
-            for s in (-1, 1):
-                x = 7 + (s > 0) + s * (i + 1); y = 13 - i + (i > 3)
-                im.putpixel((x, y), rgba(STEM[2])); im.putpixel((x, y + 1), rgba(STEM[0]))
-        return im
-    for y in range(16):
-        for x in (7, 8): im.putpixel((x, y), rgba(STEM[1]))
-        if part == 2 and y < 1: continue
-        w = min(6, 1 + y // 2) if part == 2 else (6 if y < 12 else 5 - (y - 12))
-        w = w - (1 if y % 4 == 3 else 0)
-        for x in range(8 - w, 8 + w):
-            edge = x in (8 - w, 7 + w)
-            if y % 4 != 3 or not edge: im.putpixel((x, y), rgba(BLOOM[0 if y % 4 == 3 else r.randrange(1, 3) + (r.random() < .25)]))
-    return im
-
-
-def door(top):
-    im = planks()
-    for y in range(16):
-        for x in (0, 15): im.putpixel((x, y), rgba(WOOD[0]))
-    for x in range(16): im.putpixel((x, 0 if top else 15), rgba(WOOD[0]))
-    if top:  # janela em arco
-        for y in range(3, 13):
-            for x in range(4, 12):
-                if y == 3 and x in (4, 11): continue
-                rim = x in (4, 11) or y in (3, 12)
-                im.putpixel((x, y), rgba(WOOD[0]) if rim else (0, 0, 0, 0) if x != 7 and y != 8 else rgba(WOOD[1]))
-    else:
-        for y in (1, 2): im.putpixel((13, y), rgba(GOLD[2]))
     return im
 
 
@@ -171,17 +75,7 @@ def door_item():
     im.paste(full.resize((8, 16), 0), (4, 0)); return im
 
 
-def trapdoor():
-    im = planks()
-    for i in range(16):
-        for p in ((i, 0), (i, 15), (0, i), (15, i)): im.putpixel(p, rgba(WOOD[0]))
-    for y in (4, 5, 6, 9, 10, 11):
-        for x in (3, 4, 5, 6, 9, 10, 11, 12): im.putpixel((x, y), (0, 0, 0, 0))
-    return im
-
-
 def catcher():
-    import math
     im = new()
     for a in range(0, 360, 6):
         x = 7.5 + 5.2 * math.cos(math.radians(a)); y = 5.7 + 5.2 * math.sin(math.radians(a))
@@ -196,12 +90,6 @@ def catcher():
             im.putpixel((x, y), rgba(SILVER[1] if i == 0 else LEAF[4 - i % 3]))
             if i > 0 and y < 15: im.putpixel((x + 1, y), rgba(LEAF[1]))
     return im
-
-
-def bell():
-    p = {'d': SILVER[0], 'm': SILVER[1], 'l': SILVER[2], 'w': SILVER[3], 'b': WOOD[1], 'B': WOOD[3], 'v': BLOOM[1], 'V': BLOOM[3], 'k': BARK[0]}
-    return pixels(['................', '.......bB.......', '.......bB.......', '.......bB.......', '.......bB.......', '......kvVk......', '......dmld......',
-        '.....dmlwmd.....', '.....dmlwmd.....', '.....dmlwmd.....', '....dvVlVvmd....', '....dmllwlmd....', '...dmmllwllmd...', '...dddddddddd...', '.......vV.......', '................'], p)
 
 
 def facets(pal, seed, cells=7):
@@ -233,7 +121,6 @@ def shut_eye(im, line, lid):
 
 def dead_bark():
     """Fibras torcidas, como músculo travado: feixes que ondulam juntos."""
-    import math
     r = random.Random(61); im = new()
     beams = [(3, 1), (4, 0), (2, 1), (4, 1), (3, 0)]
     tones = [t for width, base in beams for t in [base + 2] + [base + 1] * (width - 2) + [0]]
@@ -259,7 +146,6 @@ def eye_light(): return pixels(OPEN_EYE, {'a': EYE[1], 'b': EYE[2]})
 
 
 def dead_top():
-    import math
     r = random.Random(9); im = new()
     for y in range(16):
         for x in range(16):
@@ -336,18 +222,6 @@ def sleepless(light):
     return pixels(SLEEPLESS, {'l': DEAD[3], 'w': PALE[3], 'a': EYE[0], 'b': EYE[1], 'c': (18, 10, 28), 's': DEAD[2]})
 
 
-def gear(front):
-    import math
-    im = noise(GEAR[:2], 64)
-    for y in range(16):
-        for x in range(16):
-            if front:
-                d = math.hypot(x - 7.5, y - 7.5); a = math.atan2(y - 7.5, x - 7.5)
-                if 2 < d < (7.6 if math.cos(a * 8) > 0 else 6): im.putpixel((x, y), rgba(GEAR[3 if d > 5 or d < 3 else 2]))
-            elif x % 4 < 2: im.putpixel((x, y), rgba(GEAR[2 + (x % 4 == 0)]))
-    return im
-
-
 def ore():
     im = facets(INSOMNIA, 15)
     for x, y in ((2, 2), (9, 1), (5, 8), (11, 9), (1, 11)):  # lascas em pé, com a face clara à esquerda
@@ -358,7 +232,6 @@ def ore():
 
 def mist(frames=16):
     """Fios de névoa que andam para o lado: uma tira de quadros para a animação do jogo."""
-    import math
     strip = Image.new('RGBA', (16, 16 * frames))
     for f in range(frames):
         t = math.tau * f / frames
@@ -377,24 +250,6 @@ def crystal():
         '..dcb.dccba.dcb.', '..dcbadccba.dcb.', '..dcbadccbadcba.', '...cbadccbadcba.', '....badccbacba..', '.....aaccbaaa...', '.......aaa......', '................'], p)
 
 
-def membrane():
-    p = {'a': (30, 28, 58), 'b': (58, 54, 102), 'c': (96, 92, 150), 's': SILVER[2], 'w': (252, 252, 255)}
-    return pixels(['................', '..........aaa...', '........aabbca..', '......aabbbsca..', '.....abbwbbbca..', '....abbbbbbba...', '...abcbbsbba....', '...abbbbbbba....',
-        '..abbbswbbba....', '..abcbbbbba.....', '.abbbbbbsba.....', '.abbsbbbba......', '.abbbbbaa.......', '..abbaa.........', '...aa...........', '................'], p)
-
-
-def essence():
-    p = {"d": (104, 84, 30), "a": (196, 156, 60), "b": (238, 206, 112), "w": (255, 248, 214), "g": (214, 178, 96)}
-    return pixels(['................', '.......g........', '......gbg.......', '......gbg.......', '.....gdbdg......', '.....dabad......', '....dabbbad.....', '...dabbwbbad....',
-        '...dabwwwbad....', '..gdabbwbbadg...', '...dabbwbbad....', '....dabbbad.....', '.....ddddd......', '......ggg.......', '................', '................'], p)
-
-
-def gear_item():
-    p = {'d': (62, 74, 112), 'a': (92, 110, 156), 'b': (134, 156, 200), 'w': (196, 214, 242)}
-    return pixels(['................', '......bb........', '..bb..bw..bb....', '..bwbbbbbbwb....', '...bbwwwbbb.....', '...bwbaabbb.....', '.bbbba..abbbb...', '.bwbb....abbd...',
-        '.abbb....abbd...', '.aabbb..abbdd...', '...abbaabbd.....', '...abbbbbdd.....', '..abdaabddbd....', '..dd..ab..dd....', '......dd........', '................'], p)
-
-
 VIGIL = {'o': (34, 36, 66), 'd': (58, 64, 108), 'm': (88, 98, 150), 'l': (134, 148, 200), 'w': (206, 216, 246), 'g': (196, 156, 60), 'y': (250, 222, 132), 's': (92, 74, 62), 'k': (58, 46, 40)}
 VIGIL_ICONS = {
     'sword': ['.............ooo', '............olwo', '...........olwlo', '..........olwlo.', '.........olwlo..', '........olwlo...', '.......olwlo....', '..oo..olwlo.....', '..ogoolwlo......', '...ogymlo.......', '...oygyo........', '....osgyo.......', '...oskogo.......', '.ogsko.oo.......', '.oygo...........', '..oo............'],
@@ -408,19 +263,19 @@ VIGIL_ICONS = {
 
 def vigil_armor(legs):
     """Textura vestida, 64x32, no desenho de caixas do jogo."""
-    im = Image.new('RGBA', (64, 32)); r = random.Random(71 if legs else 70)
+    im = Image.new('RGBA', (64, 32))
     def box(x, y, w, h, d, top=0, bottom=None, edge=True):
         """Faces laterais de uma caixa em (x, y): direita, frente, esquerda, costas. Só as linhas de top a bottom."""
         bottom = h if bottom is None else bottom
         for i in range(2 * (w + d)):
             for j in range(top, bottom):
-                c = 'mmdml'[r.randrange(5)]
+                c = 'l' if j - top < 2 else 'd' if j % 4 == 3 or j > bottom - 3 else 'm'  # placas sobrepostas
                 if edge and j in (top, bottom - 1): c = 'g' if (i + j) % 5 else 'y'
                 elif i in (0, d, d + w, 2 * d + w): c = 'l'
                 im.putpixel((x + i, y + d + j), rgba(VIGIL[c]))
         if top == 0:
             for i in range(w):
-                for j in range(d): im.putpixel((x + d + i, y + j), rgba(VIGIL['lmmd'[r.randrange(4)]]))
+                for j in range(d): im.putpixel((x + d + i, y + j), rgba(VIGIL['w' if i + j < 3 else 'l' if i + j < w else 'm']))
     def gem(x, y):
         for dx, dy, c in ((0, -1, 'y'), (-1, 0, 'y'), (0, 0, 'w'), (1, 0, 'g'), (0, 1, 'g')): im.putpixel((x + dx, y + dy), rgba(VIGIL[c]))
     if legs:
@@ -453,24 +308,320 @@ def pendulum():
 MANTLE = {'o': (120, 132, 170), 'd': (176, 188, 220), 'm': (212, 222, 242), 'l': (236, 242, 252), 'w': (255, 255, 255), 's': (62, 54, 104), 'v': (110, 98, 168), 'c': (112, 208, 214)}
 
 
-def cloud_mantle():
-    return pixels(['................', '....oo....oo....', '..oolwooooowoo..', '.olwllssssllwlo.', '.olwlsvccvslwmo.', 'olllmlsvvslmlmdo', 'olmmlwlsslwlmmdo', 'oldmolwllwlodmdo',
-        '.oo.olllmlmo.oo.', '....ollmllmo....', '...olwlmlwmdo...', '...ollmmlmmdo...', '..olwlmdlwmddo..', '..olmdollmodmo..', '...oo.oddo.oo...', '.......oo.......'], MANTLE)
-
-
 def cloud_mantle_worn():
-    im = Image.new('RGBA', (64, 32)); r = random.Random(72)
+    im = Image.new('RGBA', (64, 32))
     def box(x, y, w, h, d, bottom, top):
         for i in range(2 * (w + d)):
             edge = bottom - (0, 1, 2, 1)[i % 4]
             for j in range(edge):
-                c = 'sv'[r.randrange(4) == 0] if j == 0 and top == 's' else 'd' if j >= edge - 1 else 'lwmlwl'[r.randrange(6)]
+                c = 'sv'[i % 4 == 0] if j == 0 and top == 's' else 'd' if j >= edge - 1 else 'wlmdml'[(i + j // 5) % 6]
                 im.putpixel((x + i, y + d + j), rgba(MANTLE[c]))
         for i in range(w):
-            for j in range(d): im.putpixel((x + d + i, y + j), rgba(MANTLE[top if top == 's' else 'lw'[r.randrange(2)]]))
+            for j in range(d): im.putpixel((x + d + i, y + j), rgba(MANTLE[top if top == 's' else 'lw'[(i + j) % 3 == 0]]))
     box(16, 16, 8, 12, 4, 12, 's'); box(40, 16, 4, 12, 4, 7, 'l')
     for x, y, c in ((23, 20, 'c'), (24, 20, 'c'), (23, 21, 'v'), (24, 21, 'v')): im.putpixel((x, y), rgba(MANTLE[c]))
     return im
+
+
+STONES = [(118, 110, 142), (142, 135, 164), (163, 156, 184), (182, 176, 201), (206, 201, 222)]
+FLEECE = [(178, 168, 212), (202, 194, 228), (222, 216, 240), (238, 234, 250), (252, 250, 255)]
+VAPOR = [(176, 188, 224), (202, 212, 238), (222, 229, 246), (240, 243, 252), (255, 255, 255)]
+CROWN = [(142, 118, 190), (174, 150, 214), (204, 184, 234), (228, 214, 246), (246, 240, 254)]
+BLADE = [(74, 104, 148), (102, 136, 174), (134, 166, 196), (168, 196, 216), (208, 228, 238)]
+RUNE, HALO = (255, 226, 150), (222, 164, 84)
+CLOCK = [(58, 40, 32), (104, 72, 40), (156, 112, 54), (204, 160, 84), (240, 210, 136)]
+
+
+def puffs(pal, seed, count, radius, gaps=False):
+    """Bolas fofas que se sobrepõem, luz do alto à esquerda. Repete sem emenda; `gaps` fura onde nenhuma bola chega."""
+    r = random.Random(seed); im = new()
+    balls = [(r.uniform(0, 16), r.uniform(0, 16), radius * r.uniform(.75, 1.2)) for _ in range(count)]
+    for y in range(16):
+        for x in range(16):
+            tone, inside = 0, False
+            for cx, cy, size in balls:
+                dx, dy = (x - cx + 8) % 16 - 8, (y - cy + 8) % 16 - 8
+                d = math.hypot(dx, dy) / size
+                if d <= 1: tone, inside = 2.6 - (dx + dy) / size * 1.5 - (1.2 if d > .82 and dx + dy > 0 else 0), True
+            # O furo guarda a cor: no modo gráfico rápido o jogo ignora a transparência.
+            im.putpixel((x, y), rgba(pal[max(0, min(len(pal) - 1, round(tone)))], 255 if inside or not gaps else 0))
+    return im
+
+
+def blades(im, pal, seed, count, low, high, base=16):
+    """Folhas de capim que nascem em `base`: escuras no pé, claras na ponta."""
+    r = random.Random(seed)
+    for i in range(count):
+        x, height, lean = (i * 16 / count + r.uniform(0, 1.6)) % 16, r.randint(low, high), r.uniform(-.35, .35)
+        for k in range(height):
+            t = k / max(1, height - 1)
+            im.putpixel((int(x + lean * k * t) % 16, base - 1 - k), rgba(pal[min(len(pal) - 1, int(t * len(pal)))]))
+    return im
+
+
+def grass_top():
+    im = puffs(BLADE[1:4], 12, 14, 4); r = random.Random(12)
+    for _ in range(26):
+        x, y, tone = r.randrange(16), r.randrange(16), r.choice((1, 3, 3, 4))
+        for k in range(r.choice((2, 3))): im.putpixel((x, (y + k) % 16), rgba(BLADE[max(0, tone - k)]))
+    for x, y in ((3, 4), (12, 10), (7, 14)): im.putpixel((x, y), rgba(LEAF[3]))
+    return im
+
+
+def grass_side():
+    im = facets(DIRT, 11, 10); r = random.Random(13)
+    for x in range(16):
+        deep = r.choice((3, 4, 4, 5, 6))
+        for y in range(deep): im.putpixel((x, y), rgba(BLADE[4 if y == 0 and x % 3 else 3 if y < 2 else 2 if y < deep - 1 else 1]))
+        im.putpixel((x, deep), rgba(DIRT[0]))
+    return im
+
+
+def boards(pal=WOOD):
+    """Tábuas com veio contínuo, quina clara em cima e um nó em redemoinho."""
+    r = random.Random(3); im = new()
+    for row in range(4):
+        joint = (5, 13, 3, 10)[row]; phase = r.uniform(0, 6)
+        for y in range(4):
+            for x in range(16):
+                grain = math.sin(x * math.tau / 16 * 2 + phase + y * 1.9)
+                tone = 0 if y == 3 else 3 if y == 0 else 2 + (grain > .55) - (grain < -.6)
+                if x == joint and y < 3: tone = 0
+                elif x == (joint + 1) % 16 and y < 3: tone = min(4, tone + 1)
+                im.putpixel((x, row * 4 + y), rgba(pal[tone]))
+    for dx, dy, tone in ((0, 0, 1), (1, 0, 1), (-1, 1, 1), (2, 1, 1), (0, 1, 0), (1, 1, 3)): im.putpixel((9 + dx, 5 + dy - 1), rgba(pal[tone]))
+    return im
+
+
+def dream_bark(pal, veins=False):
+    """Casca em ondas que sobem juntas, como fumaça."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            u = x + 1.5 * math.sin(math.tau * y / 16) + .6 * math.sin(math.tau * 2 * y / 16 + 1)
+            ridge = (u / 16 * 5) % 1
+            tone = 0 if ridge < .2 else len(pal) - 1 if ridge < .42 else 2 if ridge < .7 else 1
+            if veins:
+                if .2 > ridge and int(u / 16 * 5) % 5 in (1, 3) and (y + int(u)) % 16 in range(3, 12): im.putpixel((x, y), rgba((196, 226, 255) if y % 3 else (240, 250, 255)))
+            else: im.putpixel((x, y), rgba(pal[tone]))
+    return im
+
+
+def rings(rim):
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.2, y - 8
+            d = math.hypot(dx, dy) + .5 * math.sin(3 * math.atan2(dy, dx))
+            tone = 1 if d < 1.2 else 4 if int(d * .95) % 2 else 3
+            im.putpixel((x, y), rgba(rim[(x + y) % 2 + 1] if max(abs(x - 7.5), abs(y - 7.5)) > 7 else WOOD[tone - (max(abs(x - 7.5), abs(y - 7.5)) > 6)]))
+    return im
+
+
+def sapling():
+    p = {'k': BARK[0], 'B': WOOD[1], 'b': WOOD[3], '0': CROWN[0], '1': CROWN[1], '2': CROWN[2], '3': CROWN[3], '4': CROWN[4], 'l': (196, 226, 255)}
+    return pixels(['................', '......3443......', '....23444332....', '...2344433321...', '..123433322211..', '..112222211110..', '.34431b1110.0...', '2443321b...443..', '1332211Bb.44321.', '.011100kbb33211.', '..l....kbB.110..', '..l.....kb..l...', '.......kbB......', '.......kbB......', '......kbbBk.....', '.....kbBkBbk....'], p)
+
+
+def lavender():
+    im = new()
+    for cx, top, sway in ((4, 5, -1), (8, 0, 0), (12, 3, 1)):
+        for y in range(top + 5, 16): im.putpixel((cx if y > top + 8 else cx + (sway if y < top + 7 else 0), y), rgba(STEM[1 if y % 3 else 2]))
+        for i in range(8):
+            x, y = cx + (sway if i < 5 else 0), top + i
+            if i == 0: im.putpixel((x, y), rgba(BLOOM[3])); continue
+            wide = i % 2 == 1
+            im.putpixel((x, y), rgba(BLOOM[2 if wide else 0]))
+            if wide:
+                im.putpixel((x - 1, y), rgba(BLOOM[3])); im.putpixel((x + 1, y), rgba(BLOOM[1]))
+                if y < 15: im.putpixel((x - 1, y + 1), rgba(BLOOM[1])); im.putpixel((x + 1, y + 1), rgba(BLOOM[0]))
+    return blades(im, STEM, 42, 9, 2, 5)
+
+
+def giant(part):
+    im = new()
+    for y in range(16):
+        for x, tone in ((7, 2), (8, 0)): im.putpixel((x, y), rgba(STEM[tone]))
+    if part == 0:
+        for i in range(7):
+            for side in (-1, 1):
+                x, y = 7 + (side > 0) + side * (i + 1), 13 - i - (i < 4) + (i > 4) * 2
+                im.putpixel((x, y), rgba(STEM[2])); im.putpixel((x, y + 1), rgba(STEM[1])); im.putpixel((x - side, y + 2), rgba(STEM[0]))
+        return im
+    # Andares de sinos: cada um avança sobre o de baixo e escurece na borda.
+    for y in range(16):
+        if part == 2 and y < 1: continue
+        tier, within = divmod(y, 4)
+        width = (2 + tier + within * .7) if part == 2 else 5 + within * .5 - max(0, y - 11) * .9
+        for x in range(16):
+            off = x - 7.5
+            if abs(off) > width: continue
+            tone = 3 if off < -width * .35 and within < 2 else 0 if within == 3 or off > width * .7 else 1 if off > width * .15 else 2
+            if within == 3 and (x + tier) % 3 == 0: continue
+            im.putpixel((x, y), rgba(BLOOM[tone]))
+    return im
+
+
+def tall_grass(bloom):
+    im = blades(new(), BLADE, 81, 7, 6, 10); blades(im, BLADE[:4], 82, 6, 4, 7); blades(im, BLADE, 83, 4, 11, 14)
+    if bloom:
+        for x, y in ((4, 4), (11, 6), (8, 9)):
+            for dx, dy, c in ((0, 0, (255, 240, 190)), (-1, 0, LEAF[4]), (1, 0, LEAF[2]), (0, -1, LEAF[4]), (0, 1, LEAF[2])): im.putpixel((x + dx, y + dy), rgba(c))
+    return im
+
+
+def strand():
+    """Fio com contas de luz. Emenda em cima e embaixo."""
+    im = new()
+    for y in range(16): im.putpixel((8 if 3 < y < 11 else 7, y), rgba((150, 170, 226)))
+    for x, y, big in ((7, 2, 0), (8, 6, 1), (8, 10, 0), (7, 13, 1)):
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)): im.putpixel((x + dx, y + dy), rgba((176, 214, 255) if big else (198, 172, 250)))
+        im.putpixel((x, y), rgba((255, 255, 255)))
+        if big: im.putpixel((x - 1, y - 1), rgba((214, 236, 255)))
+    return im
+
+
+HAND = ['.......k........', '......kwk.......', '......kyk.......', '......kyk.......', '.....kybyk......', '.....kybbk......', '....kyk.kbk.....', '....kyk.kbk.....', '....kybkbak.....', '.....kybak......', '......kyak......', '......kyak......', '......kyak......', '.....kkyakk.....', '....sdkyaksd....', '...sddddddddd...']
+
+
+def clock_hand(light):
+    if light: return pixels([row if 0 < i < 4 else '' for i, row in enumerate(HAND)], {'w': (255, 244, 206), 'y': (255, 196, 96)})
+    return pixels(HAND, {'k': CLOCK[0], 'a': CLOCK[1], 'b': CLOCK[2], 'y': CLOCK[3], 'w': CLOCK[4], 's': INSOMNIA[3], 'd': INSOMNIA[1]})
+
+
+RUNES = (['..#..', '.###.', '#.#.#', '..#..', '..#..', '.#.#.', '#...#'], ['#...#', '.#.#.', '..#..', '.###.', '#...#', '#...#', '.###.'],
+         ['.###.', '#....', '#.##.', '#...#', '.###.', '..#..', '..#..'], ['..#..', '.#.#.', '#...#', '#.#.#', '#...#', '.#.#.', '..#..'])
+
+
+def rune(i):
+    """Só os traços acesos."""
+    im = new()
+    for y, row in enumerate(RUNES[i]):
+        for x, ch in enumerate(row):
+            if ch == '#': im.putpixel((5 + x, 4 + y), rgba(RUNE if (x + y) % 3 else (255, 248, 220)))
+    return im
+
+
+def frame(i=None):
+    """Pedra clara com cantoneiras de ouro e, no meio, o rebaixo da runa."""
+    im = bevel(new(), 0, 0, 16, 16, STONES, 90)
+    for cx, cy, sx, sy in ((0, 0, 1, 1), (15, 0, -1, 1), (0, 15, 1, -1), (15, 15, -1, -1)):
+        for k in range(4):
+            for p in ((cx + sx * k, cy), (cx, cy + sy * k)): im.putpixel(p, rgba(CLOCK[4 if sy > 0 else 2]))
+        for k in range(1, 3): im.putpixel((cx + sx * k, cy + sy * (3 - k)), rgba(CLOCK[3 if sy > 0 else 1]))
+    if i is None: return im
+    light = rune(i)
+    for y in range(15):
+        for x in range(15):
+            if light.getpixel((x, y))[3]:
+                for dx, dy in ((0, 0), (-1, 0), (0, -1), (1, 0), (0, 1)): im.putpixel((x + dx, y + dy), rgba(STONES[0] if (dx, dy) != (0, 0) else HALO))
+    return im
+
+
+def portal(frames=32):
+    """Redemoinho de aurora que sobe: lilás no fundo, ouro na crista."""
+    strip = Image.new('RGBA', (16, 16 * frames)); stops = [(92, 72, 168), (146, 116, 218), (214, 178, 246), (255, 226, 176), (255, 250, 228)]
+    for f in range(frames):
+        t = math.tau * f / frames
+        for y in range(16):
+            for x in range(16):
+                u, v = math.tau * x / 16, math.tau * y / 16
+                bent = u + 1.1 * math.sin(v + t) + .5 * math.sin(2 * v - t + u)
+                wave = .5 + .5 * math.sin(bent + v + t) * math.cos(v - u + math.sin(bent - t))
+                level = min(4, int(wave ** 1.3 * 5))
+                strip.putpixel((x, f * 16 + y), rgba(stops[level], (150, 168, 190, 214, 232)[level]))
+    return strip
+
+
+def gear(front):
+    """Metal velho: dentes grossos, furo no meio e luz de um lado só."""
+    im = facets(GEAR[:3], 64, 6)
+    for y in range(16):
+        for x in range(16):
+            if not front:
+                band = (x + 1) % 4
+                if band < 3: im.putpixel((x, y), rgba((CLOCK[3], CLOCK[2], CLOCK[1])[band] if y not in (0, 15) else CLOCK[0]))
+                continue
+            cx, cy = x - 7.5, y - 7.5; r, tooth = math.hypot(cx, cy), math.degrees(math.atan2(cy, cx)) % 45
+            if r < 2.2 or r > (8 if 10 < tooth < 35 else 6): continue
+            spoke = 3 < r < 5 and not (abs(cx) < 1 or abs(cy) < 1)
+            im.putpixel((x, y), rgba(CLOCK[0] if spoke else CLOCK[4 if cx + cy < -5 else 3 if cx + cy < 0 else 2 if cx + cy < 6 else 1]))
+    return im
+
+
+def dunes():
+    im = new(); r = random.Random(67)
+    for y in range(16):
+        for x in range(16):
+            wave = (y + 1.4 * math.sin(math.tau * x / 16) + .7 * math.sin(math.tau * 2 * x / 16 + 2)) % 5.334
+            im.putpixel((x, y), rgba(SAND[3 if wave < 1 else 2 if wave < 3 else 1 if wave < 4.4 else 0]))
+    for x, y in ((2, 3), (11, 6), (6, 12), (14, 14)): im.putpixel((x, y), rgba((255, 240, 196)))
+    return im
+
+
+def round_window(im, cx, cy, r, pal):
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - cx, y - cy)
+            if d < r: im.putpixel((x, y), (0, 0, 0, 0))
+            elif d < r + 1.1: im.putpixel((x, y), rgba(pal[4 if (x - cx) + (y - cy) < 0 else 0]))
+    return im
+
+
+def door(top):
+    im = boards()
+    for y in range(16):
+        im.putpixel((0, y), rgba(WOOD[4])); im.putpixel((15, y), rgba(WOOD[0])); im.putpixel((1, y), rgba(WOOD[1])); im.putpixel((14, y), rgba(WOOD[1]))
+    for x in range(16): im.putpixel((x, 0 if top else 15), rgba(WOOD[4 if top else 0]))
+    if top:  # lua crescente recortada
+        round_window(im, 7.5, 7.5, 4, WOOD)
+        for y in range(16):
+            for x in range(16):
+                if math.hypot(x - 7.5, y - 7.5) < 4 and math.hypot(x - 9.6, y - 6.6) > 3.4: im.putpixel((x, y), rgba((255, 236, 176)))
+    else:
+        for y, c in ((1, 2), (2, 1), (3, 0)): im.putpixel((12, y), rgba(GOLD[c])); im.putpixel((13, y), rgba(GOLD[max(0, c - 1)]))
+    return im
+
+
+def trapdoor():
+    im = round_window(boards(), 7.5, 7.5, 4, WOOD)
+    for i in range(16):
+        for p, c in (((i, 0), 4), ((0, i), 4), ((i, 15), 0), ((15, i), 0)): im.putpixel(p, rgba(WOOD[c]))
+    for i in range(4, 12): im.putpixel((i, 7), rgba(WOOD[3])); im.putpixel((i, 8), rgba(WOOD[0])); im.putpixel((7, i), rgba(WOOD[3])); im.putpixel((8, i), rgba(WOOD[0]))
+    return im
+
+
+def bell():
+    p = {'k': (40, 34, 62), 'b': WOOD[1], 'B': WOOD[4], 'd': SILVER[0], 'm': SILVER[1], 'l': SILVER[2], 'w': SILVER[3], 'v': BLOOM[1], 'V': BLOOM[3], 'g': GOLD[1], 'y': GOLD[2]}
+    return pixels(['......kkk.......', '.....kBBbk......', '.....kBbbk......', '......kBk.......', '......kBk.......', '.....kVvvk......', '....kwlmmdk.....', '...kwllmmmdk....', '...kwllmmmdk....', '...kwllmmmdk....', '..kwlllmmmddk...', '..kVVvVvvVvvk...',
+        '.kwlllmmmmmddk..', '.kkkkkygkkkkkk..', '.....kygk.......', '......kk........'], p)
+
+
+def membrane():
+    p = {'k': (16, 14, 32), 'a': (36, 32, 66), 'b': (60, 54, 108), 'n': (150, 150, 194), 's': (252, 252, 255)}
+    return pixels(['............kk..', '..........kknsk.', '........kknnak..', '......kknnabbk..', '.....knnabbsbk..', '....knabnbbbk...', '...knabbnbsbk...', '...knabbbnbbk...', '..knasbbbnbk....', '..knabbsbbnk....', '..knabbbbbbk....', '..knbbsbbbk.....', '..knabbbkbk.....', '...kbbkkkk......', '...kkk..........', ''], p)
+
+
+def essence():
+    p = {'k': (92, 60, 24), 'd': (176, 124, 46), 'a': (222, 172, 74), 'b': (248, 214, 124), 'w': (255, 250, 226), 'e': (128, 84, 190), 'E': (42, 26, 70)}
+    return pixels(['.......kk.......', '......kbak......', '......kbak......', '.....kwbaak.....', '.....kwbaak.....', '....kwbbaadk....', '...kwbbbaaadk...', '...kbbwwwwadk...', '..kbbwweewwadk..', '..kbwweEEewwdk..', '..kbbwweewwadk..', '...kbbwwwwadk...', '...kabbbaaadk...', '....kaaaaddk....', '.....kkkkkk.....', ''], p)
+
+
+def gear_item():
+    im = new(); pal = [(38, 48, 84), (70, 88, 136), (110, 134, 184), (156, 180, 220), (214, 230, 250)]
+    def solid(x, y):
+        cx, cy = x - 7.5, y - 7.5; r = math.hypot(cx, cy)
+        return 2.4 < r < (7.2 if 9 < math.degrees(math.atan2(cy, cx)) % 45 < 36 else 5.4)
+    for y in range(16):
+        for x in range(16):
+            s = x + y - 15
+            if solid(x, y): im.putpixel((x, y), rgba(pal[4 if s < -6 else 3 if s < -1 else 2 if s < 5 else 1]))
+            elif any(solid(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): im.putpixel((x, y), rgba(pal[0]))
+    return im
+
+
+def cloud_mantle():
+    return pixels(['.....kkkkkk.....', '....kssvvssk....', '...kwlsccslmk...', '..kwwlksskmmdk..', '..kwllmkkmmmdk..', '.kwwllmmmmmmddk.', '.kwllmlmmdmmddk.', '.kwllmlmmdmmddk.', 'kwwllmlmmdmmdddk', 'kwllmmlmmdmmdddk', 'kwllmlwmmdmmdddk', 'kwwlmlwmlmdmmddk', 'kwwwklwwmkdmmddk', '.kkwwkkwwlkmmdk.', '...kkk.kkkkkkk..', ''], {**MANTLE, 'k': (84, 94, 136)})
 
 
 def main():
@@ -478,14 +629,18 @@ def main():
     save(hourglass(), 'item/dream_hourglass'); save(pendulum(), 'item/return_pendulum')
     for name, rows in VIGIL_ICONS.items(): save(pixels([row.ljust(16, '.')[:16] for row in rows], VIGIL), f'item/wakefulness_{name}')
     save(vigil_armor(False), 'entity/equipment/humanoid/wakefulness'); save(vigil_armor(True), 'entity/equipment/humanoid_leggings/wakefulness')
-    save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
-    save(log_top(False), 'block/dream_log_top'); save(log_top(True), 'block/stripped_dream_log_top')
-    save(noise(DIRT, 11), 'block/dream_dirt'); save(noise(GRASS, 12), 'block/dream_grass_block_top'); save(grass_side(), 'block/dream_grass_block_side')
-    save(noise(STONE, 14, clump=4), 'block/dream_stone'); save(facets(INSOMNIA, 15), 'block/insomnia_stone'); save(facets(INSOMNIA, 28), 'block/insomnia_stone_2'); save(shut_eye(facets(INSOMNIA, 15), INSOMNIA[0], INSOMNIA[3]), 'block/insomnia_stone_eye')
-    save(leaves(), 'block/dream_leaves'); save(sapling(), 'block/dream_sapling'); save(noise(CLOUD, 17, clump=5), 'block/dense_cloud')
+    save(boards(), 'block/dream_planks'); save(dream_bark(BARK), 'block/dream_log'); save(dream_bark(BARK, True), 'block/dream_log_light'); save(dream_bark(WOOD[1:]), 'block/stripped_dream_log')
+    save(rings(BARK), 'block/dream_log_top'); save(rings(WOOD), 'block/stripped_dream_log_top')
+    save(facets(DIRT, 11, 10), 'block/dream_dirt'); save(grass_top(), 'block/dream_grass_block_top'); save(grass_side(), 'block/dream_grass_block_side')
+    save(facets(STONES, 14, 8), 'block/dream_stone'); save(facets(INSOMNIA, 15), 'block/insomnia_stone'); save(facets(INSOMNIA, 28), 'block/insomnia_stone_2'); save(shut_eye(facets(INSOMNIA, 15), INSOMNIA[0], INSOMNIA[3]), 'block/insomnia_stone_eye')
+    save(puffs(CROWN, 21, 30, 2.7, True), 'block/dream_leaves'); save(sapling(), 'block/dream_sapling'); save(puffs(VAPOR, 17, 9, 5.5), 'block/dense_cloud'); save(puffs(FLEECE, 18, 20, 3), 'block/dream_wool')
     save(lavender(), 'block/spectral_lavender')
     for i, n in enumerate(('bottom', 'middle', 'top')): save(giant(i), 'block/giant_spectral_lavender_' + n)
     save(door(True), 'block/dream_door_top'); save(door(False), 'block/dream_door_bottom'); save(door_item(), 'item/dream_door'); save(trapdoor(), 'block/dream_trapdoor')
+    for i in range(4): save(frame(i), f'block/awakening_frame_{i}'); save(rune(i), f'block/awakening_rune_{i}')
+    save(frame(), 'block/awakening_frame'); save(portal(), 'block/awakening_portal')
+    save(strand(), 'block/light_strand'); save(tall_grass(False), 'block/dream_tall_grass'); save(tall_grass(True), 'block/dream_tall_grass_bloom')
+    save(clock_hand(False), 'block/clock_hand'); save(clock_hand(True), 'block/clock_hand_light')
     save(catcher(), 'block/dream_catcher'); save(bell(), 'item/spectral_hand_bell')
 
     save(shut_eye(dead_bark(), DEAD[0], DEAD[4]), 'block/paralysis_log_shut'); save(open_eye(), 'block/paralysis_log_open'); save(eye_light(), 'block/paralysis_log_eye_light')
@@ -493,7 +648,7 @@ def main():
     save(dead_bark(), 'block/paralysis_log'); save(dead_top(), 'block/paralysis_log_top'); save(planks(DEAD), 'block/paralysis_planks')
     save(polished(), 'block/polished_insomnia_stone'); save(bricks(), 'block/insomnia_bricks'); save(cobweb(), 'block/spectral_cobweb')
     save(gear(True), 'block/stone_gear_front'); save(gear(False), 'block/stone_gear_side'); save(ore(), 'block/wakefulness_ore'); save(crystal(), 'item/wakefulness_crystal')
-    save(noise(SAND, 67, clump=2), 'block/time_sand'); save(mist(), 'block/solid_mist'); save(membrane(), 'item/stellar_membrane'); save(essence(), 'item/wakefulness_essence'); save(gear_item(), 'item/spectral_gear')
+    save(dunes(), 'block/time_sand'); save(mist(), 'block/solid_mist'); save(membrane(), 'item/stellar_membrane'); save(essence(), 'item/wakefulness_essence'); save(gear_item(), 'item/spectral_gear')
 
 
 if __name__ == '__main__': main()

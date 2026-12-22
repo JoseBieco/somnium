@@ -34,7 +34,9 @@
           ],
           "texture": "#portal"
         }
-      }
+      },
+      "light_emission": 15,
+      "shade_direction_override": "up"
     }
   ]
 }

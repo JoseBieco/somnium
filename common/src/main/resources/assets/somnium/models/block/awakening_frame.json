@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "somnium:block/awakening_frame"
-  }
+  "parent": "somnium:block/awakening_frame_0"
 }

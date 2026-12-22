@@ -1,5 +1,6 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.base.RenderPassInfo;
@@ -18,7 +19,14 @@ public class NightmareRenderer<T extends LivingEntity & GeoAnimatable> extends G
     public NightmareRenderer(EntityRendererProvider.Context context, EntityType<T> type, float shadow) {
         super(context, type);
         shadowRadius = shadow;
+        withRenderLayer(new AutoGlowingGeoLayer<>(this) {
+            @Override
+            protected @Nullable RenderType getRenderType(LivingEntityRenderState state) { return glows(state) ? super.getRenderType(state) : null; }
+        });
     }
+
+    /** Se os pontos acesos da textura aparecem agora. */
+    protected boolean glows(LivingEntityRenderState state) { return true; }
 
     /** A morte tem animação própria; o tombo do jogo atrapalharia. */
     @Override

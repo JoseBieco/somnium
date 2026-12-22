@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "somnium:block/awakening_frame"
-    }
+    "": [
+      {
+        "model": "somnium:block/awakening_frame_0"
+      },
+      {
+        "model": "somnium:block/awakening_frame_1"
+      },
+      {
+        "model": "somnium:block/awakening_frame_2"
+      },
+      {
+        "model": "somnium:block/awakening_frame_3"
+      }
+    ]
   }
 }

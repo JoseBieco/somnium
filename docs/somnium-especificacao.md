@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.4 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.5 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -162,8 +162,8 @@ Os 15% de Sonho distantes funcionam como refúgios. Um ruído de baixa frequênc
 
 | ID | Nome | Tipo | Características |
 |---|---|---|---|
-| `cloudgrove` | Bosque de Nuvens | Sonho | Grama azul-acinzentada, árvores oníricas de 12 a 20 blocos, folhas com partículas, lagos rasos, bordas de Nuvem Densa |
-| `spectral_lavender_fields` | Campos de Lavanda Espectral | Sonho | Terreno ondulado, lavanda comum e gigante, pólen no ar |
+| `cloudgrove` | Bosque de Nuvens | Sonho | Grama azul-acinzentada, árvores oníricas tortas de 6 a 19 blocos, em três portes, folhas com partículas, lagos rasos, bordas de Nuvem Densa |
+| `spectral_lavender_fields` | Campos de Lavanda Espectral | Sonho | Terreno ondulado, lavanda comum e gigante, Capim Onírico, poucas árvores solitárias, pétalas no ar |
 | `paralysis_forest` | Floresta da Paralisia | Pesadelo | Árvores negras sem folhas, teias espectrais, piso de Pedra de Insônia |
 | `broken_clock_abyss` | Abismo dos Relógios Quebrados | Pesadelo | Ilhas fragmentadas, engrenagens gigantes de pedra, colunas de Areia do Tempo |
 
@@ -176,6 +176,19 @@ Névoa Solidificada aparece em faixas nos pontos em que Sonho e Pesadelo se enco
 - [ ] Nenhum bioma de Pesadelo a menos de 600 blocos do centro.
 - [ ] Os limites da tabela 4.2 batem com o cálculo, e o ruído convertido fica a até 5 pontos do uniforme em 1 milhão de amostras. (Medir direto nos anéis de 10 mundos teria poucas manchas para ser confiável.)
 - [ ] Andar em linha reta por 3.000 blocos não trava o servidor (acima de 18 TPS, 1 jogador).
+
+### 4.5 Estilo visual
+
+16 pixels por bloco, silhuetas fortes, pouco ruído e luz vinda do alto à esquerda. Só brilha o que conta a história: olhos, runas e relógios. No Pesadelo o brilho é só do modelo, sem luz de bloco, para não impedir o nascimento de hostis.
+
+| Bioma | Personalidade |
+|---|---|
+| Bosque | Árvores-nuvem com copas em camadas e Fios de Luz pendurados, céu azul-lilás, vaga-lumes |
+| Campos | Mar de lavanda e capim sob céu rosado, pétalas no vento |
+| Floresta | Troncos como gente paralisada, olhos na casca, névoa baixa e fechada |
+| Abismo | Engrenagens e Ponteiros Cravados, cinza no ar, brilho âmbar ao longe |
+
+O Portal do Despertar tem runas acesas na moldura, redemoinho animado, faíscas e um tilintar baixo.
 
 ---
 
@@ -195,6 +208,10 @@ Névoa Solidificada aparece em faixas nos pontos em que Sonho e Pesadelo se enco
 | `insomnia_stone` | Pedra de Insônia | 2,0 / picareta | Pedra-base do Pesadelo. Ver 5.4 |
 | `time_sand` | Areia do Tempo | 0,5 / pá | Cai para cima. Ver 5.4 |
 | `spectral_cobweb` | Teia Espectral | 4,0 / espada ou tesoura | Como a teia comum. Dropa Barbante, ou a si mesma com tesoura |
+| `light_strand` (arte) | Fio de Luz | instantânea | Pende de folhas, troncos ou de outro fio. Luz 6. Tesoura |
+| `dream_tall_grass` (arte) | Capim Onírico | instantânea | Substituível. Tesoura |
+| `paralysis_branch`, `pale_fingers`, `sleepless_eye` (arte) | Vegetação da Floresta | variada | Decorativas, sem luz de bloco |
+| `clock_hand` (arte) | Ponteiro Cravado | instantânea | Decorativo do Abismo, sem luz de bloco |
 | `wakefulness_ore` | Minério de Vigília | 3,0 / picareta de ferro ou melhor | Dropa 1 Cristal, afetado por Fortuna. 3 a 7 XP |
 
 **Geração do Minério de Vigília:** só em Pesadelo, dentro de Pedra de Insônia, veios de até 3 blocos, 🔷 26 tentativas por chunk, em toda a altura das ilhas. O alvo é a média de 2 a 5 minérios por chunk; o número de tentativas se ajusta a ele.
@@ -229,7 +246,7 @@ As tábuas oníricas deixam a luz passar. As receitas desses conjuntos seguem o 
 
 **Areia do Tempo.** Sem bloco sólido em cima, sobe como a areia comum desce, até encontrar um teto. 🔷 Se subir 64 blocos ou chegar ao limite do mundo sem encontrar teto, vira item.
 
-**Névoa Solidificada.** Mobs hostis não enxergam através dela para escolher ou manter alvo. Mobs que já perseguem perdem o alvo após 60 ticks sem visão. Projéteis atravessam. 🔷 A regra vale num sentido só: o jogador enxerga através da Névoa, então olhar para a Sentinela através dela a congela.
+**Névoa Solidificada.** Mobs hostis não enxergam através dela para escolher ou manter alvo. Mobs que já perseguem perdem o alvo após 60 ticks sem visão. Projéteis atravessam. 🔷 A regra vale num sentido só: quem está fora enxerga através da Névoa, então olhar para a Sentinela através dela a congela. Quem está dentro dela enxerga só uns 4 blocos; isso é efeito de câmera e não muda a regra da Sentinela.
 
 ---
 
