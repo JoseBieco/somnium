@@ -39,6 +39,7 @@ public class CreatureClientTest implements FabricClientGameTest {
         client = context;
         assets("mist_ram");
         assets("cloud_allay");
+        assets("memory_firefly");
         world = context.worldBuilder().create();
         try {
             world.getServer().runCommand("gamerule send_command_feedback false");
@@ -92,6 +93,20 @@ public class CreatureClientTest implements FabricClientGameTest {
         });
         client.waitTicks(45);
         client.takeScreenshot("allay_de_nuvem");
+        server(p -> {
+            ServerLevel plane = stage(p);
+            for (var old : plane.getEntitiesOfClass(CloudAllay.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20))) old.discard();
+            spawn(plane, SomniumEntities.MEMORY_FIREFLY, -1, 4, 180);
+            for (BlockPos pos : BlockPos.betweenClosed(STAGE.offset(1, 1, 5), STAGE.offset(3, 2, 5))) plane.setBlockAndUpdate(pos, SomniumBlocks.DREAM_PLANKS.defaultBlockState());
+            plane.setBlockAndUpdate(STAGE.offset(2, 2, 4), SomniumBlocks.DREAM_CATCHER.defaultBlockState());
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(dev.somnium.registry.SomniumItems.SPECTRAL_HAND_BELL));
+        });
+        client.waitTicks(30);
+        client.takeScreenshot("vagalume_apanhador_sino");
+        server(p -> {
+            p.getInventory().clearContent();
+            for (BlockPos pos : BlockPos.betweenClosed(STAGE.offset(1, 1, 4), STAGE.offset(3, 2, 5))) p.level().setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+        });
     }
 
     /** Sobe a coluna inteira sem tranco, sai pelo topo, cai de volta e chega ao chão sem dano. */

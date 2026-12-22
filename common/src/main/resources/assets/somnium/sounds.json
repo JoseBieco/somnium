@@ -1,0 +1,17 @@
+{
+  "item.spectral_hand_bell.ring": {
+    "subtitle": "subtitles.somnium.spectral_hand_bell",
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "pitch": 1.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/bell/bell_use02",
+        "pitch": 1.5,
+        "volume": 0.8
+      }
+    ]
+  }
+}

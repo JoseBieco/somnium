@@ -224,6 +224,27 @@ def cloud_allay():
     egg('cloud_allay', WOOL, SKY)
 
 
+def memory_firefly():
+    swarm = Creature('memory_firefly', 32, 32)
+    LIGHT = [(150, 226, 255), (190, 240, 255), (228, 250, 255), (255, 255, 255)]
+    MEMORY = [(190, 150, 255), (212, 180, 255), (234, 214, 255), (255, 246, 255)]
+    swarm.bone('root')
+    spins = {}
+    # Cada vagalume gira em volta do centro a seu tempo. As voltas são inteiras, para o laço não dar salto.
+    for i in range(12):
+        name, angle = f'fly{i}', swarm.random.uniform(0, 360)
+        radius, height, size = swarm.random.uniform(2.5, 7.5), swarm.random.uniform(2, 14), 1 if i % 3 else 2
+        turns, bob = (1, 2, -1, -2)[i % 4], swarm.random.uniform(1, 2.5)
+        orbit = swarm.bone(name, 'root', (0, height, 0), (0, round(angle, 1), 0))
+        swarm.cube(orbit, (round(radius, 2), round(height, 2), -size / 2), (size, size, size), MEMORY if i % 4 == 0 else LIGHT)
+        spins[name] = {'rotation': {0: [0, 0, 0], 8: [0, 360 * turns, 0]},
+                       'position': {0: [0, 0, 0], 2: [0, round(bob, 2), 0], 4: [0, 0, 0], 6: [0, round(-bob, 2), 0], 8: [0, 0, 0]}}
+    swarm.animate('swarm', 8, spins, loop=True)
+    swarm.save()
+    egg('memory_firefly', [(38, 34, 74), (52, 46, 98), (68, 60, 122), (88, 80, 148)], LIGHT)
+
+
 if __name__ == '__main__':
     mist_ram()
     cloud_allay()
+    memory_firefly()

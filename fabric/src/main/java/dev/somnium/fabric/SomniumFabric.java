@@ -1,5 +1,6 @@
 package dev.somnium.fabric;
 
+import java.util.Set;
 import java.util.function.Supplier;
 
 import dev.somnium.Somnium;
@@ -12,12 +13,15 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -49,6 +53,11 @@ public final class SomniumFabric implements ModInitializer {
             @Override
             public <T extends Mob> void spawnPlacement(EntityType<T> type, SpawnPlacementType placement, Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> rule) {
                 SpawnPlacements.register(type, placement, heightmap, rule);
+            }
+
+            @Override
+            public void pointOfInterest(ResourceKey<PoiType> key, Block block) {
+                PoiTypes.register(key, Set.copyOf(block.getStateDefinition().getPossibleStates()), 0, 1);
             }
 
             @Override

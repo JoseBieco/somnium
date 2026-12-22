@@ -22,7 +22,10 @@ import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** Cada teste usa a própria plataforma no alto do Plano, longe das outras. */
+/**
+ * Cada teste usa a própria plataforma no alto do Plano, longe das outras. A espera inicial é uma sequência porque
+ * chamar runAfterDelay de dentro de outro runAfterDelay derruba o servidor de teste.
+ */
 public class UpdraftGameTest {
     private record Site(ServerLevel plane, BlockPos ground) {
         Vec3 at(double x, double up) { return Vec3.atBottomCenterOf(ground.above()).add(x, up, 0); }
@@ -33,6 +36,7 @@ public class UpdraftGameTest {
             T mob = type.create(plane, EntitySpawnReason.COMMAND);
             mob.snapTo(at);
             mob.setNoAi(true);
+            mob.setPersistenceRequired(); // outros testes põem jogadores longe daqui, e o jogo o removeria
             plane.addFreshEntity(mob);
             return mob;
         }
@@ -53,7 +57,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 100)
     public void sinoADistancia(GameTestHelper helper) {
         Site near = site(helper, 1000), far = site(helper, 1100);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             for (Site site : new Site[] {near, far}) {
                 BlockPos bell = site.ground.above();
                 site.plane.setBlock(bell, Blocks.BELL.defaultBlockState(), 3);
@@ -72,7 +76,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 100)
     public void blocoMusical(GameTestHelper helper) {
         Site site = site(helper, 1200);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             BlockPos note = site.ground.above();
             site.plane.setBlock(note, Blocks.NOTE_BLOCK.defaultBlockState(), 3);
             site.spawn(SomniumEntities.CLOUD_ALLAY, site.at(3, 5));
@@ -90,7 +94,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 700)
     public void recargaDoAllay(GameTestHelper helper) {
         Site site = site(helper, 1300);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             CloudAllay allay = site.spawn(SomniumEntities.CLOUD_ALLAY, site.at(0, 3));
             BellEffects.ring(site.plane, allay.position(), BellEffects.Source.HAND_BELL);
             BellEffects.ring(site.plane, allay.position(), BellEffects.Source.HAND_BELL);
@@ -111,7 +115,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 250)
     public void coluna(GameTestHelper helper) {
         Site site = site(helper, 1400);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             CloudAllay allay = site.spawn(SomniumEntities.CLOUD_ALLAY, site.at(0, 3));
             BellEffects.ring(site.plane, allay.position(), BellEffects.Source.BELL);
             Updraft draft = site.drafts().getFirst();
@@ -133,7 +137,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 500)
     public void semQueda(GameTestHelper helper) {
         Site site = site(helper, 1500);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             Updraft.spawn(site.plane, site.at(0, 0), 160);
             Mob pig = site.spawn(EntityTypes.PIG, site.at(0, 30));
             pig.setNoAi(false);
@@ -153,7 +157,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 100)
     public void acabaComAlguemDentro(GameTestHelper helper) {
         Site site = site(helper, 1600);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             Updraft.spawn(site.plane, site.at(0, 0), 5);
             Mob inside = site.spawn(EntityTypes.PIG, site.at(0, 20)), above = site.spawn(EntityTypes.PIG, site.at(0, 25)), outside = site.spawn(EntityTypes.PIG, site.at(3, 0));
             helper.runAfterDelay(6, () -> {
@@ -174,7 +178,7 @@ public class UpdraftGameTest {
     @GameTest(maxTicks = 100)
     public void semChao(GameTestHelper helper) {
         Site site = site(helper, 1700);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
             CloudAllay allay = site.spawn(SomniumEntities.CLOUD_ALLAY, site.at(12, 5));
             BellEffects.ring(site.plane, allay.position(), BellEffects.Source.BELL);
             helper.assertTrue(site.drafts().size() == 1 && site.drafts().getFirst().getY() == allay.getY(), "base errada");

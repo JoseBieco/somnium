@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.somnium.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["BellBlockMixin", "NoteBlockMixin", "ServerPlayerMixin"],
+  "mixins": ["BellBlockMixin", "NoteBlockMixin", "PhantomSpawnerMixin", "ServerPlayerMixin"],
   "injectors": {
     "defaultRequire": 1
   },

@@ -6,6 +6,7 @@ import java.util.function.Function;
 import dev.somnium.Somnium;
 import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.block.DenseCloudBlock;
+import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
 import dev.somnium.block.GiantLavenderBlock;
@@ -53,6 +54,7 @@ public final class SomniumBlocks {
     public static Block AWAKENING_FRAME;
     public static Block AWAKENING_PORTAL;
 
+    public static Block DREAM_CATCHER;
     public static Block DENSE_CLOUD;
     public static Block SPECTRAL_LAVENDER;
     public static Block GIANT_SPECTRAL_LAVENDER;
@@ -126,6 +128,9 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4F).sound(BlockSoundSets.WOOL));
         SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower());
         GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower());
+        DREAM_CATCHER = withItem(registrar, "dream_catcher", DreamCatcherBlock::new,
+            wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED));
+        registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
 
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);

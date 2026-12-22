@@ -36,5 +36,10 @@
   "item.somnium.mist_ram_spawn_egg": "Ovo de Carneiro de Névoa",
   "entity.somnium.cloud_allay": "Allay de Nuvem",
   "item.somnium.cloud_allay_spawn_egg": "Ovo de Allay de Nuvem",
-  "entity.somnium.updraft": "Corrente de ar"
+  "entity.somnium.updraft": "Corrente de ar",
+  "entity.somnium.memory_firefly": "Vagalume de Memória",
+  "item.somnium.memory_firefly_spawn_egg": "Ovo de Vagalume de Memória",
+  "block.somnium.dream_catcher": "Apanhador de Sonhos",
+  "item.somnium.spectral_hand_bell": "Sino de Mão Espectral",
+  "subtitles.somnium.spectral_hand_bell": "Sino de mão toca"
 }

@@ -67,6 +67,14 @@ public class TravelClientTest implements FabricClientGameTest {
             check(nearBed(p), "a) voltou para " + p.position());
         });
 
+        // O Apanhador de Sonhos também serve de foco
+        lieDown(72_000, RED_BED, SomniumBlocks.DREAM_CATCHER.asItem(), InteractionHand.MAIN_HAND);
+        waitForPlane(140);
+        server(p -> {
+            check(p.getMainHandItem().is(SomniumBlocks.DREAM_CATCHER.asItem()), "o Apanhador foi consumido");
+            DreamTransitions.leave(p);
+        });
+
         // b) um tick a menos
         lieDown(71_999, RED_BED, Items.CLOCK, InteractionHand.MAIN_HAND);
         staysInOverworld("b)");
