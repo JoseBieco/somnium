@@ -59,5 +59,11 @@
   "item.somnium.wakefulness_crystal": "Cristal de Vigília",
   "block.somnium.solid_mist": "Névoa Solidificada",
   "block.somnium.time_sand": "Areia do Tempo",
-  "entity.somnium.rising_block": "Areia subindo"
+  "entity.somnium.rising_block": "Areia subindo",
+  "entity.somnium.abyssal_phantom": "Phantom Abissal",
+  "item.somnium.abyssal_phantom_spawn_egg": "Ovo de Phantom Abissal",
+  "entity.somnium.crawling_phantom": "Phantom Rastejante",
+  "item.somnium.crawling_phantom_spawn_egg": "Ovo de Phantom Rastejante",
+  "entity.somnium.sand_bolt": "Areia Prateada",
+  "item.somnium.stellar_membrane": "Membrana Estelar"
 }

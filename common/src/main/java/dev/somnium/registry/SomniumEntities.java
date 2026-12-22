@@ -1,10 +1,13 @@
 package dev.somnium.registry;
 
 import dev.somnium.Somnium;
+import dev.somnium.entity.AbyssalPhantom;
 import dev.somnium.entity.CloudAllay;
+import dev.somnium.entity.CrawlingPhantom;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.entity.MistRam;
 import dev.somnium.entity.RisingBlockEntity;
+import dev.somnium.entity.SandBolt;
 import dev.somnium.entity.Updraft;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +19,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -27,11 +32,18 @@ public final class SomniumEntities {
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
     public static EntityType<RisingBlockEntity> RISING_BLOCK;
+    public static EntityType<AbyssalPhantom> ABYSSAL_PHANTOM;
+    public static EntityType<CrawlingPhantom> CRAWLING_PHANTOM;
+    public static EntityType<SandBolt> SAND_BOLT;
 
     private SomniumEntities() {}
 
     public static void register(Registrar registrar) {
         RISING_BLOCK = entity(registrar, "rising_block", EntityType.Builder.<RisingBlockEntity>of(RisingBlockEntity::new, MobCategory.MISC).noLootTable().sized(0.98F, 0.98F).clientTrackingRange(10).updateInterval(20));
+
+        SAND_BOLT = entity(registrar, "sand_bolt", EntityType.Builder.<SandBolt>of(SandBolt::new, MobCategory.MISC).noLootTable().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
+        ABYSSAL_PHANTOM = monster(registrar, "abyssal_phantom", EntityType.Builder.of(AbyssalPhantom::new, MobCategory.MONSTER).sized(1.4F, 0.7F).eyeHeight(0.4F).clientTrackingRange(10), AbyssalPhantom.createAttributes());
+        CRAWLING_PHANTOM = monster(registrar, "crawling_phantom", EntityType.Builder.of(CrawlingPhantom::new, MobCategory.MONSTER).sized(1.1F, 0.6F).eyeHeight(0.4F).clientTrackingRange(8), CrawlingPhantom.createAttributes());
 
         MIST_RAM = entity(registrar, "mist_ram", EntityType.Builder.of(MistRam::new, MobCategory.CREATURE).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10));
         registrar.attributes(MIST_RAM, MistRam.createAttributes());
@@ -54,6 +66,15 @@ public final class SomniumEntities {
     private static <T extends Entity> EntityType<T> entity(Registrar registrar, String name, EntityType.Builder<T> builder) {
         var id = Somnium.id(name);
         return registrar.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    }
+
+    /** Hostil do Pesadelo: some no Pacífico e só nasce no escuro. */
+    private static <T extends Monster> EntityType<T> monster(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes) {
+        EntityType<T> type = entity(registrar, name, builder.notInPeaceful());
+        registrar.attributes(type, attributes);
+        registrar.spawnPlacement(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        spawnEgg(registrar, name, type);
+        return type;
     }
 
     private static void spawnEgg(Registrar registrar, String name, EntityType<? extends Mob> type) {

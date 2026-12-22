@@ -11,6 +11,10 @@
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
+            "dev.somnium.test.NightmareGenGameTest",
+            "dev.somnium.test.AbyssalPhantomGameTest",
+            "dev.somnium.test.CrawlingPhantomGameTest",
+            "dev.somnium.test.NightmareSpawnGameTest",
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",
             "dev.somnium.test.BootGameTest",

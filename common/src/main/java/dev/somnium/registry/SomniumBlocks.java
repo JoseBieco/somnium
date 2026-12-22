@@ -15,6 +15,7 @@ import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
 import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.StrippableLogBlock;
+import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -155,6 +156,7 @@ public final class SomniumBlocks {
         DREAM_CATCHER = withItem(registrar, "dream_catcher", DreamCatcherBlock::new,
             wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED));
         registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
+        registrar.pointOfInterest(LavenderWard.POI, SPECTRAL_LAVENDER);
 
         PARALYSIS_LOG = withItem(registrar, "paralysis_log", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         PARALYSIS_WOOD = withItem(registrar, "paralysis_wood", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));

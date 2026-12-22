@@ -37,19 +37,18 @@ public class DreamSpawnGameTest {
 
     @GameTest
     public void listas(GameTestHelper helper) {
-        expect(helper, "cloudgrove", Map.of("cloud_allay", "1-2", "memory_firefly", "1-1"));
-        expect(helper, "spectral_lavender_fields", Map.of("mist_ram", "2-4", "memory_firefly", "1-1"));
-        expect(helper, "paralysis_forest", Map.of());
-        expect(helper, "broken_clock_abyss", Map.of());
+        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1"));
+        expect(helper, "spectral_lavender_fields", null, Map.of("mist_ram", "2-4", "memory_firefly", "1-1"));
         helper.succeed();
     }
 
-    private static void expect(GameTestHelper helper, String biome, Map<String, String> expected) {
+    /** {@code only} nulo confere todas as categorias. */
+    static void expect(GameTestHelper helper, String biome, MobCategory only, Map<String, String> expected) {
         var settings = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, Somnium.id(biome))).value()
             .getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
         Map<String, String> found = new TreeMap<>();
         for (MobCategory category : MobCategory.values()) for (var entry : settings.getMobsToSpawn(category).unwrap()) {
-            helper.assertFalse(category == MobCategory.MONSTER, biome + " lista monstro");
+            if (only != null && category != only) continue;
             var data = entry.value();
             found.put(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(data.type()).getPath(), data.count().minInclusive() + "-" + data.count().maxInclusive());
         }

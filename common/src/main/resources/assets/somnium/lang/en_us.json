@@ -59,5 +59,11 @@
   "item.somnium.wakefulness_crystal": "Wakefulness Crystal",
   "block.somnium.solid_mist": "Solid Mist",
   "block.somnium.time_sand": "Time Sand",
-  "entity.somnium.rising_block": "Rising Sand"
+  "entity.somnium.rising_block": "Rising Sand",
+  "entity.somnium.abyssal_phantom": "Abyssal Phantom",
+  "item.somnium.abyssal_phantom_spawn_egg": "Abyssal Phantom Spawn Egg",
+  "entity.somnium.crawling_phantom": "Crawling Phantom",
+  "item.somnium.crawling_phantom_spawn_egg": "Crawling Phantom Spawn Egg",
+  "entity.somnium.sand_bolt": "Silver Sand",
+  "item.somnium.stellar_membrane": "Stellar Membrane"
 }

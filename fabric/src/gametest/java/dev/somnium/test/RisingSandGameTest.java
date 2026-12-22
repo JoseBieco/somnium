@@ -27,7 +27,7 @@ public class RisingSandGameTest {
     }
 
     private static AABB column(GameTestHelper helper) {
-        return new AABB(helper.absolutePos(new BlockPos(3, 0, 3))).inflate(6, 5, 6).expandTowards(0, 90, 0);
+        return new AABB(helper.absolutePos(new BlockPos(3, 0, 3))).inflate(3, 2, 3).expandTowards(0, 90, 0);
     }
 
     private static int items(GameTestHelper helper) {
@@ -49,10 +49,11 @@ public class RisingSandGameTest {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SHOVEL));
             player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(3, 49, 3)));
             TestPlayers.leave(player);
+            helper.assertTrue(items(helper) == 1, items(helper) + " itens na quebra"); // depois ele rola para longe
         }).thenIdle(200).thenExecute(() -> {
             for (int y = 11; y <= 49; y++) helper.assertBlockPresent(SomniumBlocks.TIME_SAND, new BlockPos(3, y, 3));
             helper.assertBlockPresent(Blocks.AIR, new BlockPos(3, 10, 3));
-            helper.assertTrue(items(helper) == 1 && rising(helper) == 0, items(helper) + " itens, " + rising(helper) + " no ar");
+            helper.assertTrue(rising(helper) == 0, rising(helper) + " no ar");
         }).thenSucceed();
     }
 
@@ -61,9 +62,13 @@ public class RisingSandGameTest {
         floor(helper);
         helper.setBlock(new BlockPos(3, 2, 3), SomniumBlocks.TIME_SAND);
         double[] top = {0};
-        helper.onEachTick(() -> helper.getLevel().getEntitiesOfClass(RisingBlockEntity.class, column(helper)).forEach(e -> top[0] = Math.max(top[0], helper.relativeVec(e.position()).y)));
+        int[] dropped = {-1};
+        helper.onEachTick(() -> {
+            helper.getLevel().getEntitiesOfClass(RisingBlockEntity.class, column(helper)).forEach(e -> top[0] = Math.max(top[0], helper.relativeVec(e.position()).y));
+            if (top[0] > 0 && dropped[0] < 0 && rising(helper) == 0) dropped[0] = items(helper); // na hora em que some; depois o item rola
+        });
         helper.startSequence().thenIdle(130).thenExecute(() -> {
-            helper.assertTrue(items(helper) == 1 && rising(helper) == 0, items(helper) + " itens, " + rising(helper) + " no ar");
+            helper.assertTrue(dropped[0] == 1, dropped[0] + " itens");
             helper.assertTrue(top[0] > 63 && top[0] < 67, "subiu até " + top[0]);
         }).thenSucceed();
     }

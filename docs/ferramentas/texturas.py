@@ -280,6 +280,12 @@ def crystal():
         '..dcb.dccba.dcb.', '..dcbadccba.dcb.', '..dcbadccbadcba.', '...cbadccbadcba.', '....badccbacba..', '.....aaccbaaa...', '.......aaa......', '................'], p)
 
 
+def membrane():
+    p = {'a': (30, 28, 58), 'b': (58, 54, 102), 'c': (96, 92, 150), 's': SILVER[2], 'w': (252, 252, 255)}
+    return pixels(['................', '..........aaa...', '........aabbca..', '......aabbbsca..', '.....abbwbbbca..', '....abbbbbbba...', '...abcbbsbba....', '...abbbbbbba....',
+        '..abbbswbbba....', '..abcbbbbba.....', '.abbbbbbsba.....', '.abbsbbbba......', '.abbbbbaa.......', '..abbaa.........', '...aa...........', '................'], p)
+
+
 def main():
     save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
     save(log_top(False), 'block/dream_log_top'); save(log_top(True), 'block/stripped_dream_log_top')
@@ -294,7 +300,7 @@ def main():
     save(dead_bark(), 'block/paralysis_log'); save(dead_top(), 'block/paralysis_log_top'); save(planks(DEAD), 'block/paralysis_planks')
     save(polished(), 'block/polished_insomnia_stone'); save(bricks(), 'block/insomnia_bricks'); save(cobweb(), 'block/spectral_cobweb')
     save(gear(True), 'block/stone_gear_front'); save(gear(False), 'block/stone_gear_side'); save(ore(), 'block/wakefulness_ore'); save(crystal(), 'item/wakefulness_crystal')
-    save(noise(SAND, 67, clump=2), 'block/time_sand'); save(mist(), 'block/solid_mist')
+    save(noise(SAND, 67, clump=2), 'block/time_sand'); save(mist(), 'block/solid_mist'); save(membrane(), 'item/stellar_membrane')
 
 
 if __name__ == '__main__': main()

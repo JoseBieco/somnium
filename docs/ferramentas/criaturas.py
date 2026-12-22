@@ -244,7 +244,119 @@ def memory_firefly():
     egg('memory_firefly', [(38, 34, 74), (52, 46, 98), (68, 60, 122), (88, 80, 148)], LIGHT)
 
 
+NIGHT = [(20, 18, 40), (30, 28, 58), (42, 39, 78), (58, 54, 102), (80, 75, 132)]
+STAR = [(148, 156, 190), (186, 194, 222), (222, 228, 246), (250, 252, 255)]
+
+
+def flaps(sign, wide, length, start=0):
+    """Bater de asa em torno de z, para o osso do lado +x (sign 1) ou -x (-1)."""
+    steps = 8
+    return {'rotation': {round(length * i / steps, 3): [0, 0, round(sign * wide * math.sin(2 * math.pi * (i / steps + start)), 2)] for i in range(steps + 1)}}
+
+
+def abyssal_phantom():
+    ph = Creature('abyssal_phantom', 128, 64, (4, 2))
+
+    def stars(face, x, y, w, h, color):
+        return (*ph.random.choice(STAR[1:]), 255) if ph.random.random() < .06 else color
+
+    def ribs(face, x, y, w, h, color):
+        if face in ('left', 'right') and x % 3 == 1 and 0 < y: return (*STAR[1], 255)
+        return stars(face, x, y, w, h, color)
+
+    def face_paint(face, x, y, w, h, color):
+        if face == 'front' and y == 1 and x in (1, 2, w - 3, w - 2): return (*GLOW[1], 255)
+        if face == 'front' and y == h - 1 and x % 2: return (*STAR[2], 255)
+        return color
+
+    def membrane(face, x, y, w, h, color):
+        # Dedos prateados e a borda de trás rasgada.
+        if face not in ('top', 'bottom'): return color
+        back = y if face == 'top' else h - 1 - y
+        if back >= h - 2 and (x * 7 + 3) % 5 < (2 if back == h - 1 else 1): return None
+        if x % 5 == 0 or back == 0: return (*STAR[0 if x % 5 == 0 else 1], 255)
+        return stars(face, x, y, w, h, color)
+
+    def sand(face, x, y, w, h, color):
+        return color if ph.random.random() > .3 else None
+
+    root = ph.bone('root')
+    body = ph.bone('body', 'root', (0, 5, 0))
+    ph.cube(body, (-3, 3, -7), (6, 4, 13), NIGHT, ribs)
+    ph.cube(body, (-1, 7, -6), (2, 1, 11), STAR)
+    head = ph.bone('head', 'body', (0, 5, -7))
+    ph.cube(head, (-3.5, 3, -12), (7, 4, 5), NIGHT, face_paint)
+    ph.cube(head, (-2.5, 2, -13), (5, 2, 5), STAR)
+    ph.pair(head, head, (2.5, 6.5, -10), (1, 3, 1), STAR)
+    left, right = ph.bone('left_wing', 'body', (3, 6, 0)), ph.bone('right_wing', 'body', (-3, 6, 0))
+    ph.pair(left, right, (3, 5.5, -5), (12, 1, 11), NIGHT, membrane)
+    left_tip, right_tip = ph.bone('left_wing_tip', 'left_wing', (15, 6, 0)), ph.bone('right_wing_tip', 'right_wing', (-15, 6, 0))
+    ph.pair(left_tip, right_tip, (15, 5.6, -4), (11, 1, 8), NIGHT, membrane)
+    tail = ph.bone('tail', 'body', (0, 5.5, 6))
+    ph.cube(tail, (-1.5, 4.5, 6), (3, 2, 8), NIGHT, ribs)
+    tip = ph.bone('tail_tip', 'tail', (0, 5.5, 14))
+    ph.cube(tip, (-1, 5, 14), (2, 1, 8), STAR, sand)
+
+    ph.animate('fly', 2, {'left_wing': flaps(1, 22, 2), 'right_wing': flaps(-1, 22, 2), 'left_wing_tip': flaps(1, 26, 2, -.15), 'right_wing_tip': flaps(-1, 26, 2, -.15),
+                          'body': {'position': {0: [0, 0, 0], .5: [0, -1, 0], 1.5: [0, 1, 0], 2: [0, 0, 0]}},
+                          'tail': {'rotation': swing(8, 2)}, 'tail_tip': {'rotation': swing(-12, 2)}}, loop=True)
+    ph.animate('shoot', .6, {'head': {'rotation': {0: [0, 0, 0], .15: [-28, 0, 0], .3: [22, 0, 0], .6: [0, 0, 0]}, 'position': {0: [0, 0, 0], .15: [0, 0, 1.5], .3: [0, 0, -2], .6: [0, 0, 0]}}})
+    ph.animate('death', 1, {'root': {'rotation': {0: [0, 0, 0], 1: [35, 0, 200]}, 'position': {0: [0, 0, 0], 1: [0, -10, 0]}, 'scale': {0: [1, 1, 1], .6: [.9, .9, .9], 1: [.2, .2, .2]}},
+                            'left_wing': {'rotation': {0: [0, 0, 0], .5: [0, 0, 70]}}, 'right_wing': {'rotation': {0: [0, 0, 0], .5: [0, 0, -70]}}})
+    ph.save()
+    egg('abyssal_phantom', NIGHT, STAR)
+
+
+def crawling_phantom():
+    ph = Creature('crawling_phantom', 128, 64, (3, 2))
+    HIDE = [(38, 32, 50), (50, 43, 64), (64, 56, 80), (80, 71, 98), (98, 88, 118)]
+    CLAW = [(118, 108, 132), (156, 146, 168), (196, 188, 206)]
+    EYE = [(214, 92, 122), (255, 150, 168)]
+
+    def face_paint(face, x, y, w, h, color):
+        if face == 'front' and y == 1 and x in (1, w - 2): return (*EYE[1], 255)
+        if face == 'front' and y == 1 and x in (2, w - 3): return (*EYE[0], 255)
+        return color
+
+    def skin(face, x, y, w, h, color):
+        if face in ('top', 'bottom') and x % 4 == 0: return (*HIDE[0], 255)
+        return color
+
+    def torn(face, x, y, w, h, color):
+        if face not in ('top', 'bottom'): return color
+        back = y if face == 'top' else h - 1 - y
+        if back == h - 1 and x % 3: return None
+        return skin(face, x, y, w, h, color)
+
+    root = ph.bone('root')
+    body = ph.bone('body', 'root', (0, 3, 0))
+    ph.cube(body, (-4, 1.5, -5), (8, 3, 12), HIDE, skin)
+    ph.cube(body, (-1.5, 4, -4), (3, 1, 9), HIDE)
+    head = ph.bone('head', 'body', (0, 3, -5))
+    ph.cube(head, (-3, 1.2, -10), (6, 3, 5), HIDE, face_paint)
+    ph.cube(head, (-2.5, .4, -10.5), (5, 1, 5), CLAW)
+    left, right = ph.bone('left_wing', 'body', (4, 4, -3)), ph.bone('right_wing', 'body', (-4, 4, -3))
+    ph.pair(left, right, (4, 3.4, -4), (7, 1, 9), HIDE, torn)
+    left_hand, right_hand = ph.bone('left_hand', 'left_wing', (11, 4, -3)), ph.bone('right_hand', 'right_wing', (-11, 4, -3))
+    ph.pair(left_hand, right_hand, (10, 0, -4), (2, 4, 2), HIDE)
+    ph.pair(left_hand, right_hand, (10, 0, -6), (2, 1, 2), CLAW)
+    tail = ph.bone('tail', 'body', (0, 3, 7))
+    ph.cube(tail, (-1.5, 1.8, 7), (3, 2, 9), HIDE, skin)
+
+    ph.animate('idle', 3, {'body': {'scale': {0: [1, 1, 1], 1.5: [1.02, 1.06, 1.02], 3: [1, 1, 1]}}, 'tail': {'rotation': swing(4, 3, 1)}}, loop=True)
+    ph.animate('crawl', .8, {'left_wing': {'rotation': swing(22, .8, 1)}, 'right_wing': {'rotation': swing(22, .8, 1)}, 'body': {'rotation': swing(5, .8, 1)},
+                             'left_hand': {'position': {0: [0, 0, 0], .2: [0, 1.5, 0], .4: [0, 0, 0], .8: [0, 0, 0]}}, 'right_hand': {'position': {0: [0, 0, 0], .4: [0, 0, 0], .6: [0, 1.5, 0], .8: [0, 0, 0]}},
+                             'tail': {'rotation': swing(-14, .8, 1)}}, loop=True)
+    ph.animate('pounce', .6, {'left_wing': {'rotation': {0: [0, 0, 0], .15: [0, -30, 55], .35: [0, 35, 10], .6: [0, 0, 0]}}, 'right_wing': {'rotation': {0: [0, 0, 0], .15: [0, 30, -55], .35: [0, -35, -10], .6: [0, 0, 0]}},
+                              'head': {'rotation': {0: [0, 0, 0], .15: [-30, 0, 0], .35: [20, 0, 0], .6: [0, 0, 0]}}})
+    ph.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], .4: [1.15, .7, 1.15], 1: [1.3, .05, 1.3]}}, 'left_wing': {'rotation': {0: [0, 0, 0], .4: [0, 20, -8]}}, 'right_wing': {'rotation': {0: [0, 0, 0], .4: [0, -20, 8]}}})
+    ph.save()
+    egg('crawling_phantom', HIDE, EYE)
+
+
 if __name__ == '__main__':
+    abyssal_phantom()
+    crawling_phantom()
     mist_ram()
     cloud_allay()
     memory_firefly()

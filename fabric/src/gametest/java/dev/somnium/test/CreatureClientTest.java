@@ -40,6 +40,8 @@ public class CreatureClientTest implements FabricClientGameTest {
         assets("mist_ram");
         assets("cloud_allay");
         assets("memory_firefly");
+        assets("abyssal_phantom");
+        assets("crawling_phantom");
         world = context.worldBuilder().create();
         try {
             world.getServer().runCommand("gamerule send_command_feedback false");
@@ -52,6 +54,7 @@ public class CreatureClientTest implements FabricClientGameTest {
             mistRam();
             cloudAllay();
             areiaVisivel();
+            pesadelo();
             updraft();
             scenery("cloudgrove", "bosque");
             scenery("spectral_lavender_fields", "campos");
@@ -128,18 +131,70 @@ public class CreatureClientTest implements FabricClientGameTest {
         client.waitTicks(100);
     }
 
-    private int sandPixels(String name) {
+    /** Os monstros do Pesadelo e a camuflagem do Rastejante, medida contra o mesmo fundo vazio. */
+    private void pesadelo() {
+        world.getServer().runCommand("difficulty normal"); // no Pacífico eles somem
+        server(p -> {
+            ServerLevel plane = stage(p);
+            // Os itens e bichos das cenas anteriores se mexem e estragariam a medida.
+            plane.getEntities(p, new net.minecraft.world.phys.AABB(STAGE).inflate(24)).forEach(e -> e.discard());
+            for (BlockPos pos : BlockPos.betweenClosed(STAGE.offset(-8, 0, -8), STAGE.offset(8, 0, 12))) plane.setBlock(pos, SomniumBlocks.INSOMNIA_BRICKS.defaultBlockState(), 2);
+        });
+        client.waitTicks(20);
+        var empty = shot("rastejante_fundo");
+        server(p -> spawn(p.level(), SomniumEntities.CRAWLING_PHANTOM, 0, 3, 180));
+        client.waitTicks(20);
+        var hidden = shot("rastejante_camuflado");
+        server(p -> crawler(p).reveal());
+        client.waitTicks(5);
+        var shown = shot("rastejante_visivel");
+        server(p -> { crawler(p).reveal(); crawler(p).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 200, 0, false, false)); });
+        client.waitTicks(80);
+        var belled = shot("rastejante_sino");
+        double ratio = difference(empty, hidden) / difference(empty, shown), glow = difference(empty, belled) / difference(empty, hidden);
+        System.out.println("CAMUFLAGEM: " + ratio + ", com sino: " + glow);
+        check(ratio > 0.05 && ratio < 0.3, "contraste da camuflagem: " + ratio);
+        check(glow > 1.5, "o sino não revela: " + glow);
+        server(p -> {
+            crawler(p).discard();
+            spawn(p.level(), SomniumEntities.ABYSSAL_PHANTOM, 0, 5, 150).setPos(STAGE.getX() + 0.5, STAGE.getY() + 2.2, STAGE.getZ() + 5);
+        });
+        client.waitTicks(25);
+        shot("phantom_abissal");
+        server(p -> p.level().getEntitiesOfClass(dev.somnium.entity.NightmareMonster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
+        world.getServer().runCommand("difficulty peaceful");
+    }
+
+    private static dev.somnium.entity.CrawlingPhantom crawler(ServerPlayer player) {
+        return player.level().getEntitiesOfClass(dev.somnium.entity.CrawlingPhantom.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).getFirst();
+    }
+
+    private java.awt.image.BufferedImage shot(String name) {
         try {
-            var image = javax.imageio.ImageIO.read(client.takeScreenshot(name).toFile());
-            int found = 0;
-            for (int x = 0; x < image.getWidth(); x++) for (int y = 0; y < image.getHeight(); y++) {
-                int rgb = image.getRGB(x, y), r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
-                if (r > 60 && r > g && g > b && r * 10 > b * 13) found++;
-            }
-            return found;
+            return javax.imageio.ImageIO.read(client.takeScreenshot(name).toFile());
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException(e);
         }
+    }
+
+    /** Diferença média entre duas fotos no meio da tela, onde fica o mob. */
+    private static double difference(java.awt.image.BufferedImage a, java.awt.image.BufferedImage b) {
+        double sum = 0;
+        for (int x = a.getWidth() * 3 / 10; x < a.getWidth() * 7 / 10; x++) for (int y = a.getHeight() / 2; y < a.getHeight() * 4 / 5; y++) {
+            int p = a.getRGB(x, y), q = b.getRGB(x, y);
+            for (int shift = 0; shift <= 16; shift += 8) sum += Math.abs((p >> shift & 255) - (q >> shift & 255));
+        }
+        return sum;
+    }
+
+    private int sandPixels(String name) {
+        var image = shot(name);
+        int found = 0;
+        for (int x = 0; x < image.getWidth(); x++) for (int y = 0; y < image.getHeight(); y++) {
+            int rgb = image.getRGB(x, y), r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+            if (r > 60 && r > g && g > b && r * 10 > b * 13) found++;
+        }
+        return found;
     }
 
     /** Sobe a coluna inteira sem tranco, sai pelo topo, cai de volta e chega ao chão sem dano. */
