@@ -4,7 +4,7 @@ Continua `plano-entregas-0-e-1.md`. A referência de valores é `somnium-especif
 
 ## Como usar
 
-Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. O plano detalhado da Entrega 2 está em `plano-entrega-2.md`.
+Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados das Entregas 2 e 3 estão em `plano-entrega-2.md` e `plano-entrega-3.md`.
 
 Este documento define **o quê, em que ordem e como provar**. Não traz passo a passo de código. Ao começar uma entrega, transformar as tarefas dela em um plano detalhado, no formato do plano das Entregas 0 e 1, já com o que a entrega anterior ensinou.
 
@@ -107,7 +107,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
   - GT: a coluna tem 24 blocos e dura 160 ticks.
   - CT: o jogador sobe pela coluna, sai no topo e não sofre dano ao cair de volta nela.
   - A fuga do Vex Distorcido só é testada na tarefa 3.6, quando ele existir.
-- **Como fazer:** a coluna é uma entidade própria. Assim ela existe nos dois lados sem pacote de rede, que só chega na 3.11.
+- **Como fazer:** a coluna é uma entidade própria. Assim ela existe nos dois lados sem pacote de rede, que o projeto não precisou criar.
 - **Risco:** o movimento do jogador é calculado no cliente. A coluna precisa agir nos dois lados, ou a subida treme.
 - **Risco:** a coluna some com alguém a 24 blocos do chão. Quem estiver nela ao acabar recebe Queda Lenta por 120 ticks.
 - **Assets obrigatórios:** modelo, partículas da coluna.
@@ -152,7 +152,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Prova (GT):**
   - Parado 60 ticks em Pedra de Insônia: Lentidão I. Em `insomnia_bricks`: nada. Andando: nada.
   - Picareta de pedra no minério: não dropa. De ferro: 1 Cristal.
-  - Em 200 chunks de Pesadelo, média de 2 a 5 minérios por chunk. Em Sonho, 0. Só cerca de 28% do volume entre Y 70 e 170 é pedra (medido em 47 chunks), então as 2 tentativas da versão anterior dariam de 0,6 a 1,7. Partir de 6 e ajustar pelo teste.
+  - Em 200 chunks de Pesadelo, média de 2 a 5 minérios por chunk. Em Sonho, 0. Só cerca de 28% do volume entre Y 70 e 170 é pedra (medido em 47 chunks), e um veio de tamanho 3 rende em média 0,46 bloco. Partir de 26 tentativas e ajustar pelo teste.
 - **Assets obrigatórios:** texturas de todos os blocos.
 
 ### 3.2 Névoa e Areia do Tempo (M)
@@ -237,11 +237,11 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 ### 3.11 Manto de Nuvem (M)
 
 - **Depende de:** 3.1, 3.4
-- **Faz:** `cloud_mantle`, pulo extra e planar. Primeira ponte de rede do projeto.
+- **Faz:** `cloud_mantle`, pulo extra e planar. Sem pacote de rede: o servidor já recebe a tecla de pulo e zera a queda de quem sobe.
 - **Prova:**
   - CT: pulo duplo sobe cerca de 1,5 bloco. O terceiro pulo no ar não faz nada.
-  - GT: o servidor recusa pacote de pulo de quem não veste o Manto, está no chão ou já usou o pulo.
-  - CT em servidor dedicado com 150 ms de atraso simulado: o jogador não é puxado de volta.
+  - GT: segurar pulo só evita o acúmulo de queda com o Manto vestido, e por 60 ticks.
+  - Servidor dedicado: o jogador não é puxado de volta. Atraso não muda isso, porque o jogo aceita a posição que o cliente calcula.
 - **Assets obrigatórios:** ícone e modelo vestido.
 
 ### 3.12 Encantamentos e aceite (M)
@@ -399,7 +399,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 ### 5.7 Relógio Astral e Asas do Crepúsculo (M)
 
 - **Depende de:** 5.6
-- **Faz:** `astral_clock`, com a regra de jogo `somnium:astral_clock`, e `twilight_wings`. Ponte de rede do impulso.
+- **Faz:** `astral_clock`, com a regra de jogo `somnium:astral_clock`, e `twilight_wings`. O impulso não precisa de pacote: o servidor lê agachar e pular.
 - **Prova:**
   - GT: sem 5 níveis, não funciona e não gasta. Fora do Overworld, não funciona. Regra desligada: não funciona e avisa.
   - GT: agachado, encerra a chuva e gasta 3 níveis. Sem chuva: não gasta.
@@ -467,7 +467,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 1. Conferir se o NeoForge para a versão do jogo já é estável.
 2. Criar `neoforge/` a partir do template e implementar as pontes da especificação 13.2. Conferir se precisa de `pack.mcmeta`, removido na Entrega 1.
 3. Rodar a mesma suíte. Todo teste que só passa em um loader é erro de fronteira e se corrige em `common/`.
-4. Conferir à mão os três pontos em que os loaders mais diferem: rede, atributos de entidade e surgimento de mobs.
+4. Conferir à mão os dois pontos em que os loaders mais diferem: atributos de entidade e surgimento de mobs.
 
 ---
 
@@ -501,6 +501,17 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 | 3.2 | "Quebrar a base" não solta areia que se apoia no teto | Quebrar a ponta de cima | Protótipo P3 |
 | Ordem | A 4.4 depende da 4.7 | Dito no título | Leitura |
 | Provas | Faltavam: picareta, Lucidez, flecha com Despertar, chuva, planar das Asas, experiência | Acrescentadas | Leitura |
+
+### Ao detalhar a Entrega 3
+
+| Onde | Problema | Correção | Como sei |
+|---|---|---|---|
+| 3.1 | 6 tentativas dariam 0,8 minério por chunk: o veio de tamanho 3 rende só 0,46 | 26 tentativas | Simulação da fórmula do jogo |
+| 3.8 | O atributo de velocidade não deixa Vex nem Phantom lentos | A zona age no deslocamento dos mobs | Código |
+| 3.10 | Duas Ampulhetas gastas virariam uma nova | Usos em componente próprio | Código |
+| 3.10 | Ponto salvo no ar não tem chão, e o disparo falharia | Tentar primeiro o ponto exato | Código |
+| 3.1 | A teia não reconheceria espada nem tesoura | Regra no próprio bloco | Código |
+| 3.11, Asas | Ponte de rede desnecessária | Removida | Código |
 
 ## Riscos do conjunto, do maior para o menor
 

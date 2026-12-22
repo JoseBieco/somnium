@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.3 do documento, 22/12/2026. As versões 1.1 a 1.3 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.4 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -197,7 +197,7 @@ Névoa Solidificada aparece em faixas nos pontos em que Sonho e Pesadelo se enco
 | `spectral_cobweb` | Teia Espectral | 4,0 / espada ou tesoura | Como a teia comum. Dropa Barbante, ou a si mesma com tesoura |
 | `wakefulness_ore` | Minério de Vigília | 3,0 / picareta de ferro ou melhor | Dropa 1 Cristal, afetado por Fortuna. 3 a 7 XP |
 
-**Geração do Minério de Vigília:** só em Pesadelo, dentro de Pedra de Insônia, veios de até 3 blocos, 🔷 6 tentativas por chunk, em toda a altura das ilhas. O alvo é a média de 2 a 5 minérios por chunk; o número de tentativas se ajusta a ele.
+**Geração do Minério de Vigília:** só em Pesadelo, dentro de Pedra de Insônia, veios de até 3 blocos, 🔷 26 tentativas por chunk, em toda a altura das ilhas. O alvo é a média de 2 a 5 minérios por chunk; o número de tentativas se ajusta a ele.
 
 A Lavanda pode ser plantada em Grama ou Terra Onírica, terra comum e Pedra de Insônia. É isso que permite criar zonas seguras no Pesadelo.
 
@@ -254,7 +254,7 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 | Peça | Atributos | Efeito próprio |
 |---|---|---|
 | `wakefulness_sword` | 7 de dano, 1,6 de velocidade, 1.561 de durabilidade | +3 de dano contra `#somnium:oneiric`, exceto o Tecelão (11.3). O alvo atingido não atravessa blocos por 40 ticks |
-| `wakefulness_pickaxe` | Igual à de Diamante | Quebra Pedra de Insônia e Areia do Tempo na velocidade máxima. Minerar na penumbra concede Pressa I por 60 ticks |
+| `wakefulness_pickaxe` | Igual à de Diamante | 🔷 Quebra Pedra de Insônia natural e Areia do Tempo na hora. Minerar na penumbra concede Pressa I por 60 ticks |
 | `wakefulness_helmet` | 3 de defesa | Imune a Cegueira e Escuridão |
 | `wakefulness_chestplate` | 8 de defesa | 🔷 −20% de dano recebido de `#somnium:oneiric` |
 | `wakefulness_leggings` | 6 de defesa | 🔷 Lentidão e Levitação duram metade |
@@ -276,7 +276,7 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 - Recarga de 600 ticks, a partir da volta ou do fim do tempo. A queda acumulada é zerada na volta.
 - Não funciona se o jogador mudou de dimensão, nem contra `/kill`.
 
-**Ampulheta Onírica** (`dream_hourglass`), 🔷 durabilidade 8, sem reparo.
+**Ampulheta Onírica** (`dream_hourglass`), 🔷 8 usos, sem reparo. Duas gastas não se juntam.
 - Em combate: bolha de raio 5 por 80 ticks. Projéteis congelam e mobs comuns ficam 80% mais lentos. Não afeta chefes nem jogadores. Gasta 1, recarga de 900 ticks.
 - No altar: é consumida inteira, com qualquer durabilidade restante, e desperta o Tecelão.
 
@@ -289,8 +289,8 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 O Sino comum tem os três primeiros efeitos. Usar um Fragmento de Ametista consome 1 e atordoa Vexes Distorcidos em raio 8.
 
 **Manto de Nuvem** (`cloud_mantle`), peitoral, 3 de defesa, durabilidade 240, reparo com Membrana Estelar.
-- Um pulo extra no ar por salto, com cerca de 1,5 bloco de altura.
-- Segurar pulo durante a queda plana por até 60 ticks por salto.
+- Um pulo extra no ar por salto, com cerca de 1,5 bloco de altura. 🔷 Zera a queda acumulada.
+- Segurar pulo durante a queda plana por até 60 ticks por salto. 🔷 Planando, desce no máximo 0,1 bloco por tick e não acumula queda.
 - 🔷 Ocupa o peitoral: usar o Manto significa abrir mão do Peitoral e do bônus de conjunto de Vigília, ou da Elytra.
 
 **Relógio Astral** (`astral_clock`)
@@ -623,9 +623,10 @@ somnium/
 O que passa por ponte específica de cada loader, e só isto:
 
 1. Registro de conteúdo.
-2. Pacotes de rede (pulo duplo do Manto, impulso das Asas).
-3. Eventos sem equivalente no jogo base.
-4. Registros que o jogo mantém privados: atributos e regras de nascimento de entidades, renderizadores, pontos de interesse e inflamabilidade. No módulo Fabric parte deles aparece como pública, mas em `common/` não compila.
+2. Eventos sem equivalente no jogo base.
+3. Registros que o jogo mantém privados: atributos e regras de nascimento de entidades, renderizadores, pontos de interesse e inflamabilidade. No módulo Fabric parte deles aparece como pública, mas em `common/` não compila.
+
+🔷 Não há pacote de rede próprio. O jogo já envia ao servidor as teclas de pulo e de agachar, o que basta para o Manto e para as Asas.
 
 Os dados por jogador (destino da volta, última Cama, primeira vitória) usam o `SavedData` do próprio jogo, sem ponte.
 
@@ -734,5 +735,7 @@ Tudo aqui pode mudar. As primeiras têm mais impacto.
 | 12 | "Penumbra" inclui os biomas de Pesadelo | Só por luz, o bônus do conjunto não funcionaria lá fora | 6.2 |
 | 13 | O Pêndulo salva do vazio ao cruzar o Y mínimo | Pelo golpe fatal, o tempo do ponto sempre acabaria antes | 6.3 |
 | 14 | Estruturas exigem 90% de chão | Evita estruturas no vazio | 10 |
+| 15 | A Picareta de Vigília quebra Pedra de Insônia e Areia na hora | "Velocidade máxima" não dizia quanto | 6.2 |
+| 16 | O pulo extra do Manto zera a queda, e planar desce 0,1 bloco por tick | Faltavam os valores | 6.3 |
 
 Os números de vida, dano, loot e espaçamento são ponto de partida e só se confirmam jogando.
