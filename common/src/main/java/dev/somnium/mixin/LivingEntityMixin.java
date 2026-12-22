@@ -3,6 +3,9 @@ package dev.somnium.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.travel.Rewind;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -39,4 +42,10 @@ public abstract class LivingEntityMixin {
 
     @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
     private float somnium$chestplate(float damage, DamageSource source) { return WakefulnessItems.protect((LivingEntity) (Object) this, source, damage); }
+
+    /** Antes do Totem, que assim continua na mão. */
+    @Inject(method = "checkTotemDeathProtection", at = @At("HEAD"), cancellable = true)
+    private void somnium$rewind(DamageSource killingDamage, CallbackInfoReturnable<Boolean> result) {
+        if ((Object) this instanceof ServerPlayer player && !killingDamage.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && Rewind.rescue(player)) result.setReturnValue(true);
+    }
 }

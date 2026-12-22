@@ -8,6 +8,7 @@ import com.google.common.collect.MapMaker;
 import dev.somnium.Somnium;
 import dev.somnium.mixin.AbstractArrowAccessor;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +33,8 @@ public final class TimeZones {
     private static final Identifier MODIFIER = Somnium.id("time_zone");
     /** Velocidade zero faria o jogo recalcular a rotação como atan2(0, 0) e girar a flecha. */
     private static final double MIN_SPEED = 0.002;
-    private static final int SYNC_INTERVAL = 5;
+    private static final int SYNC_INTERVAL = 5, OUTLINE_PARTICLES = 10;
+    private static final DustParticleOptions OUTLINE = new DustParticleOptions(0xD4AC70, 1);
 
     private static class State {
         double factor = 1, pending = Double.NaN;
@@ -88,7 +90,10 @@ public final class TimeZones {
         List<Placed> placed = PLACED.get(level);
         if (placed != null) {
             placed.removeIf(p -> p.ticks-- <= 0);
-            for (Placed p : placed) apply(level, p.center, p.zone);
+            for (Placed p : placed) {
+                apply(level, p.center, p.zone);
+                outline(level, p);
+            }
         }
         for (var entry : STATES.entrySet()) {
             Entity entity = entry.getKey();
@@ -103,6 +108,14 @@ public final class TimeZones {
             }
             // O projétil ainda precisa receber de volta a velocidade no começo do próximo tick dele.
             if (!renewed && (state.flight == null || entity.isRemoved())) STATES.remove(entity);
+        }
+    }
+
+    /** Pontos na casca da esfera, para se ver até onde ela vai. */
+    private static void outline(ServerLevel level, Placed p) {
+        for (int i = 0; i < OUTLINE_PARTICLES; i++) {
+            Vec3 dot = p.center.add(new Vec3(level.getRandom().nextGaussian(), level.getRandom().nextGaussian(), level.getRandom().nextGaussian()).normalize().scale(p.zone.radius()));
+            level.sendParticles(OUTLINE, dot.x, dot.y, dot.z, 1, 0, 0, 0, 0);
         }
     }
 

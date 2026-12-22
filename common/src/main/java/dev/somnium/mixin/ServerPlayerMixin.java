@@ -8,6 +8,7 @@ import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.travel.DreamTransitions;
+import dev.somnium.travel.Rewind;
 import dev.somnium.travel.RitualRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -51,6 +52,7 @@ abstract class ServerPlayerMixin {
     private void somnium$tickTransitions(CallbackInfo ci) {
         ServerPlayer self = (ServerPlayer) (Object) this;
         WakefulnessItems.tick(self);
+        Rewind.tick(self);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
     }

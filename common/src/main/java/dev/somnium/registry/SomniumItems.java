@@ -3,13 +3,18 @@ package dev.somnium.registry;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
+import dev.somnium.item.DreamHourglass;
+import dev.somnium.item.ReturnPendulum;
 import dev.somnium.item.SpectralHandBellItem;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.platform.Registrar;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,6 +24,9 @@ public final class SomniumItems {
     public static Item SPECTRAL_HAND_BELL;
     public static Item WAKEFULNESS_CRYSTAL;
     public static Item STELLAR_MEMBRANE;
+    public static Item DREAM_HOURGLASS;
+    public static Item RETURN_PENDULUM;
+    public static DataComponentType<Integer> HOURGLASS_USES;
     public static Item SPECTRAL_GEAR;
     public static Item WAKEFULNESS_ESSENCE;
     public static SoundEvent HAND_BELL_RING;
@@ -29,9 +37,12 @@ public final class SomniumItems {
         var ring = Somnium.id("item.spectral_hand_bell.ring");
         HAND_BELL_RING = registrar.register(BuiltInRegistries.SOUND_EVENT, ring, () -> SoundEvent.createVariableRangeEvent(ring));
         SPECTRAL_HAND_BELL = item(registrar, "spectral_hand_bell", SpectralHandBellItem::new, new Item.Properties().stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS));
+        HOURGLASS_USES = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("hourglass_uses"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, DreamHourglass.USES)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        DREAM_HOURGLASS = item(registrar, "dream_hourglass", DreamHourglass::new, new Item.Properties().stacksTo(1).component(HOURGLASS_USES, DreamHourglass.USES).useCooldown(DreamHourglass.COOLDOWN_SECONDS));
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
         WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
+        RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, new Item.Properties().durability(64).repairable(SPECTRAL_GEAR));
         WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));

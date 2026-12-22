@@ -341,7 +341,20 @@ def vigil_armor(legs):
     return im
 
 
+def hourglass():
+    p = {'k': (58, 46, 40), 'g': (196, 156, 60), 'y': (250, 222, 132), 'c': (150, 190, 214), 'w': (226, 242, 250), 's': SAND[2], 'd': SAND[1]}
+    return pixels(['................', '...kkkkkkkkkk...', '...gyyyyyyygg...', '...kkkkkkkkkk...', '....cw....cc....', '....cwssssdc....', '.....cwssdc.....', '......cssc......',
+        '......cs.c......', '.....cwsd.c.....', '....cw.sd..c....', '....cwsssddc....', '...kkkkkkkkkk...', '...gyyyyyyygg...', '...kkkkkkkkkk...', '................'], p)
+
+
+def pendulum():
+    p = {'k': (44, 46, 70), 'i': (120, 126, 150), 'd': (92, 110, 156), 'b': (134, 156, 200), 'g': (196, 156, 60), 'y': (250, 222, 132), 'w': (252, 248, 230)}
+    return pixels(['..kk........kk..', '.ki..........ik.', '.ik..........ki.', '..ki........ik..', '...kik.gg.kik...', '.....kigygik....', '......kgyk......', '.......gy.......',
+        '.......gy.......', '......dggd......', '.....dbbbbd.....', '....dbwwgwbd....', '....dbwggwbd....', '....dbwwwwbd....', '.....dbbbbd.....', '......dddd......'], p)
+
+
 def main():
+    save(hourglass(), 'item/dream_hourglass'); save(pendulum(), 'item/return_pendulum')
     for name, rows in VIGIL_ICONS.items(): save(pixels([row.ljust(16, '.')[:16] for row in rows], VIGIL), f'item/wakefulness_{name}')
     save(vigil_armor(False), 'entity/equipment/humanoid/wakefulness'); save(vigil_armor(True), 'entity/equipment/humanoid_leggings/wakefulness')
     save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
