@@ -86,7 +86,8 @@ def grass_side():
 
 def leaves():
     im = noise(LEAF, 21, clump=1); r = random.Random(22)
-    for _ in range(46): im.putpixel((r.randrange(16), r.randrange(16)), (0, 0, 0, 0))
+    # Os furos têm cor: no modo gráfico rápido o jogo ignora a transparência.
+    for _ in range(46): im.putpixel((r.randrange(16), r.randrange(16)), (*LEAF[0][:3], 0))
     return im
 
 

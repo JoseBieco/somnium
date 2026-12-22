@@ -12,6 +12,9 @@
     "entrypoints": {
         "main": [
             "dev.somnium.fabric.SomniumFabric"
+        ],
+        "client": [
+            "dev.somnium.fabric.SomniumFabricClient"
         ]
     },
     "mixins": [
@@ -20,6 +23,7 @@
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
         "fabric-api": "*",
+        "geckolib": ">=${geckolib_version}",
         "minecraft": "~26.4",
         "java": ">=${java_version}"
     }

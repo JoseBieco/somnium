@@ -5,6 +5,8 @@ plugins {
 
 neoForge {
     neoFormVersion = neo_form_version
+    // O GeckoLib acrescenta interfaces a classes do jogo; sem isto, os renderizadores não compilam aqui.
+    interfaceInjectionData.from('interface_injections.json')
     // Automatically enable AccessTransformers if the file exists
     def at = file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
@@ -13,6 +15,7 @@ neoForge {
 }
 
 dependencies {
+    compileOnly("com.geckolib:geckolib-common-${minecraft_version}:${geckolib_version}")
     // Fabric and NeoForge both bundle Fabric Mixin, so it is safe to use it in common
     // If you need to update, check what version they are using to see what is compatible
     // https://github.com/neoforged/NeoForge/blob/26.4.x/gradle.properties#L37

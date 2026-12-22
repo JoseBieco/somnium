@@ -37,7 +37,7 @@ public class VegetationGameTest {
     }
 
     /** Quadrado de 6×6 chunks, fora da Clareira, todo no bioma pedido e com ilha e vazio. A semente muda a cada execução. */
-    private static ChunkPos findArea(ServerLevel plane, String biome) {
+    static ChunkPos findArea(ServerLevel plane, String biome) {
         var source = plane.getChunkSource();
         var biomes = source.getGenerator().getBiomeSource().createUncachedResolver(source.randomState());
         for (int r = 9; r < 34; r++) for (int cx = -r; cx <= r; cx++) for (int cz : new int[] {-r, r}) {
@@ -54,7 +54,7 @@ public class VegetationGameTest {
     }
 
     /** Ilha plana de {@code size}×{@code size} no alto do Plano, longe de tudo. */
-    private static BlockPos platform(ServerLevel plane, int x, int size, int depth) {
+    static BlockPos platform(ServerLevel plane, int x, int size, int depth) {
         BlockPos center = new BlockPos(x, 230, -400);
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-size / 2, 1 - depth, -size / 2), center.offset(size / 2, 0, size / 2)))
             plane.setBlock(pos, (pos.getY() == 230 ? SomniumBlocks.DREAM_GRASS_BLOCK : SomniumBlocks.DREAM_DIRT).defaultBlockState(), 2 | 16);

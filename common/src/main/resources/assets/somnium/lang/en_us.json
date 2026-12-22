@@ -31,5 +31,10 @@
   "itemGroup.somnium": "Somnium",
   "block.somnium.dense_cloud": "Dense Cloud",
   "block.somnium.spectral_lavender": "Spectral Lavender",
-  "block.somnium.giant_spectral_lavender": "Giant Spectral Lavender"
+  "block.somnium.giant_spectral_lavender": "Giant Spectral Lavender",
+  "entity.somnium.mist_ram": "Mist Ram",
+  "item.somnium.mist_ram_spawn_egg": "Mist Ram Spawn Egg",
+  "entity.somnium.cloud_allay": "Cloud Allay",
+  "item.somnium.cloud_allay_spawn_egg": "Cloud Allay Spawn Egg",
+  "entity.somnium.updraft": "Updraft"
 }

@@ -1,0 +1,160 @@
+package dev.somnium.test;
+
+import java.util.function.Consumer;
+
+import com.geckolib.cache.GeckoLibResources;
+import dev.somnium.Somnium;
+import dev.somnium.entity.CloudAllay;
+import dev.somnium.entity.MistRam;
+import dev.somnium.entity.Updraft;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEntities;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
+
+/** Aparência das criaturas e do terreno do Sonho. As capturas são para conferir a olho; o que dá para afirmar, o teste afirma. */
+public class CreatureClientTest implements FabricClientGameTest {
+    /** Palco no alto dos Campos, acima do relevo. */
+    private static BlockPos STAGE;
+
+    private ClientGameTestContext client;
+    private TestSingleplayerContext world;
+
+    @Override
+    public void runTest(ClientGameTestContext context) {
+        client = context;
+        assets("mist_ram");
+        assets("cloud_allay");
+        world = context.worldBuilder().create();
+        try {
+            world.getServer().runCommand("gamerule send_command_feedback false");
+            server(p -> {
+                var area = VegetationGameTest.findArea(p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE), "spectral_lavender_fields");
+                STAGE = new BlockPos(area.x() * 16, 230, area.z() * 16);
+                p.setGameMode(GameType.CREATIVE);
+            });
+            world.getServer().runCommand("difficulty peaceful");
+            mistRam();
+            cloudAllay();
+            updraft();
+            scenery("cloudgrove", "bosque");
+            scenery("spectral_lavender_fields", "campos");
+        } finally {
+            world.close();
+        }
+    }
+
+    private void assets(String name) {
+        client.runOnClient(mc -> {
+            var id = Somnium.id("entity/" + name);
+            check(GeckoLibResources.getBakedModels().getModel(id) != null, "sem modelo: " + name);
+            check(mc.getResourceManager().getResource(Somnium.id("textures/entity/" + name + ".png")).isPresent(), "sem textura: " + name);
+            for (var type : BuiltInRegistries.ENTITY_TYPE) if (BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(Somnium.MOD_ID))
+                check(BuiltInClientRegistries.ENTITY_RENDERER.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(type)), "sem renderizador: " + type);
+        });
+    }
+
+    private void mistRam() {
+        server(p -> {
+            ServerLevel plane = stage(p);
+            MistRam ram = spawn(plane, SomniumEntities.MIST_RAM, -1.2, 4, 215);
+            MistRam sheared = spawn(plane, SomniumEntities.MIST_RAM, 1.6, 4, 145);
+            sheared.shear(plane, SoundSource.PLAYERS, new ItemStack(Items.SHEARS));
+            MistRam baby = spawn(plane, SomniumEntities.MIST_RAM, 0.2, 5, 180);
+            baby.setBaby(true);
+        });
+        client.waitTicks(60);
+        client.takeScreenshot("carneiro_de_nevoa");
+    }
+
+    private void cloudAllay() {
+        server(p -> {
+            ServerLevel plane = stage(p);
+            for (var old : plane.getEntitiesOfClass(MistRam.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20))) old.discard();
+            spawn(plane, SomniumEntities.CLOUD_ALLAY, -0.8, 2, 200);
+            spawn(plane, SomniumEntities.CLOUD_ALLAY, 0.9, 2, 40);
+            CloudAllay calling = spawn(plane, SomniumEntities.CLOUD_ALLAY, 0, 7, 180);
+            calling.hearBell(plane);
+        });
+        client.waitTicks(45);
+        client.takeScreenshot("allay_de_nuvem");
+    }
+
+    /** Sobe a coluna inteira sem tranco, sai pelo topo, cai de volta e chega ao chão sem dano. */
+    private void updraft() {
+        double floor = STAGE.getY() + 1;
+        server(p -> {
+            stage(p);
+            p.setGameMode(GameType.SURVIVAL);
+            p.setHealth(20);
+            Updraft.spawn(p.level(), Vec3.atBottomCenterOf(STAGE.above()), 160);
+        });
+        double last = floor, top = floor;
+        int reached = -1;
+        for (int tick = 1; tick <= 150; tick++) {
+            client.waitTicks(1);
+            double y = client.computeOnClient(mc -> mc.player.getY());
+            if (reached < 0) check(y >= last - 0.1, "recuou de " + last + " para " + y + " no tick " + tick);
+            if (reached < 0 && y > floor + 23) reached = tick;
+            top = Math.max(top, y);
+            last = y;
+        }
+        check(reached > 0 && reached <= 120, "não chegou ao topo em 120 ticks: " + (top - floor));
+        check(top > floor + Updraft.HEIGHT && last < top - 0.1, "não saiu pelo topo e voltou: topo " + (top - floor) + ", agora " + (last - floor));
+        client.waitTicks(170);
+        server(p -> check(p.onGround() && p.getHealth() == 20 && Math.abs(p.getY() - floor) < 0.1, "chegou ao chão com " + p.getHealth() + " de vida em y " + p.getY()));
+    }
+
+    /** Vista de cima de uma área do bioma, na borda entre ilha e vazio. */
+    private void scenery(String biome, String name) {
+        server(p -> {
+            ServerLevel plane = p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+            var area = VegetationGameTest.findArea(plane, biome);
+            p.setGameMode(GameType.SPECTATOR);
+            p.teleportTo(plane, area.x() * 16 - 12, 190, area.z() * 16 - 12, java.util.Set.of(), -45, 38, true);
+        });
+        world.getConnection().waitForChunksRender();
+        client.waitTicks(40);
+        client.takeScreenshot("sonho_" + name);
+    }
+
+    /** Monta um piso limpo e põe o jogador de frente para ele. */
+    private static ServerLevel stage(ServerPlayer player) {
+        ServerLevel plane = player.level().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+        for (BlockPos pos : BlockPos.betweenClosed(STAGE.offset(-8, 0, -8), STAGE.offset(8, 0, 12))) plane.setBlock(pos, SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState(), 2);
+        player.teleportTo(plane, STAGE.getX() + 0.5, STAGE.getY() + 1, STAGE.getZ() + 0.5, java.util.Set.of(), 0, 15, true);
+        return plane;
+    }
+
+    private static <T extends Mob> T spawn(ServerLevel level, EntityType<T> type, double x, double z, float yaw) {
+        T mob = type.create(level, EntitySpawnReason.COMMAND);
+        mob.snapTo(STAGE.getX() + 0.5 + x, STAGE.getY() + 1, STAGE.getZ() + 0.5 + z, yaw, 0);
+        mob.setYBodyRot(yaw);
+        mob.setYHeadRot(yaw);
+        mob.setNoAi(true);
+        level.addFreshEntity(mob);
+        return mob;
+    }
+
+    private void server(Consumer<ServerPlayer> action) {
+        world.getServer().runOnServer(server -> action.accept(server.getPlayerList().getPlayers().getFirst()));
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
+    }
+}

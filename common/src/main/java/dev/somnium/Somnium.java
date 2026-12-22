@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
 import dev.somnium.worldgen.CloudRimFeature;
 import dev.somnium.worldgen.RadialZoneFunction;
@@ -28,6 +29,7 @@ public final class Somnium {
 
     public static void init(Registrar registrar) {
         SomniumBlocks.register(registrar);
+        SomniumEntities.register(registrar);
         SomniumItems.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("shallow_pond"), () -> ShallowPondFeature.CODEC);

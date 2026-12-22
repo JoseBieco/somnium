@@ -31,5 +31,10 @@
   "itemGroup.somnium": "Somnium",
   "block.somnium.dense_cloud": "Nuvem Densa",
   "block.somnium.spectral_lavender": "Lavanda Espectral",
-  "block.somnium.giant_spectral_lavender": "Lavanda Espectral Gigante"
+  "block.somnium.giant_spectral_lavender": "Lavanda Espectral Gigante",
+  "entity.somnium.mist_ram": "Carneiro de Névoa",
+  "item.somnium.mist_ram_spawn_egg": "Ovo de Carneiro de Névoa",
+  "entity.somnium.cloud_allay": "Allay de Nuvem",
+  "item.somnium.cloud_allay_spawn_egg": "Ovo de Allay de Nuvem",
+  "entity.somnium.updraft": "Corrente de ar"
 }
