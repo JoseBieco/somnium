@@ -10,7 +10,23 @@
   "effects": {
     "water_color": "#3f76e4"
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [
+      "somnium:cloud_rim"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "somnium:lavender_patch",
+      "somnium:giant_lavender_patch"
+    ]
+  ],
   "has_precipitation": false,
   "temperature": 0.5
 }

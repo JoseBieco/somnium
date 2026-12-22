@@ -50,12 +50,23 @@ public class ClearingGameTest {
         Clearing.ensurePlaced(level);
         helper.assertTrue(outside.stream().map(level::getBlockState).toList().equals(before), "o piso passou do raio 24");
         for (BlockPos pos : BlockPos.betweenClosed(-24, 101, -24, 24, 124, 24)) {
-            if (Math.hypot(pos.getX(), pos.getZ()) > 24) continue;
+            if (Math.hypot(pos.getX(), pos.getZ()) > 24 || Math.abs(Math.abs(pos.getX()) - 14) <= 4 && Math.abs(Math.abs(pos.getZ()) - 14) <= 4) continue;
             helper.assertTrue(level.getBlockState(pos).is(arch(pos.getX(), pos.getY(), pos.getZ())), "bloco errado em " + pos + ": " + level.getBlockState(pos));
         }
         for (int x : new int[] {-23, 0, 23}) helper.assertTrue(level.getBlockState(new BlockPos(x, 100, 0)).is(SomniumBlocks.DREAM_GRASS_BLOCK), "sem piso em x=" + x);
         for (int y = 98; y <= 99; y++) helper.assertTrue(level.getBlockState(new BlockPos(0, y, 0)).is(SomniumBlocks.DREAM_DIRT), "terra em y=" + y);
         for (int y = 90; y <= 97; y++) helper.assertTrue(level.getBlockState(new BlockPos(0, y, 0)).is(SomniumBlocks.DREAM_STONE), "pedra em y=" + y);
+
+        for (int x : new int[] {-14, 14}) for (int z : new int[] {-14, 14})
+            helper.assertTrue(level.getBlockState(new BlockPos(x, 101, z)).is(SomniumBlocks.DREAM_LOG), "sem árvore em " + x + ", " + z);
+
+        // Uma Clareira que já existe, como a de um mundo da 0.1.0, não ganha árvores nem perde o que está lá.
+        BlockPos gold = new BlockPos(14, 101, 14);
+        BlockState log = level.getBlockState(gold);
+        level.setBlock(gold, Blocks.GOLD_BLOCK.defaultBlockState(), 2 | 16);
+        Clearing.ensurePlaced(level);
+        helper.assertTrue(level.getBlockState(gold).is(Blocks.GOLD_BLOCK), "a árvore voltou por cima do ouro");
+        level.setBlock(gold, log, 2 | 16);
 
         BlockPos chest = new BlockPos(5, 101, 5);
         level.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());

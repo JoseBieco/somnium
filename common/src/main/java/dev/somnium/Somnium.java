@@ -6,7 +6,9 @@ import org.slf4j.LoggerFactory;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.worldgen.CloudRimFeature;
 import dev.somnium.worldgen.RadialZoneFunction;
+import dev.somnium.worldgen.ShallowPondFeature;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -28,5 +30,7 @@ public final class Somnium {
         SomniumBlocks.register(registrar);
         SomniumItems.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
+        registrar.register(BuiltInRegistries.FEATURE_TYPE, id("shallow_pond"), () -> ShallowPondFeature.CODEC);
+        registrar.register(BuiltInRegistries.FEATURE_TYPE, id("cloud_rim"), () -> CloudRimFeature.CODEC);
     }
 }

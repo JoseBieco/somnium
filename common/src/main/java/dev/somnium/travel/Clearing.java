@@ -3,6 +3,7 @@ package dev.somnium.travel;
 import dev.somnium.registry.SomniumBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -14,6 +15,8 @@ public final class Clearing {
     public static final Vec3 ARRIVAL = new Vec3(0.5, 101, 8.5);
 
     private static final int FLOOR = 100, RADIUS = 24, CLEAR_RADIUS = 28, CLEAR_TOP = 124;
+    /** As árvores ficam em (±14, ±14), longe da chegada e do arco. */
+    private static final int TREE = 14;
 
     private Clearing() {}
 
@@ -36,6 +39,10 @@ public final class Clearing {
         for (int x = -2; x <= 2; x++) for (int y = 1; y <= 4; y++) {
             set(plane, new BlockPos(x, FLOOR + y, 0), Math.abs(x) == 2 || y == 4 ? SomniumBlocks.AWAKENING_FRAME : SomniumBlocks.AWAKENING_PORTAL);
         }
+        plane.registryAccess().lookupOrThrow(Registries.FEATURE).getOptional(SomniumBlocks.DREAM_TREE).ifPresent(tree -> {
+            for (int x : new int[] {-TREE, TREE}) for (int z : new int[] {-TREE, TREE})
+                tree.place(plane, plane.getChunkSource().getGenerator(), plane.getRandom(), new BlockPos(x, FLOOR + 1, z));
+        });
         data.markClearingPlaced();
     }
 

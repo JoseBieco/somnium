@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -70,8 +71,9 @@ public final class SomniumBlocks {
     public static Block DREAM_LEAVES;
     public static Block DREAM_SAPLING;
 
-    public static final TreeGrower DREAM_TREE = new TreeGrower(
-        WeightedList.of(ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"))), WeightedList.of(), WeightedList.of(), null);
+    public static final ResourceKey<Feature> DREAM_TREE = ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"));
+    private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
+        WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
 
     private SomniumBlocks() {}
 
@@ -117,7 +119,7 @@ public final class SomniumBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.2F).randomTicks().sound(BlockSoundSets.CHERRY_LEAVES).noOcclusion()
                 .isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false)
                 .ignitedByLava().pushReaction(PushReaction.POPPED));
-        DREAM_SAPLING = withItem(registrar, "dream_sapling", p -> new SaplingBlock(DREAM_TREE, p) {},
+        DREAM_SAPLING = withItem(registrar, "dream_sapling", p -> new SaplingBlock(DREAM_TREE_GROWER, p) {},
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CHERRY_LEAVES)
                 .pushReaction(PushReaction.POPPED));
         DENSE_CLOUD = withItem(registrar, "dense_cloud", DenseCloudBlock::new,

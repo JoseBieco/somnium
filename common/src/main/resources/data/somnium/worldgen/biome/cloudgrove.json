@@ -10,7 +10,24 @@
   "effects": {
     "water_color": "#3f76e4"
   },
-  "features": [],
+  "features": [
+    [],
+    [
+      "somnium:shallow_pond"
+    ],
+    [
+      "somnium:cloud_rim"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "somnium:dream_tree"
+    ]
+  ],
   "has_precipitation": false,
   "temperature": 0.5
 }

@@ -15,6 +15,7 @@
             "dev.somnium.test.NatureGameTest",
             "dev.somnium.test.NightmareBedGameTest",
             "dev.somnium.test.TravelDataGameTest",
+            "dev.somnium.test.VegetationGameTest",
             "dev.somnium.test.WoodGameTest"
         ]
     },
