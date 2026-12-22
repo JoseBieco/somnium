@@ -26,3 +26,20 @@ Branch `spike/p2-nevoa`, 22/12/2026, Minecraft 26.4.1.
 O custo ficou abaixo da variação da medição. O limite era 1 ms.
 
 **Para a Entrega 3.** Os 60 ticks até perder o alvo já são o padrão do jogo e não precisam de código. Isso vale para alvos que exigem visão, como o jogador. Zumbis escolhem aldeões sem exigir visão, então a Névoa não os faz desistir de um aldeão.
+
+## P3, Areia que sobe: APROVADO
+
+Branch `spike/p3-areia`, 22/12/2026, Minecraft 26.4.1.
+
+**Abordagem.** `RisingBlock extends Block` agenda tick como `FallingBlock`, mas testa o bloco de cima com `FallingBlock.isFree`. `RisingBlockEntity extends Entity` sobe com `+0,04` por tick e arrasto 0,98, vira bloco ao bater no teto e vira item após 64 blocos ou acima do limite do mundo.
+
+| Verificação | Resultado |
+|---|---|
+| Areia em y=1, teto em y=6 | termina em y=5 |
+| 5 areias em y=1..5, teto em y=12 | terminam em y=7..11, sem sobras |
+| Sem teto | 1 item, nenhuma entidade restante |
+| 20 colunas de 40, soltas no mesmo tick, metade com teto | 800 no início; 400 blocos + 400 itens no fim |
+
+**Custo.** Pico de 600 entidades ao mesmo tempo. Tick: média 2,12 ms, p95 6,66 ms, máximo 28,56 ms. O limite de 18 TPS equivale a 55 ms. Medido no servidor de GameTest, sem cliente conectado.
+
+**Para a Entrega 3.** Falta o renderizador no cliente (o de `FallingBlock` exige `FallingBlockEntity`, então será preciso um próprio, pequeno) e enviar o `BlockState` no pacote de criação.
