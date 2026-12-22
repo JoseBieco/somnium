@@ -78,11 +78,14 @@ public class ForestClientTest implements FabricClientGameTest {
                 BlockPos at = ground(plane, area.x() * 16 + x, area.z() * 16 + z);
                 if (at == null) continue;
                 int score = 0;
-                for (int dx = -12; dx <= 12; dx += 2) for (int dz = 3; dz <= 20; dz += 2) {
+                boolean open = true;
+                for (BlockPos near : BlockPos.betweenClosed(at.offset(-3, 1, -1), at.offset(3, 7, 7))) open &= plane.getBlockState(near).isAir();
+                if (!open) continue;
+                for (int dx = -12; dx <= 12; dx += 2) for (int dz = 8; dz <= 22; dz += 2) {
                     BlockPos other = ground(plane, at.getX() + dx, at.getZ() + dz);
                     if (other == null) continue;
                     if (Math.abs(other.getY() - at.getY()) <= 3) score++;
-                    if (plane.getBlockState(other).is(SomniumBlocks.PARALYSIS_LOG)) score += 4;
+                    for (int up = 0; up < 8; up += 2) if (plane.getBlockState(other.above(up)).is(SomniumBlocks.PARALYSIS_LOG)) score += 3;
                 }
                 if (score > best) { best = score; spot[0] = at; }
             }
@@ -95,6 +98,38 @@ public class ForestClientTest implements FabricClientGameTest {
         client.takeScreenshot("floresta_chao_lado");
         look(spot[0], -14, 16, -14, -45, 32);
         client.takeScreenshot("floresta_alto");
+        // As três poses das árvores, num palco no mesmo ar da Floresta.
+        BlockPos stage = spot[0].atY(200);
+        server(p -> {
+            ServerLevel plane = plane(p);
+            fill(p, stage.offset(-20, -1, 8), stage.offset(20, -1, 24), SomniumBlocks.INSOMNIA_STONE);
+            var tree = plane.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.FEATURE).getValue(Somnium.id("paralysis_tree"));
+            for (int i = 0; i < 3; i++) tree.place(plane, plane.getChunkSource().getGenerator(), net.minecraft.util.RandomSource.create(new int[] {1, 4, 9}[i]), stage.offset(-12 + i * 12, 0, 15));
+        });
+        look(stage, 0, 4, -4, 0, 2);
+        client.waitTicks(20);
+        client.takeScreenshot("floresta_poses");
+        // Ela persegue pelas costas; ao virar, o jogador a flagra congelada no meio da corrida, de rosto descoberto.
+        server(p -> {
+            fill(p, stage.offset(-20, 0, 8), stage.offset(20, 14, 24), Blocks.AIR);
+            p.setGameMode(GameType.SURVIVAL);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 400, 4, false, false));
+            p.teleportTo(plane(p), stage.getX() + 0.5, stage.getY(), stage.getZ() + 9.5, java.util.Set.of(), 180, 0, true);
+            var mob = SomniumEntities.PARALYSIS_SENTINEL.create(plane(p), EntitySpawnReason.COMMAND);
+            mob.snapTo(stage.getX() + 0.5, stage.getY(), stage.getZ() + 21.5, 180, 0);
+            mob.setTarget(p);
+            plane(p).addFreshEntity(mob);
+        });
+        for (int i = 0; i < 100; i++) {
+            client.waitTicks(1);
+            boolean[] near = {false};
+            server(p -> near[0] = !plane(p).getEntitiesOfClass(dev.somnium.entity.ParalysisSentinel.class, p.getBoundingBox().inflate(5)).isEmpty());
+            if (near[0]) break;
+        }
+        server(p -> p.teleportTo(plane(p), p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 0, 0, true));
+        client.waitTicks(10);
+        client.takeScreenshot("floresta_flagrada");
+        server(p -> { p.removeAllEffects(); p.setGameMode(GameType.SPECTATOR); });
         // Retratos da Sentinela, no lugar dela.
         for (int i = 0; i < 2; i++) {
             int turn = i;

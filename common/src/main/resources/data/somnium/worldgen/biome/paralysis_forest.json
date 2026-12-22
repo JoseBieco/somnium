@@ -1,9 +1,14 @@
 {
   "attributes": {
-    "minecraft:visual/fog_color": "#1a1420",
-    "minecraft:visual/sky_color": "#1a1420",
-    "minecraft:visual/sky_light_color": "#8a78a8",
-    "minecraft:visual/sky_light_factor": 0.25,
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
     "minecraft:gameplay/natural_mob_spawns": {
       "modifier": "overlay",
       "argument": {
@@ -32,7 +37,22 @@
           ]
         }
       }
-    }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.012
+      }
+    ],
+    "minecraft:visual/fog_color": "#51466a",
+    "minecraft:visual/fog_end_distance": 72.0,
+    "minecraft:visual/fog_start_distance": 4.0,
+    "minecraft:visual/sky_color": "#2b2338",
+    "minecraft:visual/sky_fog_end_distance": 96.0,
+    "minecraft:visual/sky_light_color": "#aaa0c4",
+    "minecraft:visual/sky_light_factor": 0.5
   },
   "carvers": [],
   "downfall": 0.5,
@@ -53,7 +73,9 @@
     [],
     [
       "somnium:paralysis_tree",
-      "somnium:spectral_cobweb_patch"
+      "somnium:spectral_cobweb_patch",
+      "somnium:pale_fingers_patch",
+      "somnium:sleepless_eye_patch"
     ],
     [
       "somnium:mist_band"

@@ -42,17 +42,13 @@ public class MistGameTest {
         zombie.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
         zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         var player = TestPlayers.join(helper, new Vec3(6.5, 2, 3.5));
-        zombie.setTarget(player);
-        int[] tick = {0};
+        // Ele precisa escolher o alvo sozinho: um alvo imposto por setTarget nunca é esquecido.
+        int[] walled = {0};
         helper.onEachTick(() -> {
-            int now = ++tick[0];
             boolean chasing = zombie.getTarget() == player;
-            if (now == 30) {
-                if (!chasing) TestPlayers.leave(player);
-                helper.assertTrue(chasing, "não perseguia antes da Névoa");
-                wall(helper, 4, SomniumBlocks.SOLID_MIST);
-            }
-            if (now == 110) {
+            if (walled[0] == 0 && chasing) wall(helper, 4, SomniumBlocks.SOLID_MIST);
+            if (walled[0] > 0 || chasing) walled[0]++;
+            if (walled[0] == 81) {
                 TestPlayers.leave(player);
                 helper.assertFalse(chasing, "ainda persegue 80 ticks depois");
                 helper.succeed();

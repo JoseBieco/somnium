@@ -32,21 +32,33 @@ public class NightmareGenGameTest {
     public void arvore(GameTestHelper helper) {
         ServerLevel plane = plane(helper);
         int trees = 0, webs = 0;
+        Set<Integer> shapes = new HashSet<>();
         for (int seed = 0; seed < 10; seed++) {
             BlockPos center = ground(plane, 5000);
             if (!place(plane, "paralysis_tree", center.above(), seed)) continue;
             trees++;
-            int logs = 0;
+            int logs = 0, fingers = 0, top = 0;
             for (BlockPos pos : BlockPos.betweenClosed(center.offset(-10, 1, -10), center.offset(10, 16, 10))) {
                 var state = plane.getBlockState(pos);
                 if (state.is(SomniumBlocks.PARALYSIS_LOG)) logs++;
                 else if (state.is(SomniumBlocks.SPECTRAL_COBWEB)) webs++;
+                else if (state.is(SomniumBlocks.PARALYSIS_BRANCH)) {
+                    fingers++;
+                    boolean held = false;
+                    for (var side : net.minecraft.core.Direction.values()) held |= !plane.getBlockState(pos.relative(side)).isAir();
+                    helper.assertTrue(held, "dedo solto em " + pos);
+                }
                 else helper.assertTrue(state.isAir(), "bloco estranho na árvore: " + state);
             }
-            helper.assertTrue(logs >= 6, "só " + logs + " troncos");
+            for (int y = 1; y <= 16; y++) for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) if (plane.getBlockState(center.offset(x, y, z)).is(SomniumBlocks.PARALYSIS_BRANCH)) top = y;
+            shapes.add(top);
+            helper.assertTrue(logs >= 16, "só " + logs + " troncos");
+            helper.assertTrue(fingers >= 6, "só " + fingers + " dedos");
             helper.assertTrue(plane.getBlockState(center).is(SomniumBlocks.INSOMNIA_STONE), "chão virou " + plane.getBlockState(center));
         }
         helper.assertTrue(trees == 10 && webs > 0, trees + " árvores, " + webs + " teias");
+        helper.assertTrue(shapes.size() >= 3, "árvores todas iguais: " + shapes);
+        helper.assertFalse(place(plane, "paralysis_tree", new BlockPos(5200, 230, -900), 1), "nasceu no vazio");
         helper.succeed();
     }
 

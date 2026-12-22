@@ -14,6 +14,7 @@ import dev.somnium.block.NightmareBedBlock;
 import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
 import dev.somnium.block.SpectralLavenderBlock;
+import dev.somnium.block.ThinBranchBlock;
 import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
@@ -84,6 +85,7 @@ public final class SomniumBlocks {
 
     public static Block PARALYSIS_LOG;
     public static Block PARALYSIS_WOOD;
+    public static Block PARALYSIS_BRANCH;
     public static Block PARALYSIS_PLANKS;
     public static Block PARALYSIS_STAIRS;
     public static Block PARALYSIS_SLAB;
@@ -94,6 +96,8 @@ public final class SomniumBlocks {
     public static Block INSOMNIA_BRICK_SLAB;
     public static Block INSOMNIA_BRICK_WALL;
     public static Block SPECTRAL_COBWEB;
+    public static Block PALE_FINGERS;
+    public static Block SLEEPLESS_EYE;
     public static Block STONE_GEAR;
     public static Block WAKEFULNESS_ORE;
     public static Block SOLID_MIST;
@@ -160,6 +164,7 @@ public final class SomniumBlocks {
 
         PARALYSIS_LOG = withItem(registrar, "paralysis_log", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         PARALYSIS_WOOD = withItem(registrar, "paralysis_wood", RotatedPillarBlock::new, deadWood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        PARALYSIS_BRANCH = withItem(registrar, "paralysis_branch", ThinBranchBlock::new, deadWood().strength(0.8F).noOcclusion(), fuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
         PARALYSIS_PLANKS = withItem(registrar, "paralysis_planks", Block::new, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         PARALYSIS_STAIRS = withItem(registrar, "paralysis_stairs", p -> new StairBlock(PARALYSIS_PLANKS.defaultBlockState(), p) {}, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         PARALYSIS_SLAB = withItem(registrar, "paralysis_slab", SlabBlock::new, deadWood().strength(2.0F, 3.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
@@ -175,11 +180,14 @@ public final class SomniumBlocks {
         SOLID_MIST = withItem(registrar, "solid_mist", p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
             .strength(0.3F).sound(BlockSoundSets.WOOL).noCollision().noOcclusion());
         TIME_SAND = withItem(registrar, "time_sand", RisingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.SAND));
+        // Crescem onde a Lavanda cresce. Sem luz de verdade: qualquer luz impediria os mobs de nascer.
+        PALE_FINGERS = withItem(registrar, "pale_fingers", SpectralLavenderBlock::new, flower().lightLevel(state -> 0), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+        SLEEPLESS_EYE = withItem(registrar, "sleepless_eye", SpectralLavenderBlock::new, flower().lightLevel(state -> 0), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         SPECTRAL_COBWEB = withItem(registrar, "spectral_cobweb", SpectralCobwebBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().strength(4.0F).pushReaction(PushReaction.POPPED));
 
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
-        for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD}) registrar.flammable(block, 5, 5);
+        for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         registrar.flammable(DREAM_LEAVES, 30, 60);

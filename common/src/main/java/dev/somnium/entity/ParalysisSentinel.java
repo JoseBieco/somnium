@@ -43,6 +43,8 @@ public class ParalysisSentinel extends NightmareMonster {
     private static final float FROZEN_DAMAGE = 0.25F, STEP_VOLUME = 1.5F; // 24 blocos
     private static final EntityDataAccessor<Boolean> FROZEN = SynchedEntityData.defineId(ParalysisSentinel.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), RUN = RawAnimation.begin().thenLoop("run");
+    /** Vista, ela fica na pose em que estava: no meio da corrida, de rosto descoberto; parada, com as mãos nos olhos. */
+    private RawAnimation pose = IDLE;
 
     private int unseen = GRACE + 1;
     private int recovering;
@@ -88,6 +90,8 @@ public class ParalysisSentinel extends NightmareMonster {
         }
         Vec3 before = position();
         super.tick();
+        // Aqui e não no controlador, que só roda com ela na tela: a perseguição é sempre pelas costas.
+        if (!isFrozen()) pose = walkAnimation.isMoving() ? RUN : IDLE;
         if (!level().isClientSide() && tickCount % STEP_INTERVAL == 0 && onGround() && position().subtract(before).horizontalDistanceSqr() > 1.0E-3)
             playSound(SomniumEntities.SENTINEL_STEP, STEP_VOLUME, 0.9F + random.nextFloat() * 0.2F);
     }
@@ -135,7 +139,7 @@ public class ParalysisSentinel extends NightmareMonster {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(this.<ParalysisSentinel>movement(sentinel -> sentinel.walkAnimation.isMoving() ? RUN : IDLE),
+        controllers.add(this.<ParalysisSentinel>movement(sentinel -> sentinel.pose),
             new AnimationController<ParalysisSentinel>("action", 2, test -> PlayState.STOP).triggerableAnim("attack", RawAnimation.begin().thenPlay("attack")));
     }
 }

@@ -8,17 +8,20 @@ BARK = [(52, 44, 78), (66, 57, 96), (82, 72, 115), (98, 88, 133)]
 DIRT = [(76, 71, 99), (86, 81, 110), (95, 90, 120), (108, 103, 134), (122, 117, 148)]
 GRASS = [(112, 140, 172), (128, 155, 185), (143, 169, 196), (160, 186, 209), (182, 205, 222)]
 STONE = [(140, 134, 162), (155, 149, 176), (169, 163, 189), (184, 178, 202)]
-INSOMNIA = [(50, 42, 60), (62, 53, 74), (74, 63, 87), (90, 77, 104)]
+INSOMNIA = [(40, 33, 54), (56, 47, 72), (72, 61, 89), (90, 77, 108), (112, 97, 130)]
 LEAF = [(150, 128, 190), (176, 154, 212), (200, 181, 230), (222, 208, 243), (240, 231, 252)]
 CLOUD = [(206, 212, 234), (222, 227, 243), (236, 240, 250), (250, 251, 255)]
 STEM = [(70, 104, 118), (92, 132, 142), (120, 160, 166)]
 BLOOM = [(118, 84, 196), (150, 112, 226), (184, 150, 245), (220, 200, 255)]
 SILVER = [(96, 100, 128), (150, 156, 184), (200, 206, 226), (240, 244, 255)]
 GOLD = [(150, 112, 60), (206, 164, 92), (243, 214, 140)]
-DEAD = [(24, 21, 32), (34, 30, 44), (46, 41, 58), (60, 54, 74), (78, 71, 94)]
+DEAD = [(20, 16, 28), (33, 27, 44), (47, 39, 61), (64, 54, 80), (86, 74, 104)]
+EYE = [(74, 34, 122), (138, 70, 214), (190, 132, 255), (240, 222, 255)]
+PALE = [(74, 66, 90), (112, 103, 128), (152, 143, 166), (196, 188, 206)]
+WEB = [(104, 96, 128), (150, 142, 174), (198, 192, 216)]
 GEAR = [(44, 42, 56), (68, 66, 84), (94, 92, 112), (124, 122, 144)]
 SAND = [(150, 112, 66), (184, 142, 86), (212, 172, 112), (236, 206, 148)]
-MIST = [(150, 138, 176), (172, 160, 198), (196, 186, 218)]
+MIST = [(132, 120, 160), (164, 152, 190), (200, 190, 220)]
 AWAKE = [(38, 96, 120), (62, 150, 172), (112, 208, 214), (196, 246, 240)]
 
 
@@ -100,7 +103,7 @@ def pixels(rows, pal):
     im = new()
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
-            if ch != '.': im.putpixel((x, y), rgba(pal[ch]))
+            if pal.get(ch): im.putpixel((x, y), rgba(pal[ch]))
     return im
 
 
@@ -201,52 +204,136 @@ def bell():
         '.....dmlwmd.....', '.....dmlwmd.....', '.....dmlwmd.....', '....dvVlVvmd....', '....dmllwlmd....', '...dmmllwllmd...', '...dddddddddd...', '.......vV.......', '................'], p)
 
 
-def dead_bark():
-    r = random.Random(61); im = new()
-    cols = [r.randrange(4) for _ in range(16)]
-    for x in range(16):
-        for y in range(16): im.putpixel((x, y), rgba(DEAD[max(0, min(3, cols[x] + r.choice([-1, 0, 0, 0, 1])))]))
-    for x, y0, n in ((2, 9, 5), (6, 1, 6), (11, 6, 7), (14, 0, 4)):  # rachaduras fundas
-        for y in range(y0, y0 + n): im.putpixel((x + (y % 3 == 0), y), rgba((12, 10, 18)))
+def facets(pal, seed, cells=7):
+    """Pedra lascada: cada célula é um plano, com quina clara do lado da luz e sombra do outro. Repete sem emenda."""
+    r = random.Random(seed); im = new()
+    points = [(r.uniform(0, 16), r.uniform(0, 16), r.choice((1, 2, 2, 3))) for _ in range(cells)]
+
+    def owner(x, y):
+        def far(p):
+            dx, dy = abs(x - p[0]) % 16, abs(y - p[1]) % 16
+            return min(dx, 16 - dx) ** 2 + (1.5 * min(dy, 16 - dy)) ** 2  # mais largo que alto, como camadas
+        return min(points, key=far)
+    for y in range(16):
+        for x in range(16):
+            cell = owner(x, y); tone = cell[2]
+            if owner((x + 1) % 16, (y + 1) % 16) is not cell: tone = 0 if tone < 3 else 1
+            elif owner((x - 1) % 16, (y - 1) % 16) is not cell: tone += 1
+            elif r.random() < .1: tone += r.choice((-1, 1))
+            im.putpixel((x, y), rgba(pal[max(0, min(len(pal) - 1, tone))]))
     return im
 
 
+def shut_eye(im, line, lid):
+    """Pálpebra fechada, com cílios para baixo."""
+    for x, y in ((3, 7), (4, 8), (5, 9), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9), (11, 8), (12, 7), (4, 10), (7, 11), (8, 11), (11, 10)): im.putpixel((x, y), rgba(line))
+    for x, y in ((4, 6), (5, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 7), (11, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6)): im.putpixel((x, y), rgba(lid))
+    return im
+
+
+def dead_bark():
+    """Fibras torcidas, como músculo travado: feixes que ondulam juntos."""
+    import math
+    r = random.Random(61); im = new()
+    beams = [(3, 1), (4, 0), (2, 1), (4, 1), (3, 0)]
+    tones = [t for width, base in beams for t in [base + 2] + [base + 1] * (width - 2) + [0]]
+    for y in range(16):
+        shift = round(1.4 * math.sin(math.tau * y / 16))
+        for x in range(16):
+            tone = tones[(x + shift) % 16]
+            if r.random() < .12: tone += r.choice((-1, 1))
+            im.putpixel((x, y), rgba(DEAD[max(0, min(4, tone))]))
+    return im
+
+
+OPEN_EYE = ['................', '................', '................', '................', '....oooooooo....', '...okkkaakkko...', '..okkkabbakkko..', '..okkabccbakko..',
+            '..okkabccbakko..', '..oLkkabbakkLo..', '...oLkkaakkLo...', '....oLLLLLLo....', '.....o.oo.o.....', '................', '................', '................']
+
+
+def open_eye():
+    im = dead_bark(); im.alpha_composite(pixels(OPEN_EYE, {'o': DEAD[0], 'k': (12, 8, 20), 'a': EYE[0], 'b': EYE[1], 'c': (12, 8, 20), 'L': DEAD[4]}))
+    return im
+
+
+def eye_light(): return pixels(OPEN_EYE, {'a': EYE[1], 'b': EYE[2]})
+
+
 def dead_top():
-    im = new()
+    import math
+    r = random.Random(9); im = new()
     for y in range(16):
         for x in range(16):
-            d = max(abs(x - 7.5), abs(y - 7.5)); im.putpixel((x, y), rgba(DEAD[1] if d > 7 else DEAD[4 - int(d) % 2 - (d < 2)]))
+            dx, dy = x - 6.6, y - 8.4
+            ring = math.hypot(dx, dy) + .7 * math.sin(3 * math.atan2(dy, dx))
+            tone = (4, 3, 2, 3)[int(ring * .9) % 4]
+            if x in (0, 15) or y in (0, 15): tone = r.choice((0, 1, 1))
+            if ring < 1.4: tone = 0
+            if 0 < dx < 8 and abs(dy - dx * .35) < .6: tone = 0  # racha do cerne até a casca
+            im.putpixel((x, y), rgba(DEAD[tone]))
+    return im
+
+
+def bevel(im, x0, y0, x1, y1, pal, seed):
+    """Placa com quina clara em cima e à esquerda, sombra embaixo e à direita, e um lascado."""
+    r = random.Random(seed)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            tone = 2 + (r.random() < .14) - (r.random() < .14)
+            if y == y0 or x == x0: tone = 3 + (y == y0 and r.random() < .5)
+            if y == y1 - 1 or x == x1 - 1: tone = 1
+            im.putpixel((x % 16, y), rgba(pal[tone]))
+    cx = r.choice((x0, x1 - 1)); im.putpixel((cx % 16, y1 - 1), rgba(pal[0]))
     return im
 
 
 def polished():
-    im = noise(INSOMNIA[1:3], 62, clump=4)
-    for i in range(16):
-        for p in ((i, 0), (0, i)): im.putpixel(p, rgba(INSOMNIA[3]))
-        for p in ((i, 15), (15, i)): im.putpixel(p, rgba(INSOMNIA[0]))
+    im = bevel(new(), 0, 0, 16, 16, INSOMNIA, 62)
+    for i in range(4, 12):  # moldura rebaixada
+        for p in ((i, 4), (4, i)): im.putpixel(p, rgba(INSOMNIA[1]))
+        for p in ((i, 11), (11, i)): im.putpixel(p, rgba(INSOMNIA[3]))
     return im
 
 
 def bricks():
-    im = noise(INSOMNIA[1:4], 63, clump=3)
-    for y in range(16):
-        for x in range(16):
-            if y % 8 == 7 or (x + (8 if y > 7 else 0)) % 16 == 7: im.putpixel((x, y), rgba((32, 26, 40)))
-            elif y % 8 == 0: im.putpixel((x, y), rgba(INSOMNIA[3]))
+    im = Image.new('RGBA', (16, 16), rgba((26, 20, 36)))
+    for row, (y, start) in enumerate(((0, 0), (4, 4), (8, 0), (12, 4))):
+        for k in range(2): bevel(im, start + k * 8, y, start + k * 8 + 7, y + 3, INSOMNIA, 63 + row * 2 + k)
     return im
 
 
 def cobweb():
-    import math
-    im = new()
-    for i in range(16):
-        for p in ((i, i), (15 - i, i), (7, i), (i, 7)): im.putpixel(p, (*SILVER[2], 255))
-    for rad in (3, 5.5, 7.5):
-        for a in range(0, 360, 5):
-            k = 1 - .16 * abs(math.sin(math.radians(a * 4)))
-            x, y = round(7.5 + rad * k * math.cos(math.radians(a))), round(7.5 + rad * k * math.sin(math.radians(a)))
-            if 0 <= x < 16 and 0 <= y < 16: im.putpixel((x, y), (*BLOOM[2 if a % 15 else 3], 255))
+    """Teia rasgada: fios finos de um centro fora do meio, com arcos que cedem."""
+    im = new(); cx, cy = 6, 6
+    ends = [(0, 0), (8, 0), (15, 1), (15, 9), (13, 15), (6, 15), (0, 12), (0, 6)]
+
+    def thread(a, b, color):
+        n = max(abs(a[0] - b[0]), abs(a[1] - b[1]), 1)
+        for i in range(n + 1): im.putpixel((round(a[0] + (b[0] - a[0]) * i / n), round(a[1] + (b[1] - a[1]) * i / n)), rgba(color))
+    for ring, color in ((.8, WEB[0]), (.45, WEB[1])):
+        spots = [(round(cx + (x - cx) * ring), round(cy + (y - cy) * ring)) for x, y in ends]
+        for i, spot in enumerate(spots):
+            if (i, ring) in ((3, .8), (6, .8)): continue  # rasgos
+            other = spots[(i + 1) % 8]
+            middle = (round((spot[0] + other[0]) / 2 * .85 + cx * .15), round((spot[1] + other[1]) / 2 * .85 + cy * .15))
+            thread(spot, middle, color); thread(middle, other, color)
+    for end in ends: thread((cx, cy), end, WEB[1])
+    im.putpixel((cx, cy), rgba(WEB[2])); im.putpixel((3, 10), rgba(WEB[2])); im.putpixel((11, 4), rgba(WEB[2]))
     return im
+
+
+def fingers():
+    """Dedos Pálidos: uma mão de pedra saindo do chão."""
+    return pixels(['................', '................', '................', '......d.........', '......cb..d.....', '...d..cb..cb....', '...cb.cb..cb....', '...cb.ca..cb.d..',
+        '...ca.cb..ca.cb.', '...cb.cb..cb.cb.', '...cb.cb.cb..ca.', '....cbcbbcb.cb..', '....ccccccbccb..', '.....cbcccccb...', '.....bcccbcb....', '....abbbbbbba...'], dict(zip('abcd', PALE)))
+
+
+SLEEPLESS = ['................', '................', '.....l.ll.l.....', '....llllllll....', '...lwwwaawwwl...', '..lwwwabbawwwl..', '..lwwabccbawwl..', '...lwwabbawwl...',
+             '....lwwaawwl....', '.....llllll.....', '.......s........', '.......s........', '......s.........', '..s...s...s.....', '...ss.s.ss......', '....sssss.......']
+
+
+def sleepless(light):
+    if light: return pixels(SLEEPLESS, {'a': EYE[1], 'b': EYE[2]})
+    return pixels(SLEEPLESS, {'l': DEAD[3], 'w': PALE[3], 'a': EYE[0], 'b': EYE[1], 'c': (18, 10, 28), 's': DEAD[2]})
 
 
 def gear(front):
@@ -262,16 +349,26 @@ def gear(front):
 
 
 def ore():
-    im = noise(INSOMNIA, 15, clump=4); r = random.Random(65)
-    for cx, cy in ((3, 3), (11, 2), (7, 8), (2, 12), (12, 12)):
-        for dx, dy, c in ((0, 0, 3), (1, 0, 2), (0, 1, 2), (-1, 0, 1), (0, -1, 1), (1, 1, 0), (r.choice([-1, 2]), r.choice([1, -1]), 1)):
-            im.putpixel(((cx + dx) % 16, (cy + dy) % 16), rgba(AWAKE[c]))
+    im = facets(INSOMNIA, 15)
+    for x, y in ((2, 2), (9, 1), (5, 8), (11, 9), (1, 11)):  # lascas em pé, com a face clara à esquerda
+        for dx, dy, tone in ((1, 0, 3), (0, 1, 3), (1, 1, 2), (2, 1, 1), (0, 2, 2), (1, 2, 2), (2, 2, 0), (1, 3, 1), (2, 3, 0)): im.putpixel((x + dx, y + dy), rgba(AWAKE[tone]))
+        im.putpixel((x + 3, y + 2), rgba(INSOMNIA[0])); im.putpixel((x + 1, min(15, y + 4)), rgba(INSOMNIA[0]))
     return im
 
 
-def mist():
-    im = noise(MIST, 66, clump=5); im.putalpha(150)
-    return im
+def mist(frames=16):
+    """Fios de névoa que andam para o lado: uma tira de quadros para a animação do jogo."""
+    import math
+    strip = Image.new('RGBA', (16, 16 * frames))
+    for f in range(frames):
+        t = math.tau * f / frames
+        for y in range(16):
+            for x in range(16):
+                u, v = math.tau * x / 16, math.tau * y / 16
+                wave = math.sin(u + 2 * v + t) * .5 + math.sin(2 * v - u + 1.3 * math.sin(u - t)) * .6 + math.sin(3 * v + u + t + 2) * .3
+                level = min(max((wave + 1.4) / 2.8, 0), 1)
+                strip.putpixel((x, f * 16 + y), rgba(tuple(round(a + (b - a) * level) for a, b in zip(MIST[0], MIST[1])), 140 + round(level * 5) * 6))
+    return strip
 
 
 def crystal():
@@ -384,13 +481,15 @@ def main():
     save(planks(), 'block/dream_planks'); save(bark(False), 'block/dream_log'); save(bark(True), 'block/stripped_dream_log')
     save(log_top(False), 'block/dream_log_top'); save(log_top(True), 'block/stripped_dream_log_top')
     save(noise(DIRT, 11), 'block/dream_dirt'); save(noise(GRASS, 12), 'block/dream_grass_block_top'); save(grass_side(), 'block/dream_grass_block_side')
-    save(noise(STONE, 14, clump=4), 'block/dream_stone'); save(noise(INSOMNIA, 15, clump=4), 'block/insomnia_stone')
+    save(noise(STONE, 14, clump=4), 'block/dream_stone'); save(facets(INSOMNIA, 15), 'block/insomnia_stone'); save(facets(INSOMNIA, 28), 'block/insomnia_stone_2'); save(shut_eye(facets(INSOMNIA, 15), INSOMNIA[0], INSOMNIA[3]), 'block/insomnia_stone_eye')
     save(leaves(), 'block/dream_leaves'); save(sapling(), 'block/dream_sapling'); save(noise(CLOUD, 17, clump=5), 'block/dense_cloud')
     save(lavender(), 'block/spectral_lavender')
     for i, n in enumerate(('bottom', 'middle', 'top')): save(giant(i), 'block/giant_spectral_lavender_' + n)
     save(door(True), 'block/dream_door_top'); save(door(False), 'block/dream_door_bottom'); save(door_item(), 'item/dream_door'); save(trapdoor(), 'block/dream_trapdoor')
     save(catcher(), 'block/dream_catcher'); save(bell(), 'item/spectral_hand_bell')
 
+    save(shut_eye(dead_bark(), DEAD[0], DEAD[4]), 'block/paralysis_log_shut'); save(open_eye(), 'block/paralysis_log_open'); save(eye_light(), 'block/paralysis_log_eye_light')
+    save(fingers(), 'block/pale_fingers'); save(sleepless(False), 'block/sleepless_eye'); save(sleepless(True), 'block/sleepless_eye_light')
     save(dead_bark(), 'block/paralysis_log'); save(dead_top(), 'block/paralysis_log_top'); save(planks(DEAD), 'block/paralysis_planks')
     save(polished(), 'block/polished_insomnia_stone'); save(bricks(), 'block/insomnia_bricks'); save(cobweb(), 'block/spectral_cobweb')
     save(gear(True), 'block/stone_gear_front'); save(gear(False), 'block/stone_gear_side'); save(ore(), 'block/wakefulness_ore'); save(crystal(), 'item/wakefulness_crystal')

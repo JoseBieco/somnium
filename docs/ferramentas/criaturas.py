@@ -16,6 +16,8 @@ FACE = [(74, 64, 104), (88, 77, 121), (102, 90, 138), (118, 106, 155)]
 HORN = [(132, 108, 92), (166, 138, 112), (198, 172, 138), (224, 204, 168)]
 GLOW = [(120, 226, 236), (196, 250, 252)]
 
+LIT = 254  # opacidade que marca o pixel que brilha
+
 
 class Creature:
     def __init__(self, name, width=64, height=64, bounds=(2, 2)):
@@ -32,8 +34,8 @@ class Creature:
         self.bones.append(bone)
         return bone
 
-    def cube(self, bone, origin, size, palette, paint=None, inflate=0):
-        """`paint(face, x, y, w, h, cor)` devolve a cor final do pixel; None deixa transparente."""
+    def cube(self, bone, origin, size, palette, paint=None, inflate=0, rotation=None, pivot=None):
+        """`paint(face, x, y, w, h, cor)` devolve a cor final do pixel; None deixa transparente e opacidade LIT brilha no escuro."""
         w, h, d = (int(s) for s in size)  # como o jogo: menos de 1 pixel conta como 0, e a peça só tem frente e costas
         u, v = self._reserve(2 * (w + d), h + d)
         faces = {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
@@ -49,6 +51,7 @@ class Creature:
                     self.image.putpixel((fx + x, fy + y), color or (0, 0, 0, 0))
         cube = {'origin': list(origin), 'size': list(size), 'uv': [u, v]}
         if inflate: cube['inflate'] = inflate
+        if rotation: cube.update(rotation=list(rotation), pivot=list(pivot or [o + n / 2 for o, n in zip(origin, size)]))
         bone['cubes'].append(cube)
 
     def pair(self, left, right, origin, size, palette, paint=None, inflate=0):
@@ -76,6 +79,10 @@ class Creature:
         write(f'geckolib/models/entity/{self.name}.geo.json', geometry)
         write(f'geckolib/animations/entity/{self.name}.animation.json', {'format_version': '1.8.0', 'animations': self.animations})
         self.image.save(f'{ASSETS}textures/entity/{self.name}.png')
+        mask = Image.new('RGBA', self.size, (0, 0, 0, 0))
+        for i, p in enumerate(self.image.get_flattened_data() if hasattr(self.image, 'get_flattened_data') else self.image.getdata()):
+            if p[3] == LIT: mask.putpixel((i % self.size[0], i // self.size[0]), (*p[:3], 255))
+        if mask.getbbox(): mask.save(f'{ASSETS}textures/entity/{self.name}_glowmask.png')
 
 
 def write(path, data):
@@ -403,58 +410,131 @@ def distorted_vex():
     egg('distorted_vex', BODY, RIFT)
 
 
+def carved(palette, seed, cracks=0, moss=None):
+    """Pedra esculpida: luz do alto à esquerda, quina clara, base escura e rachaduras contínuas em vez de ruído."""
+    r = random.Random(seed)
+
+    def paint(face, x, y, w, h, color):
+        top = len(palette) - 1
+        value = {'top': top - .6, 'bottom': .6, 'left': top - 2.6, 'back': top - 2.4}.get(face, top - 1.9)
+        if face not in ('top', 'bottom'):
+            value += .7 - 1.5 * (y + .5) / h
+            if x == 0: value += .5
+            if x == w - 1 and w > 2: value -= .8
+            if y == h - 1: value -= .5
+        if r.random() < .08: value += r.choice((-.6, .6))
+        shade = (*palette[min(max(round(value), 0), top)], 255)
+        if cracks and w > 3 and h > 4 and face not in ('top', 'bottom'):
+            # Um raio que nasce na borda de cima e anda para o lado conforme desce; só cabe em peça larga.
+            start = (seed + len(face) * 3) % w
+            if y < h * 2 // 3 and x == start + (0, 0, 1, 1, 2, 1, 0, 0)[y % 8]: return (*palette[1 if y > h // 3 else 0], 255)
+        if moss and y < 2 and (x * 3 + seed) % 5 > y + 1: return (*moss, 255)
+        return shade
+    return paint
+
+
 def paralysis_sentinel():
-    st = Creature('paralysis_sentinel', 128, 128, (2, 3))
-    CLAY = [(150, 146, 156), (176, 172, 182), (200, 196, 204), (222, 219, 226), (238, 236, 241)]
-    CLOTH = [(44, 40, 58), (58, 53, 75), (74, 68, 94), (92, 85, 114)]
+    st = Creature('paralysis_sentinel', 128, 128, (3, 3))
+    CLAY = [(46, 41, 60), (82, 76, 98), (118, 112, 132), (152, 146, 164), (186, 181, 194), (222, 218, 226)]
+    RAG = [(22, 18, 32), (34, 28, 48), (48, 40, 66), (66, 55, 88)]
+    EYE, HOT = (176, 92, 255, LIT), (236, 206, 255, LIT)
+    stone, broken = carved(CLAY, 3, 1), carved(CLAY, 8, 2)
 
-    def cracks(face, x, y, w, h, color):
-        if (x * 3 + y * 7) % 23 == 0 or (x * 3 + y * 7) % 23 == 7 and y % 2: return (*CLAY[0], 255)
-        return color
+    def face_paint(face, x, y, w, h, color):
+        if face != 'front': return broken(face, x, y, w, h, color)
+        # Olhos fundos, sem boca. A rachadura desce do olho esquerdo e brilha por dentro.
+        if y in (3, 4) and x in (1, 4): return HOT if y == 3 else EYE
+        if y in (2, 3, 4, 5) and x in (0, 1, 2, 3, 4, 5) and not (y == 2 and x in (2, 3)): return (*CLAY[0 if y < 5 else 1], 255)
+        if (x, y) in ((4, 6), (4, 7), (3, 8), (3, 1), (2, 0)): return EYE if y > 5 else (*CLAY[0], 255)
+        return stone(face, x, y, w, h, color)
 
-    def blank_face(face, x, y, w, h, color):
-        # Sem rosto: só a marca de dois polegares onde ficariam os olhos, e a rachadura.
-        if face == 'front' and y in (3, 4) and x in (1, 2, w - 3, w - 2): return (*CLAY[1 if y == 3 else 0], 255)
-        if face == 'front' and x == w // 2 + (y // 2) % 2 and y >= 5: return (*CLOTH[1], 255)
-        return color
+    def chest(face, x, y, w, h, color):
+        # Costelas esculpidas e o vazio onde estaria o coração.
+        if face == 'front':
+            if (x, y) in ((4, 3), (4, 4), (5, 4), (4, 5)): return EYE if (x, y) != (4, 4) else HOT
+            if x in (3, 4, 5, 6) and 2 <= y <= 6 and abs(x - 4.5) + abs(y - 4) < 3: return (*CLAY[0], 255)
+            if y % 2 == 0 and y > 1 and x not in (0, w - 1): return (*CLAY[1], 255)
+        return stone(face, x, y, w, h, color)
 
-    def folds(face, x, y, w, h, color):
-        if face in ('top', 'bottom'): return color
-        return (*CLOTH[(x * 2 + (y // 6)) % 4], 255)
-
-    def hem(face, x, y, w, h, color):
-        if face not in ('top', 'bottom') and y >= h - 2 and (x * 5 + y) % 3 == 0: return None
-        return folds(face, x, y, w, h, color)
+    def rags(face, x, y, w, h, color):
+        if face not in ('top', 'bottom') and y >= h - 4 and (x * 7 + w * 3) % 5 > h - 1 - y: return None
+        fold = (x + x // 3 + (y > h // 2)) % 3
+        return (*RAG[min(3, max(0, fold + (y < 2) - (y > h - 4)))], 255)
 
     root = st.bone('root')
-    body = st.bone('body', 'root', (0, 16, 0))
-    st.cube(body, (-4, 16, -2.5), (8, 12, 5), CLAY, cracks)
-    st.cube(body, (-4.5, 21, -3), (9, 8, 6), CLOTH, folds)
-    st.cube(body, (-5, 27, -3.5), (10, 3, 7), CLOTH, folds)
-    skirt = st.bone('skirt', 'body', (0, 17, 0))
-    st.cube(skirt, (-4.6, 5, -3.1), (9.2, 13, 6.2), CLOTH, hem)
-    head = st.bone('head', 'body', (0, 29.5, 0))
-    st.cube(head, (-3.5, 30, -3.5), (7, 8, 7), CLAY, blank_face)
-    st.cube(head, (-4.2, 34, -3), (8.4, 5, 7.4), CLOTH, folds)
-    st.cube(head, (-4.2, 29.5, 1), (8.4, 5, 3.4), CLOTH, folds)
-    left, right = st.bone('left_arm', 'body', (5, 28, 0)), st.bone('right_arm', 'body', (-5, 28, 0))
-    st.pair(left, right, (4.5, 20, -1.5), (3, 9, 3), CLAY, cracks)
-    left_fore, right_fore = st.bone('left_forearm', 'left_arm', (6, 20, 0)), st.bone('right_forearm', 'right_arm', (-6, 20, 0))
-    st.pair(left_fore, right_fore, (4.75, 11, -1.25), (2.5, 9, 2.5), CLAY, cracks)
-    for i in range(3): st.pair(left_fore, right_fore, (4.75 + i * .85, 7.5, -1), (.7, 4, .8), CLAY)
+    hips = st.bone('hips', 'root', (0, 17, 0))
+    st.cube(hips, (-3, 15, -2), (6, 4, 4), CLAY, stone)
+    st.cube(hips, (-3.4, 5, -2.5), (7, 12, 0), RAG, rags, rotation=(-5, 0, 0), pivot=(0, 17, -2.5))
+    st.cube(hips, (-3.4, 3, 2.5), (7, 14, 0), RAG, rags, rotation=(7, 0, 0), pivot=(0, 17, 2.5))
+    st.cube(hips, (-3.5, 16, -2.6), (7, 2, 5), RAG, rags)
     left_leg, right_leg = st.bone('left_leg', 'root', (2, 16, 0)), st.bone('right_leg', 'root', (-2, 16, 0))
-    st.pair(left_leg, right_leg, (.6, 0, -1.6), (3, 16, 3), CLAY, cracks)
+    st.pair(left_leg, right_leg, (.7, 8, -1.5), (3, 9, 3), CLAY, broken)
+    left_shin, right_shin = st.bone('left_shin', 'left_leg', (2.2, 8.5, 0)), st.bone('right_shin', 'right_leg', (-2.2, 8.5, 0))
+    st.pair(left_shin, right_shin, (1.2, 1, -.8), (2, 8, 2), CLAY, stone)
+    st.pair(left_shin, right_shin, (.8, 0, -2.4), (3, 1, 4), CLAY, stone)
+    st.pair(left_shin, right_shin, (1, 7.4, -1.7), (2, 2, 1), CLAY, stone)
 
-    run = {'left_leg': {'rotation': swing(38, .6, 1)}, 'right_leg': {'rotation': swing(-38, .6, 1)}, 'skirt': {'rotation': swing(6, .3, 1)}, 'body': {'rotation': {0: [14, 0, 0]}}, 'head': {'rotation': {0: [-14, 0, 0]}},
-           'left_arm': {'rotation': {0: [-95, 12, 0], .3: [-80, 6, 0], .6: [-95, 12, 0]}}, 'right_arm': {'rotation': {0: [-80, -6, 0], .3: [-95, -12, 0], .6: [-80, -6, 0]}},
-           'left_forearm': {'rotation': {0: [-18, 0, 0]}}, 'right_forearm': {'rotation': {0: [-30, 0, 0]}}}
-    st.animate('idle', 4, {'head': {'rotation': {0: [0, 0, 0], 1.8: [0, 0, 0], 2: [0, 0, 14], 3.6: [0, 0, 14], 3.8: [0, 0, 0], 4: [0, 0, 0]}}, 'left_arm': {'rotation': {0: [0, 0, 3]}}, 'right_arm': {'rotation': {0: [0, 0, -3]}}}, loop=True)
-    st.animate('run', .6, run, loop=True)
-    st.animate('attack', .5, {'left_arm': {'rotation': {0: [0, 0, 0], .1: [-60, 0, 20], .25: [50, 0, -10], .5: [0, 0, 0]}}, 'right_arm': {'rotation': {0: [0, 0, 0], .1: [-60, 0, -20], .25: [50, 0, 10], .5: [0, 0, 0]}}})
-    st.animate('death', 1, {'root': {'rotation': {0: [0, 0, 0], .5: [70, 0, 0], .6: [84, 0, 0], .7: [80, 0, 0], .8: [84, 0, 0]}, 'position': {0: [0, 0, 0], .6: [0, 2, 0]}}, 'head': {'position': {0: [0, 0, 0], .6: [0, 0, 0], 1: [0, 5, 0]}},
-                            'left_forearm': {'position': {0: [0, 0, 0], .6: [0, 0, 0], 1: [4, 0, 0]}}})
+    body = st.bone('body', 'hips', (0, 18, 0), (14, 0, 0))
+    st.cube(body, (-2, 18, -1.5), (4, 5, 3), CLAY, broken)
+    st.cube(body, (-4.5, 22, -2.6), (9, 8, 5), CLAY, chest)
+    for i, (y, size) in enumerate(((20, 2), (23, 3), (26, 4), (29, 3))):  # espinhos de pedra quebrada nas costas
+        st.cube(body, (-.6, y, 1.6), (1.2, 2, size), CLAY, stone, rotation=(-28, (-9, 7, -5, 8)[i], 0), pivot=(0, y + 1, 1.6))
+    # Ombros de alturas diferentes: o esquerdo inteiro, o direito quebrado.
+    st.cube(body, (3.4, 27, -2.9), (4, 4, 6), CLAY, broken, rotation=(0, 0, -12))
+    st.cube(body, (-6.8, 27.4, -2.4), (3, 3, 5), CLAY, broken, rotation=(0, 0, 18))
+    st.cube(body, (4.2, 30.4, -1), (1, 4, 2), CLAY, stone, rotation=(0, 0, -20), pivot=(4.7, 30.4, 0))
+    st.cube(body, (5.8, 30, .2), (1, 3, 2), CLAY, stone, rotation=(-14, 0, -34), pivot=(6.3, 30, 1))
+    st.cube(body, (-5.2, 14, 2.9), (10, 16, 0), RAG, rags, rotation=(6, 0, 0), pivot=(0, 30, 2.9))
+    st.cube(body, (-4.8, 28, -3), (10, 3, 6), RAG, rags, inflate=.3)
+
+    neck = st.bone('neck', 'body', (0, 30, -1))
+    st.cube(neck, (-1, 29, -2.4), (2, 4, 2), CLAY, broken, rotation=(18, 0, 0), pivot=(0, 30, -1))
+    head = st.bone('head', 'neck', (0, 32, -2.4))
+    st.cube(head, (-3, 31, -5.4), (6, 9, 5), CLAY, face_paint)
+    st.cube(head, (-3.5, 37, -5.8), (7, 1, 3), CLAY, stone)
+    st.cube(head, (-2, 30.2, -5), (4, 1, 3), CLAY, stone)
+    # Crânio partido: os cacos de trás flutuam, separados da cabeça.
+    shards = st.bone('shards', 'head', (0, 37, -1))
+    for origin, size, turn in (((-3.4, 34, .3), (3, 4, 1), (10, 14, 6)), ((.6, 36, .6), (3, 5, 1), (16, -12, -8)), ((-2.4, 39.4, -1.6), (2, 2, 2), (20, 30, 12)), ((1.2, 40.6, -2.8), (1, 2, 1), (-10, 20, 24)), ((-.4, 33, 1.2), (2, 2, 1), (4, 0, 30))):
+        st.cube(shards, origin, size, CLAY, broken, rotation=turn)
+
+    left, right = st.bone('left_arm', 'body', (5.6, 28.5, 0)), st.bone('right_arm', 'body', (-5.6, 28.5, 0))
+    st.pair(left, right, (4.6, 18.5, -1), (2, 11, 2), CLAY, broken)
+    left_fore, right_fore = st.bone('left_forearm', 'left_arm', (5.6, 19, 0)), st.bone('right_forearm', 'right_arm', (-5.6, 19, 0))
+    st.pair(left_fore, right_fore, (4.6, 18, -1), (2, 2, 2), CLAY, stone, inflate=.35)
+    st.pair(left_fore, right_fore, (4.9, 8, -.7), (1.5, 11, 1.5), CLAY, stone)
+    left_hand, right_hand = st.bone('left_hand', 'left_forearm', (5.6, 8.5, 0)), st.bone('right_hand', 'right_forearm', (-5.6, 8.5, 0))
+    st.pair(left_hand, right_hand, (4.1, 5.6, -.6), (3, 3, 1), CLAY, stone)
+    for i in range(4): st.pair(left_hand, right_hand, (4 + i * .85, (1.2, .4, .6, 1.6)[i], -.45), (1, (5, 6, 6, 5)[i], 1), CLAY, stone, inflate=-.12)
+
+    # Parada: mãos nos olhos, como quem conta. Correndo: o rosto aparece e os braços alcançam.
+    cover = {'left_arm': [-34, 0, 7], 'right_arm': [-34, 0, -7], 'left_forearm': [-137, 0, -24], 'right_forearm': [-137, 0, 24], 'left_hand': [8, 0, 0], 'right_hand': [8, 0, 0]}
+    def lean(bone, *more): return [a + b for a, b in zip(cover[bone], more)]
+    idle = {bone: {'rotation': {0: turn}} for bone, turn in cover.items()}
+    idle['neck'] = {'rotation': {0: [16, 0, 0], 2.9: [16, 0, 0], 3: [13, 9, 5], 3.9: [13, 9, 5], 4: [16, 0, 0], 6: [16, 0, 0]}}
+    idle['shards'] = {'position': {0: [0, 0, 0], 3: [0, .7, .3], 6: [0, 0, 0]}, 'rotation': {0: [0, 0, 0], 3: [0, 0, 5], 6: [0, 0, 0]}}
+    idle['body'] = {'rotation': {0: [0, 0, 0], 3: [1.5, 0, 1], 6: [0, 0, 0]}}
+    idle['left_leg'] = {'rotation': {0: [-4, 0, -2]}}; idle['right_leg'] = {'rotation': {0: [5, 0, 3]}}
+    st.animate('idle', 6, idle, loop=True)
+    st.animate('run', .7, {'hips': {'rotation': {0: [16, 0, 0]}, 'position': {0: [0, -1, 0], .175: [0, .3, 0], .35: [0, -1, 0], .525: [0, .3, 0], .7: [0, -1, 0]}},
+        'body': {'rotation': {0: [10, 6, 0], .35: [10, -6, 0], .7: [10, 6, 0]}}, 'neck': {'rotation': {0: [-32, 0, 0]}}, 'head': {'rotation': {0: [-8, 0, 6], .35: [-8, 0, -6], .7: [-8, 0, 6]}},
+        'left_leg': {'rotation': {0: [44, 0, 0], .35: [-44, 0, 0], .7: [44, 0, 0]}}, 'right_leg': {'rotation': {0: [-44, 0, 0], .35: [44, 0, 0], .7: [-44, 0, 0]}},  # começa na passada aberta: é a pose em que ela aparece se foi vista só agora
+        'left_shin': {'rotation': {0: [30, 0, 0], .175: [60, 0, 0], .35: [8, 0, 0], .525: [20, 0, 0], .7: [30, 0, 0]}}, 'right_shin': {'rotation': {0: [8, 0, 0], .175: [20, 0, 0], .35: [30, 0, 0], .525: [60, 0, 0], .7: [8, 0, 0]}},
+        'left_arm': {'rotation': {0: [-112, -3, 0], .35: [-92, -10, 0], .7: [-112, -3, 0]}}, 'right_arm': {'rotation': {0: [-88, 10, 0], .35: [-110, 3, 0], .7: [-88, 10, 0]}},
+        'left_forearm': {'rotation': {0: [-22, 0, 0]}}, 'right_forearm': {'rotation': {0: [-30, 0, 0]}}, 'left_hand': {'rotation': {0: [34, 0, 0]}}, 'right_hand': {'rotation': {0: [34, 0, 0]}},
+        'shards': {'position': {0: [0, .4, 1.6]}}}, loop=True)
+    st.animate('attack', .5, {'body': {'rotation': {0: [0, 0, 0], .12: [-16, 0, 0], .25: [24, 0, 0], .5: [0, 0, 0]}},
+        'left_arm': {'rotation': {0: [-90, -16, 0], .12: [-168, 0, 16], .25: [-52, 22, 0], .5: [-90, -16, 0]}}, 'right_arm': {'rotation': {0: [-90, 16, 0], .12: [-168, 0, -16], .25: [-52, -22, 0], .5: [-90, 16, 0]}},
+        'left_forearm': {'rotation': {0: [-24, 0, 0], .25: [-6, 0, 0], .5: [-24, 0, 0]}}, 'right_forearm': {'rotation': {0: [-24, 0, 0], .25: [-6, 0, 0], .5: [-24, 0, 0]}}})
+    # Morre como estátua: os joelhos cedem e as partes caem separadas.
+    st.animate('death', 1, {'hips': {'position': {0: [0, 0, 0], .35: [0, -9, 0], .5: [0, -12, 0]}, 'rotation': {0: [0, 0, 0], .5: [18, 0, 0], .8: [62, 0, 0]}},
+        'left_leg': {'position': {0: [0, 0, 0], .4: [0, -8, 0]}, 'rotation': {0: [0, 0, 0], .4: [-70, 0, -12]}}, 'right_leg': {'position': {0: [0, 0, 0], .4: [0, -8, 0]}, 'rotation': {0: [0, 0, 0], .4: [-62, 0, 14]}},
+        'left_shin': {'rotation': {0: [0, 0, 0], .4: [110, 0, 0]}}, 'right_shin': {'rotation': {0: [0, 0, 0], .4: [100, 0, 0]}},
+        'head': {'position': {0: [0, 0, 0], .45: [0, 0, 0], .8: [3, -8, -4]}, 'rotation': {0: [0, 0, 0], .45: [0, 0, 0], .8: [40, 30, 60]}},
+        'shards': {'position': {0: [0, 0, 0], .3: [0, 4, 3], .8: [0, -10, 6]}, 'scale': {0: [1, 1, 1], .5: [1, 1, 1], .9: [0, 0, 0]}},
+        'left_arm': {'position': {0: [0, 0, 0], .5: [0, 0, 0], .9: [4, -6, 0]}, 'rotation': {0: [0, 0, 0], .9: [-80, 0, 40]}}, 'right_arm': {'position': {0: [0, 0, 0], .4: [0, 0, 0], .8: [-4, -6, 0]}, 'rotation': {0: [0, 0, 0], .8: [-70, 0, -50]}}})
     st.save()
-    egg('paralysis_sentinel', CLAY, CLOTH)
+    egg('paralysis_sentinel', CLAY[1:], RAG)
 
 
 def pendulum_specter():
