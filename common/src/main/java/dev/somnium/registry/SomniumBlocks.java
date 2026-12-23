@@ -7,6 +7,7 @@ import dev.somnium.Somnium;
 import dev.somnium.block.LightStrandBlock;
 import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.block.DenseCloudBlock;
+import dev.somnium.block.DialStoneBlock;
 import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
@@ -17,6 +18,7 @@ import dev.somnium.block.SpectralCobwebBlock;
 import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.ThinBranchBlock;
 import dev.somnium.block.StrippableLogBlock;
+import dev.somnium.block.WeaverAltarBlock;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
@@ -107,6 +109,10 @@ public final class SomniumBlocks {
     public static Block SOLID_MIST;
     public static Block TIME_SAND;
 
+    public static Block DIAL_STONE;
+    public static Block WEAVER_ALTAR;
+    public static Block WEAVER_COCOON;
+
     public static final ResourceKey<Feature> DREAM_TREE = ResourceKey.create(Registries.FEATURE, Somnium.id("dream_tree"));
     private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
         WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
@@ -194,6 +200,10 @@ public final class SomniumBlocks {
         SPECTRAL_COBWEB = withItem(registrar, "spectral_cobweb", SpectralCobwebBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.COBWEB).forceSolidOn().noCollision().strength(4.0F).pushReaction(PushReaction.POPPED));
 
+        DIAL_STONE = block(registrar, "dial_stone", DialStoneBlock::new, arena().mapColor(MapColor.COLOR_GRAY));
+        WEAVER_ALTAR = block(registrar, "weaver_altar", WeaverAltarBlock::new, arena().mapColor(MapColor.GOLD));
+        WEAVER_COCOON = block(registrar, "weaver_cocoon", Block::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.WOOL));
+
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
@@ -212,6 +222,11 @@ public final class SomniumBlocks {
 
     private static BlockBehaviour.Properties insomnia() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
+    }
+
+    /** Nada quebra a arena, e ela não vira item. */
+    private static BlockBehaviour.Properties arena() {
+        return BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE).isValidSpawn((state, level, pos, type) -> false);
     }
 
     private static BlockBehaviour.Properties deadWood() { return wood().mapColor(MapColor.COLOR_BLACK); }

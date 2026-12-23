@@ -63,6 +63,7 @@ public class IslandTemplateStructure extends Structure {
             top = top.below(context.structureTemplateManager().getOrEmpty(model).getSize().getY());
             builder.addPiece(new IslandTemplatePiece(context.structureTemplateManager(), model, top, rotation, false));
         }
+        builder.addPiece(new WellPiece(site.surface(), site.underside(), rotation));
     }
 
     private Identifier pick(GenerationContext context, int layer) {

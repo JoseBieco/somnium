@@ -25,7 +25,7 @@ public class Updraft extends Entity {
     private static final double LIFT = 0.1, MAX_SPEED = 0.5;
     /** Quem sobe passa um pouco do topo, e ali também precisa da Queda Lenta quando a coluna acaba. */
     private static final double OVERSHOOT = 3;
-    private static final int SLOW_FALL_TICKS = 120;
+    private static final int SLOW_FALL_TICKS = 120, LANDING_TICKS = 60;
 
     private int lifetime = PERMANENT;
 
@@ -48,7 +48,9 @@ public class Updraft extends Entity {
         super.tick();
         for (Entity entity : level().getEntities(this, getBoundingBox(), this::lifts)) lift(entity);
         if (level().isClientSide()) particles();
-        else if (lifetime != PERMANENT && tickCount >= lifetime) {
+        // As da arena servem para voltar à luta: quem sai delas para o piso não pode chegar ferido.
+        else if (lifetime == PERMANENT) level().getEntitiesOfClass(Player.class, getBoundingBox(), this::lifts).forEach(player -> player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, LANDING_TICKS, 0, true, false)));
+        else if (tickCount >= lifetime) {
             for (Entity entity : level().getEntities(this, getBoundingBox().expandTowards(0, OVERSHOOT, 0), this::lifts))
                 if (entity instanceof LivingEntity living) living.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SLOW_FALL_TICKS));
             discard();

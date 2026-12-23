@@ -93,5 +93,10 @@
   "enchantment.somnium.temporal_anchor": "Âncora Temporal",
   "block.somnium.light_strand": "Fio de Luz",
   "block.somnium.clock_hand": "Ponteiro Cravado",
-  "block.somnium.dream_tall_grass": "Capim Onírico"
+  "block.somnium.dream_tall_grass": "Capim Onírico",
+  "entity.somnium.windmill_sails": "Pás do Moinho",
+  "filled_map.somnium.broken_dial": "Mapa do Mostrador Partido",
+  "block.somnium.dial_stone": "Pedra do Mostrador",
+  "block.somnium.weaver_altar": "Altar do Tecelão",
+  "block.somnium.weaver_cocoon": "Casulo do Tecelão"
 }

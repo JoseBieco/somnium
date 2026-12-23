@@ -1,0 +1,13 @@
+{
+  "type": "somnium:island_template",
+  "biomes": "somnium:cloudgrove",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "layers": [
+    [
+      "somnium:gazebo"
+    ]
+  ],
+  "footprint": 9,
+  "sink": 1
+}

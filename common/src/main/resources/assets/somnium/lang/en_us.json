@@ -93,5 +93,10 @@
   "enchantment.somnium.temporal_anchor": "Temporal Anchor",
   "block.somnium.light_strand": "Light Strand",
   "block.somnium.clock_hand": "Stuck Clock Hand",
-  "block.somnium.dream_tall_grass": "Dream Grass"
+  "block.somnium.dream_tall_grass": "Dream Grass",
+  "entity.somnium.windmill_sails": "Windmill Sails",
+  "filled_map.somnium.broken_dial": "Broken Dial Map",
+  "block.somnium.dial_stone": "Dial Stone",
+  "block.somnium.weaver_altar": "Weaver's Altar",
+  "block.somnium.weaver_cocoon": "Weaver's Cocoon"
 }

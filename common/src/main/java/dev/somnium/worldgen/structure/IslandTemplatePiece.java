@@ -64,7 +64,9 @@ public class IslandTemplatePiece extends TemplateStructurePiece {
         for (int x = Math.max(box.minX(), chunkBox.minX()); x <= Math.min(box.maxX(), chunkBox.maxX()); x++)
             for (int z = Math.max(box.minZ(), chunkBox.minZ()); z <= Math.min(box.maxZ(), chunkBox.maxZ()); z++) {
                 BlockPos floor = new BlockPos(x, box.minY(), z);
-                if (soft(level.getBlockState(floor))) continue;
+                // Um poste de tronco também é piso; só abaixo dele tronco conta como árvore.
+                BlockState laid = level.getBlockState(floor);
+                if (soft(laid) && !laid.is(BlockTags.LOGS)) continue;
                 int depth = 1;
                 while (depth <= DEEPEST_FOUNDATION && soft(level.getBlockState(floor.below(depth)))) depth++;
                 if (depth > DEEPEST_FOUNDATION) depth = 3 + Math.floorMod(x * 31 + z * 17, 3);

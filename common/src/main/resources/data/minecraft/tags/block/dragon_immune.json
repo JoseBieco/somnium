@@ -1,6 +1,9 @@
 {
   "values": [
     "somnium:awakening_frame",
-    "somnium:awakening_portal"
+    "somnium:awakening_portal",
+    "somnium:dial_stone",
+    "somnium:weaver_altar",
+    "somnium:weaver_cocoon"
   ]
 }

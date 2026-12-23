@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "somnium:block/dial_stone"
+    },
+    "part=1": {
+      "model": "somnium:block/dial_stone_ring"
+    },
+    "part=2": {
+      "model": "somnium:block/dial_stone_hour"
+    },
+    "part=3": {
+      "model": "somnium:block/dial_stone_hand"
+    },
+    "part=4": {
+      "model": "somnium:block/dial_stone_gear"
+    }
+  }
+}

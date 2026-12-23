@@ -1,18 +1,24 @@
 package dev.somnium.test;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import dev.somnium.Somnium;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
@@ -66,9 +72,21 @@ final class StructureSite {
 
     static List<StructureStart> build(GameTestHelper helper, String id, long seed, int index, int count) {
         ServerLevel plane = plane(helper);
-        var starts = starts(plane, id, plane.getChunkSource().randomState(), seed, index + count, 0, 7).subList(index, index + count);
+        var starts = starts(plane, id, plane.getChunkSource().randomState(), seed, index + count, region(id), 7).subList(index, index + count);
         for (var start : starts) for (ChunkPos chunk : chunks(start)) place(plane, start, chunk);
         return starts;
+    }
+
+    /** Cada estrutura constrói num anel só dela: os testes rodam juntos e um apagaria as entidades do outro. Até 2.000 mede o DimensionGameTest. */
+    private static int region(String id) {
+        return switch (id) {
+            case "allay_gazebo" -> 2200;
+            case "hanging_windmill" -> 2800;
+            case "forgotten_observatory" -> 3400;
+            case "paralysis_crypt" -> 4000;
+            case "inverted_pendulum_tower" -> 4600;
+            default -> 0;
+        };
     }
 
     static List<ChunkPos> chunks(StructureStart start) {
@@ -84,7 +102,7 @@ final class StructureSite {
     }
 
     static void release(ServerLevel plane, StructureStart start) {
-        plane.getEntities((Entity) null, AABB.of(start.getBoundingBox()).inflate(20), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+        plane.getEntities((Entity) null, AABB.of(start.getBoundingBox()).inflate(6), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
         for (ChunkPos chunk : chunks(start)) plane.setChunkForced(chunk.x(), chunk.z(), false);
     }
 
@@ -100,4 +118,56 @@ final class StructureSite {
     }
 
     static List<BlockPos> find(ServerLevel plane, StructureStart start, Block block) { return find(plane, start, state -> state.is(block)); }
+
+    /** Todo lugar onde um jogador fica em pé, andando desde {@code from} sem quebrar nada: um passo, um degrau, uma escada de mão ou uma queda de até 3. */
+    static Set<BlockPos> walk(ServerLevel plane, BlockPos from, BoundingBox limits) {
+        var seen = new HashSet<BlockPos>();
+        var queue = new ArrayDeque<BlockPos>();
+        seen.add(from);
+        queue.add(from);
+        while (!queue.isEmpty()) {
+            BlockPos at = queue.poll();
+            var next = new ArrayList<BlockPos>();
+            boolean climbing = climbs(plane, at);
+            if (climbing || climbs(plane, at.below())) next.add(at.below());
+            if (climbing) next.add(at.above());
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                BlockPos to = at.relative(side);
+                next.add(to);
+                if (free(plane, at.above(2))) next.add(to.above());
+                for (int drop = 1; drop <= 3 && free(plane, to) && free(plane, to.above()) && free(plane, to.below(drop)); drop++) next.add(to.below(drop));
+            }
+            for (BlockPos to : next) if (limits.isInside(to) && free(plane, to) && free(plane, to.above()) && (stands(plane, to) || climbs(plane, to)) && seen.add(to)) queue.add(to);
+        }
+        return seen;
+    }
+
+    private static boolean climbs(ServerLevel plane, BlockPos pos) { return plane.getBlockState(pos).is(BlockTags.CLIMBABLE); }
+
+    private static boolean free(ServerLevel plane, BlockPos pos) { return climbs(plane, pos) || plane.getBlockState(pos).getCollisionShape(plane, pos).isEmpty(); }
+
+    private static boolean stands(ServerLevel plane, BlockPos pos) {
+        var shape = plane.getBlockState(pos.below()).getCollisionShape(plane, pos.below());
+        return !shape.isEmpty() && shape.max(Direction.Axis.Y) <= 1;
+    }
+
+    /** Dá para abrir o bloco de algum dos lugares alcançados? */
+    static boolean reaches(Set<BlockPos> walked, BlockPos target) { return walked.stream().anyMatch(at -> at.distManhattan(target) <= 2); }
+
+    /** O chão do lado de fora da borda da base, na altura do piso: é por ali que se chega. */
+    static List<BlockPos> around(ServerLevel plane, BoundingBox box, int floor) {
+        var found = new ArrayList<BlockPos>();
+        for (int x = box.minX() - 1; x <= box.maxX() + 1; x++) for (int z = box.minZ() - 1; z <= box.maxZ() + 1; z++) {
+            if (x >= box.minX() && x <= box.maxX() && z >= box.minZ() && z <= box.maxZ()) continue;
+            for (int y = floor; y <= floor + 2; y++) {
+                BlockPos at = new BlockPos(x, y, z);
+                if (free(plane, at) && free(plane, at.above()) && stands(plane, at)) found.add(at);
+            }
+        }
+        return found;
+    }
+
+    static boolean hasLoot(ServerLevel plane, BlockPos chest, String table) {
+        return plane.getBlockEntity(chest) instanceof RandomizableContainer container && container.getLootTable() != null && container.getLootTable().identifier().equals(Somnium.id("chests/" + table));
+    }
 }

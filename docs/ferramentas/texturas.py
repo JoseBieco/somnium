@@ -625,7 +625,65 @@ def cloud_mantle():
     return pixels(['.....kkkkkk.....', '....kssvvssk....', '...kwlsccslmk...', '..kwwlksskmmdk..', '..kwllmkkmmmdk..', '.kwwllmmmmmmddk.', '.kwllmlmmdmmddk.', '.kwllmlmmdmmddk.', 'kwwllmlmmdmmdddk', 'kwllmmlmmdmmdddk', 'kwllmlwmmdmmdddk', 'kwwlmlwmlmdmmddk', 'kwwwklwwmkdmmddk', '.kkwwkkwwlkmmdk.', '...kkk.kkkkkkk..', ''], {**MANTLE, 'k': (84, 94, 136)})
 
 
+SLATE = [(30, 28, 42), (46, 44, 62), (62, 60, 82), (82, 80, 104), (108, 106, 132)]
+BRASS = [(92, 62, 34), (146, 104, 54), (200, 152, 80), (242, 204, 126)]
+AMBER = [(214, 132, 48), (255, 190, 92), (255, 236, 178)]
+
+
+def dial(kind=None):
+    """Pedra da arena: lajes largas; o desenho embutido muda por peça."""
+    im = Image.new('RGBA', (16, 16), rgba(SLATE[0]))
+    for i, box in enumerate(((0, 0, 9, 6), (10, 0, 15, 9), (0, 7, 5, 15), (6, 10, 15, 15), (6, 7, 9, 9))): bevel(im, *box, SLATE, 80 + i)
+    for y in range(16):
+        for x in range(16):
+            cx, cy = x - 7.5, y - 7.5; r = math.hypot(cx, cy)
+            if kind == 'ring' and y in (2, 3, 12, 13): im.putpixel((x, y), rgba(BRASS[{2: 3, 3: 1, 12: 2, 13: 0}[y]]))
+            if kind == 'hand' and 1 < x < 14 and 1 < y < 14: im.putpixel((x, y), rgba(BRASS[3 if x + y < 9 else 2 if x + y < 19 else 1] if 2 < x < 13 and 2 < y < 13 else BRASS[0]))
+            if kind == 'gear':
+                tooth = math.degrees(math.atan2(cy, cx)) % 45
+                if 2.4 < r < (7.6 if 10 < tooth < 35 else 6): im.putpixel((x, y), rgba(BRASS[3 if cx + cy < -4 else 2 if cx + cy < 4 else 1]))
+            if kind == 'hour' and (x in (5, 10) or y in (2, 13)) and 5 <= x <= 10 and 2 <= y <= 13: im.putpixel((x, y), rgba(BRASS[1]))
+    return im
+
+
+def hour_light():
+    """Um traço de hora aceso, partido por uma rachadura."""
+    im = new()
+    for y in range(3, 13):
+        for x in range(6, 10):
+            if (x, y) not in ((6, 7), (7, 7), (8, 8), (9, 8)): im.putpixel((x, y), rgba(AMBER[2 if x in (7, 8) and 4 < y < 11 else 1]))
+    return im
+
+
+def altar(light):
+    """Encaixe de ampulheta: dois triângulos que se tocam."""
+    im = new() if light else dial()
+    for y in range(3, 13):
+        half = abs(y - 7.5) * .8 + .5
+        for x in range(16):
+            d = abs(x - 7.5)
+            if d < half: im.putpixel((x, y), rgba(AMBER[1 if d > half - 1.4 else 2]) if light else rgba(BRASS[0]))
+            elif not light and d < half + 1.2: im.putpixel((x, y), rgba(BRASS[2]))
+    return im
+
+
+def cocoon(light):
+    """Fios enrolados em diagonal; por baixo, uma luz roxa respira nas frestas."""
+    im = new(); silk = [(70, 56, 98), (112, 96, 146), (158, 144, 188), (206, 196, 226)]
+    for y in range(16):
+        for x in range(16):
+            a, b = (x + 2 * y) % 8, (3 * x - y + 32) % 16
+            gap = a == 0 and b in (3, 4, 5, 6)
+            if light:
+                if gap: im.putpixel((x, y), rgba(EYE[2] if b in (4, 5) else EYE[1]))
+            else: im.putpixel((x, y), rgba(EYE[0] if gap else silk[3] if b == 0 else silk[2] if a in (2, 3) else silk[1] if a != 1 and a != 7 else silk[0]))
+    return im
+
+
 def main():
+    save(dial(), 'block/dial_stone'); save(hour_light(), 'block/dial_stone_hour_light')
+    for kind in ('ring', 'hour', 'hand', 'gear'): save(dial(kind), 'block/dial_stone_' + kind)
+    save(altar(False), 'block/weaver_altar_top'); save(altar(True), 'block/weaver_altar_light'); save(cocoon(False), 'block/weaver_cocoon'); save(cocoon(True), 'block/weaver_cocoon_light')
     save(cloud_mantle(), 'item/cloud_mantle'); save(cloud_mantle_worn(), 'entity/equipment/humanoid/cloud_mantle')
     save(hourglass(), 'item/dream_hourglass'); save(pendulum(), 'item/return_pendulum')
     for name, rows in VIGIL_ICONS.items(): save(pixels([row.ljust(16, '.')[:16] for row in rows], VIGIL), f'item/wakefulness_{name}')

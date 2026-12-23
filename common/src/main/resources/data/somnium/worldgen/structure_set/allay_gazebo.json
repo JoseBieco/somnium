@@ -1,0 +1,23 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 4,
+      "other_set": "somnium:forgotten_observatory"
+    },
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "salt": 1864201,
+    "separation": 5,
+    "spacing": 12
+  },
+  "structures": [
+    {
+      "structure": "somnium:allay_gazebo",
+      "weight": 1
+    }
+  ]
+}

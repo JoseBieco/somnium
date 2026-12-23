@@ -12,6 +12,7 @@ import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
 import dev.somnium.entity.Updraft;
+import dev.somnium.entity.WindmillSails;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,7 @@ public final class SomniumEntities {
     public static EntityType<CloudAllay> CLOUD_ALLAY;
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
+    public static EntityType<WindmillSails> WINDMILL_SAILS;
     public static EntityType<RisingBlockEntity> RISING_BLOCK;
     public static EntityType<AbyssalPhantom> ABYSSAL_PHANTOM;
     public static EntityType<CrawlingPhantom> CRAWLING_PHANTOM;
@@ -74,6 +76,7 @@ public final class SomniumEntities {
         spawnEgg(registrar, "memory_firefly", MEMORY_FIREFLY);
 
         UPDRAFT = entity(registrar, "updraft", EntityType.Builder.<Updraft>of(Updraft::new, MobCategory.MISC).sized((float) Updraft.RADIUS * 2, (float) Updraft.HEIGHT).fireImmune().clientTrackingRange(10).updateInterval(20));
+        WINDMILL_SAILS = entity(registrar, "windmill_sails", EntityType.Builder.<WindmillSails>of(WindmillSails::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
     }
 
     private static <T extends Entity> EntityType<T> entity(Registrar registrar, String name, EntityType.Builder<T> builder) {

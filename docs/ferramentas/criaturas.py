@@ -772,7 +772,41 @@ def memory_firefly():
     egg('memory_firefly', [(38, 34, 74), (52, 46, 98), (68, 60, 122), (88, 80, 148)], LIGHT)
 
 
+def windmill_sails():
+    """Quatro pás de 9 blocos girando em torno do eixo. Uma só é desenhada; as outras repetem a textura dela."""
+    sails = Creature('windmill_sails', 256, 128, (19, 19), gap=.02)
+    BEAM = [(66, 57, 96), (82, 72, 115), (98, 88, 133), (120, 102, 164), (139, 121, 183)]
+    CLOTH = [(166, 150, 206), (190, 176, 224), (214, 204, 240), (234, 228, 250), (248, 246, 255)]
+
+    def cloth(row):
+        def paint(face, x, y, w, h, color):
+            if face not in ('front', 'back'): return None
+            if (x if face == 'front' else w - 1 - x) in (0, w - 1) or y in (0, h - 1): return (*CLOTH[0], 255)
+            # A ponta é rasgada, e uma costura clara desce no meio.
+            if row == 3 and y < 5 and (x * 5) % 7 > y + 1: return None
+            fold = (x // 3 + row) % 3
+            return (*(CLOTH[4] if x == w // 2 else CLOTH[1 + fold]), 255)
+        return paint
+
+    root = sails.bone('root', pivot=(0, 8, 0))
+    sails.cube(root, (-5, 3, -5), (10, 10, 4), BEAM, carved(BEAM, 2))
+    sails.cube(root, (-3, 5, -7), (6, 6, 2), CLOTH, carved(CLOTH, 5))
+    sails.cube(root, (-2, 6, -1), (4, 4, 9), BEAM, carved(BEAM, 4))
+    first = sails.bone('blade0', 'root', (0, 8, 0))
+    for i in range(4):
+        y = 12 + i * 34
+        sails.cube(first, (-1.5, y, -4), (3, 34, 3), BEAM, carved(BEAM, i + 6))
+        sails.cube(first, (1.5, y + 2, -2.5), (18, 31, 0), CLOTH, cloth(i))
+        for rung in (0, 1): sails.cube(first, (-3, y + 3 + rung * 16, -3), (23, 2, 1), BEAM, carved(BEAM, i * 2 + rung))
+    for i in (1, 2, 3):
+        blade = sails.bone(f'blade{i}', 'root', (0, 8, 0), (0, 0, 90 * i))
+        blade['cubes'] = json.loads(json.dumps(first['cubes']))
+    sails.animate('spin', 10, {'root': {'rotation': {0: [0, 0, 0], 10: [0, 0, 360]}}}, loop=True)
+    sails.save()
+
+
 if __name__ == '__main__':
+    windmill_sails()
     abyssal_phantom()
     crawling_phantom()
     distorted_vex()

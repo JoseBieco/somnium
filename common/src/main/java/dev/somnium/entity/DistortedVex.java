@@ -22,6 +22,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 /** Vex sem dono, sem prazo e sem espada. Sinos e ametista o derrubam. */
 public class DistortedVex extends Vex implements GeoEntity {
@@ -78,6 +82,13 @@ public class DistortedVex extends Vex implements GeoEntity {
 
     @Override
     protected boolean isImmobile() { return super.isImmobile() || isStunned(); }
+
+    /** O da Torre vaga em volta de onde nasceu; sem isto iria embora aos poucos, atravessando as paredes. */
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+        if (reason == EntitySpawnReason.STRUCTURE) setBoundOrigin(blockPosition());
+        return super.finalizeSpawn(level, difficulty, reason, group);
+    }
 
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {}

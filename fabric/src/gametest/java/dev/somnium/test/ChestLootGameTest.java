@@ -1,0 +1,131 @@
+package dev.somnium.test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
+
+import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumItems;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+
+/** 40.000 sorteios por tabela, com semente fixa: uma chance de 50% oscila 0,25 ponto, bem dentro do ponto permitido. */
+public class ChestLootGameTest {
+    private static final int ROLLS = 40_000;
+
+    private record Chests(GameTestHelper helper, String name, List<List<ItemStack>> all) {
+        private double share(Predicate<ItemStack> wanted) { return all.stream().filter(chest -> chest.stream().anyMatch(wanted)).count() / (double) ROLLS; }
+
+        Chests chance(double expected, String what, Predicate<ItemStack> wanted) {
+            double real = share(wanted);
+            helper.assertTrue(Math.abs(real - expected) <= 0.01, name + ": " + what + " em " + real * 100 + "%, e não " + expected * 100 + "%");
+            return this;
+        }
+
+        /** A quantidade fica sempre na faixa, e os dois extremos acontecem. */
+        Chests amount(Item item, int min, int max) {
+            int low = Integer.MAX_VALUE, high = 0;
+            for (var chest : all) {
+                int count = chest.stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
+                low = Math.min(low, count);
+                high = Math.max(high, count);
+            }
+            helper.assertTrue(low == min && high == max, name + ": " + item + " de " + low + " a " + high);
+            return this;
+        }
+
+        Chests only(Item... items) {
+            var allowed = Set.of(items);
+            all.forEach(chest -> chest.forEach(stack -> helper.assertTrue(allowed.contains(stack.getItem()), name + " tem " + stack)));
+            return this;
+        }
+
+        /** Todos os níveis de {@code min} a {@code max} saem, e nenhum outro. */
+        Chests levels(String enchantment, int min, int max) {
+            var seen = new java.util.TreeSet<Integer>();
+            all.forEach(chest -> chest.forEach(stack -> { int level = level(stack, enchantment); if (level > 0) seen.add(level); }));
+            helper.assertTrue(seen.first() == min && seen.last() == max && seen.size() == max - min + 1, name + ": " + enchantment + " nos níveis " + seen);
+            return this;
+        }
+    }
+
+    private static int level(ItemStack stack, String enchantment) {
+        var stored = stack.get(DataComponents.STORED_ENCHANTMENTS);
+        if (stored == null) return 0;
+        return stored.entrySet().stream().filter(e -> e.getKey().is(Somnium.id(enchantment))).mapToInt(e -> e.getIntValue()).findFirst().orElse(0);
+    }
+
+    private static Chests roll(GameTestHelper helper, String name) {
+        var level = helper.getLevel();
+        var table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("chests/" + name)));
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
+        var all = new ArrayList<List<ItemStack>>(ROLLS);
+        for (int i = 0; i < ROLLS; i++) all.add(table.getRandomItems(params, 1_000_003L * i + 17).stream().filter(stack -> !stack.isEmpty()).toList());
+        return new Chests(helper, name, all);
+    }
+
+    @GameTest
+    public void gazebo(GameTestHelper helper) {
+        roll(helper, "allay_gazebo").only(SomniumBlocks.DREAM_WOOL.asItem(), Items.AMETHYST_SHARD, Items.GLOW_BERRIES, Items.CLOCK)
+            .amount(SomniumBlocks.DREAM_WOOL.asItem(), 2, 5).amount(Items.AMETHYST_SHARD, 1, 4).amount(Items.GLOW_BERRIES, 3, 6).amount(Items.CLOCK, 0, 1)
+            .chance(0.25, "Relógio", stack -> stack.is(Items.CLOCK));
+        helper.succeed();
+    }
+
+    @GameTest
+    public void moinho(GameTestHelper helper) {
+        roll(helper, "hanging_windmill").only(Items.POTION, Items.PHANTOM_MEMBRANE, Items.ENCHANTED_BOOK)
+            .amount(Items.POTION, 1, 2).amount(Items.PHANTOM_MEMBRANE, 1, 3).levels("cloud_step", 1, 1)
+            .chance(1, "Queda Lenta", stack -> stack.is(Items.POTION) && stack.get(DataComponents.POTION_CONTENTS).is(Potions.SLOW_FALLING))
+            .chance(0.4, "Passo de Nuvem", stack -> level(stack, "cloud_step") > 0);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void cripta(GameTestHelper helper) {
+        roll(helper, "paralysis_crypt").only(SomniumItems.WAKEFULNESS_CRYSTAL, SomniumItems.WAKEFULNESS_ESSENCE, Items.ENCHANTED_BOOK)
+            .amount(SomniumItems.WAKEFULNESS_CRYSTAL, 1, 3).amount(SomniumItems.WAKEFULNESS_ESSENCE, 0, 1).levels("lucidity", 1, 1).levels("awakening", 1, 3)
+            .chance(0.5, "Essência", stack -> stack.is(SomniumItems.WAKEFULNESS_ESSENCE)).chance(0.25, "livro", stack -> stack.is(Items.ENCHANTED_BOOK));
+        helper.succeed();
+    }
+
+    @GameTest
+    public void torre(GameTestHelper helper) {
+        roll(helper, "inverted_tower_floor").only(SomniumItems.SPECTRAL_GEAR, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK)
+            .amount(SomniumItems.SPECTRAL_GEAR, 1, 2).amount(SomniumItems.STELLAR_MEMBRANE, 0, 2).levels("temporal_anchor", 1, 2)
+            .chance(0.2, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
+        roll(helper, "inverted_tower_final").only(SomniumItems.DREAM_HOURGLASS, Items.ENCHANTED_BOOK).levels("temporal_anchor", 1, 3)
+            .chance(0.5, "Ampulheta", stack -> stack.is(SomniumItems.DREAM_HOURGLASS)).chance(1, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
+        helper.succeed();
+    }
+
+    /** O mapa fica de fora: aqui não há arena para achar, e o StructureClientTest o prova num mundo de verdade. */
+    @GameTest
+    public void observatorio(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("chests/forgotten_observatory")));
+        var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
+        var counts = new java.util.TreeSet<Integer>();
+        for (int i = 0; i < 200; i++) {
+            // Pilha vazia não ocupa lugar no baú.
+            var items = table.getRandomItems(params, i * 7_919L).stream().filter(stack -> !stack.isEmpty()).toList();
+            helper.assertTrue(items.size() == 1 && items.getFirst().is(Items.BOOK), "sem arena, o baú devia ter só livros: " + items);
+            counts.add(items.getFirst().getCount());
+        }
+        helper.assertTrue(counts.equals(Set.of(1, 2, 3)), "livros: " + counts);
+        helper.succeed();
+    }
+}

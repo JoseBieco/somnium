@@ -5,6 +5,7 @@ import dev.somnium.entity.client.CrawlingPhantomRenderer;
 import dev.somnium.entity.client.MemoryFireflyRenderer;
 import dev.somnium.entity.client.MistRamRenderer;
 import dev.somnium.entity.client.NightmareRenderer;
+import dev.somnium.entity.client.WindmillSailsRenderer;
 import dev.somnium.platform.ClientRegistrar;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
@@ -19,6 +20,7 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.CLOUD_ALLAY, CloudAllayRenderer::new);
         registrar.renderer(SomniumEntities.MEMORY_FIREFLY, MemoryFireflyRenderer::new);
         registrar.renderer(SomniumEntities.UPDRAFT, NoopRenderer::new);
+        registrar.renderer(SomniumEntities.WINDMILL_SAILS, WindmillSailsRenderer::new);
         registrar.renderer(SomniumEntities.RISING_BLOCK, FallingBlockRenderer::new);
         registrar.renderer(SomniumEntities.SAND_BOLT, ThrownItemRenderer::new);
         registrar.renderer(SomniumEntities.ABYSSAL_PHANTOM, context -> new NightmareRenderer<>(context, SomniumEntities.ABYSSAL_PHANTOM, 0.6F));

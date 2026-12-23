@@ -9,6 +9,7 @@
             "dev.somnium.test.MovementClientTest",
             "dev.somnium.test.CreatureClientTest",
             "dev.somnium.test.ForestClientTest",
+            "dev.somnium.test.StructureClientTest",
             "dev.somnium.test.TravelClientTest"
         ],
         "fabric-gametest": [
@@ -29,6 +30,13 @@
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",
             "dev.somnium.test.StructureBaseGameTest",
+            "dev.somnium.test.GazeboGameTest",
+            "dev.somnium.test.WindmillGameTest",
+            "dev.somnium.test.DialGameTest",
+            "dev.somnium.test.ObservatoryGameTest",
+            "dev.somnium.test.CryptGameTest",
+            "dev.somnium.test.TowerGameTest",
+            "dev.somnium.test.ChestLootGameTest",
             "dev.somnium.test.BootGameTest",
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",

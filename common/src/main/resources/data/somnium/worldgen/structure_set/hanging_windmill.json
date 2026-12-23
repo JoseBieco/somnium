@@ -1,0 +1,23 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 4,
+      "other_set": "somnium:forgotten_observatory"
+    },
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "salt": 1864202,
+    "separation": 8,
+    "spacing": 20
+  },
+  "structures": [
+    {
+      "structure": "somnium:hanging_windmill",
+      "weight": 1
+    }
+  ]
+}
