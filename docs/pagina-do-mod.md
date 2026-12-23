@@ -6,6 +6,8 @@ Texto pronto para colar na página. O nome da página é **Somnium: Plano da Ins
 
 **Resumo (en):** Stay awake for three nights and enter a dream of floating islands. Calm at its heart. Nightmare at its edges, and the one who weaves it.
 
+**Imagens**, na pasta `imagens`, tiradas do jogo sem shader: Campos de Lavanda, portal, Gazebo dos Allays, Moinho, Floresta da Paralisia e a arena.
+
 ---
 
 ## Português
