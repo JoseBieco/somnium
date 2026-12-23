@@ -182,7 +182,7 @@ Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you l
 | **Spectral Gear** | Pendulum Specters, Inverted Towers |
 | **Weaver's Spindle** | The Nightmare Weaver |
 
-![Wakefulness gear, Cloud Mantle and Twilight Wings](docs/readme/gear.png)
+![Lunarite, Umbrite and Wakefulness gear, Cloud Mantle and Twilight Wings](docs/readme/gear.png)
 
 ### Lunarite and Umbrite gear
 
@@ -193,6 +193,8 @@ Between Iron and Diamond, crafted from ingots with the usual shapes: sword, pick
 | **Sword, axe, spear** | +2 damage to the Plane's creatures (except the Weaver) |
 | **Pickaxe, axe, shovel, hoe** | 25% faster mining |
 | **Each armor piece** | 4% less damage from the Plane's creatures, the Weaver included |
+
+![Lunarite and Umbrite gear](docs/readme/ore-gear.png)
 
 The ores only appear in newly generated land. In an existing world, walk past what you have already explored.
 

@@ -125,7 +125,7 @@ Peças de Vigília já forjadas continuam iguais. Peças de Diamante não servem
 
 O Sino de Mão continua valendo a pena: ele destrói os clones e atordoa. O elmo só ajuda a mirar.
 
-**Duração da luta.** O bônus atual de +25% das armas é mantido, mas precisa ser medido: a medição que existe usa Diamante. Pela conta, Vigília sem encantamento venceria em uns 3,6 minutos, abaixo da meta de 4 a 8. 🔷 Se a medição confirmar menos de 4, reduzir o bônus até entrar na meta, sem mexer na vida do chefe.
+**Duração da luta.** O bônus atual de +25% das armas é mantido, mas precisa ser medido: a medição que existe usa Diamante. Pela conta, Vigília sem encantamento venceria em uns 3,6 minutos, abaixo da meta de 4 a 8. 🔷 Se a medição confirmar menos de 4, reduzir o bônus até entrar na meta, sem mexer na vida do chefe. **Medido na Entrega 7: mediana de 4,4 minutos em 15 lutas; o bônus ficou em +25%** (`aceite-entrega-7.md`).
 
 ### 3.4 Critérios de aceite
 

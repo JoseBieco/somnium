@@ -73,23 +73,26 @@ public class DimensionGameTest {
     public void alturaDasIlhas(GameTestHelper helper) {
         ServerLevel level = plane(helper);
         Random random = new Random(7);
-        int withLand = 0;
+        int withLand = 0, raw = 0;
         for (int i = 0; i < 64; i++) {
             double angle = random.nextDouble() * Math.PI * 2, r = 2000 * Math.sqrt(random.nextDouble());
             var chunk = level.getChunk((int) (Math.cos(angle) * r) >> 4, (int) (Math.sin(angle) * r) >> 4, ChunkStatus.TERRAIN);
-            boolean land = false;
+            boolean land = false, decorated = chunk.getPersistedStatus() != ChunkStatus.TERRAIN; // outro teste já pode ter posto árvores e minérios nele
             for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 15, 255, 15)) {
                 var state = chunk.getBlockState(pos);
                 if (state.isAir()) continue;
                 land = true;
+                if (decorated) break;
                 helper.assertTrue(pos.getY() >= 64 && pos.getY() <= 176, "bloco em y=" + pos.getY());
                 helper.assertTrue(state.is(SomniumBlocks.DREAM_GRASS_BLOCK) || state.is(SomniumBlocks.DREAM_DIRT) || state.is(SomniumBlocks.DREAM_STONE)
-                    || state.is(SomniumBlocks.INSOMNIA_STONE) || state.is(SomniumBlocks.LUNARITE_ORE) || state.is(SomniumBlocks.UMBRITE_ORE) || state.is(SomniumBlocks.WAKEFULNESS_ORE), "bloco inesperado: " + state);
+                    || state.is(SomniumBlocks.INSOMNIA_STONE), "bloco inesperado: " + state);
             }
             if (land) withLand++;
+            if (land && !decorated) raw++;
         }
         System.out.println("CALIB chunks com terra=" + withLand + "/64");
         helper.assertTrue(withLand >= 32, "só " + withLand + " de 64 chunks têm terra");
+        helper.assertTrue(raw >= 16, "só " + raw + " ainda crus para conferir");
         helper.succeed();
     }
 
