@@ -51,6 +51,8 @@ public class ParalysisSentinel extends NightmareMonster {
     /** O último a olhar para ela, até ela o escolher como alvo. */
     private @Nullable Player watcher;
     private int recovering;
+    /** Onde estava no tick anterior. No cliente o jogo a desloca fora do {@code super.tick()}, e medir só em volta dele daria sempre zero. */
+    private Vec3 lastPosition = Vec3.ZERO;
     /** Ticks desde o último passo de verdade. O contador de passos do jogo leva mais de um segundo para zerar, e ela correria parada. */
     private int stopped = STRIDE + 1;
 
@@ -110,10 +112,10 @@ public class ParalysisSentinel extends NightmareMonster {
             if (released) getNavigation().recomputePath();
             if (isImmobile()) setDeltaMovement(0, getDeltaMovement().y, 0);
         }
-        Vec3 before = position();
         super.tick();
         // Aqui e não no controlador, que só roda com ela na tela: a perseguição é sempre pelas costas.
-        boolean moved = position().subtract(before).horizontalDistanceSqr() > 1.0E-3;
+        boolean moved = position().subtract(lastPosition).horizontalDistanceSqr() > 1.0E-3;
+        lastPosition = position();
         stopped = moved ? 0 : Math.min(stopped + 1, STRIDE + 1);
         pose = isFrozen() ? STILL : stopped <= STRIDE ? RUN : IDLE;
         if (!level().isClientSide() && tickCount % STEP_INTERVAL == 0 && onGround() && moved)

@@ -2,6 +2,7 @@
 
 ## 1.0.0-rc.4
 - A Sentinela volta a perseguir: nota você assim que ninguém a olha, não esquece o caminho depois de encarada e caça quem a viu, mesmo através da Névoa ou de galhos
+- A corrida da Sentinela volta a aparecer na tela; desde a rc.2 ela deslizava com as mãos no rosto
 - Mobs contornam os galhos de Paralisia em vez de ficarem empurrando-os
 
 ## 1.0.0-rc.3
