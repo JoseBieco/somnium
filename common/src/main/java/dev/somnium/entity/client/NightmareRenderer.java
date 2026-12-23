@@ -1,14 +1,15 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.base.RenderPassInfo;
-import com.geckolib.animatable.GeoAnimatable;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
@@ -38,4 +39,8 @@ public class NightmareRenderer<T extends LivingEntity & GeoAnimatable> extends G
         LivingEntityRenderState state = pass.renderState();
         if (state.appearsGlowing() && type != null && !type.isOutline()) super.submitRenderTasks(pass, tasks, RenderTypes.outline(getTextureLocation(state)));
     }
+
+    /** Só a face virada para a câmera: nas peças sem espessura, frente e verso ficam no mesmo plano e riscariam a textura. */
+    @Override
+    public @Nullable RenderType getRenderType(LivingEntityRenderState state, Identifier texture) { return state.isInvisible ? super.getRenderType(state, texture) : RenderTypes.entityCutoutCull(texture); }
 }

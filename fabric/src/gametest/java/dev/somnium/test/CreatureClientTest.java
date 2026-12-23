@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +36,23 @@ public class CreatureClientTest implements FabricClientGameTest {
     private ClientGameTestContext client;
     private TestSingleplayerContext world;
 
+    /** Nas peças sem espessura, frente e verso ficam no mesmo plano: desenhar os dois ao mesmo tempo risca a textura. O Carneiro não tem peças assim. */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void flatPartsDrawOneSide(net.minecraft.client.Minecraft mc) {
+        var texture = Somnium.id("textures/entity/cloud_allay.png");
+        int seen = 0;
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            if (!BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(Somnium.MOD_ID) || type == SomniumEntities.MIST_RAM) continue;
+            var state = new net.minecraft.client.renderer.entity.state.LivingEntityRenderState();
+            state.entityType = type;
+            if (!(mc.getEntityRenderDispatcher().getRenderer(state) instanceof com.geckolib.renderer.GeoEntityRenderer renderer)) continue;
+            var drawn = renderer.getRenderType(state, texture);
+            if (drawn != RenderTypes.entityCutoutCull(texture) && drawn != RenderTypes.entityTranslucentCull(texture)) throw new AssertionError(type + " desenha os dois lados: " + drawn);
+            seen++;
+        }
+        if (seen < 9) throw new AssertionError("só " + seen + " criaturas conferidas");
+    }
+
     @Override
     public void runTest(ClientGameTestContext context) {
         client = context;
@@ -46,6 +64,7 @@ public class CreatureClientTest implements FabricClientGameTest {
         assets("distorted_vex");
         assets("paralysis_sentinel");
         assets("pendulum_specter");
+        context.runOnClient(CreatureClientTest::flatPartsDrawOneSide);
         world = context.worldBuilder().create();
         try {
             world.getServer().runCommand("gamerule send_command_feedback false");

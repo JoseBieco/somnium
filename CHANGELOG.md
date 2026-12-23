@@ -1,5 +1,8 @@
 # Histórico
 
+## 1.0.0-rc.3
+- Asas, memórias e outras peças finas das criaturas e do Moinho não ficam mais riscadas: frente e verso eram desenhados no mesmo plano.
+
 ## 1.0.0-rc.2
 
 - Asas do Crepúsculo com modelo e ícone novos, e uma vantagem sobre a Elytra: pular em voo bate as asas e dá velocidade, sem foguete
