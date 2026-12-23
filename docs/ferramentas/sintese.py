@@ -119,7 +119,7 @@ def loudness(sound, window=.3):
     return db(np.sqrt(np.max(total[n:] - total[:-n]) / n))
 
 
-def level(sound, target, ceiling=-3.5, window=.3):
+def level(sound, target, ceiling=-4.2, window=.3):
     """Leva ao volume ``target`` (dBFS) e amacia os picos que passariam do teto."""
     top = 10 ** (ceiling / 20)
     for _ in range(6):

@@ -42,8 +42,16 @@
     ],
     "minecraft:audio/ambient_sounds": {
       "additions": {
-        "sound": "minecraft:block.amethyst_block.resonate",
+        "sound": "somnium:ambient.spectral_lavender_fields.additions",
         "tick_chance": 0.0012
+      },
+      "loop": "somnium:ambient.spectral_lavender_fields.loop"
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "somnium:music.dream",
+        "min_delay": 6000,
+        "max_delay": 12000
       }
     }
   },

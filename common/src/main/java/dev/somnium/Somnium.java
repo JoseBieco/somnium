@@ -8,6 +8,7 @@ import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.worldgen.CloudRimFeature;
 import dev.somnium.worldgen.DreamTreeFeature;
@@ -41,6 +42,7 @@ public final class Somnium {
         SomniumBlocks.register(registrar);
         SomniumEntities.register(registrar);
         WeaverSounds.register(registrar);
+        SomniumSounds.register(registrar);
         SomniumItems.register(registrar);
         SomniumTriggers.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);

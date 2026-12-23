@@ -1,0 +1,55 @@
+# Créditos de áudio
+
+Todo som e toda música do Somnium são originais: calculados por código, sem nenhuma gravação, amostra ou melodia de terceiros. Autoria do projeto, sob a mesma licença do mod.
+
+- Sons: `python docs/ferramentas/sons.py`
+- Músicas: `python docs/ferramentas/musica.py`
+- Conferir volume, picos e emendas: `python docs/ferramentas/sons.py --medir`
+
+Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vidro quebrando, tosquia e passos do Carneiro, tronco descascado, disparo da Agulha, Teia presa ao chão, nível ganho na recompensa, chiado do Carneiro ao se desfazer em névoa, Fragmento de Ametista e o som de vestir equipamento.
+
+## Arquivos
+
+**ambient/broken_clock_abyss:** `ambient/broken_clock_abyss/addition1`, `ambient/broken_clock_abyss/addition2`, `ambient/broken_clock_abyss/addition3`, `ambient/broken_clock_abyss/loop`
+
+**ambient/cloudgrove:** `ambient/cloudgrove/addition1`, `ambient/cloudgrove/addition2`, `ambient/cloudgrove/addition3`, `ambient/cloudgrove/loop`
+
+**ambient/paralysis_forest:** `ambient/paralysis_forest/addition1`, `ambient/paralysis_forest/addition2`, `ambient/paralysis_forest/addition3`, `ambient/paralysis_forest/loop`
+
+**ambient/spectral_lavender_fields:** `ambient/spectral_lavender_fields/addition1`, `ambient/spectral_lavender_fields/addition2`, `ambient/spectral_lavender_fields/addition3`, `ambient/spectral_lavender_fields/loop`
+
+**block/awakening_portal:** `block/awakening_portal/ambient1`, `block/awakening_portal/ambient2`, `block/awakening_portal/ambient3`
+
+**entity/abyssal_phantom:** `entity/abyssal_phantom/ambient1`, `entity/abyssal_phantom/ambient2`, `entity/abyssal_phantom/ambient3`, `entity/abyssal_phantom/death`, `entity/abyssal_phantom/hurt1`, `entity/abyssal_phantom/hurt2`, `entity/abyssal_phantom/hurt3`, `entity/abyssal_phantom/shoot1`, `entity/abyssal_phantom/shoot2`
+
+**entity/cloud_allay:** `entity/cloud_allay/ambient1`, `entity/cloud_allay/ambient2`, `entity/cloud_allay/ambient3`, `entity/cloud_allay/death`, `entity/cloud_allay/hurt1`, `entity/cloud_allay/hurt2`, `entity/cloud_allay/hurt3`
+
+**entity/crawling_phantom:** `entity/crawling_phantom/death`, `entity/crawling_phantom/hurt1`, `entity/crawling_phantom/hurt2`, `entity/crawling_phantom/hurt3`, `entity/crawling_phantom/pounce1`, `entity/crawling_phantom/pounce2`
+
+**entity/distorted_vex:** `entity/distorted_vex/ambient1`, `entity/distorted_vex/ambient2`, `entity/distorted_vex/ambient3`, `entity/distorted_vex/death`, `entity/distorted_vex/hurt1`, `entity/distorted_vex/hurt2`, `entity/distorted_vex/hurt3`
+
+**entity/memory_firefly:** `entity/memory_firefly/ambient1`, `entity/memory_firefly/ambient2`, `entity/memory_firefly/ambient3`
+
+**entity/mist_ram:** `entity/mist_ram/ambient1`, `entity/mist_ram/ambient2`, `entity/mist_ram/ambient3`, `entity/mist_ram/death`, `entity/mist_ram/hurt1`, `entity/mist_ram/hurt2`, `entity/mist_ram/hurt3`
+
+**entity/nightmare_weaver:** `entity/nightmare_weaver/ambient1`, `entity/nightmare_weaver/ambient2`, `entity/nightmare_weaver/ambient3`, `entity/nightmare_weaver/call`, `entity/nightmare_weaver/clones`, `entity/nightmare_weaver/death`, `entity/nightmare_weaver/dive`, `entity/nightmare_weaver/heartbeat`, `entity/nightmare_weaver/hover`, `entity/nightmare_weaver/hurt1`, `entity/nightmare_weaver/hurt2`, `entity/nightmare_weaver/hurt3`, `entity/nightmare_weaver/inversion`, `entity/nightmare_weaver/needles`, `entity/nightmare_weaver/pockets`, `entity/nightmare_weaver/spiral`, `entity/nightmare_weaver/tick`, `entity/nightmare_weaver/vanish`, `entity/nightmare_weaver/wake`, `entity/nightmare_weaver/web`
+
+**entity/paralysis_sentinel:** `entity/paralysis_sentinel/ambient1`, `entity/paralysis_sentinel/ambient2`, `entity/paralysis_sentinel/ambient3`, `entity/paralysis_sentinel/death`, `entity/paralysis_sentinel/hurt1`, `entity/paralysis_sentinel/hurt2`, `entity/paralysis_sentinel/hurt3`, `entity/paralysis_sentinel/step1`, `entity/paralysis_sentinel/step2`
+
+**entity/pendulum_specter:** `entity/pendulum_specter/ambient1`, `entity/pendulum_specter/ambient2`, `entity/pendulum_specter/ambient3`, `entity/pendulum_specter/death`, `entity/pendulum_specter/hurt1`, `entity/pendulum_specter/hurt2`, `entity/pendulum_specter/hurt3`, `entity/pendulum_specter/pulse`
+
+**entity/updraft:** `entity/updraft/start`
+
+**item/astral_clock:** `item/astral_clock/use`
+
+**item/dream_hourglass:** `item/dream_hourglass/use`
+
+**item/return_pendulum:** `item/return_pendulum/mark`, `item/return_pendulum/rewind`
+
+**item/spectral_hand_bell:** `item/spectral_hand_bell/ring1`, `item/spectral_hand_bell/ring2`
+
+**item/twilight_wings:** `item/twilight_wings/launch`
+
+**music:** `music/boss`, `music/dream`, `music/nightmare`
+
+**records:** `records/insomnia`

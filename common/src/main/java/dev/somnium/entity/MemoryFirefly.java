@@ -9,6 +9,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -16,6 +17,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -137,6 +139,12 @@ public class MemoryFirefly extends Mob implements GeoEntity {
 
     @Override
     public PushReaction getPistonPushReaction() { return PushReaction.IGNORE_ENTITY; }
+
+    @Override
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.memory_firefly.ambient"); }
+
+    @Override
+    protected float getSoundVolume() { return 0.3F; }
 
     @Override
     public boolean isIgnoringBlockTriggers() { return true; }

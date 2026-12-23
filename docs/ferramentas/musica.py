@@ -6,6 +6,7 @@ import sys
 import numpy as np
 
 from sintese import *
+from sons import bowed, clockwork
 
 BEAT = 60 / 88
 
@@ -13,16 +14,18 @@ BEAT = 60 / 88
 class Mix:
     """Mesa estéreo: cada nota entra seca e manda uma parte para a sala."""
 
-    def __init__(self, seconds): self.dry, self.sent = np.zeros((2, int(seconds * RATE))), np.zeros((2, int(seconds * RATE)))
+    def __init__(self, seconds, circular=False):
+        self.circular = circular
+        self.dry, self.sent = np.zeros((2, int(seconds * RATE))), np.zeros((2, int(seconds * RATE)))
 
     def add(self, at, sound, gain, pan=0.0, send=.4):
         for side, amount in enumerate((np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4))):
-            put(self.dry[side], at, sound, gain * amount * (1 - send))
-            put(self.sent[side], at, sound, gain * amount * send)
+            put(self.dry[side], at, sound, gain * amount * (1 - send), self.circular)
+            put(self.sent[side], at, sound, gain * amount * send, self.circular)
 
-    def finish(self, seconds, dark, circular=False):
+    def finish(self, seconds, dark):
         n = self.dry.shape[1]
-        return np.stack([self.dry[s] + room(self.sent[s], seconds, 1, dark, seed=11 + s, circular=circular)[:n] for s in (0, 1)], axis=1)
+        return np.stack([self.dry[s] + room(self.sent[s], seconds, 1, dark, seed=11 + s, circular=self.circular)[:n] for s in (0, 1)], axis=1)
 
 
 def master(mix, target=-23, ceiling=-4):
@@ -93,6 +96,123 @@ def dream():
     return master(mix.finish(3.4, 5200)) * np.minimum(1, np.arange(mix.dry.shape[1])[::-1] / (RATE * 4))[:, None]
 
 
+# O tema do disco em ré menor: (tempo, nota).
+THEME = [[(0, 74), (1, 77), (2, 76)], [(0, 74), (2, 69)], [(0, 70), (1, 74), (2, 72), (2.5, 70)], [(0, 69), (1.5, 73)],
+         [(0, 81), (1, 77), (2, 79)], [(0, 77), (2, 74)], [(0, 75), (1, 74), (2, 70)], [(0, 73), (1, 76), (2, 69)]]
+
+
+def nightmare():
+    """Graves longos, relógios que não concordam e o tema em cacos."""
+    rng, length = np.random.default_rng(33), 150
+    mix = Mix(length)
+    # Um acorde a cada 10 segundos. As notas vizinhas batem entre si.
+    chords = [(38, 45, 50, 53), (38, 46, 50, 51), (34, 41, 50, 53), (33, 45, 49, 52), (31, 43, 50, 58), (32, 44, 50, 53), (38, 45, 51, 53), (33, 40, 49, 58)]
+    for k in range(15):
+        chord, at = chords[k % 8], k * 10
+        mix.add(at, pad(chord[1:], min(14, length - at), rng, 800), .34, -.3 if k % 2 else .3, .6)
+        low = times(min(12, length - at))
+        mix.add(at, osc(np.full(len(low), freq(chord[0])), ((1, 1), (2, .5), (3, .2))) * np.minimum(1, low / 2) * np.exp(-low * .22), .24, 0, .25)
+        if k in (3, 6, 9, 11, 13):  # corda que escorrega entre dois lugares errados
+            a = freq(chord[2] + 12)
+            wave = band(bowed(rng, [(0, a), (.45, a * 1.06), (1, a * .89)], 6, 5, .012, 2200), 150, 2200)
+            mix.add(at + 3, wave * np.sin(np.pi * np.linspace(0, 1, len(wave))) ** 1.5, .055, .6 * (-1) ** k, .7)
+    at, slow = 8.0, 1.0
+    while at < length - 14:  # o relógio principal perde o passo e para de vez em quando
+        beat = silence(.4)
+        clockwork(rng, 0, beat, 1, .7 if int(at) % 2 else .85)
+        mix.add(at, beat, .1, .2, .5)
+        slow = 1.0 if slow > 1.5 else slow * rng.uniform(1.0, 1.05)
+        at += slow if rng.random() > .06 else 5.5
+    for k in range(60):  # outro, bem longe
+        beat = silence(.4)
+        clockwork(rng, 0, beat, 1, 1.2)
+        mix.add(20 + k * 1.83, band(beat, 200, 2500), .035, -.7, .85)
+    for at, phrase, shift, pace in ((14, 0, 0, .9), (27, 1, 0, 1.1), (41, 4, -12, 1.0), (56, 2, 0, 1.2), (69, 6, 0, 1.0), (83, 0, -12, 1.4), (97, 4, 0, .95), (104, 5, 0, 1.1), (118, 7, 0, 1.3), (131, 0, 0, 1.7)):
+        for start, note in THEME[phrase]:
+            when = at + start * pace + rng.uniform(0, .12)
+            mix.add(when, worn_bell(note + shift, 3), .2, -.2, .6)
+            if at > 60: mix.add(when + .7, worn_bell(note + shift - 1, 2.4), .05, .6, .8)
+    for at in (36, 78, 112, 140): mix.add(at, struck(freq(38), BELL, 5, soft=.01), .16, 0, .7)
+    ends = np.minimum(1, np.arange(length * RATE) / (RATE * 3)) * np.minimum(1, np.arange(length * RATE)[::-1] / (RATE * 8))
+    return master(mix.finish(4.5, 2600) * ends[:, None])
+
+
+def boss():
+    """A 132, em ré menor: cordas curtas, tambor, relógio e o tema por cima. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(5), 60 / 132, 64
+    mix = Mix(bars * 4 * beat, circular=True)
+    notes = {}
+
+    def short(note):
+        """Corda curta: arco que bate e sai."""
+        if ('s', note) not in notes:
+            t = times(.26)
+            tone = osc(np.full(len(t), freq(note)), SAW) + osc(np.full(len(t), freq(note) * 1.006), SAW, 1)
+            notes['s', note] = (band(tone, 90, 3400) + noise(rng, .26, 1500, 5000) * np.exp(-t * 60) * .5) * np.minimum(1, t / .006) * np.exp(-t * 11)
+        return notes['s', note]
+
+    def lead(note, beats):
+        n = beats * beat
+        hz = freq(note)
+        wave = bowed(rng, [(0, hz * .97), (.06, hz), (1, hz)], n, 6, .006, 4200)
+        t = times(n)[:len(wave)]
+        return wave * np.minimum(1, t / .05) * np.minimum(1, (n - t) / .08)
+
+    def drum(hz, decay): return struck(hz, ((1, 1, decay), (1.6, .5, decay * 1.6), (2.4, .25, decay * 2.4)), .6) + np.pad(noise(rng, .04, 200, 2500) * np.exp(-times(.04) * 90), (0, int(.6 * RATE) - int(.04 * RATE))) * .5
+
+    big, small, wood = drum(55, 8), drum(98, 13), struck(520, WOOD, .15, rng)
+    # Dois compassos por acorde: ré menor, si bemol, sol menor, lá; na volta, mi bemol no lugar de sol.
+    chords = [(38, 62, 65, 69), (34, 58, 65, 70), (31, 58, 62, 67), (33, 57, 61, 64), (38, 62, 65, 69), (34, 58, 62, 65), (39, 58, 63, 67), (33, 57, 61, 64)]
+    for bar in range(bars):
+        at, (root, a, b, c) = bar * 4 * beat, chords[bar // 2 % 8]
+        still = 32 <= bar < 40   # respiro: só o relógio, o grave e pedaços do tema
+        full = 8 <= bar < 32 or bar >= 40
+        high = 48 <= bar < 60
+        pattern = (a, c, b, c, a + 12, c, b, c) if bar % 2 == 0 else (a, c, b, c, a + 12, b + 12, a + 12, c)
+        if not still:
+            for k, note in enumerate(pattern):
+                accent = 1 if k % 4 == 0 else .72
+                mix.add(at + k * beat / 2, short(note), .17 * accent, -.35, .25)
+                if high: mix.add(at + (k + .5) * beat / 2, short(note + 12), .07, .5, .35)
+            for k in (0, 1.5, 3) if bar % 4 != 3 else (0, 1.5, 2.5, 3, 3.5): mix.add(at + k * beat, short(root), .4, 0, .12)
+        else:
+            low = times(4 * beat)
+            mix.add(at, osc(np.full(len(low), freq(root)), ((1, 1), (2, .5), (3, .2))) * np.exp(-low * .8) * np.minimum(1, low / .03), .3, 0, .3)
+            mix.add(at, pad((a, b, c), 4 * beat * 1.3, rng, 1500), .22, .2, .6)
+        if full:
+            for k in (0, 2.5): mix.add(at + k * beat, big, .5, 0, .15)
+            for k in (1, 3): mix.add(at + k * beat, small, .34, .1, .25)
+            if bar % 8 == 7:
+                for k in range(6): mix.add(at + (2.5 + k / 4) * beat, small, .2 + .05 * k, -.4 + .15 * k, .25)
+        elif not still and bar >= 4:
+            mix.add(at, big, .45, 0, .2)
+        elif bar == 39 or still and bar % 4 == 0: mix.add(at, big, .5, 0, .4)
+        for k in range(4):
+            tock = silence(.3)
+            clockwork(rng, 0, tock, 1, 1.0 if k % 2 else 1.25)
+            mix.add(at + k * beat, tock, .16 if still else .09, .45, .3)
+        if full and bar % 2: mix.add(at + 3.5 * beat, wood, .16, .5, .3)
+
+        def sing(shift, gain, voice, pan):
+            """O tema, que tem três tempos, cabe em dois compassos de quatro: cada tempo vale 8/3 arredondado."""
+            if bar % 2: return
+            steps = {0: 0, 1: 3, 1.5: 4, 2: 5, 2.5: 6.5}
+            phrase = THEME[bar // 2 % 8]
+            for k, (start, note) in enumerate(phrase):
+                begin = steps[start]
+                end = steps[phrase[k + 1][0]] if k + 1 < len(phrase) else 8
+                mix.add(at + begin * beat, voice(note + shift, end - begin), gain, pan, .4)
+
+        if 16 <= bar < 32: sing(0, .085, lead, .15)
+        if 24 <= bar < 32: sing(-12, .07, lead, -.2)
+        if still and bar >= 34: sing(12, .16, lambda note, beats: worn_bell(note, 2.4), 0)
+        if 40 <= bar < 60:
+            sing(0, .09, lead, .15)
+            sing(12, .1, lambda note, beats: worn_bell(note, 1.6), .4)
+        if 48 <= bar < 60: sing(-12, .08, lead, -.2)
+    return master(mix.finish(1.7, 4500), -22.5)
+
+
 def worn_bell(note, length=2.4):
     t = np.arange(int(length * RATE)) / RATE
     f = freq(note) * (1 + 0.0015 * np.sin(2 * np.pi * 0.7 * t))  # corda gasta
@@ -119,8 +239,6 @@ def insomnia():
 
     # Compassos de três tempos: ré menor, si bemol, sol menor, lá maior.
     CHORDS = [(50, 57, 62, 65), (46, 53, 62, 65), (43, 55, 58, 62), (45, 52, 61, 64)]
-    THEME = [[(0, 74), (1, 77), (2, 76)], [(0, 74), (2, 69)], [(0, 70), (1, 74), (2, 72), (2.5, 70)], [(0, 69), (1.5, 73)],
-             [(0, 81), (1, 77), (2, 79)], [(0, 77), (2, 74)], [(0, 75), (1, 74), (2, 70)], [(0, 73), (1, 76), (2, 69)]]
     bar, bars = 3 * BEAT, int(90 / (3 * BEAT)) - 1
     for b in range(bars):
         at, chord = b * bar, CHORDS[b % 4]
@@ -142,7 +260,7 @@ def insomnia():
     return mix
 
 
-TRACKS = {'dream': ('music/dream', dream), 'insomnia': ('records/insomnia', insomnia)}
+TRACKS = {'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

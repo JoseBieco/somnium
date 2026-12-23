@@ -2,6 +2,7 @@ package dev.somnium.entity;
 
 import java.util.EnumSet;
 
+import dev.somnium.registry.SomniumSounds;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
@@ -11,7 +12,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -92,10 +92,10 @@ public class CrawlingPhantom extends NightmareMonster {
     }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.PHANTOM_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.crawling_phantom.hurt"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.PHANTOM_DEATH; }
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.crawling_phantom.death"); }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -130,7 +130,7 @@ public class CrawlingPhantom extends NightmareMonster {
             needsSync = true;
             lookAt(prey, 180, 90);
             triggerAnim("action", "pounce");
-            playSound(SoundEvents.PHANTOM_SWOOP, 1, 1.3F);
+            playSound(SomniumSounds.of("entity.crawling_phantom.pounce"), 1, 1);
             reveal();
         }
 

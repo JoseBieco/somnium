@@ -1,6 +1,7 @@
 package dev.somnium.item;
 
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.time.TimeZone;
 import dev.somnium.time.TimeZones;
 import net.minecraft.core.registries.Registries;
@@ -36,7 +37,7 @@ public class DreamHourglass extends Item {
         if (level instanceof ServerLevel server) {
             ItemStack stack = player.getItemInHand(hand);
             TimeZones.place(server, player.position(), BUBBLE, BUBBLE_TICKS);
-            server.playSound(null, player.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1, 1.4F);
+            server.playSound(null, player.blockPosition(), SomniumSounds.of("item.dream_hourglass.use"), SoundSource.PLAYERS, 1, 1);
             player.awardStat(Stats.ITEM_USED.get(this));
             if (!player.hasInfiniteMaterials()) {
                 int left = uses(stack) - 1;

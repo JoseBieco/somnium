@@ -2,13 +2,13 @@ package dev.somnium.item;
 
 import dev.somnium.Somnium;
 import dev.somnium.platform.Registrar;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -58,7 +58,7 @@ public class AstralClock extends Item {
         if (!player.hasInfiniteMaterials()) player.giveExperienceLevels(-cost);
         player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
         player.awardStat(Stats.ITEM_USED.get(this));
-        level.playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1, weather ? 1.4F : 0.8F);
+        level.playSound(null, player.blockPosition(), SomniumSounds.of("item.astral_clock.use"), SoundSource.PLAYERS, 1, weather ? 1.2F : 1);
         return InteractionResult.SUCCESS;
     }
 }

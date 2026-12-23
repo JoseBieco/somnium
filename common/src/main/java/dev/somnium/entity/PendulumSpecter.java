@@ -1,5 +1,6 @@
 package dev.somnium.entity;
 
+import dev.somnium.registry.SomniumSounds;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.RawAnimation;
 import dev.somnium.time.TimeZone;
@@ -11,7 +12,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -97,7 +97,7 @@ public class PendulumSpecter extends NightmareMonster {
 
     /** Poupa os outros monstros, senão o Pesadelo se limparia sozinho. */
     private void pulse(ServerLevel level) {
-        playSound(SoundEvents.BELL_RESONATE, 1, isFast() ? 1.6F : 0.7F);
+        playSound(SomniumSounds.of("entity.pendulum_specter.pulse"), 1, isFast() ? 1.3F : 0.9F);
         for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(position(), AURA * 2, AURA * 2, AURA * 2).inflate(1), e -> !(e instanceof Enemy) && e.distanceToSqr(this) <= AURA * AURA))
             victim.hurtServer(level, damageSources().indirectMagic(this, this), PULSE_DAMAGE);
     }
@@ -120,10 +120,13 @@ public class PendulumSpecter extends NightmareMonster {
     protected void playStepSound(BlockPos pos, BlockState state) {}
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.VEX_HURT; }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.pendulum_specter.ambient"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.VEX_DEATH; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.pendulum_specter.hurt"); }
+
+    @Override
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.pendulum_specter.death"); }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

@@ -129,6 +129,481 @@ def weaver_needles(rng, i):
     return room(out, 1.1, .22, 7000)
 
 
+
+@sound('entity/nightmare_weaver/ambient1', 'entity/nightmare_weaver/ambient2', 'entity/nightmare_weaver/ambient3')
+def weaver_ambient(rng, i):
+    """Um violoncelo que respira."""
+    a, b, c = ((73, 110, 69), (87, 82, 123), (65, 98, 92))[i]
+    length = 1.7
+    out = silence(2.2)
+    put(out, 0, swell(bowed(rng, [(0, a), (.5, b), (1, c)], length, 5, .03, 1800), .8), 1)
+    put(out, 0, swell(bowed(rng, [(0, a * 2.12), (.5, b * 2.1), (1, c * 2.15)], length, 7, .03, 2600), 1.4), .35)
+    for at in np.sort(rng.uniform(.2, 1.5, 5)): put(out, at, struck(rng.uniform(700, 1500), WOOD, .06, rng), .3)
+    return room(out, 2.4, .4, 3000)
+
+
+@sound('entity/nightmare_weaver/hurt1', 'entity/nightmare_weaver/hurt2', 'entity/nightmare_weaver/hurt3')
+def weaver_hurt(rng, i):
+    hz = (233, 262, 208)[i]
+    out = silence(.8)
+    put(out, 0, shaped(bowed(rng, [(0, hz), (.15, hz * 1.6), (1, hz * .7)], .5, 14, .06, 5000), .02, .9), 1)
+    put(out, 0, shaped(bowed(rng, [(0, hz * 1.06), (.15, hz * 1.75), (1, hz * .72)], .5, 11, .06, 5000), .02, .9), .6)
+    put(out, 0, struck(120, WOOD, .2, rng), .8)
+    return room(out, 1.2, .25, 4200)
+
+
+@sound('entity/nightmare_weaver/death')
+def weaver_death(rng, i):
+    """As cordas arrebentam uma a uma e o relógio cai."""
+    out = silence(5)
+    put(out, 0, shaped(bowed(rng, [(0, 330), (.1, 700), (.5, 262), (1, 41)], 3.6, 9, .06, 4500), .01, .7), 1)
+    put(out, 0, shaped(bowed(rng, [(0, 349), (.1, 760), (.5, 247), (1, 39)], 3.6, 7, .07, 3500), .01, .7), .7)
+    for k in range(8): put(out, .4 + .33 * k + rng.uniform(0, .1), struck(1400 * .84 ** k, ((1, 1, 9), (2.01, .6, 12), (3.03, .4, 16)), .5, rng), .5)
+    put(out, 3.3, struck(freq(38), BELL, 1.6, soft=.004), 1.1)
+    put(out, 3.3, struck(48, ((1, 1, 4), (1.6, .5, 8)), 1.2), 1.2)
+    return room(out, 2.8, .35, 3200)
+
+
+@sound('entity/nightmare_weaver/wake')
+def weaver_wake(rng, i):
+    """O casulo rasga e um acorde errado abre os olhos."""
+    out = silence(4.4)
+    for at in np.sort(rng.uniform(0, 1.1, 16)): put(out, at, crack(rng, rng.uniform(260, 700), .4), .25 + .3 * at)
+    for k, hz in enumerate((55, 110, 116.5, 164.8, 233)):
+        n = 3.4 - .12 * k
+        wave = bowed(rng, [(0, hz * .8), (.3, hz), (1, hz * 1.02)], n, 5 + k, .015, 2600)
+        put(out, .5 + .12 * k, wave * np.linspace(0, 1, len(wave)) ** 1.5 * np.minimum(1, np.linspace(1, 0, len(wave)) / .15), .8 / (1 + .3 * k))
+    put(out, 1.1, struck(freq(38), BELL, 3, soft=.004), .8)
+    return room(out, 2.8, .35, 3500)
+
+
+@sound('entity/nightmare_weaver/vanish')
+def weaver_vanish(rng, i):
+    """Uma ilusão que se desfaz: vidro ao contrário."""
+    out = silence(1.3)
+    ghost = sum(struck(hz, METAL, .6, rng) for hz in (1180, 1560, 2090))[::-1]
+    put(out, 0, fade(ghost, .05, .01), .8)
+    put(out, .6, whoosh(rng, .5, 900, 5000, .3), .5)
+    return room(out, 1.3, .35, 6000)
+
+
+@sound('entity/nightmare_weaver/web')
+def weaver_web(rng, i):
+    """Fios que esticam no chão e travam."""
+    out = silence(1.7)
+    for k in range(5):
+        hz = 180 * 1.22 ** k
+        wave = osc(glide([(0, hz), (1, hz * 1.9)], .8), ((1, 1), (2, .6), (3, .4), (4, .2)))
+        put(out, .07 * k, wave * np.linspace(.1, 1, len(wave)) ** 2 * (.6 + .4 * np.sign(np.sin(2 * np.pi * (24 + 5 * k) * times(.8)))), .3)
+    for k in range(4): put(out, 1.0 + .03 * k, struck(390 * 1.31 ** k, ((1, 1, 14), (2, .6, 18), (3, .4, 24)), .4, rng), .8)
+    return room(out, 1.0, .2, 4500)
+
+
+@sound('entity/nightmare_weaver/clones')
+def weaver_clones(rng, i):
+    """Uma nota que se abre em três."""
+    out = silence(2)
+    for end, delay in ((1, 0), (1.335, .1), (.75, .2)):
+        wave = bowed(rng, [(0, 392), (.3, 392), (1, 392 * end)], 1.4, 7, .02, 4500)
+        put(out, delay, swell(wave, .7), .7)
+    for k, n in enumerate((79, 84, 74)): put(out, .45 + .13 * k, struck(freq(n), METAL, .8, rng), .4)
+    return room(out, 1.7, .4, 5000)
+
+
+@sound('entity/nightmare_weaver/call')
+def weaver_call(rng, i):
+    """Trompa de osso: duas notas, a segunda mais alta."""
+    out = silence(2.2)
+    for at, hz, length in ((0, 116.5, .55), (.5, 174.6, 1.1)):
+        t = times(length)
+        horn = osc(np.full(len(t), hz) * (1 + .006 * np.sin(2 * np.pi * 5 * t)), tuple((k, 1 / k ** .8) for k in range(1, 14)))
+        put(out, at, band(horn, 90, 2400) * np.minimum(1, t / .06) * np.minimum(1, (length - t) / .15), .8)
+        put(out, at, band(rng.normal(size=len(t)), 600, 2500) * np.exp(-t * 8), .3)
+    return room(out, 2.4, .4, 2600)
+
+
+@sound('entity/nightmare_weaver/inversion')
+def weaver_inversion(rng, i):
+    """O chão perde o peso: um grave que desaba e um agudo que sobe."""
+    out = silence(2)
+    down, up = glide([(0, 190), (1, 34)], 1.3), glide([(0, 260), (1, 1900)], 1.3)
+    ramp = np.linspace(0, 1, len(down))
+    put(out, 0, osc(down, ((1, 1), (2, .5), (3, .25))) * np.minimum(1, (1 - ramp) / .1), 1.1)
+    put(out, 0, osc(up, HOLLOW) * ramp ** 1.5 * np.minimum(1, (1 - ramp) / .04), .4)
+    put(out, 1.3, struck(62, STONE, .5, rng), 1.3)
+    put(out, 1.3, crack(rng, 240, 1), .5)
+    return room(out, 1.5, .25, 4000)
+
+
+@sound('entity/nightmare_weaver/pockets')
+def weaver_pockets(rng, i):
+    """O tempo engrossa: um relógio que vai parando dentro d'água."""
+    out = silence(2.4)
+    at = 0
+    for k in range(9):
+        clockwork(rng, at, out, .7 + .05 * k, .93 ** k)
+        at += .06 * 1.3 ** k
+    thick = osc(glide([(0, 220), (1, 65)], 1.8), ((1, 1), (1.5, .5), (2, .4)))
+    out = band(out, 60, 2200)
+    put(out, 0, swell(thick * (1 + .5 * np.sin(2 * np.pi * np.cumsum(glide([(0, 14), (1, 2.5)], 1.8)) / RATE)), .8), .5)
+    return room(out, 1.9, .35, 2000)
+
+
+@sound('entity/nightmare_weaver/spiral')
+def weaver_spiral(rng, i):
+    """Três subidas, cada uma mais alta: ele vai mergulhar três vezes."""
+    out = silence(2)
+    for k in range(3):
+        base = 262 * 1.35 ** k
+        wave = bowed(rng, [(0, base), (.2, base), (1, base * 1.9)], .42, 14, .03, 6000)
+        put(out, .43 * k, wave * np.linspace(.3, 1, len(wave)) * np.minimum(1, np.linspace(1, 0, len(wave)) / .08), .6 + .2 * k)
+        put(out, .43 * k, struck(freq(50 + 3 * k), BELL, .8), .5)
+    return room(out, 1.4, .25, 5500)
+
+
+@sound('entity/nightmare_weaver/tick')
+def weaver_tick(rng, i):
+    out = silence(.5)
+    clockwork(rng, 0, out, 1, .6)
+    put(out, 0, struck(82, WOOD, .3), .8)
+    return room(out, .9, .25, 2600)
+
+
+@sound('entity/nightmare_weaver/heartbeat')
+def weaver_heartbeat(rng, i):
+    out = silence(1.1)
+    for at, gain, hz in ((0, 1, 58), (.26, .7, 50)):
+        t = times(.35)
+        put(out, at, np.sin(2 * np.pi * np.cumsum(hz * (1 + .8 * np.exp(-t * 40))) / RATE) * np.exp(-t * 11), gain)
+        put(out, at, band(rng.normal(size=len(t)), 80, 380) * np.exp(-t * 30), .7 * gain)
+    return room(out, 1.2, .3, 900)
+
+
+@sound('entity/nightmare_weaver/hover')
+def weaver_hover(rng, i):
+    """Guarda aberta: a corda afrouxa, em vez de apertar."""
+    out = silence(1.7)
+    put(out, 0, shaped(bowed(rng, [(0, 330), (1, 123)], 1.1, 6, .04, 2200), .1, .8), .9)
+    for k in range(6): put(out, .1 + .11 * k + .012 * k * k, struck(1050 * .88 ** k, WOOD, .1, rng), .5)
+    return room(out, 1.5, .35, 3200)
+
+
+def throat(rng, points, seconds, formants, rough=0.0, air=.2):
+    """Garganta: zumbido que passa por ressonâncias. ``rough`` racha a voz; ``air`` é o sopro."""
+    hz = glide(points, seconds)
+    n = len(hz)
+    hz = hz * (1 + .012 * np.sin(2 * np.pi * 5.3 * times(seconds)[:n] + rng.uniform(0, 6)))
+    if rough: hz = hz * (1 + rough * band(rng.normal(size=n), 20, 90) / .06)
+    source = osc(hz, SAW) + air * 3 * rng.normal(size=n)
+    return sum(gain * band(source, f * .82, f * 1.2) for f, gain in formants)
+
+
+def arc(n, attack=.08, power=1.0):
+    """Envelope que abre rápido e fecha devagar."""
+    t = np.linspace(0, 1, n)
+    return np.minimum(1, t / attack) * (1 - t) ** power
+
+
+def shaped(wave, attack=.08, power=1.0): return wave * arc(len(wave), attack, power)
+
+
+def swell(wave, power=1.0): return wave * np.sin(np.pi * np.linspace(0, 1, len(wave))) ** power
+
+
+def whoosh(rng, seconds, low, high, peak=.5):
+    """Ar que passa: ruído cuja faixa sobe e desce."""
+    out = np.zeros(int(seconds * RATE))
+    t = np.linspace(0, 1, len(out))
+    for k in range(5):
+        f = low * (high / low) ** (k / 4)
+        center = peak * k / 4
+        out += band(rng.normal(size=len(out)), f * .7, f * 1.4) * np.exp(-((t - center - .1) / .22) ** 2)
+    return fade(out, .02, .06)
+
+
+# ---- Sonho: sinos, sopro e notas maiores.
+
+@sound('entity/mist_ram/ambient1', 'entity/mist_ram/ambient2', 'entity/mist_ram/ambient3')
+def ram_ambient(rng, i):
+    """Balido abafado, como se viesse de dentro de uma nuvem."""
+    hz, length = (196, 220, 175)[i], (.95, .75, 1.15)[i]
+    voice = throat(rng, [(0, hz * .92), (.2, hz * 1.08), (1, hz * .88)], length, ((620, 1), (1150, .6), (2300, .15)), .004, .3)
+    voice = voice * (1 - .45 * (.5 + .5 * np.sin(2 * np.pi * 8.5 * times(length)[:len(voice)])))
+    out = silence(length + .3)
+    put(out, 0, swell(voice, .7), 1)
+    put(out, 0, swell(noise(rng, length, 300, 1400), 1.2), .1)
+    return room(out, 1.6, .4, 2600)
+
+
+@sound('entity/mist_ram/hurt1', 'entity/mist_ram/hurt2', 'entity/mist_ram/hurt3')
+def ram_hurt(rng, i):
+    hz = (262, 294, 247)[i]
+    voice = throat(rng, [(0, hz), (.25, hz * 1.22), (1, hz * .85)], .42, ((700, 1), (1300, .6)), .005, .35)
+    return room(shaped(voice, .06, .8), .9, .3, 2800)
+
+
+@sound('entity/mist_ram/death')
+def ram_death(rng, i):
+    """O balido se desfaz em ar."""
+    voice = throat(rng, [(0, 240), (.2, 262), (1, 120)], 1.3, ((620, 1), (1100, .5)), .004, .4)
+    out = silence(2)
+    put(out, 0, shaped(voice, .05, 1.3), 1)
+    put(out, .4, swell(noise(rng, 1.4, 300, 1800)), .3)
+    return room(out, 1.8, .45, 2400)
+
+
+def hum(rng, notes, step, length=.5):
+    """Allay de nuvem: canta de boca fechada, com um sininho em cada nota."""
+    out = silence(step * len(notes) + length + .4)
+    for k, n in enumerate(notes):
+        t = times(length)
+        tone = osc(freq(n) * (1 + .008 * np.sin(2 * np.pi * 6 * t)), ((1, 1), (2, .22), (3, .06))) + band(rng.normal(size=len(t)), freq(n) * .9, freq(n) * 2) * .25
+        put(out, k * step, swell(tone, .6), .55)
+        put(out, k * step, struck(freq(n + 12), BOX, .9), .3)
+    return room(out, 1.5, .4, 6000)
+
+
+@sound('entity/cloud_allay/ambient1', 'entity/cloud_allay/ambient2', 'entity/cloud_allay/ambient3')
+def allay_ambient(rng, i): return hum(rng, ((86, 90, 93), (93, 90), (90, 88, 86, 81))[i], (.17, .22, .15)[i])
+
+
+@sound('entity/cloud_allay/hurt1', 'entity/cloud_allay/hurt2', 'entity/cloud_allay/hurt3')
+def allay_hurt(rng, i): return hum(rng, ((95, 91), (93, 88), (96, 92))[i], .07, .22)
+
+
+@sound('entity/cloud_allay/death')
+def allay_death(rng, i): return hum(rng, (93, 90, 86, 81, 74), .16, .4)
+
+
+@sound('entity/memory_firefly/ambient1', 'entity/memory_firefly/ambient2', 'entity/memory_firefly/ambient3')
+def firefly_ambient(rng, i):
+    """Um bando: vários pontinhos de vidro, quase ao mesmo tempo."""
+    out = silence(1.5)
+    notes = (98, 102, 105, 107, 110)
+    for at in np.sort(rng.uniform(0, .75, 6 + i)): put(out, at, struck(freq(rng.choice(notes)), BOX, .5, soft=.004), rng.uniform(.3, 1))
+    return room(out, 1.4, .5, 8000)
+
+
+@sound('entity/updraft/start')
+def updraft_start(rng, i):
+    out = silence(1.8)
+    put(out, 0, whoosh(rng, 1.4, 350, 3200, .7), 1)
+    for k, n in enumerate((74, 78, 81, 86)): put(out, .08 + k * .1, struck(freq(n), BOX, .9), .12)
+    return room(out, 1.3, .3, 6000)
+
+
+# ---- Pesadelo: corda, madeira, pedra e relógio.
+
+@sound('entity/abyssal_phantom/ambient1', 'entity/abyssal_phantom/ambient2', 'entity/abyssal_phantom/ambient3')
+def abyssal_ambient(rng, i):
+    """Chamado longo e grave, como baleia num poço."""
+    a, b, c = ((165, 247, 131), (147, 131, 208), (196, 156, 110))[i]
+    length = 1.5 + .2 * i
+    out = silence(length + .4)
+    put(out, 0, swell(throat(rng, [(0, a), (.45, b), (1, c)], length, ((480, 1), (950, .6), (2100, .25)), .003, .15), .8), 1)
+    put(out, .05, swell(bowed(rng, [(0, a * 2), (.45, b * 2.02), (1, c * 2)], length, 5, .02, 2200), 1.5), .12)
+    return room(out, 2.6, .5, 2600)
+
+
+@sound('entity/abyssal_phantom/hurt1', 'entity/abyssal_phantom/hurt2', 'entity/abyssal_phantom/hurt3')
+def abyssal_hurt(rng, i):
+    hz = (392, 440, 349)[i]
+    return room(shaped(throat(rng, [(0, hz), (.15, hz * 1.4), (1, hz * .6)], .45, ((900, 1), (1700, .8), (3100, .4)), .02, .3), .03, .9), 1.1, .28, 3800)
+
+
+@sound('entity/abyssal_phantom/death')
+def abyssal_death(rng, i):
+    out = silence(2.2)
+    put(out, 0, shaped(throat(rng, [(0, 420), (.12, 520), (1, 78)], 1.7, ((700, 1), (1300, .7), (2600, .3)), .015, .3), .03, .8), 1)
+    put(out, .7, swell(noise(rng, 1.3, 1500, 6000)), .12)  # vira areia
+    return room(out, 2.2, .4, 2800)
+
+
+@sound('entity/abyssal_phantom/shoot1', 'entity/abyssal_phantom/shoot2')
+def abyssal_shoot(rng, i):
+    out = silence(.9)
+    put(out, 0, shaped(noise(rng, .35, 1200, 7500), .02, 2.5), 1)
+    put(out, 0, shaped(throat(rng, [(0, 210 + 30 * i), (1, 95)], .3, ((500, 1), (1200, .5)), .02, .4), .03, 1.2), 1)
+    for at in rng.uniform(.04, .4, 14): put(out, at, noise(rng, .015, 3000, 9000) * np.exp(-times(.015) * 250), .4)
+    return room(out, .8, .2, 5000)
+
+
+@sound('entity/crawling_phantom/hurt1', 'entity/crawling_phantom/hurt2', 'entity/crawling_phantom/hurt3')
+def crawler_hurt(rng, i):
+    """Chiado seco de quem rasteja, com estalo de casca."""
+    hz = (620, 700, 560)[i]
+    out = silence(.5)
+    put(out, 0, shaped(throat(rng, [(0, hz), (.2, hz * 1.3), (1, hz * .7)], .32, ((1500, 1), (2900, .8), (4300, .3)), .04, .5), .03, 1), 1)
+    put(out, 0, struck(330 + 40 * i, WOOD, .15, rng), .6)
+    return room(out, .7, .2, 4500)
+
+
+@sound('entity/crawling_phantom/death')
+def crawler_death(rng, i):
+    out = silence(1.5)
+    put(out, 0, shaped(throat(rng, [(0, 700), (.15, 820), (1, 180)], .9, ((1300, 1), (2500, .7)), .04, .5), .03, 1), 1)
+    for k in range(9): put(out, .25 + .08 * k + rng.uniform(0, .03), struck(rng.uniform(220, 480), WOOD, .15, rng), .5 - .04 * k)
+    return room(out, 1.2, .3, 3500)
+
+
+@sound('entity/crawling_phantom/pounce1', 'entity/crawling_phantom/pounce2')
+def crawler_pounce(rng, i):
+    out = silence(.9)
+    put(out, 0, struck(150, WOOD, .2, rng), .9)
+    put(out, .02, whoosh(rng, .5, 500, 3500, .5), .8)
+    put(out, .02, shaped(throat(rng, [(0, 380 + 50 * i), (1, 1000 + 80 * i)], .4, ((1400, 1), (2800, .8)), .03, .5), .2, .6), .8)
+    return room(out, .8, .2, 5000)
+
+
+@sound('entity/distorted_vex/ambient1', 'entity/distorted_vex/ambient2', 'entity/distorted_vex/ambient3')
+def vex_ambient(rng, i):
+    """Risada de corda: sobe aos pulos e desafina."""
+    out = silence(1.2)
+    base = (640, 720, 560)[i]
+    for k in range(4 + i % 2):
+        hz = base * (1.12 ** (k if i != 1 else -k)) * rng.uniform(.97, 1.03)
+        put(out, k * .12, shaped(bowed(rng, [(0, hz), (.4, hz * 1.12), (1, hz * .9)], .13, 20, .03, 5000), .1, .7), .9 - .12 * k)
+    return room(out, 1.0, .3, 4500)
+
+
+@sound('entity/distorted_vex/hurt1', 'entity/distorted_vex/hurt2', 'entity/distorted_vex/hurt3')
+def vex_hurt(rng, i):
+    hz = (980, 1100, 880)[i]
+    return room(shaped(bowed(rng, [(0, hz), (.15, hz * 1.5), (1, hz * .75)], .28, 25, .06, 7000), .03, 1), .7, .2, 5500)
+
+
+@sound('entity/distorted_vex/death')
+def vex_death(rng, i):
+    out = silence(1.5)
+    put(out, 0, shaped(bowed(rng, [(0, 1250), (.2, 1500), (1, 210)], .9, 22, .08, 6000), .02, .9), 1)
+    for k in range(6): put(out, .5 + .07 * k, struck(1900 * .88 ** k, METAL, .4, rng), .16)
+    return room(out, 1.3, .3, 4500)
+
+
+def clockwork(rng, at, out, gain=1.0, low=1.0):
+    """Um tique de relógio de parede: dois dentes e a caixa de madeira."""
+    put(out, at, struck(900 * low, WOOD, .08, rng), .7 * gain)
+    put(out, at + .012, struck(2100 * low, METAL, .05, rng), .25 * gain)
+    put(out, at, struck(170 * low, WOOD, .2), .8 * gain)
+
+
+@sound('entity/pendulum_specter/ambient1', 'entity/pendulum_specter/ambient2', 'entity/pendulum_specter/ambient3')
+def specter_ambient(rng, i):
+    """Tique, taque e um suspiro."""
+    out = silence(1.9)
+    clockwork(rng, 0, out)
+    clockwork(rng, (.6, .45, .75)[i], out, .8, .8)
+    a = (147, 165, 131)[i]
+    put(out, .15, swell(throat(rng, [(0, a), (.5, a * 1.19), (1, a * .94)], 1.4, ((420, 1), (900, .5), (2500, .15)), .002, .6), 1.2), .5)
+    return room(out, 2.0, .45, 2800)
+
+
+@sound('entity/pendulum_specter/hurt1', 'entity/pendulum_specter/hurt2', 'entity/pendulum_specter/hurt3')
+def specter_hurt(rng, i):
+    out = silence(.7)
+    put(out, 0, struck((440, 494, 392)[i], METAL, .5, rng), .7)
+    put(out, 0, shaped(throat(rng, [(0, 330 + 30 * i), (.2, 415), (1, 220)], .4, ((600, 1), (1200, .6)), .006, .7), .04, .9), .9)
+    return room(out, 1.0, .3, 3800)
+
+
+@sound('entity/pendulum_specter/death')
+def specter_death(rng, i):
+    """A corda do relógio acaba: os tiques se espaçam e a mola solta."""
+    out = silence(2.6)
+    at = 0
+    for k in range(7):
+        clockwork(rng, at, out, 1 - .08 * k, .95 ** k)
+        at += .07 * 1.35 ** k
+    put(out, .1, shaped(throat(rng, [(0, 330), (1, 87)], 1.5, ((500, 1), (1000, .5)), .004, .7), .05, .8), .7)
+    spring = times(.9)
+    put(out, 1.35, np.sin(2 * np.pi * np.cumsum(260 + 180 * np.exp(-spring * 4) * np.sin(2 * np.pi * 22 * spring)) / RATE) * np.exp(-spring * 4.5), .5)
+    return room(out, 1.8, .35, 3000)
+
+
+@sound('entity/pendulum_specter/pulse')
+def specter_pulse(rng, i):
+    out = silence(2.4)
+    put(out, 0, struck(freq(50), BELL, 2.2, soft=.004), 1)
+    put(out, 0, struck(freq(51) * 1.01, BELL, 2.0, soft=.004), .45)
+    put(out, 0, whoosh(rng, .9, 200, 1500, .6), .25)
+    return room(out, 1.8, .3, 3000)
+
+
+# ---- Itens e blocos
+
+@sound('item/spectral_hand_bell/ring1', 'item/spectral_hand_bell/ring2')
+def hand_bell(rng, i):
+    out = silence(2.6)
+    for k, at in enumerate((0, .16)): put(out, at, struck(freq(86) * (1 + .003 * i), BELL, 2.4), 1 - .45 * k)
+    put(out, 0, struck(freq(98), METAL, .3, rng), .15)
+    return room(out, 2.0, .3, 7000)
+
+
+@sound('item/return_pendulum/mark')
+def pendulum_mark(rng, i):
+    out = silence(1.4)
+    clockwork(rng, 0, out, .8, 1.2)
+    clockwork(rng, .18, out, .8, 1.5)
+    put(out, .2, struck(freq(81), BOX, 1.1), .6)
+    put(out, .26, struck(freq(88), BOX, 1.1), .4)
+    return room(out, 1.2, .3, 6000)
+
+
+@sound('item/return_pendulum/rewind')
+def pendulum_rewind(rng, i):
+    """O tempo volta: notas de trás para a frente e tiques que aceleram."""
+    out, chime = silence(2), silence(1.2)
+    for k, n in enumerate((88, 86, 81, 78, 74)): put(chime, k * .11, struck(freq(n), BOX, .7), .6)
+    put(out, 0, fade(chime[::-1], .1, .01), 1)
+    at = 0
+    for k in range(12):
+        clockwork(rng, at, out, .3 + .03 * k, 1 + .05 * k)
+        at += .2 * .84 ** k
+    put(out, 1.2, struck(freq(74), BELL, .8), .6)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('item/dream_hourglass/use')
+def hourglass_use(rng, i):
+    """Vidro que gira, areia que corre e tudo fica grave."""
+    out = silence(2.4)
+    put(out, 0, struck(1320, METAL, .5, rng), .3)
+    sand = noise(rng, 1.8, 3000, 9000) * (.6 + .4 * band(rng.normal(size=int(1.8 * RATE)), 10, 60) / .05)
+    put(out, .08, swell(np.clip(sand, -4, 4), .6), .16)
+    put(out, .1, swell(osc(glide([(0, 440), (1, 98)], 1.7), ((1, 1), (2, .4), (3, .15))), .7), .6)
+    return room(out, 1.8, .35, 5000)
+
+
+@sound('item/astral_clock/use')
+def astral_clock_use(rng, i):
+    """O céu dá corda: engrenagens correm e um sino abre o acorde."""
+    out = silence(3.2)
+    at = 0
+    for k in range(14):
+        clockwork(rng, at, out, .45, 1.1 + .02 * k)
+        at += .1 * .93 ** k
+    for k, n in enumerate((50, 62, 69, 74, 78)): put(out, .8 + .06 * k, struck(freq(n), BELL, 2.2, soft=.004), .7 - .08 * k)
+    return room(out, 2.6, .4, 5500)
+
+
+@sound('item/twilight_wings/launch')
+def wings_launch(rng, i):
+    out = silence(1.4)
+    put(out, 0, shaped(noise(rng, .25, 120, 900), .1, 1.2), 1.1)
+    put(out, .03, whoosh(rng, .9, 300, 4000, .5), 1)
+    put(out, .06, swell(bowed(rng, [(0, 147), (1, 440)], .7, 6, .01, 2500)), .15)
+    return room(out, 1.0, .25, 5000)
+
+
+@sound('block/awakening_portal/ambient1', 'block/awakening_portal/ambient2', 'block/awakening_portal/ambient3')
+def portal_ambient(rng, i):
+    out = silence(3)
+    for k, n in enumerate(((69, 74, 81), (66, 74, 78), (71, 76, 83))[i]): put(out, .22 * k, struck(freq(n), BOX, 2, soft=.02), .6)
+    t = times(2.2)
+    put(out, .2, swell(osc(np.full(len(t), freq((57, 54, 59)[i])) * (1 + .01 * np.sin(2 * np.pi * 1.7 * t)), HOLLOW), 1.2), .4)
+    return room(out, 2.6, .55, 4500)
+
+
 # ---- Ambiente
 
 @sound('ambient/paralysis_forest/loop', loop=True)
@@ -149,6 +624,85 @@ def forest_loop(rng, i, seconds=24):
     return room(out, 2.5, .4, 2200, circular=True)
 
 
+def drone(seconds, voices):
+    """Notas que respiram, cada uma no seu passo. (Hz, volume, voltas, fase)"""
+    n = int(seconds * RATE)
+    out = sum(osc(np.full(n, round(hz * seconds) / seconds), HOLLOW, phase) * swing(seconds, cycles, .2, 1, phase) * gain for hz, gain, cycles, phase in voices)
+    return out / np.std(out)
+
+
+@sound('ambient/cloudgrove/loop', loop=True)
+def grove_loop(rng, i, seconds=24):
+    """Vento alto e macio sobre um acorde maior aberto."""
+    out = .55 * drone(seconds, ((146.8, 1, 1, 0), (220, .7, 2, 2), (293.7, .5, 1, 4), (370, .35, 3, 1), (440, .2, 2, 5)))
+    out += .9 * loop_noise(rng, seconds, 200, 900) * swing(seconds, 2, .25, 1, 1) + .3 * loop_noise(rng, seconds, 1200, 4500) * swing(seconds, 3, .05, 1, 3)
+    return room(out, 2.5, .4, 4000, circular=True)
+
+
+@sound('ambient/spectral_lavender_fields/loop', loop=True)
+def fields_loop(rng, i, seconds=24):
+    """Capim que passa em ondas, e insetos de vidro ao longe."""
+    out = .4 * drone(seconds, ((196, 1, 1, 1), (293.7, .7, 2, 3), (392, .4, 1, 5), (493.9, .25, 3, 0)))
+    for cycles, phase, gain in ((2, 0, .8), (3, 2, .5), (5, 4, .3)): out += gain * loop_noise(rng, seconds, 1500, 6500) * swing(seconds, cycles, 0, 1, phase) ** 2
+    out += .5 * loop_noise(rng, seconds, 200, 800) * swing(seconds, 1, .3, 1, 2)
+    for at in (2.2, 5.9, 10.3, 13.6, 18.1, 21.7):
+        for k in range(4): put(out, at + .09 * k, struck(freq(103 + (at > 12) * 2), BOX, .25, soft=.006), .16, circular=True)
+    return room(out, 2, .3, 6000, circular=True)
+
+
+@sound('ambient/broken_clock_abyss/loop', loop=True)
+def abyss_loop(rng, i, seconds=24):
+    """Um vão enorme, com relógios que não concordam."""
+    out = drone(seconds, ((49, 1, 1, 0), (51.9, .8, 2, 2), (73.4, .6, 1, 4), (98, .3, 3, 1), (138.6, .18, 2, 3)))
+    out += .7 * loop_noise(rng, seconds, 90, 450) * swing(seconds, 2, .2, 1, 1)
+    far = silence(.6)
+    clockwork(rng, 0, far)
+    far = band(far, 120, 1500)
+    for period, start, gain in ((24 / 17, .2, .5), (24 / 11, .9, .7)):
+        for k in range(round(seconds / period)): put(out, start + k * period, far, gain * (.4 + .6 * np.sin(np.pi * k * period / seconds) ** 2), circular=True)
+    for at in (6.5, 17.8): put(out, at, band(struck(92, METAL, 2.5, rng), 60, 1200), .8, circular=True)
+    return room(out, 3, .45, 2000, circular=True)
+
+
+@sound('ambient/cloudgrove/addition1', 'ambient/cloudgrove/addition2', 'ambient/cloudgrove/addition3')
+def grove_addition(rng, i):
+    out = silence(4)
+    for k, n in enumerate(((74, 81, 78), (86, 81), (69, 74, 78, 81))[i]): put(out, .45 * k, struck(freq(n), BOX, 2.6, soft=.01), .6 - .08 * k)
+    return room(out, 3, .65, 5000)
+
+
+@sound('ambient/spectral_lavender_fields/addition1', 'ambient/spectral_lavender_fields/addition2', 'ambient/spectral_lavender_fields/addition3')
+def fields_addition(rng, i):
+    out = silence(3.5)
+    put(out, 0, whoosh(rng, 2.6, 700, 4500, .6), .5)
+    for k, n in enumerate(((79, 83), (86, 83, 79), (91, 86))[i]): put(out, .7 + .3 * k, struck(freq(n), BOX, 2, soft=.012), .35)
+    return room(out, 2.6, .6, 6000)
+
+
+@sound('ambient/paralysis_forest/addition1', 'ambient/paralysis_forest/addition2', 'ambient/paralysis_forest/addition3')
+def forest_addition(rng, i):
+    """Alguém pisou num galho. Ou puxou o ar."""
+    out = silence(3.2)
+    if i == 0:
+        for at in (0, .09, .8): put(out, at, struck(rng.uniform(240, 420), WOOD, .2, rng), .9)
+    elif i == 1: put(out, 0, swell(throat(rng, [(0, 110), (1, 98)], 1.8, ((500, 1), (1100, .7), (2400, .3)), 0, 3), 1.3), 1)
+    else: put(out, 0, swell(bowed(rng, [(0, 185), (.5, 262), (1, 175)], 1.8, 15, .05, 1600)), 1)
+    return room(out, 2.8, .7, 2200)
+
+
+@sound('ambient/broken_clock_abyss/addition1', 'ambient/broken_clock_abyss/addition2', 'ambient/broken_clock_abyss/addition3')
+def abyss_addition(rng, i):
+    out = silence(5)
+    if i == 0: put(out, 0, struck(freq(38), BELL, 4, soft=.01), 1)
+    elif i == 1:
+        at = 0
+        for k in range(10):
+            clockwork(rng, at, out, .8, .8)
+            at += .1 * 1.22 ** k
+    else: put(out, 0, grind(rng, 2.2, 22, 6, 130), 1)
+    return room(out, 3.5, .7, 1800)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.
@@ -163,9 +717,11 @@ def measure():
     for name, wave in zip(names, waves):
         looped, quiet = MADE.get(name, (0, 0, False))[2], name.startswith(('ambient/', 'music/'))
         peak, whole, strong = db(np.abs(wave).max()), db(np.sqrt(np.mean(wave ** 2))), loudness(wave)
+        # Só é estalo se o salto da emenda for maior que os saltos do próprio som.
         seam = float(np.abs(wave[0] - wave[-1]).max()) if looped else 0
+        usual = np.quantile(np.abs(np.diff(wave, axis=0)), .999)
         effect = not quiet and not name.startswith('records/')
-        wrong = peak > -3 or quiet and whole > -22 or effect and abs(strong - EFFECT) > 2.5 or seam > .01
+        wrong = peak > -3 or quiet and whole > -22 or effect and abs(strong - EFFECT) > 2.5 or seam > max(.01, usual)
         bad += wrong
         print(f"{'RUIM' if wrong else 'ok  '} {name:48} {len(wave) / RATE:6.2f}s  pico {peak:6.1f}  RMS {whole:6.1f}  trecho forte {strong:6.1f}" + (f'  emenda {seam:.4f}' if looped else ''))
     print(len(names), 'arquivos,', bad, 'fora do limite')
@@ -173,7 +729,7 @@ def measure():
 
 
 if __name__ == '__main__':
-    if '--medir' in sys.argv: sys.exit(measure() > 0)
+    if '--medir' in sys.argv: sys.exit(1 if measure() else 0)
     wanted = [n for n in MADE if len(sys.argv) < 2 or any(a in n for a in sys.argv[1:])]
     with ThreadPoolExecutor(6) as pool: list(pool.map(make, wanted))
     print(len(wanted), 'sons')

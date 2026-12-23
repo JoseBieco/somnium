@@ -27,6 +27,7 @@ dependencies {
     // https://github.com/FabricMC/fabric-loader/blob/master/gradle.properties#L13
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.5'))
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'com.google.code.gson:gson:2.15.0' // a versão que o jogo traz
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
 }

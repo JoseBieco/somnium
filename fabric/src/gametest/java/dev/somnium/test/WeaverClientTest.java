@@ -16,9 +16,11 @@ import dev.somnium.boss.attack.Needles;
 import dev.somnium.boss.WeaverAttack;
 import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.Updraft;
+import dev.somnium.client.BossMusic;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.time.TimeZones;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -26,6 +28,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.Music;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +62,7 @@ public class WeaverClientTest implements FabricClientGameTest {
             server(p -> bosses(p, boss -> boss.setYRot(150)));
             itens();
             acessivel();
+            musica();
         } finally {
             world.close();
         }
@@ -72,6 +76,9 @@ public class WeaverClientTest implements FabricClientGameTest {
             for (String texture : new String[] {"nightmare_weaver", "nightmare_weaver_glowmask", "nightmare_weaver_collapse", "nightmare_weaver_collapse_glowmask"})
                 check(mc.getResourceManager().getResource(Somnium.id("textures/entity/" + texture + ".png")).isPresent(), "sem textura " + texture);
             check(WeaverSounds.WARNING.size() == Attack.values().length, "há ataque sem som");
+            var files = new java.util.HashSet<net.minecraft.resources.Identifier>();
+            for (var sound : WeaverSounds.WARNING.values()) files.add(mc.getSoundManager().getSoundEvent(sound.location()).getSound(net.minecraft.util.RandomSource.create()).getLocation());
+            check(files.size() == Attack.values().length, "dois avisos com o mesmo som: " + files);
             for (String language : new String[] {"pt_br", "en_us"}) try (var in = mc.getResourceManager().open(Somnium.id("lang/" + language + ".json"))) {
                 var words = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
                 for (var sound : WeaverSounds.WARNING.values()) {
@@ -149,6 +156,34 @@ public class WeaverClientTest implements FabricClientGameTest {
         server(p -> p.level().getEntitiesOfClass(PendulumSpecter.class, new AABB(FLOOR).inflate(60)).forEach(e -> e.discard()));
         check(particles(p -> Updraft.spawn(p.level(), new net.minecraft.world.phys.Vec3(0.5, 201, 8.5), 100)) > 0, "corrente de ar invisível");
     }
+
+    private void musica() {
+        client.runOnClient(mc -> {
+            var place = new Music(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.nightmare")), 6000, 12000, false);
+            check(BossMusic.choose(place, true, false).equals(BossMusic.track()) && BossMusic.choose(null, true, false).equals(BossMusic.track()), "lutando, não é a do chefe");
+            check(BossMusic.choose(place, false, true).equals(new Music(place.sound(), 6000, 12000, true)), "a do lugar não corta a do chefe");
+            check(BossMusic.choose(place, false, false) == place && BossMusic.choose(null, false, true) == null && BossMusic.choose(null, false, false) == null, "fora da luta mudou a música do lugar");
+        });
+        server(p -> {
+            bosses(p, NightmareWeaver::discard);
+            p.setGameMode(GameType.CREATIVE);
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+            p.teleportTo(p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE), 0.5, 203, 9.5, java.util.Set.of(), 180, 0, true);
+        });
+        // Os testes de tela nascem com a música em zero, e assim o jogo nem a toca.
+        client.runOnClient(mc -> mc.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MUSIC).set(0.02));
+        client.waitTicks(100);
+        check(!bossMusic(), "toca sem luta");
+        server(p -> NightmareWeaver.wake(p.level(), FLOOR, 350, 350));
+        client.waitTicks(40);
+        check(bossMusic(), "a luta não tem música");
+        server(p -> bosses(p, NightmareWeaver::discard));
+        client.waitTicks(40);
+        check(!bossMusic(), "a música da luta continua depois do fim");
+    }
+
+    private boolean bossMusic() { return client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(BossMusic.track())); }
 
     private void attack(String name, WeaverAttack attack) {
         check(particles(p -> bosses(p, boss -> { for (int tick = 0; tick < 3; tick++) attack.warn(boss, tick); })) > 0, name + " sem aviso visível");

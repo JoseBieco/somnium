@@ -6,6 +6,7 @@ import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.PlayState;
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -13,7 +14,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
@@ -128,10 +128,16 @@ public class ParalysisSentinel extends NightmareMonster {
     protected void playStepSound(BlockPos pos, BlockState state) {}
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.DEEPSLATE.hitSound().orElseThrow().value(); }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.paralysis_sentinel.ambient"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.DEEPSLATE.breakSound().orElseThrow().value(); }
+    public int getAmbientSoundInterval() { return 400; }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.paralysis_sentinel.hurt"); }
+
+    @Override
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.paralysis_sentinel.death"); }
 
     /** Congelada, ela para no meio do gesto em que foi vista. */
     @Override

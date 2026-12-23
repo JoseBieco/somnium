@@ -1,10 +1,10 @@
 package dev.somnium.item;
 
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -37,6 +37,6 @@ public final class TwilightWings {
         player.getCooldowns().addCooldown(wings, COOLDOWN_TICKS);
         wings.hurtAndBreak(LAUNCH_COST, player, EquipmentSlot.CHEST);
         level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(), 20, 0.4, 0.1, 0.4, 0.08);
-        level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.8F, 1.3F);
+        level.playSound(null, player.blockPosition(), SomniumSounds.of("item.twilight_wings.launch"), SoundSource.PLAYERS, 0.8F, 1);
     }
 }

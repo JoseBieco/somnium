@@ -9,6 +9,7 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -198,13 +199,13 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
     // Som e animação
 
     @Override
-    protected SoundEvent getAmbientSound() { return SoundEvents.SHEEP_AMBIENT; }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.mist_ram.ambient"); }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.SHEEP_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.mist_ram.hurt"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.SHEEP_DEATH; }
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.mist_ram.death"); }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) { playSound(SoundEvents.SHEEP_STEP, 0.15F, 1); }

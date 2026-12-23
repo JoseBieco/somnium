@@ -1,8 +1,8 @@
 package dev.somnium.block;
 
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -28,7 +28,7 @@ public class AwakeningPortalBlock extends Block {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         double x = pos.getX() + random.nextDouble(), y = pos.getY() + random.nextDouble(), z = pos.getZ() + 0.5;
         if (random.nextInt(3) == 0) level.addParticle(ParticleTypes.END_ROD, x, y, z, (random.nextDouble() - 0.5) * 0.02, 0.01, (random.nextDouble() - 0.5) * 0.06);
-        if (random.nextInt(120) == 0) level.playLocalSound(pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6F, 0.5F + random.nextFloat() * 0.3F, false);
+        if (random.nextInt(120) == 0) level.playLocalSound(pos, SomniumSounds.of("block.awakening_portal.ambient"), SoundSource.BLOCKS, 0.5F, 0.9F + random.nextFloat() * 0.2F, false);
     }
 
     /** Sem colisão, o jogo deixaria um balde apagar o portal. */

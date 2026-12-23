@@ -62,7 +62,8 @@
             "dev.somnium.test.WoodGameTest",
             "dev.somnium.test.AdvancementGameTest",
             "dev.somnium.test.RitualHintGameTest",
-            "dev.somnium.test.ProgressionGameTest"
+            "dev.somnium.test.ProgressionGameTest",
+            "dev.somnium.test.SoundGameTest"
         ]
     },
     "depends": {

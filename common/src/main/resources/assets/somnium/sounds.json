@@ -1,143 +1,424 @@
 {
-  "item.spectral_hand_bell.ring": {
-    "subtitle": "subtitles.somnium.spectral_hand_bell",
+  "ambient.broken_clock_abyss.additions": {
+    "sounds": [
+      "somnium:ambient/broken_clock_abyss/addition1",
+      "somnium:ambient/broken_clock_abyss/addition2",
+      "somnium:ambient/broken_clock_abyss/addition3"
+    ]
+  },
+  "ambient.broken_clock_abyss.loop": {
     "sounds": [
       {
-        "name": "minecraft:block/bell/bell_use01",
-        "pitch": 1.6,
-        "volume": 0.8
-      },
-      {
-        "name": "minecraft:block/bell/bell_use02",
-        "pitch": 1.5,
-        "volume": 0.8
+        "name": "somnium:ambient/broken_clock_abyss/loop",
+        "stream": true
       }
     ]
   },
-  "entity.paralysis_sentinel.step": {
-    "subtitle": "subtitles.somnium.sentinel_step",
+  "ambient.cloudgrove.additions": {
+    "sounds": [
+      "somnium:ambient/cloudgrove/addition1",
+      "somnium:ambient/cloudgrove/addition2",
+      "somnium:ambient/cloudgrove/addition3"
+    ]
+  },
+  "ambient.cloudgrove.loop": {
     "sounds": [
       {
-        "name": "minecraft:block.deepslate.step",
-        "type": "event",
-        "pitch": 0.6
+        "name": "somnium:ambient/cloudgrove/loop",
+        "stream": true
       }
     ]
   },
-  "entity.nightmare_weaver.needles": {
-    "subtitle": "subtitles.somnium.weaver.needles",
+  "ambient.paralysis_forest.additions": {
+    "sounds": [
+      "somnium:ambient/paralysis_forest/addition1",
+      "somnium:ambient/paralysis_forest/addition2",
+      "somnium:ambient/paralysis_forest/addition3"
+    ]
+  },
+  "ambient.paralysis_forest.loop": {
     "sounds": [
       {
-        "name": "minecraft:entity.evoker.prepare_summon",
-        "type": "event",
-        "pitch": 1.5
+        "name": "somnium:ambient/paralysis_forest/loop",
+        "stream": true
       }
     ]
   },
-  "entity.nightmare_weaver.web": {
-    "subtitle": "subtitles.somnium.weaver.web",
+  "ambient.spectral_lavender_fields.additions": {
+    "sounds": [
+      "somnium:ambient/spectral_lavender_fields/addition1",
+      "somnium:ambient/spectral_lavender_fields/addition2",
+      "somnium:ambient/spectral_lavender_fields/addition3"
+    ]
+  },
+  "ambient.spectral_lavender_fields.loop": {
     "sounds": [
       {
-        "name": "minecraft:block.trial_spawner.about_to_spawn_item",
-        "type": "event",
-        "pitch": 0.7
+        "name": "somnium:ambient/spectral_lavender_fields/loop",
+        "stream": true
       }
     ]
   },
-  "entity.nightmare_weaver.dive": {
-    "subtitle": "subtitles.somnium.weaver.dive",
+  "block.awakening_portal.ambient": {
+    "subtitle": "subtitles.somnium.awakening_portal",
     "sounds": [
-      {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event",
-        "pitch": 0.5
-      }
+      "somnium:block/awakening_portal/ambient1",
+      "somnium:block/awakening_portal/ambient2",
+      "somnium:block/awakening_portal/ambient3"
     ]
   },
-  "entity.nightmare_weaver.clones": {
-    "subtitle": "subtitles.somnium.weaver.clones",
+  "entity.abyssal_phantom.ambient": {
+    "subtitle": "subtitles.somnium.abyssal_phantom.ambient",
     "sounds": [
-      {
-        "name": "minecraft:entity.illusioner.prepare_mirror",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "somnium:entity/abyssal_phantom/ambient1",
+      "somnium:entity/abyssal_phantom/ambient2",
+      "somnium:entity/abyssal_phantom/ambient3"
+    ]
+  },
+  "entity.abyssal_phantom.death": {
+    "subtitle": "subtitles.somnium.abyssal_phantom.death",
+    "sounds": [
+      "somnium:entity/abyssal_phantom/death"
+    ]
+  },
+  "entity.abyssal_phantom.hurt": {
+    "subtitle": "subtitles.somnium.abyssal_phantom.hurt",
+    "sounds": [
+      "somnium:entity/abyssal_phantom/hurt1",
+      "somnium:entity/abyssal_phantom/hurt2",
+      "somnium:entity/abyssal_phantom/hurt3"
+    ]
+  },
+  "entity.abyssal_phantom.shoot": {
+    "subtitle": "subtitles.somnium.abyssal_phantom.shoot",
+    "sounds": [
+      "somnium:entity/abyssal_phantom/shoot1",
+      "somnium:entity/abyssal_phantom/shoot2"
+    ]
+  },
+  "entity.cloud_allay.ambient": {
+    "subtitle": "subtitles.somnium.cloud_allay.ambient",
+    "sounds": [
+      "somnium:entity/cloud_allay/ambient1",
+      "somnium:entity/cloud_allay/ambient2",
+      "somnium:entity/cloud_allay/ambient3"
+    ]
+  },
+  "entity.cloud_allay.death": {
+    "subtitle": "subtitles.somnium.cloud_allay.death",
+    "sounds": [
+      "somnium:entity/cloud_allay/death"
+    ]
+  },
+  "entity.cloud_allay.hurt": {
+    "subtitle": "subtitles.somnium.cloud_allay.hurt",
+    "sounds": [
+      "somnium:entity/cloud_allay/hurt1",
+      "somnium:entity/cloud_allay/hurt2",
+      "somnium:entity/cloud_allay/hurt3"
+    ]
+  },
+  "entity.crawling_phantom.death": {
+    "subtitle": "subtitles.somnium.crawling_phantom.death",
+    "sounds": [
+      "somnium:entity/crawling_phantom/death"
+    ]
+  },
+  "entity.crawling_phantom.hurt": {
+    "subtitle": "subtitles.somnium.crawling_phantom.hurt",
+    "sounds": [
+      "somnium:entity/crawling_phantom/hurt1",
+      "somnium:entity/crawling_phantom/hurt2",
+      "somnium:entity/crawling_phantom/hurt3"
+    ]
+  },
+  "entity.crawling_phantom.pounce": {
+    "subtitle": "subtitles.somnium.crawling_phantom.pounce",
+    "sounds": [
+      "somnium:entity/crawling_phantom/pounce1",
+      "somnium:entity/crawling_phantom/pounce2"
+    ]
+  },
+  "entity.distorted_vex.ambient": {
+    "subtitle": "subtitles.somnium.distorted_vex.ambient",
+    "sounds": [
+      "somnium:entity/distorted_vex/ambient1",
+      "somnium:entity/distorted_vex/ambient2",
+      "somnium:entity/distorted_vex/ambient3"
+    ]
+  },
+  "entity.distorted_vex.death": {
+    "subtitle": "subtitles.somnium.distorted_vex.death",
+    "sounds": [
+      "somnium:entity/distorted_vex/death"
+    ]
+  },
+  "entity.distorted_vex.hurt": {
+    "subtitle": "subtitles.somnium.distorted_vex.hurt",
+    "sounds": [
+      "somnium:entity/distorted_vex/hurt1",
+      "somnium:entity/distorted_vex/hurt2",
+      "somnium:entity/distorted_vex/hurt3"
+    ]
+  },
+  "entity.memory_firefly.ambient": {
+    "subtitle": "subtitles.somnium.memory_firefly.ambient",
+    "sounds": [
+      "somnium:entity/memory_firefly/ambient1",
+      "somnium:entity/memory_firefly/ambient2",
+      "somnium:entity/memory_firefly/ambient3"
+    ]
+  },
+  "entity.mist_ram.ambient": {
+    "subtitle": "subtitles.somnium.mist_ram.ambient",
+    "sounds": [
+      "somnium:entity/mist_ram/ambient1",
+      "somnium:entity/mist_ram/ambient2",
+      "somnium:entity/mist_ram/ambient3"
+    ]
+  },
+  "entity.mist_ram.death": {
+    "subtitle": "subtitles.somnium.mist_ram.death",
+    "sounds": [
+      "somnium:entity/mist_ram/death"
+    ]
+  },
+  "entity.mist_ram.hurt": {
+    "subtitle": "subtitles.somnium.mist_ram.hurt",
+    "sounds": [
+      "somnium:entity/mist_ram/hurt1",
+      "somnium:entity/mist_ram/hurt2",
+      "somnium:entity/mist_ram/hurt3"
+    ]
+  },
+  "entity.nightmare_weaver.ambient": {
+    "subtitle": "subtitles.somnium.weaver.ambient",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/ambient1",
+      "somnium:entity/nightmare_weaver/ambient2",
+      "somnium:entity/nightmare_weaver/ambient3"
     ]
   },
   "entity.nightmare_weaver.call": {
     "subtitle": "subtitles.somnium.weaver.call",
     "sounds": [
-      {
-        "name": "minecraft:entity.evoker.prepare_attack",
-        "type": "event",
-        "pitch": 0.6
-      }
+      "somnium:entity/nightmare_weaver/call"
     ]
   },
-  "entity.nightmare_weaver.inversion": {
-    "subtitle": "subtitles.somnium.weaver.inversion",
+  "entity.nightmare_weaver.clones": {
+    "subtitle": "subtitles.somnium.weaver.clones",
     "sounds": [
-      {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event",
-        "pitch": 0.6
-      }
+      "somnium:entity/nightmare_weaver/clones"
     ]
   },
-  "entity.nightmare_weaver.pockets": {
-    "subtitle": "subtitles.somnium.weaver.pockets",
+  "entity.nightmare_weaver.death": {
+    "subtitle": "subtitles.somnium.weaver.death",
     "sounds": [
-      {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 0.6
-      }
+      "somnium:entity/nightmare_weaver/death"
     ]
   },
-  "entity.nightmare_weaver.spiral": {
-    "subtitle": "subtitles.somnium.weaver.spiral",
+  "entity.nightmare_weaver.dive": {
+    "subtitle": "subtitles.somnium.weaver.dive",
     "sounds": [
-      {
-        "name": "minecraft:entity.warden.sonic_charge",
-        "type": "event",
-        "pitch": 1.2
-      }
-    ]
-  },
-  "entity.nightmare_weaver.tick": {
-    "subtitle": "subtitles.somnium.weaver.tick",
-    "sounds": [
-      {
-        "name": "minecraft:block.lever.click",
-        "type": "event",
-        "pitch": 0.5
-      }
+      "somnium:entity/nightmare_weaver/dive"
     ]
   },
   "entity.nightmare_weaver.heartbeat": {
     "subtitle": "subtitles.somnium.weaver.heartbeat",
     "sounds": [
-      {
-        "name": "minecraft:entity.warden.heartbeat",
-        "type": "event",
-        "pitch": 0.7
-      }
+      "somnium:entity/nightmare_weaver/heartbeat"
     ]
   },
   "entity.nightmare_weaver.hover": {
     "subtitle": "subtitles.somnium.weaver.hover",
     "sounds": [
-      {
-        "name": "minecraft:entity.warden.tendril_clicks",
-        "type": "event",
-        "pitch": 0.6
-      }
+      "somnium:entity/nightmare_weaver/hover"
+    ]
+  },
+  "entity.nightmare_weaver.hurt": {
+    "subtitle": "subtitles.somnium.weaver.hurt",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/hurt1",
+      "somnium:entity/nightmare_weaver/hurt2",
+      "somnium:entity/nightmare_weaver/hurt3"
+    ]
+  },
+  "entity.nightmare_weaver.inversion": {
+    "subtitle": "subtitles.somnium.weaver.inversion",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/inversion"
+    ]
+  },
+  "entity.nightmare_weaver.needles": {
+    "subtitle": "subtitles.somnium.weaver.needles",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/needles"
+    ]
+  },
+  "entity.nightmare_weaver.pockets": {
+    "subtitle": "subtitles.somnium.weaver.pockets",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/pockets"
+    ]
+  },
+  "entity.nightmare_weaver.spiral": {
+    "subtitle": "subtitles.somnium.weaver.spiral",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/spiral"
+    ]
+  },
+  "entity.nightmare_weaver.tick": {
+    "subtitle": "subtitles.somnium.weaver.tick",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/tick"
+    ]
+  },
+  "entity.nightmare_weaver.vanish": {
+    "subtitle": "subtitles.somnium.weaver.vanish",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/vanish"
+    ]
+  },
+  "entity.nightmare_weaver.wake": {
+    "subtitle": "subtitles.somnium.weaver.wake",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/wake"
+    ]
+  },
+  "entity.nightmare_weaver.web": {
+    "subtitle": "subtitles.somnium.weaver.web",
+    "sounds": [
+      "somnium:entity/nightmare_weaver/web"
+    ]
+  },
+  "entity.paralysis_sentinel.ambient": {
+    "subtitle": "subtitles.somnium.paralysis_sentinel.ambient",
+    "sounds": [
+      "somnium:entity/paralysis_sentinel/ambient1",
+      "somnium:entity/paralysis_sentinel/ambient2",
+      "somnium:entity/paralysis_sentinel/ambient3"
+    ]
+  },
+  "entity.paralysis_sentinel.death": {
+    "subtitle": "subtitles.somnium.paralysis_sentinel.death",
+    "sounds": [
+      "somnium:entity/paralysis_sentinel/death"
+    ]
+  },
+  "entity.paralysis_sentinel.hurt": {
+    "subtitle": "subtitles.somnium.paralysis_sentinel.hurt",
+    "sounds": [
+      "somnium:entity/paralysis_sentinel/hurt1",
+      "somnium:entity/paralysis_sentinel/hurt2",
+      "somnium:entity/paralysis_sentinel/hurt3"
+    ]
+  },
+  "entity.paralysis_sentinel.step": {
+    "subtitle": "subtitles.somnium.sentinel_step",
+    "sounds": [
+      "somnium:entity/paralysis_sentinel/step1",
+      "somnium:entity/paralysis_sentinel/step2"
+    ]
+  },
+  "entity.pendulum_specter.ambient": {
+    "subtitle": "subtitles.somnium.pendulum_specter.ambient",
+    "sounds": [
+      "somnium:entity/pendulum_specter/ambient1",
+      "somnium:entity/pendulum_specter/ambient2",
+      "somnium:entity/pendulum_specter/ambient3"
+    ]
+  },
+  "entity.pendulum_specter.death": {
+    "subtitle": "subtitles.somnium.pendulum_specter.death",
+    "sounds": [
+      "somnium:entity/pendulum_specter/death"
+    ]
+  },
+  "entity.pendulum_specter.hurt": {
+    "subtitle": "subtitles.somnium.pendulum_specter.hurt",
+    "sounds": [
+      "somnium:entity/pendulum_specter/hurt1",
+      "somnium:entity/pendulum_specter/hurt2",
+      "somnium:entity/pendulum_specter/hurt3"
+    ]
+  },
+  "entity.pendulum_specter.pulse": {
+    "subtitle": "subtitles.somnium.pendulum_specter.pulse",
+    "sounds": [
+      "somnium:entity/pendulum_specter/pulse"
+    ]
+  },
+  "entity.updraft.start": {
+    "subtitle": "subtitles.somnium.updraft",
+    "sounds": [
+      "somnium:entity/updraft/start"
+    ]
+  },
+  "item.astral_clock.use": {
+    "subtitle": "subtitles.somnium.astral_clock",
+    "sounds": [
+      "somnium:item/astral_clock/use"
+    ]
+  },
+  "item.dream_hourglass.use": {
+    "subtitle": "subtitles.somnium.dream_hourglass",
+    "sounds": [
+      "somnium:item/dream_hourglass/use"
+    ]
+  },
+  "item.return_pendulum.mark": {
+    "subtitle": "subtitles.somnium.return_pendulum.mark",
+    "sounds": [
+      "somnium:item/return_pendulum/mark"
+    ]
+  },
+  "item.return_pendulum.rewind": {
+    "subtitle": "subtitles.somnium.return_pendulum.rewind",
+    "sounds": [
+      "somnium:item/return_pendulum/rewind"
+    ]
+  },
+  "item.spectral_hand_bell.ring": {
+    "subtitle": "subtitles.somnium.spectral_hand_bell",
+    "sounds": [
+      "somnium:item/spectral_hand_bell/ring1",
+      "somnium:item/spectral_hand_bell/ring2"
+    ]
+  },
+  "item.twilight_wings.launch": {
+    "subtitle": "subtitles.somnium.twilight_wings",
+    "sounds": [
+      "somnium:item/twilight_wings/launch"
     ]
   },
   "music_disc.insomnia": {
     "sounds": [
       {
         "name": "somnium:records/insomnia",
+        "stream": true
+      }
+    ]
+  },
+  "music.dream": {
+    "sounds": [
+      {
+        "name": "somnium:music/dream",
+        "stream": true
+      }
+    ]
+  },
+  "music.nightmare": {
+    "sounds": [
+      {
+        "name": "somnium:music/nightmare",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "name": "somnium:music/boss",
         "stream": true
       }
     ]

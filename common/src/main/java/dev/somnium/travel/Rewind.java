@@ -5,12 +5,12 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +31,7 @@ public final class Rewind {
 
     public static void save(ServerPlayer player) {
         POINTS.put(player, new Point(player.level(), player.position(), player.getYRot(), player.getXRot(), player.getDimensions(player.getPose()), player.level().getGameTime() + WINDOW));
-        player.level().playSound(null, player.blockPosition(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 0.6F, 1.6F);
+        player.level().playSound(null, player.blockPosition(), SomniumSounds.of("item.return_pendulum.mark"), SoundSource.PLAYERS, 0.8F, 1);
     }
 
     /** Segundo uso. Falso, sem gastar nada, se não há como voltar. */
@@ -63,7 +63,7 @@ public final class Rewind {
         player.setDeltaMovement(Vec3.ZERO);
         player.resetFallDistance();
         point.level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.x, pos.y + 1, pos.z, 40, 0.3, 0.6, 0.3, 0.05);
-        point.level.playSound(null, player.blockPosition(), SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.PLAYERS, 1, 0.7F);
+        point.level.playSound(null, player.blockPosition(), SomniumSounds.of("item.return_pendulum.rewind"), SoundSource.PLAYERS, 1, 1);
         return true;
     }
 

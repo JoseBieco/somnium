@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -71,7 +72,7 @@ public class WeaverClone extends NightmareWeaver {
 
     void vanish(ServerLevel level) {
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH, getX(), getY(0.5), getZ(), 40, 1.5, 0.8, 1.5, 0.1);
-        level.playSound(null, getX(), getY(), getZ(), net.minecraft.sounds.SoundEvents.ILLUSIONER_MIRROR_MOVE, getSoundSource(), 2, 1.2F);
+        level.playSound(null, getX(), getY(), getZ(), SomniumSounds.of("entity.nightmare_weaver.vanish"), getSoundSource(), 2, 1);
         discard();
     }
 }

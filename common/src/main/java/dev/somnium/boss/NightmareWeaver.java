@@ -22,6 +22,7 @@ import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.entity.NightmareMonster;
 import dev.somnium.entity.ParalysisSentinel;
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.time.TimeZone;
 import dev.somnium.time.TimeZones;
 import net.minecraft.core.BlockPos;
@@ -32,7 +33,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -92,6 +92,7 @@ public class NightmareWeaver extends NightmareMonster {
 
     public NightmareWeaver(EntityType<? extends NightmareWeaver> type, Level level) {
         super(type, level);
+        bar.setPlayBossMusic(true);
         noPhysics = true;
         setNoGravity(true);
     }
@@ -418,13 +419,13 @@ public class NightmareWeaver extends NightmareMonster {
     protected float getSoundVolume() { return 4; }
 
     @Override
-    protected SoundEvent getAmbientSound() { return SoundEvents.PHANTOM_AMBIENT; }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.nightmare_weaver.ambient"); }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.PHANTOM_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.nightmare_weaver.hurt"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.PHANTOM_DEATH; }
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.nightmare_weaver.death"); }
 
     @Override
     public float getVoicePitch() { return 0.5F + random.nextFloat() * 0.1F; }

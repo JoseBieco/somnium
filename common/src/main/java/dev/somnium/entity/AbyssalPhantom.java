@@ -1,5 +1,6 @@
 package dev.somnium.entity;
 
+import dev.somnium.registry.SomniumSounds;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
@@ -7,7 +8,6 @@ import com.geckolib.animation.object.PlayState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -70,7 +70,7 @@ public class AbyssalPhantom extends NightmareMonster {
             nextShot = SHOT_INTERVAL;
             SandBolt.shoot(level, this, target);
             triggerAnim("action", "shoot");
-            playSound(SoundEvents.PHANTOM_BITE, 2, 0.6F);
+            playSound(SomniumSounds.of("entity.abyssal_phantom.shoot"), 2, 1);
         }
     }
 
@@ -86,13 +86,13 @@ public class AbyssalPhantom extends NightmareMonster {
     protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {}
 
     @Override
-    protected SoundEvent getAmbientSound() { return SoundEvents.PHANTOM_AMBIENT; }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.abyssal_phantom.ambient"); }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.PHANTOM_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.abyssal_phantom.hurt"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.PHANTOM_DEATH; }
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.abyssal_phantom.death"); }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

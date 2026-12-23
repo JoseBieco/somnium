@@ -2,6 +2,7 @@ package dev.somnium.entity;
 
 import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.WeaverArena;
+import dev.somnium.registry.SomniumSounds;
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -12,10 +13,12 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -114,6 +117,15 @@ public class DistortedVex extends Vex implements GeoEntity {
         if (reason == EntitySpawnReason.STRUCTURE) setBoundOrigin(blockPosition());
         return super.finalizeSpawn(level, difficulty, reason, group);
     }
+
+    @Override
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.distorted_vex.ambient"); }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.distorted_vex.hurt"); }
+
+    @Override
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.distorted_vex.death"); }
 
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {}

@@ -3,6 +3,7 @@ package dev.somnium.entity;
 import java.util.Comparator;
 import java.util.EnumSet;
 
+import dev.somnium.registry.SomniumSounds;
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -14,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -95,7 +95,7 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
         if (!isAlive() || level.getGameTime() < nextDraft) return false;
         nextDraft = level.getGameTime() + COOLDOWN;
         Updraft.spawn(level, new Vec3(getX(), draftBase(level), getZ()), DRAFT_TICKS);
-        level.playSound(null, blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.NEUTRAL, 1, 1.4F);
+        level.playSound(null, blockPosition(), SomniumSounds.of("entity.updraft.start"), SoundSource.NEUTRAL, 1, 1);
         triggerAnim("action", "call");
         return true;
     }
@@ -127,13 +127,13 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
     protected void playStepSound(BlockPos pos, BlockState state) {}
 
     @Override
-    protected SoundEvent getAmbientSound() { return SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM; }
+    protected SoundEvent getAmbientSound() { return SomniumSounds.of("entity.cloud_allay.ambient"); }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.ALLAY_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.cloud_allay.hurt"); }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.ALLAY_DEATH; }
+    protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.cloud_allay.death"); }
 
     @Override
     protected float getSoundVolume() { return 0.4F; }

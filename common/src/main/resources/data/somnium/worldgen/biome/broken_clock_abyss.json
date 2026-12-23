@@ -52,12 +52,23 @@
       }
     ],
     "minecraft:audio/ambient_sounds": {
-      "loop": "minecraft:ambient.basalt_deltas.loop",
+      "loop": "somnium:ambient.broken_clock_abyss.loop",
       "mood": {
         "block_search_extent": 8,
         "offset": 2.0,
         "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "somnium:ambient.broken_clock_abyss.additions",
+        "tick_chance": 0.0012
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "somnium:music.nightmare",
+        "min_delay": 6000,
+        "max_delay": 12000
       }
     }
   },

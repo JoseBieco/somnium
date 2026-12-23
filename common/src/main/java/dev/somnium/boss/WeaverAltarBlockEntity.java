@@ -13,6 +13,7 @@ import dev.somnium.Somnium;
 import dev.somnium.block.DialStoneBlock;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
 import dev.somnium.worldgen.structure.DialPiece;
@@ -142,7 +143,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(level.getBlockState(pos)));
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
-        level.playSound(null, worldPosition, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 4, 0.6F);
+        level.playSound(null, worldPosition, SomniumSounds.of("entity.nightmare_weaver.wake"), SoundSource.HOSTILE, 4, 1);
         create(level);
         setChanged();
     }
