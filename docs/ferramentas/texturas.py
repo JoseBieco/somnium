@@ -655,6 +655,22 @@ def hour_light():
     return im
 
 
+def dial_light(kind):
+    """A fase 3 acende o próprio desenho: ponteiro dourado, engrenagem azul, hora azul de miolo dourado."""
+    if kind == 'hour':
+        im = hour_light()
+        for y in range(16):
+            for x in range(16):
+                if im.getpixel((x, y))[3]: im.putpixel((x, y), rgba(AMBER[2] if x in (7, 8) else AWAKE[3]))
+        return im
+    im, base, plain = new(), dial(kind), dial()
+    for y in range(16):
+        for x in range(16):
+            c = base.getpixel((x, y))
+            if c != plain.getpixel((x, y)): im.putpixel((x, y), rgba((AMBER if kind == 'hand' else AWAKE)[2 if sum(c[:3]) > 330 else 1]))
+    return im
+
+
 def altar(light):
     """Encaixe de ampulheta: dois triângulos que se tocam."""
     im = new() if light else dial()
@@ -680,7 +696,86 @@ def cocoon(light):
     return im
 
 
+def needle():
+    """Comprida em V: a ponta fica embaixo, para onde ela voa."""
+    im = new()
+    for y in range(16):
+        half = 1 + min(y, 3) if y < 4 else max(0, 4 - (y - 4) * 4 // 11)
+        for x in range(8 - half, 8 + half): im.putpixel((x, y), rgba(EYE[3] if x in (7, 8) else EYE[2] if y > 3 else EYE[1], 255 if x in (7, 8) else 200))
+    im.putpixel((7, 15), rgba(EYE[3])); im.putpixel((8, 15), rgba(EYE[3]))
+    return im
+
+
+def temporal_web():
+    """Repete em V: dois fios de borda e fios cruzados."""
+    im = new()
+    for y in range(16):
+        for x in (1, 14): im.putpixel((x, y), rgba(EYE[3]))
+        for x in (2, 13): im.putpixel((x, y), rgba(EYE[1], 130))
+        a = abs(y - 7.5)
+        for x in (int(7.5 - a * .7), int(8.5 + a * .7)): im.putpixel((x, y), rgba(EYE[2], 220))
+    return im
+
+
+DUSK = {'k': (22, 16, 38), 'n': (44, 34, 74), 'd': (74, 58, 118), 'm': (112, 88, 166), 'l': (156, 130, 208), 'g': BRASS[1], 'y': BRASS[2], 'Y': BRASS[3], 'e': EYE[2], 'E': EYE[3], 'a': AWAKE[2], 'A': AWAKE[3], 'w': PALE[3], 'p': PALE[2], 'q': PALE[1], 'o': AMBER[1]}
+
+
+def spindle():
+    """Fuso de osso com fio roxo enrolado e a ponta acesa."""
+    return pixels(['.............kk.', '............kwwk', '...........kwpk.', '..........kgyk..', '.......kkkgYgk..', '......keEmkgk...', '.....kemlemk....', '....kelmmelk....', '....kmlemlmk....', '....klemlek.....', '...kgkmlek......', '..kgYgkkk.......', '..kygk..........', '.kpqk...........', 'kEqk............', 'keek............'], DUSK)
+
+
+def disc():
+    return pixels(['................', '................', '................', '.....kkkkkk.....', '...kkndddnnkk...', '..knddnnnnddnk..', '.knddnnyyYnnddk.', '.kndnnyeEeynndk.', '.kddnnyEkEynddk.', '.kndnngeEegnndk.', '.kkndnngggnndkk.', '..kknddnnnddkk..', '...kkkndddkkk...', '.....kkkkkk.....', '', ''], DUSK)
+
+
+def astral_clock():
+    """Meio dia, meio noite."""
+    return pixels(['......kkkk......', '.....kgYYgk.....', '......kggk......', '....kkgyygkk....', '...kgyoonnygk...', '..kgooYonAnngk..', '..kyoYYonnnnyk..', '.kgooooonnnAngk.', '.kyooooEennnnyk.', '.kgoYooeennnngk.', '..kyoooonAnnyk..', '..kgoooonnnngk..', '...kgyoonnygk...', '....kkgyygkk....', '......kkkk......', ''], DUSK)
+
+
+def wings_item(broken=False):
+    rows = ['................', '....kk....kk....', '...kwpkkkkpwk...', '..kwlmkeekmlwk..', '..klmmdkkdmmlk..', '.kwlmddkkddmlwk.', '.klmdmdkkdmdmlk.', '.klmdndkkdndmlk.', 'kwldmndkkdnmdlwk', 'klmdndk..kdndmlk', 'klmdnek..kendmlk', 'kldnkk....kkndlk', 'klmnk......knmlk', 'kenk........knek', '.kk..........kk.', '']
+    im = pixels(rows, DUSK)
+    if broken:
+        for x, y in ((2, 7), (3, 8), (3, 9), (2, 11), (1, 12), (12, 5), (12, 6), (11, 7), (13, 10), (12, 11), (14, 12), (4, 6), (13, 13), (2, 13)): im.putpixel((x, y), (0, 0, 0, 0))
+    return im
+
+
+def wings_worn():
+    """Asa da Elytra (caixa 10x20x2 em 22,0), rasgada em fios na ponta."""
+    im = Image.new('RGBA', (64, 32)); r = random.Random(5)
+    for face, x0 in (('front', 24), ('back', 36)):
+        for x in range(10):
+            col = x if face == 'front' else 9 - x
+            end = 20 - (0, 3, 1, 5, 2, 0, 4, 1, 6, 3)[col]
+            for y in range(end):
+                rib = (col + y // 5) % 4 == 0
+                c = 'w' if rib and y < 14 else 'p' if rib else 'l' if y < 3 else 'd' if (col + y // 5) % 4 == 3 else 'mdmn'[r.randrange(4) if y > 9 else r.randrange(2)]
+                if y >= end - 2: c = 'e' if col % 2 == 0 else 'n'
+                im.putpixel((x0 + x, 2 + y), rgba(DUSK[c]))
+    for y in range(18):
+        for x in (22, 23, 34, 35): im.putpixel((x, 2 + y), rgba(DUSK['p' if y < 12 else 'd']))
+    for x in range(24, 44):
+        for y in range(2): im.putpixel((x, y), rgba(DUSK['w']))
+    return im
+
+
+def head_bone():
+    im = noise([(134, 130, 158), (176, 173, 196), (194, 191, 210), (212, 210, 224)], 61, clump=4)
+    for x, y in ((4, 1), (5, 2), (5, 3), (6, 4), (11, 9), (10, 10), (10, 11), (2, 12), (3, 13)): im.putpixel((x, y), rgba(PALE[0]))
+    return im
+
+
+def head_eye():
+    return pixels([''.join('E' if abs(x - 7.5) + abs(y - 7.5) < 5 else 'e' for x in range(16)) for y in range(16)], DUSK)
+
+
 def main():
+    save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')
+    save(wings_worn(), 'entity/equipment/wings/twilight_wings'); save(head_bone(), 'block/weaver_head'); save(head_eye(), 'block/weaver_head_eye'); save(facets(DEAD, 62), 'block/weaver_head_hollow')
+    for kind in ('hour', 'hand', 'gear'): save(dial_light(kind), f'block/dial_stone_{kind}_lit')
+    save(needle(), 'entity/insomnia_needle'); save(temporal_web(), 'entity/temporal_web')
     save(dial(), 'block/dial_stone'); save(hour_light(), 'block/dial_stone_hour_light')
     for kind in ('ring', 'hour', 'hand', 'gear'): save(dial(kind), 'block/dial_stone_' + kind)
     save(altar(False), 'block/weaver_altar_top'); save(altar(True), 'block/weaver_altar_light'); save(cocoon(False), 'block/weaver_cocoon'); save(cocoon(True), 'block/weaver_cocoon_light')

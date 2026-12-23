@@ -2,7 +2,10 @@ package dev.somnium.test;
 
 import java.util.function.Consumer;
 
+import dev.somnium.boss.NightmareWeaver;
+import dev.somnium.boss.attack.Inversion;
 import dev.somnium.enchantment.SomniumEnchantments;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.entity.CrawlingPhantom;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
@@ -46,6 +49,10 @@ public class MovementClientTest implements FabricClientGameTest {
             semManto();
             criativo();
             passoDeNuvem();
+            impulso();
+            descida();
+            mantoPorAsas();
+            inversao();
             contorno();
         } finally {
             world.close();
@@ -133,6 +140,106 @@ public class MovementClientTest implements FabricClientGameTest {
     private void passoDeNuvem() {
         for (int level = 0; level <= 2; level++) for (int round = 0; round < 2; round++) check(hover(level, false) == 6 * level, "nível " + level + ", ida " + round + ": " + hover);
         check(hover(2, true) == 0, "pulando da borda: " + hover);
+    }
+
+    private void impulso() {
+        var wings = new ItemStack(SomniumItems.TWILIGHT_WINGS);
+        place(EquipmentSlot.CHEST, wings, 1.5, 0);
+        double floor = y();
+        client.getInput().holdKey(o -> o.keyShift);
+        client.waitTicks(3);
+        tap();
+        double top = apexThen(false) - floor;
+        check(top > 7.5 && top < 8.5, "impulso de " + top);
+        check(damage() == 4 && cooling(), "gasto " + damage() + ", recarga " + cooling());
+        // No alto do impulso dá para abrir as asas e seguir planando.
+        client.getInput().releaseKey(o -> o.keyShift);
+        tap();
+        client.waitTicks(40);
+        check(client.computeOnClient(mc -> mc.player.isFallFlying()), "sem foguete, parou de planar");
+        place(EquipmentSlot.FEET, ItemStack.EMPTY, 1.5, 0);
+        int spent = damage();
+        check(jumpCrouched() < 1.5 && damage() == spent, "impulso em recarga");
+        for (int left : new int[] {4, 5}) {
+            var worn = new ItemStack(SomniumItems.TWILIGHT_WINGS);
+            worn.setDamageValue(432 - left);
+            server(p -> p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(worn)));
+            place(EquipmentSlot.CHEST, worn, 1.5, 0);
+            double height = jumpCrouched();
+            check(left == 4 ? height < 1.5 && damage() == 428 : height > 7.5 && damage() == 431, "com " + left + " de durabilidade: " + height + ", desgaste " + damage());
+        }
+    }
+
+    private double jumpCrouched() {
+        double floor = y();
+        client.getInput().holdKey(o -> o.keyShift);
+        client.waitTicks(3);
+        tap();
+        double top = apexThen(false) - floor;
+        client.getInput().releaseKey(o -> o.keyShift);
+        waitGround();
+        return top;
+    }
+
+    private int damage() { return world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getItemBySlot(EquipmentSlot.CHEST).getDamageValue()); }
+
+    private boolean cooling() { return client.computeOnClient(mc -> mc.player.getCooldowns().isOnCooldown(mc.player.getItemBySlot(EquipmentSlot.CHEST))); }
+
+    private void descida() {
+        glide(Items.ELYTRA, false); // o primeiro voo depois do pouso começa um tick fora do passo
+        double wings = glide(SomniumItems.TWILIGHT_WINGS, false), elytra = glide(Items.ELYTRA, false), slow = glide(SomniumItems.TWILIGHT_WINGS, true), still = glide(Items.ELYTRA, true);
+        String all = "asas " + wings + ", Elytra " + elytra + "; agachado: asas " + slow + ", Elytra " + still;
+        check(Math.abs(slow / still - 0.6) < 0.03 && Math.abs(elytra / wings - 1) < 0.03, all);
+    }
+
+    /** Quanto desce em 100 ticks de voo reto. */
+    private double glide(Item item, boolean crouched) {
+        place(EquipmentSlot.CHEST, new ItemStack(item), 1.5, 90);
+        client.waitTicks(3);
+        tap();
+        client.waitTicks(2);
+        check(client.computeOnClient(mc -> mc.player.isFallFlying()), "não abriu as asas");
+        if (crouched) client.getInput().holdKey(o -> o.keyShift);
+        client.waitTicks(2);
+        double start = y();
+        client.waitTicks(100);
+        double fell = start - y();
+        if (crouched) client.getInput().releaseKey(o -> o.keyShift);
+        return fell;
+    }
+
+    private void mantoPorAsas() {
+        place(EquipmentSlot.CHEST, new ItemStack(SomniumItems.CLOUD_MANTLE), 1.5, 0);
+        tap();
+        client.waitTicks(3);
+        server(p -> p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(SomniumItems.TWILIGHT_WINGS)));
+        double before = apexThen(true);
+        client.waitTicks(2);
+        check(y() < before, "trocar o Manto por Asas deu um pulo a mais");
+        waitGround();
+    }
+
+    /** A Inversão do Tecelão com a física de verdade: quanto sobe e se dá para sobreviver. */
+    private void inversao() {
+        world.getServer().runCommand("difficulty normal");
+        world.getServer().runCommand("gamerule natural_health_regeneration false");
+        for (boolean legs : new boolean[] {false, true}) {
+            server(p -> p.setItemSlot(EquipmentSlot.LEGS, legs ? new ItemStack(WakefulnessItems.LEGGINGS) : ItemStack.EMPTY));
+            place(EquipmentSlot.CHEST, ItemStack.EMPTY, 1.5, 0);
+            double floor = y();
+            server(p -> {
+                var boss = NightmareWeaver.wake(p.level(), FLOOR, 350, 350);
+                new Inversion().run(boss, 0);
+                boss.discard();
+            });
+            double top = floor;
+            for (int i = 0; i < 90; i++) { client.waitTick(); top = Math.max(top, y()); }
+            waitGround();
+            double rise = top - floor, health = client.computeOnClient(mc -> (double) mc.player.getHealth());
+            check((legs ? rise > 3 && rise < 7 : rise > 9 && rise < 12) && health > 0, (legs ? "com" : "sem") + " Calças de Vigília subiu " + rise + ", vida " + health);
+        }
+        server(p -> p.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY));
+        world.getServer().runCommand("difficulty peaceful");
     }
 
     private int hover;

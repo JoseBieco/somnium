@@ -805,7 +805,224 @@ def windmill_sails():
     sails.save()
 
 
+def nightmare_weaver():
+    """Entre Phantom esquelético e mariposa: um relógio bate dentro das costelas, e o que ele tece pende das asas."""
+    w = Creature('nightmare_weaver', 512, 256, (10, 7))
+    EYE, HOT = (176, 92, 255, LIT), (236, 206, 255, LIT)
+    # Quase iguais na fase 1 e 2; na 3, as runas viram ouro e os fios viram azul.
+    RUNE, THREAD = (178, 94, 254, LIT), (174, 90, 252, LIT)
+    FUR = [(46, 38, 74), (66, 55, 102), (92, 78, 134), (124, 108, 168), (160, 144, 202)]
+    hide, bone, brass, fur = carved(NIGHT, 5), carved(BONE, 7), carved(BRASS, 4), carved(FUR, 9)
+
+    def hollow(face, x, y, w, h, color): return (*NIGHT[0 if (x + y) % 3 else 1], 255)
+
+    def heart(face, x, y, w, h, color):
+        if face not in ('front', 'back', 'left', 'right'): return AMBER
+        middle = (w - 1) / 2
+        return HOT if (x == round(middle) and y <= middle + .5) or (y == round(middle) and x >= middle) else brass(face, x, y, w, h, color) if x in (0, w - 1) or y in (0, h - 1) else EYE
+
+    def skull(face, x, y, w, h, color):
+        # Órbitas fundas que sobem para as têmporas.
+        if face == 'front':
+            side = min(x, w - 1 - x)
+            if (side, y) in ((1, 3), (2, 3), (2, 4)): return HOT if (side, y) == (2, 3) else EYE
+            if side in (0, 1, 2, 3) and 2 <= y <= 5 and (side, y) not in ((3, 2), (0, 5)): return (*NIGHT[0], 255)
+        if face in ('left', 'right'):
+            front = w - 1 - x if face == 'right' else x
+            if y == 3 and front < 2: return EYE
+            if y in (2, 3, 4) and front < 3: return (*NIGHT[0], 255)
+        if face == 'top' and x in (w // 2, w // 2 - 1) and y % 3 != 1: return (*BONE[1], 255)
+        return bone(face, x, y, w, h, color)
+
+    def teeth(face, x, y, w, h, color):
+        return bone(face, x, y, w, h, color) if face not in ('front', 'left', 'right') or y < h - 1 or x % 2 == 0 else None
+
+    def tufts(face, x, y, w, h, color):
+        if face not in ('top', 'bottom') and y >= h - 3 and (x * 5 + w) % 4 > h - 1 - y: return None
+        return fur(face, x, y, w, h, color)
+
+    def feather(face, x, y, w, h, color):
+        """Antena de mariposa: haste no meio, farpas dos lados."""
+        middle = w // 2
+        if x == middle: return THREAD if y < 3 else (*BONE[2], 255)
+        return (*FUR[3 if y < h // 2 else 2], 255) if y % 2 == 0 and abs(x - middle) <= min(middle, 1 + (h - y) // 3, 1 + y) else None
+
+    def torn(side, slopes, seed, whole):
+        """Asa inteira até `whole` da profundidade; daí para trás, só fios de comprimentos diferentes, de ponta acesa."""
+        r = random.Random(seed); lengths = [r.uniform(whole + .08, 1) for _ in range(80)]
+        def paint(face, x, y, w, h, color):
+            if face not in ('top', 'bottom'): return None
+            out, back = out_back(face, x, y, w, h, side)
+            depth = back / h
+            reach = min(abs(out - s * back) for s in slopes)
+            rib = reach < .7
+            edge = whole - .12 + .1 * math.sin(out * .9 + seed)
+            if depth > edge:
+                strand = (out * 7 + seed) % 5 in (0, 2) or rib
+                if not strand or depth > lengths[out]: return None
+                return THREAD if depth > lengths[out] - .1 or (out + back) % 9 == 0 else (*NIGHT[3], 255)
+            if rib: return (*NIGHT[4], 255)
+            # Olhos falsos de mariposa, no meio da asa.
+            eye = math.hypot(out - w * .52, (back - h * .3) * 1.1)
+            if eye < 1.6: return HOT
+            if eye < 3: return (*NIGHT[0], 255)
+            if eye < 4.2: return THREAD if (out + back) % 2 else (*FUR[3], 255)
+            if back < 2: return (*FUR[2], 255)
+            return (*NIGHT[min(3, int(depth * 3.2) + ((out + back * 2) % 7 == 0))], 255)
+        return paint
+
+    def runes(face, x, y, w, h, color):
+        if face == 'front' and h > 2 and 1 < x < w - 2 and (x * 3 + y * 5) % 7 < 2: return RUNE
+        return brass(face, x, y, w, h, color)
+
+    root = w.bone('root')
+    body = w.bone('body', 'root', (0, 20, 0))
+    # Tórax: espinha, costelas soltas e o vazio com o relógio.
+    w.cube(body, (-2, 25, -10), (4, 3, 20), BONE, bone)
+    w.cube(body, (-4, 14, -7), (8, 11, 14), NIGHT, hollow)
+    w.cube(body, (-2.5, 15.5, -9.4), (5, 5, 3), BRASS, heart)
+    for i, z in enumerate((-9.5, -5.5, -1.5, 2.5, 6.5)):
+        wide, deep = (7, 8, 8, 7, 5.5)[i], (12, 13, 13, 11, 9)[i]
+        w.pair(body, body, (wide - 1, 25 - deep, z), (1, deep, 2), BONE, bone, rotation=(0, 0, -4))
+        w.pair(body, body, (1.4, 24.6, z), (wide - 1, 1, 2), BONE, bone, rotation=(0, 0, -8), pivot=(1.4, 25, z))
+        if i: w.pair(body, body, (2.2, 24.6 - deep, z), (wide - 3, 1, 2), BONE, bone, rotation=(0, 0, 14), pivot=(wide - 1, 25 - deep, z))
+        w.cube(body, (-.5, 27.4, z), (1, (6, 7, 6, 5, 4)[i], 2), BONE, bone, rotation=(-34, (6, -5, 7, -6, 4)[i], 0), pivot=(0, 27.6, z + 1))
+    # Gola de mariposa.
+    w.cube(body, (-7, 20, -11), (14, 8, 5), FUR, tufts, rotation=(-14, 0, 0), pivot=(0, 27, -9))
+    w.cube(body, (-8.5, 22, -8), (17, 8, 5), FUR, tufts, rotation=(-6, 0, 0), pivot=(0, 28, -6))
+    w.pair(body, body, (5, 24, -8), (5, 5, 9), FUR, tufts, rotation=(0, 0, -18))
+
+    neck = w.bone('neck', 'body', (0, 24, -10))
+    w.cube(neck, (-1.5, 22.5, -14), (3, 3, 6), BONE, bone)
+    head = w.bone('head', 'neck', (0, 24, -13))
+    w.cube(head, (-5, 21, -22), (10, 8, 9), BONE, skull)
+    w.cube(head, (-3, 20.6, -29), (6, 4, 7), BONE, bone)
+    w.cube(head, (-2, 24.4, -27), (4, 2, 5), BONE, bone, rotation=(16, 0, 0))
+    w.cube(head, (-2, 19.4, -29.2), (4, 2, 1), BONE, teeth)
+    w.pair(head, head, (2.2, 19.2, -28), (1, 2, 7), BONE, teeth)
+    w.pair(head, head, (3.4, 26, -16), (2, 2, 10), BONE, bone, rotation=(24, 16, 0), pivot=(4.4, 27, -16))
+    w.pair(head, head, (4.2, 22, -15), (1, 2, 7), BONE, bone, rotation=(-6, 26, 0), pivot=(4.7, 23, -15))
+    jaw = w.bone('jaw', 'head', (0, 21, -17), (8, 0, 0))
+    w.cube(jaw, (-2.5, 18.6, -27), (5, 1, 10), NIGHT, hide)
+    w.pair(jaw, jaw, (1.8, 19, -27), (1, 2, 6), BONE, bone)
+    left_antenna, right_antenna = w.bone('left_antenna', 'head', (3, 29, -20), (-24, 0, -26)), w.bone('right_antenna', 'head', (-3, 29, -20), (-24, 0, 26))
+    w.pair(left_antenna, right_antenna, (-.5, 28.5, -20), (7, 15, 0), BONE, feather)
+
+    # Braços de fiandeira: dois pares, sempre meio dobrados.
+    for i, (z, name) in enumerate(((-7, 'front'), (1, 'back'))):
+        left, right = w.bone(f'left_{name}_arm', 'body', (6, 16, z), (0, (24, -18)[i], 34)), w.bone(f'right_{name}_arm', 'body', (-6, 16, z), (0, (-24, 18)[i], -34))
+        w.pair(left, right, (5.2, 6, z - 1), (2, 11, 2), NIGHT, hide)
+        w.pair(left, right, (4.8, 14, z - 1.4), (3, 3, 3), BONE, bone)
+        lower_left, lower_right = w.bone(f'left_{name}_claw', f'left_{name}_arm', (6.2, 6.5, z), (-30, 0, -62)), w.bone(f'right_{name}_claw', f'right_{name}_arm', (-6.2, 6.5, z), (-30, 0, 62))
+        w.pair(lower_left, lower_right, (5.7, -5, z - .5), (1, 12, 1), BONE, bone)
+        w.pair(lower_left, lower_right, (5.7, -9, z - .5), (1, 4, 1), BONE, lambda face, x, y, w_, h, color: THREAD if y > 1 else (*BONE[3], 255), inflate=-.2)
+
+    # Cauda que termina no fuso.
+    tail = w.bone('tail', 'body', (0, 23, 9))
+    w.cube(tail, (-2.5, 20, 8.4), (5, 5, 8), NIGHT, hide)
+    w.cube(tail, (-1, 24, 9.4), (2, 2, 6), BONE, bone)
+    mid = w.bone('tail_mid', 'tail', (0, 23, 16))
+    w.cube(mid, (-1.5, 21, 16), (3, 3, 9), BONE, bone)
+    tip = w.bone('tail_tip', 'tail_mid', (0, 22.5, 25))
+    w.cube(tip, (-.5, 22, 24.6), (1, 1, 16), BONE, bone)
+    w.cube(tip, (-2, 20.5, 27), (4, 4, 1), BRASS, brass)
+    w.cube(tip, (-2.5, 20, 28.2), (5, 5, 6), FUR, lambda face, x, y, w_, h, color: THREAD if (x + y) % 3 == 0 else (*FUR[2 + (x + y) % 2], 255))
+    w.cube(tip, (-2, 20.5, 34.4), (4, 4, 1), BRASS, brass)
+
+    for side, name in ((1, 'left'), (-1, 'right')):
+        at = lambda x, size: x if side > 0 else -x - size
+        wing = w.bone(name + '_wing', 'body', (7 * side, 26, -4))
+        w.cube(wing, (at(6, 33), 25, -11), (33, 3, 3), NIGHT, hide)
+        w.cube(wing, (at(6, 33), 26.4, -9), (33, 0, 34), NIGHT, torn(side, (.12, .5, 1.1), 3, .66))
+        w.cube(wing, (at(37, 4), 24.6, -12), (4, 4, 4), BONE, bone)
+        w.cube(wing, (at(38, 1), 26, -19), (1, 1, 8), BONE, bone, rotation=(20, 0, 0), pivot=(at(38, 1), 26.5, -12))
+        outer = w.bone(name + '_wing_tip', name + '_wing', (39 * side, 26, -10))
+        w.cube(outer, (at(39, 30), 25.5, -10.6), (30, 2, 2), BONE, bone)
+        w.cube(outer, (at(38.5, 31), 26.2, -9), (31, 0, 30), NIGHT, torn(side, (.1, .75, 1.7), 11, .56))
+        w.cube(outer, (at(68, 7), 26, -10.4), (7, 1, 1), BONE, bone, rotation=(0, -38 * side, 0), pivot=(at(68, 0), 26.5, -10))
+        hind = w.bone(name + '_hind_wing', 'body', (6 * side, 24, 4), (0, -26 * side, 0))
+        w.cube(hind, (at(5, 28), 23.8, 1), (28, 0, 26), NIGHT, torn(side, (.2, .9), 19, .6))
+        w.cube(hind, (at(5, 26), 23.2, .4), (26, 1, 1), BONE, bone)
+
+    # Dois anéis de engrenagem partida; os vãos deixam ver que giram.
+    for name, y, radius, count, gone, tilt in (('outer_ring', 18, 27, 14, (3, 4, 9), (14, 0, 10)), ('inner_ring', 20, 18, 10, (2, 7), (-16, 0, -12))):
+        tilted = w.bone(name + '_tilt', 'root', (0, y, 0), tilt)
+        ring = w.bone(name, name + '_tilt', (0, y, 0))
+        long = 2 * radius * math.tan(math.pi / count)
+        for i in range(count):
+            if i in gone: continue
+            turn = (0, i * 360 / count, 0)
+            w.cube(ring, (-long / 2, y - 2, -radius - 1), (round(long), 4, 2), BRASS, runes, rotation=turn, pivot=(0, y, 0))
+            w.cube(ring, (-1.5, y - 1.5, -radius - 4), (3, 3, 3), BRASS, brass, rotation=turn, pivot=(0, y, 0))
+
+    def pose(**bones):
+        """Uma pose parada. `wing` e afins valem para o lado esquerdo e se espelham no direito."""
+        out = {}
+        for name, turn in bones.items():
+            if 'wing' in name: turn = (turn[0], turn[1], -turn[2])  # aqui, positivo ergue
+            if name in ('wing', 'wing_tip', 'hind_wing', 'antenna', 'front_arm', 'back_arm', 'front_claw', 'back_claw'):
+                out['left_' + name], out['right_' + name] = list(turn), [turn[0], -turn[1], -turn[2]]
+            else: out[name] = list(turn)
+        return out
+
+    def breathe(poses, length, amount, extra=None):
+        """Mantém a pose com um tremor ou respiro de `amount` graus."""
+        out = {}
+        for i, (name, turn) in enumerate(poses.items()):
+            sign = -1 if name.startswith('right') else 1
+            axis = 2 if 'wing' in name else 0
+            keys = {}
+            for step in range(5):
+                now = list(turn); now[axis] += round(amount * sign * math.sin(math.pi * step / 2 + i * .4), 2); keys[length * step / 4] = now
+            keys[length] = keys[0]
+            out[name] = {'rotation': keys}
+        for name, channels in (extra or {}).items(): out.setdefault(name, {}).update(channels)
+        return out
+
+    bob = lambda much, length: {'body': {'position': {0: [0, 0, 0], length / 4: [0, -much, 0], length * 3 / 4: [0, much, 0], length: [0, 0, 0]}}}
+    fly = {'left_wing': flaps(1, 26, 1.6), 'right_wing': flaps(-1, 26, 1.6), 'left_wing_tip': flaps(1, 30, 1.6, -.17), 'right_wing_tip': flaps(-1, 30, 1.6, -.17),
+           'left_hind_wing': flaps(1, 18, 1.6, -.1), 'right_hind_wing': flaps(-1, 18, 1.6, -.1), 'body': {**bob(2, 1.6)['body'], 'rotation': {0: [8, 0, 0], .8: [4, 0, 0], 1.6: [8, 0, 0]}},
+           'head': {'rotation': {0: [-6, 0, 0], .8: [2, 0, 0], 1.6: [-6, 0, 0]}}, 'jaw': {'rotation': {0: [0, 0, 0], .8: [6, 0, 0], 1.6: [0, 0, 0]}},
+           'tail': {'rotation': swing(9, 1.6)}, 'tail_mid': {'rotation': swing(-12, 1.6)}, 'tail_tip': {'rotation': {0: [0, 0, 0], 1.6: [0, 0, 360]}},
+           'left_front_claw': {'rotation': swing(10, 1.6)}, 'right_front_claw': {'rotation': swing(-10, 1.6)}, 'left_back_claw': {'rotation': swing(-8, 1.6)}, 'right_back_claw': {'rotation': swing(8, 1.6)}}
+    w.animate('fly', 1.6, fly, loop=True)
+    # Agulhas e Teia: tudo aberto e erguido, o peito à mostra.
+    w.animate('spread', .4, breathe(pose(wing=(0, 12, 26), wing_tip=(0, 10, 14), hind_wing=(0, 24, -14), body=(-34, 0, 0), head=(30, 0, 0), jaw=(16, 0, 0), front_arm=(-50, 0, 40), back_arm=(-30, 0, 36), front_claw=(20, 0, 40), back_claw=(20, 0, 40), tail=(30, 0, 0), tail_mid=(22, 0, 0)), .4, 2.5), loop=True)
+    # Mergulho: recolhe-se em lança, a boca aberta.
+    w.animate('scream', .3, breathe(pose(wing=(0, -62, 34), wing_tip=(0, -58, 8), hind_wing=(0, -40, 10), body=(18, 0, 0), neck=(-24, 0, 0), head=(-26, 0, 0), jaw=(46, 0, 0), antenna=(-30, 0, 0), front_arm=(40, 0, -20), back_arm=(40, 0, -20), tail=(-16, 0, 0)), .3, 2), loop=True)
+    w.animate('dive', .3, breathe(pose(wing=(0, -58, 12), wing_tip=(0, -30, -6), hind_wing=(0, -44, 0), body=(26, 0, 0), head=(-20, 0, 0), jaw=(30, 0, 0), antenna=(-44, 0, 0), front_arm=(-70, 0, -14), back_arm=(50, 0, -16), front_claw=(26, 0, 48), tail=(-8, 0, 0), tail_mid=(-8, 0, 0)), .3, 1.5), loop=True)
+    hover = {**fly}
+    hover.update({'left_wing': flaps(1, 13, .8), 'right_wing': flaps(-1, 13, .8), 'left_wing_tip': flaps(1, 20, .8, -.2), 'right_wing_tip': flaps(-1, 20, .8, -.2), 'left_hind_wing': flaps(1, 10, .8), 'right_hind_wing': flaps(-1, 10, .8),
+                  'body': {**bob(.7, .8)['body'], 'rotation': {0: [16, 0, 4], .4: [16, 0, -4], .8: [16, 0, 4]}}, 'head': {'rotation': {0: [26, 0, 8], .4: [26, 0, -8], .8: [26, 0, 8]}}, 'jaw': {'rotation': {0: [22, 0, 0]}},
+                  'tail': {'rotation': {0: [-22, 0, 0]}}, 'tail_mid': {'rotation': {0: [-18, 0, 0]}}, 'tail_tip': {'rotation': {0: [0, 0, 0]}}})
+    for name in ('left_front_claw', 'right_front_claw', 'left_back_claw', 'right_back_claw'): hover.pop(name)
+    w.animate('hover', .8, hover, loop=True)
+    w.animate('exhausted', 2.4, breathe(pose(wing=(0, 8, -30), wing_tip=(0, 0, -26), hind_wing=(0, 10, -34), body=(10, 0, 5), neck=(26, 0, 0), head=(30, 0, 10), jaw=(34, 0, 0), antenna=(40, 0, 10), front_arm=(-20, 0, 30), back_arm=(20, 0, 30), tail=(-34, 0, 0), tail_mid=(-20, 0, 0)), 2.4, 3.5), loop=True)
+    # Troca de fase: fecha-se num casulo de asas enquanto os anéis disparam para fora e voltam.
+    w.animate('transition', 2, breathe(pose(wing=(0, 58, -34), wing_tip=(0, 74, -10), hind_wing=(0, 40, -40), body=(30, 0, 0), neck=(30, 0, 0), head=(34, 0, 0), front_arm=(-40, 0, -24), back_arm=(-20, 0, -20), tail=(-50, 0, 0), tail_mid=(-50, 0, 0)), .5, 3,
+        {'outer_ring_tilt': {'scale': {0: [1, 1, 1], 1: [1.35, 1.35, 1.35], 1.8: [1, 1, 1]}, 'rotation': {0: [0, 0, 0], 2: [180, 0, 180]}}, 'inner_ring_tilt': {'scale': {0: [1, 1, 1], 1: [1.6, 1.6, 1.6], 1.8: [1, 1, 1]}, 'rotation': {0: [0, 0, 0], 2: [-180, 0, -180]}}}), loop=True)
+    # Morre desfiando: arqueia, os anéis se soltam, as asas cedem e o corpo se fecha no coração.
+    death = {'body': {'rotation': {0: [0, 0, 0], .5: [-50, 0, 0], 1.6: [30, 0, 20], 3: [80, 0, 40]}, 'position': {0: [0, 0, 0], .5: [0, 5, 0], 1.6: [0, -4, 0], 3: [0, -16, 0]}},
+             'root': {'scale': {0: [1, 1, 1], 2.3: [1, 1, 1], 3: [.05, .05, .05]}}, 'head': {'rotation': {0: [0, 0, 0], .5: [-40, 0, 0], 1.6: [40, 0, 20]}}, 'jaw': {'rotation': {0: [0, 0, 0], .4: [54, 0, 0], 2: [30, 0, 0]}},
+             'outer_ring_tilt': {'scale': {0: [1, 1, 1], 1.5: [1.7, 1.7, 1.7], 2.4: [2, .2, 2]}, 'position': {0: [0, 0, 0], 1: [0, 4, 0], 2.4: [0, -16, 0]}, 'rotation': {0: [0, 0, 0], 2.4: [50, 0, -30]}},
+             'inner_ring_tilt': {'scale': {0: [1, 1, 1], 1.2: [1.4, 1.4, 1.4], 2.4: [1.6, .2, 1.6]}, 'position': {0: [0, 0, 0], 2.4: [0, -14, 0]}, 'rotation': {0: [0, 0, 0], 2.4: [-60, 0, 40]}},
+             'tail': {'rotation': {0: [0, 0, 0], .5: [50, 0, 0], 2: [-50, 0, 0]}}}
+    for name, sign in (('left', 1), ('right', -1)):
+        death[name + '_wing'] = {'rotation': {0: [0, 0, 0], .5: [0, 0, -50 * sign], 1.6: [0, -20 * sign, 50 * sign], 3: [0, -60 * sign, 80 * sign]}}
+        death[name + '_wing_tip'] = {'rotation': {0: [0, 0, 0], .5: [0, 0, -24 * sign], 1.8: [0, 0, 50 * sign]}}
+    w.animate('death', 3, death)
+    for name, turn in (('gears_clockwise', -360), ('gears_counter', 360)): w.animate(name, 6, {'outer_ring': {'rotation': {0: [0, 0, 0], 6: [0, turn, 0]}}, 'inner_ring': {'rotation': {0: [0, 0, 0], 6: [0, turn, 0]}}}, loop=True)
+    w.save()
+    # A fase 3 é a mesma pele com as runas em ouro e os fios em azul.
+    swap = {RUNE[:3]: (255, 206, 112), THREAD[:3]: (112, 208, 235)}
+    for suffix in ('', '_glowmask'):
+        im = Image.open(f'{ASSETS}textures/entity/nightmare_weaver{suffix}.png').convert('RGBA')
+        im.putdata([(*swap.get(p[:3], p[:3]), p[3]) for p in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())])
+        im.save(f'{ASSETS}textures/entity/nightmare_weaver_collapse{suffix}.png')
+
+
 if __name__ == '__main__':
+    nightmare_weaver()
     windmill_sails()
     abyssal_phantom()
     crawling_phantom()

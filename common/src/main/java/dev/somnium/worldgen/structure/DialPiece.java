@@ -1,5 +1,7 @@
 package dev.somnium.worldgen.structure;
 
+import java.util.List;
+
 import dev.somnium.block.DialStoneBlock;
 import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
@@ -26,8 +28,23 @@ public class DialPiece extends StructurePiece {
     /** Uma árvore do chunk vizinho pode ter entrado neste depois que ele ficou pronto. */
     private static final int REACH = 8;
 
+    /** Onde fica a marca acesa de cada pilar. */
+    public static final int HOUR_HEIGHT = 3;
+    /** Altura do meio do casulo sobre o centro do piso. */
+    public static final int COCOON_MIDDLE = COCOON + 3;
+
     private final BlockPos center;
     private final int seed;
+
+    private static boolean isCocoon(int x, int y, int z) {
+        double cy = (y - COCOON_MIDDLE) / 3.4, cr = Math.hypot(x, z) / 1.8;
+        return y >= COCOON && cy * cy + cr * cr <= 1;
+    }
+
+    /** Os blocos do casulo da arena com este centro. */
+    public static List<BlockPos> cocoon(BlockPos center) {
+        return BlockPos.betweenClosedStream(center.offset(-2, COCOON, -2), center.offset(2, COCOON + 7, 2)).filter(pos -> isCocoon(pos.getX() - center.getX(), pos.getY() - center.getY(), pos.getZ() - center.getZ())).map(BlockPos::immutable).toList();
+    }
 
     public DialPiece(BlockPos center, int seed) {
         super(SomniumStructures.DIAL_PIECE, 0, new BoundingBox(center.getX() - CLEAR_RADIUS, center.getY() + BOTTOM, center.getZ() - CLEAR_RADIUS,
@@ -87,10 +104,9 @@ public class DialPiece extends StructurePiece {
         if (y == 1 && x == 0 && z == 0) return SomniumBlocks.WEAVER_ALTAR.defaultBlockState();
         if (y > 0) {
             // Casulo: um ovo alto suspenso sobre o altar.
-            double cy = (y - COCOON - 3) / 3.4, cr = distance / 1.8;
-            if (y >= COCOON && cy * cy + cr * cr <= 1) return SomniumBlocks.WEAVER_COCOON.defaultBlockState();
+            if (isCocoon(x, y, z)) return SomniumBlocks.WEAVER_COCOON.defaultBlockState();
             int hour = pillar(x, z);
-            if (hour >= 0 && y <= pillarHeight(hour)) return dial(y == 3 ? DialStoneBlock.HOUR : y == 1 || y == pillarHeight(hour) ? DialStoneBlock.RING : DialStoneBlock.PLAIN);
+            if (hour >= 0 && y <= pillarHeight(hour)) return dial(y == HOUR_HEIGHT ? DialStoneBlock.HOUR : y == 1 || y == pillarHeight(hour) ? DialStoneBlock.RING : DialStoneBlock.PLAIN);
             return Blocks.AIR.defaultBlockState();
         }
         if (y == -ISLAND_DROP) for (int i = 0; i < ISLANDS; i++) {

@@ -8,12 +8,21 @@
         "fabric-client-gametest": [
             "dev.somnium.test.MovementClientTest",
             "dev.somnium.test.CreatureClientTest",
+            "dev.somnium.test.WeaverClientTest",
             "dev.somnium.test.ForestClientTest",
             "dev.somnium.test.StructureClientTest",
             "dev.somnium.test.TravelClientTest"
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
+            "dev.somnium.test.WeaverGameTest",
+            "dev.somnium.test.WeaverAltarGameTest",
+            "dev.somnium.test.WeaverPhaseOneGameTest",
+            "dev.somnium.test.WeaverPhaseTwoGameTest",
+            "dev.somnium.test.WeaverPhaseThreeGameTest",
+            "dev.somnium.test.WeaverRewardGameTest",
+            "dev.somnium.test.AstralClockGameTest",
+            "dev.somnium.test.TwilightWingsGameTest",
             "dev.somnium.test.NightmareGenGameTest",
             "dev.somnium.test.AbyssalPhantomGameTest",
             "dev.somnium.test.CrawlingPhantomGameTest",

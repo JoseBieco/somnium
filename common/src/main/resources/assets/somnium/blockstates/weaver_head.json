@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "somnium:block/weaver_head"
+    },
+    "facing=east": {
+      "model": "somnium:block/weaver_head",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "somnium:block/weaver_head",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "somnium:block/weaver_head",
+      "y": 270
+    }
+  }
+}

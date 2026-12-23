@@ -531,7 +531,7 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 
 | Onde | Problema | Correção | Como sei |
 |---|---|---|---|
-| 5.3, 5.8 | Com 350 de vida, a luta duraria de 0,7 a 2,3 minutos, não de 4 a 8 | Metade do dano em voo, e medir antes da arte | Conta |
+| 5.3, 5.8 | Com 350 de vida, a luta duraria de 0,7 a 2,3 minutos, não de 4 a 8 | Metade do dano em voo, e medir antes da arte. Medido: virou um quarto, e o chefe paira 50 ticks | Conta |
 | 5.1 | Uma Maça em queda pularia fases | Um golpe não atravessa 65% nem 30% | Conta |
 | 5.1 | 105 de 350 é 30% exatos, e o roteiro dizia fase 2 | Fase 3 | Especificação |
 | 5.2 | Chefe e altar salvos em lugares diferentes poderiam se duplicar numa queda | Só o altar é salvo | Leitura |

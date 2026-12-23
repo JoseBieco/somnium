@@ -23,5 +23,123 @@
         "pitch": 0.6
       }
     ]
+  },
+  "entity.nightmare_weaver.needles": {
+    "subtitle": "subtitles.somnium.weaver.needles",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 1.5
+      }
+    ]
+  },
+  "entity.nightmare_weaver.web": {
+    "subtitle": "subtitles.somnium.weaver.web",
+    "sounds": [
+      {
+        "name": "minecraft:block.trial_spawner.about_to_spawn_item",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.nightmare_weaver.dive": {
+    "subtitle": "subtitles.somnium.weaver.dive",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.nightmare_weaver.clones": {
+    "subtitle": "subtitles.somnium.weaver.clones",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.prepare_mirror",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.nightmare_weaver.call": {
+    "subtitle": "subtitles.somnium.weaver.call",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_attack",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.nightmare_weaver.inversion": {
+    "subtitle": "subtitles.somnium.weaver.inversion",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.nightmare_weaver.pockets": {
+    "subtitle": "subtitles.somnium.weaver.pockets",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.nightmare_weaver.spiral": {
+    "subtitle": "subtitles.somnium.weaver.spiral",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_charge",
+        "type": "event",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "entity.nightmare_weaver.tick": {
+    "subtitle": "subtitles.somnium.weaver.tick",
+    "sounds": [
+      {
+        "name": "minecraft:block.lever.click",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.nightmare_weaver.heartbeat": {
+    "subtitle": "subtitles.somnium.weaver.heartbeat",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.nightmare_weaver.hover": {
+    "subtitle": "subtitles.somnium.weaver.hover",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.tendril_clicks",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "music_disc.insomnia": {
+    "sounds": [
+      {
+        "name": "somnium:records/insomnia",
+        "stream": true
+      }
+    ]
   }
 }
