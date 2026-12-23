@@ -34,6 +34,6 @@ Testado em 23/12/2026 num servidor dedicado, com cada mod sozinho e com todos ju
 | Iris com Complementary Reimagined | r5.10.1 | Funciona, menos a neblina de dentro da Névoa. Os olhos dos mobs não acendiam: o Iris não desenha o tipo de brilho da GeckoLib. Corrigido, usando o dos olhos do Enderman |
 | Xaero's Minimap | 26.6.4 | Funciona. O mapa mostra o Plano e os mobs |
 | Mod Menu | 22.0.0-rc.3, com Text Placeholder API 3.3.0 | Funciona. Mostra o ícone do mod |
-| JEI | 32.5.0.18 | **Não testado.** Exige também o MezzConfig, que não foi baixado |
+| JEI | 32.5.0.18, com MezzConfig 0.7.6 | Funciona. Mostra as 28 receitas de bancada, as 7 de ferraria e os itens do mod. Testado com o JEI no cliente e no servidor |
 
 **Limite com shader:** o pacote desenha a própria neblina e ignora a do jogo. Quem entra na Névoa Solidificada enxerga através dela. Outros pacotes podem se comportar de outro jeito.

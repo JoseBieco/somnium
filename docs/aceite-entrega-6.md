@@ -31,4 +31,4 @@ Outros mods: ver `compatibilidade.md`. Cinco jogadores: idem.
 ## O que falta
 
 - Partidas de pessoas, do zero ao Fuso, e lutas de verdade: `guia-de-partida.md`. A `1.0.0` só sai depois delas.
-- JEI, Linux e latência alta não foram testados.
+- Linux e latência alta não foram testados.
