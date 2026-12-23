@@ -74,7 +74,7 @@ public class Updraft extends Entity {
     private void particles() {
         for (int i = 0; i < 4; i++) {
             double angle = random.nextDouble() * Math.PI * 2, distance = Math.sqrt(random.nextDouble()) * RADIUS;
-            level().addParticle(ParticleTypes.CLOUD, getX() + Math.cos(angle) * distance, getY() + random.nextDouble() * (HEIGHT - 3), getZ() + Math.sin(angle) * distance, 0, 0.35, 0);
+            level().addParticle(ParticleTypes.CLOUD, true, true, getX() + Math.cos(angle) * distance, getY() + random.nextDouble() * (HEIGHT - 3), getZ() + Math.sin(angle) * distance, 0, 0.35, 0);
         }
     }
 

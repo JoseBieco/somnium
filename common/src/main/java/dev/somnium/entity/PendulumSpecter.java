@@ -112,7 +112,7 @@ public class PendulumSpecter extends NightmareMonster {
         var dust = new DustParticleOptions(isWarning() ? WARNING_COLOR : isFast() ? FAST_COLOR : SLOW_COLOR, 1.2F);
         for (int i = 0; i < particles; i++) {
             double angle = random.nextDouble() * Math.PI * 2;
-            level().addParticle(dust, getX() + Math.cos(angle) * AURA, getY() + 0.1, getZ() + Math.sin(angle) * AURA, 0, 0, 0);
+            level().addParticle(dust, true, true, getX() + Math.cos(angle) * AURA, getY() + 0.1, getZ() + Math.sin(angle) * AURA, 0, 0, 0);
         }
     }
 

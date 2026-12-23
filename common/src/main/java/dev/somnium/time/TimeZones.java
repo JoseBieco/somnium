@@ -124,7 +124,7 @@ public final class TimeZones {
     public static void outline(ServerLevel level, Vec3 center, double radius) {
         for (int i = 0; i < OUTLINE_PARTICLES; i++) {
             Vec3 dot = center.add(new Vec3(level.getRandom().nextGaussian(), level.getRandom().nextGaussian(), level.getRandom().nextGaussian()).normalize().scale(radius));
-            level.sendParticles(OUTLINE, dot.x, dot.y, dot.z, 1, 0, 0, 0, 0);
+            level.sendParticles(OUTLINE, true, true, dot.x, dot.y, dot.z, 1, 0, 0, 0, 0);
         }
     }
 

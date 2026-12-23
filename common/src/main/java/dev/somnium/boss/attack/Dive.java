@@ -45,14 +45,14 @@ public final class Dive implements WeaverAttack {
         }
         if (end == null) return;
         boss.face(end);
-        // A linha do golpe, do corpo ao fim: dá para ver de que lado sair.
+        // A linha do golpe, do corpo ao fim: dá para ver de que lado sair. Os "true" a mostram com partículas no mínimo e a mais de 32 blocos.
         Vec3 way = end.subtract(boss.position());
         for (double at = level.getRandom().nextDouble() * 0.2; at < 1; at += 0.2) {
             Vec3 dot = boss.position().add(way.scale(at));
-            level.sendParticles(ParticleTypes.CRIT, dot.x, dot.y + 0.4, dot.z, 1, 0.1, 0.1, 0.1, 0);
+            level.sendParticles(ParticleTypes.CRIT, true, true, dot.x, dot.y + 0.4, dot.z, 1, 0.1, 0.1, 0.1, 0);
         }
         double angle = tick * 0.9;
-        level.sendParticles(ParticleTypes.WITCH, end.x + Math.cos(angle) * NightmareWeaver.HALF_WIDTH, end.y - HOVER + 0.1, end.z + Math.sin(angle) * NightmareWeaver.HALF_WIDTH, 2, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.WITCH, true, true, end.x + Math.cos(angle) * NightmareWeaver.HALF_WIDTH, end.y - HOVER + 0.1, end.z + Math.sin(angle) * NightmareWeaver.HALF_WIDTH, 2, 0, 0, 0, 0);
     }
 
     @Override

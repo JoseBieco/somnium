@@ -88,6 +88,6 @@ public final class Rewind {
         }
         long left = point.until - point.level.getGameTime();
         if (left < 0) finish(player);
-        else if (left % SPARK_INTERVAL == 0) point.level.sendParticles(player, ParticleTypes.END_ROD, false, false, point.pos.x, point.pos.y + 1, point.pos.z, 1, 0.15, 0.4, 0.15, 0);
+        else if (left % SPARK_INTERVAL == 0) point.level.sendParticles(player, ParticleTypes.END_ROD, true, true, point.pos.x, point.pos.y + 1, point.pos.z, 1, 0.15, 0.4, 0.15, 0);
     }
 }

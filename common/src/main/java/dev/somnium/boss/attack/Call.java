@@ -18,7 +18,7 @@ public final class Call implements WeaverAttack {
     @Override
     public void warn(NightmareWeaver boss, int tick) {
         boss.show(NightmareWeaver.Act.SCREAM);
-        if (boss.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.SCULK_SOUL, boss.getX(), boss.getY(), boss.getZ(), 2, 1.5, 0.3, 1.5, 0.02);
+        if (boss.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.SCULK_SOUL, true, true, boss.getX(), boss.getY(), boss.getZ(), 2, 1.5, 0.3, 1.5, 0.02);
     }
 
     @Override

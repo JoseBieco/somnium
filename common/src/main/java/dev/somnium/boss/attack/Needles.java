@@ -17,7 +17,7 @@ public final class Needles implements WeaverAttack {
         if (tick == 0) target = boss.pickTarget();
         boss.show(NightmareWeaver.Act.SPREAD);
         if (target != null) boss.face(target.position());
-        if (boss.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.WITCH, boss.getX(), boss.getY(0.6), boss.getZ(), 6, 2.5, 0.3, 2.5, 0);
+        if (boss.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.WITCH, true, true, boss.getX(), boss.getY(0.6), boss.getZ(), 6, 2.5, 0.3, 2.5, 0);
     }
 
     @Override

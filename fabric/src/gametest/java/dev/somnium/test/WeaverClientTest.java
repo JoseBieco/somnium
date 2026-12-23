@@ -9,13 +9,24 @@ import dev.somnium.Somnium;
 import dev.somnium.boss.FightRules.Attack;
 import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.WeaverSounds;
+import dev.somnium.boss.attack.Call;
+import dev.somnium.boss.attack.Dive;
+import dev.somnium.boss.attack.Inversion;
+import dev.somnium.boss.attack.Needles;
+import dev.somnium.boss.WeaverAttack;
+import dev.somnium.entity.PendulumSpecter;
+import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.time.TimeZones;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -47,6 +58,7 @@ public class WeaverClientTest implements FabricClientGameTest {
             for (var act : NightmareWeaver.Act.values()) pose(act, act == NightmareWeaver.Act.EXHAUSTED ? 90 : 350, act.name().toLowerCase());
             server(p -> bosses(p, boss -> boss.setYRot(150)));
             itens();
+            acessivel();
         } finally {
             world.close();
         }
@@ -101,6 +113,55 @@ public class WeaverClientTest implements FabricClientGameTest {
         world.getServer().runCommand("time set noon");
         client.waitTicks(20);
         client.takeScreenshot("tecelao_itens");
+    }
+
+    /** Com as partículas no mínimo e do outro lado da arena, o que avisa de perigo continua à vista. */
+    private void acessivel() {
+        client.runOnClient(mc -> {
+            mc.options.particles().set(ParticleStatus.MINIMAL);
+            mc.options.screenEffectScale().set(0.0);
+        });
+        server(p -> {
+            p.setGameMode(GameType.SURVIVAL);
+            p.getAbilities().invulnerable = true;
+            p.teleportTo(p.level(), 0.5, 201, 19.5, java.util.Set.of(), 180, 0, true);
+            p.level().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, new AABB(FLOOR).inflate(60)).forEach(e -> e.discard());
+            p.level().removeBlock(FLOOR.offset(0, 1, 9), false);
+            var boss = NightmareWeaver.wake(p.level(), FLOOR, 350, 350);
+            boss.setNoAi(true);
+            boss.snapTo(0.5, 203, -13.5, 0, 0);
+        });
+        client.waitTicks(20);
+        check(particles(p -> {}) == 0, "há partículas sem ataque nenhum");
+        attack("Mergulho", new Dive(true));
+        attack("Agulhas", new Needles());
+        attack("Inversão", new Inversion());
+        attack("Chamado", new Call());
+        check(particles(p -> TimeZones.outline(p.level(), p.position().add(0, 0, -34), 4)) > 0, "zona de tempo invisível");
+        server(p -> bosses(p, NightmareWeaver::discard));
+        check(particles(p -> {
+            var specter = SomniumEntities.PENDULUM_SPECTER.create(p.level(), EntitySpawnReason.COMMAND);
+            specter.setNoAi(true);
+            specter.snapTo(0.5, 201, 8.5, 0, 0);
+            p.level().addFreshEntity(specter);
+        }) > 0, "borda da aura invisível");
+        client.takeScreenshot("acessivel_aura");
+        server(p -> p.level().getEntitiesOfClass(PendulumSpecter.class, new AABB(FLOOR).inflate(60)).forEach(e -> e.discard()));
+        check(particles(p -> Updraft.spawn(p.level(), new net.minecraft.world.phys.Vec3(0.5, 201, 8.5), 100)) > 0, "corrente de ar invisível");
+    }
+
+    private void attack(String name, WeaverAttack attack) {
+        check(particles(p -> bosses(p, boss -> { for (int tick = 0; tick < 3; tick++) attack.warn(boss, tick); })) > 0, name + " sem aviso visível");
+        client.takeScreenshot("acessivel_" + name.toLowerCase());
+    }
+
+    /** Quantas partículas existem pouco depois de {@code cause}, partindo do zero. */
+    private int particles(Consumer<ServerPlayer> cause) {
+        client.waitTicks(5);
+        client.runOnClient(mc -> mc.particleEngine.clearParticles());
+        server(cause);
+        client.waitTicks(4);
+        return client.computeOnClient(mc -> Integer.parseInt(mc.particleEngine.countParticles().replaceFirst("\\D*(\\d+).*", "$1")));
     }
 
     private static void bosses(ServerPlayer p, Consumer<NightmareWeaver> action) { p.level().getEntitiesOfClass(NightmareWeaver.class, new AABB(FLOOR).inflate(60)).forEach(action); }

@@ -22,7 +22,7 @@ public final class Inversion implements WeaverAttack {
         for (int i = 0; i < DOTS; i++) {
             double angle = i * Math.TAU / DOTS, radius = 3 + tick * 0.6;
             Vec3 dot = WeaverArena.above(boss.center(), 0.1).add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-            level.sendParticles(ParticleTypes.END_ROD, dot.x, dot.y, dot.z, 0, 0, 1, 0, 0.25);
+            level.sendParticles(ParticleTypes.END_ROD, true, true, dot.x, dot.y, dot.z, 0, 0, 1, 0, 0.25);
         }
     }
 
