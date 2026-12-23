@@ -8,6 +8,8 @@ import math
 import random
 from PIL import Image
 
+from faces import clashes, quads
+
 ASSETS = 'common/src/main/resources/assets/somnium/'
 
 WOOL = [(188, 182, 214), (208, 203, 230), (226, 222, 242), (240, 238, 251), (252, 251, 255)]
@@ -77,7 +79,22 @@ class Creature:
         if loop: body['loop'] = True
         self.animations[name] = body
 
+    def separate(self):
+        """Afasta por pouco as faces que ficaram no mesmo plano: de longe, elas piscariam."""
+        cubes = {(b['name'], i): c for b in self.bones for i, c in enumerate(b['cubes'])}
+        for _ in range(12):
+            moved = {b for _, _, _, b, _ in clashes(quads({'bones': self.bones}, self.image, {}))}
+            if not moved: return
+            for key in moved:
+                cube = cubes[key]
+                if min(cube['size']) == 0:
+                    axis = cube['size'].index(0)
+                    cube['origin'][axis] = round(cube['origin'][axis] + .08, 3)
+                else: cube['inflate'] = round(cube.get('inflate', 0) + .07, 3)
+        print(f'{self.name}: ainda há faces coladas')
+
     def save(self):
+        self.separate()
         geometry = {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {
             'identifier': 'geometry.' + self.name, 'texture_width': self.size[0], 'texture_height': self.size[1],
             'visible_bounds_width': self.bounds[0], 'visible_bounds_height': self.bounds[1], 'visible_bounds_offset': [0, self.bounds[1] / 2, 0]}, 'bones': self.bones}]}
@@ -103,21 +120,22 @@ def swing(angle, length, axis=0):
     return {0: at(0), length / 4: at(angle), length * 3 / 4: at(-angle), length: at(0)}
 
 
-def egg(name, base, spots):
-    """Ovo de criatura, desenho próprio."""
-    im, r = Image.new('RGBA', (16, 16), (0, 0, 0, 0)), random.Random(name)
-    marks = [(r.randint(4, 11), r.randint(4, 12), r.choice((1, 1.5))) for _ in range(6)]
-    for y in range(1, 15):
-        for x in range(2, 14):
-            def far(x, y):
-                ry, rx = (y - 8.5) / 6.2, (x - 7.5) / (4.9 if y > 8 else 4.9 - (8 - y) * .32)
-                return rx * rx + ry * ry, rx, ry
-            d, rx, ry = far(x, y)
-            if d > 1: continue
-            edge = max(far(x + 1, y)[0], far(x - 1, y)[0], far(x, y + 1)[0], far(x, y - 1)[0]) > 1
-            palette = spots if any(math.hypot(x - mx, y - my) <= mr for mx, my, mr in marks) else base
-            tone = palette[min(max(round(1.8 - rx * 1.1 - ry * 1.2), 0), len(palette) - 1)]
-            im.putpixel((x, y), (*(c * 5 // 9 for c in base[0]), 255) if edge else (*tone, 255))
+EGG = (2, 3, 4, 4, 5, 5, 6, 6, 6, 6, 5, 4)  # meia largura de cada linha, a partir da linha 3
+
+
+def egg(name, base, marks, colors):
+    """Ovo no padrão atual do jogo: a casca tem a cor da criatura e leva os traços dela. `marks` são 16 linhas; ponto mantém o que há embaixo.
+    `base` vai do contorno ao brilho; `colors` dá a cor de cada letra."""
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    inside = {(x, y + 3) for y, half in enumerate(EGG) for x in range(8 - half, 8 + half)}
+    for x, y in inside:
+        if any((x + dx, y + dy) not in inside for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): tone = 0
+        else: tone = min(max(round(3.4 - math.hypot(x - 5.6, y - 6.4) * .42), 1), len(base) - 1)
+        im.putpixel((x, y), (*base[tone], 255))
+    for y, row in enumerate(marks):
+        assert len(row) == 16, f'{name}, linha {y}: {len(row)}'
+        for x, c in enumerate(row):
+            if c != '.': im.putpixel((x, y), (*colors[c][:3], 255))
     im.save(f'{ASSETS}textures/item/{name}_spawn_egg.png')
 
 
@@ -237,6 +255,7 @@ def paralysis_sentinel():
     idle['body'] = {'rotation': {0: [0, 0, 0], 3: [1.5, 0, 1], 6: [0, 0, 0]}}
     idle['left_leg'] = {'rotation': {0: [-4, 0, -2]}}; idle['right_leg'] = {'rotation': {0: [5, 0, 3]}}
     st.animate('idle', 6, idle, loop=True)
+    st.animate('still', 1, {bone: {'rotation': {0: turn}} for bone, turn in {**cover, 'neck': [16, 0, 0], 'left_leg': [-4, 0, -2], 'right_leg': [5, 0, 3]}.items()}, loop=True)
     st.animate('run', .7, {'hips': {'rotation': {0: [16, 0, 0]}, 'position': {0: [0, -1, 0], .175: [0, .3, 0], .35: [0, -1, 0], .525: [0, .3, 0], .7: [0, -1, 0]}},
         'body': {'rotation': {0: [10, 6, 0], .35: [10, -6, 0], .7: [10, 6, 0]}}, 'neck': {'rotation': {0: [-32, 0, 0]}}, 'head': {'rotation': {0: [-8, 0, 6], .35: [-8, 0, -6], .7: [-8, 0, 6]}},
         'left_leg': {'rotation': {0: [44, 0, 0], .35: [-44, 0, 0], .7: [44, 0, 0]}}, 'right_leg': {'rotation': {0: [-44, 0, 0], .35: [44, 0, 0], .7: [-44, 0, 0]}},  # começa na passada aberta: é a pose em que ela aparece se foi vista só agora
@@ -255,7 +274,11 @@ def paralysis_sentinel():
         'shards': {'position': {0: [0, 0, 0], .3: [0, 4, 3], .8: [0, -10, 6]}, 'scale': {0: [1, 1, 1], .5: [1, 1, 1], .9: [0, 0, 0]}},
         'left_arm': {'position': {0: [0, 0, 0], .5: [0, 0, 0], .9: [4, -6, 0]}, 'rotation': {0: [0, 0, 0], .9: [-80, 0, 40]}}, 'right_arm': {'position': {0: [0, 0, 0], .4: [0, 0, 0], .8: [-4, -6, 0]}, 'rotation': {0: [0, 0, 0], .8: [-70, 0, -50]}}})
     st.save()
-    egg('paralysis_sentinel', CLAY[1:], RAG)
+    egg('paralysis_sentinel', [CLAY[0], *CLAY[1:]], [
+        '................', '................', '................', '.........K......',
+        '........K.......', '.........K......', '.....KKK..KKK...', '....KKHK..KHKK..',
+        '....KKEK..KEKK..', '.........K......', '..kwk.kwk.kwk...', '..wCwCwCwCwCw...',
+        '..rRrRrRRrRrRr..', '...RrRrRrRRrR...', '....r.r..r.r....', '................'], {'K': (30, 26, 40), 'H': HOT, 'E': EYE, 'w': CLAY[5], 'C': CLAY[1], 'k': CLAY[2], 'r': RAG[1], 'R': RAG[3]})
 
 
 def out_back(face, x, y, w, h, side):
@@ -347,7 +370,11 @@ def abyssal_phantom():
                             'left_wing': {'rotation': {0: [0, 0, 0], .5: [0, 0, 78]}}, 'right_wing': {'rotation': {0: [0, 0, 0], .5: [0, 0, -78]}},
                             'tail_tip': {'position': {0: [0, 0, 0], 1: [0, -4, 10]}, 'rotation': {0: [0, 0, 0], 1: [0, 0, 400]}}})
     ph.save()
-    egg('abyssal_phantom', NIGHT, BRASS[2:])
+    egg('abyssal_phantom', [(10, 8, 24), *NIGHT[1:]], [
+        '................', '...bb......bb...', '...bw......wb...', '...bw......wb...',
+        '................', 'k......s.......k', 'nk............kn', 'nnk.KKK..KKK.knn',
+        'nmnkKee..eeKknmn', 'nmn.........snmn', 'knk.bwwwwwwb.knk', '.k..wbwbbwbw..k.',
+        '.....s..........', '..........s.....', '................', '................'], {'b': (118, 124, 156), 'w': STAR[2], 's': STAR[3], 'n': NIGHT[2], 'm': NIGHT[4], 'k': (10, 8, 24), 'K': (10, 8, 24), 'e': (150, 232, 240)})
 
 
 def crawling_phantom():
@@ -410,7 +437,11 @@ def crawling_phantom():
     ph.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], .4: [1.15, .7, 1.15], 1: [1.3, .05, 1.3]}}, 'left_wing': {'rotation': {0: [0, 0, 0], .4: [0, 20, -34]}}, 'right_wing': {'rotation': {0: [0, 0, 0], .4: [0, -20, 34]}},
                             'jaw': {'rotation': {0: [0, 0, 0], .3: [40, 0, 0]}}})
     ph.save()
-    egg('crawling_phantom', HIDE, [EYE[:3], HOT[:3]])
+    egg('crawling_phantom', [(14, 10, 22), *HIDE[1:]], [
+        '................', '................', '................', '.......HH.......',
+        '......h..h......', '.....h.HH.h.....', '......h..h......', '.....h....h.....',
+        '...KKKKKKKKKK...', '...KreHHHHerK...', '...KKrrrrrrKK...', '.c...KKKKKK...c.',
+        'cwk.wCwCwCwC.kwc', 'cw.c........c.wc', '.c.c........c.c.', '................'], {'H': HOT, 'h': HIDE[4], 'e': EYE, 'r': (150, 44, 78), 'K': (14, 10, 22), 'k': HIDE[0], 'c': CLAW[1], 'w': CLAW[3], 'C': CLAW[0]})
 
 
 def distorted_vex():
@@ -482,7 +513,11 @@ def distorted_vex():
                                 'head': {'rotation': {0: [0, 0, -7], .1: [0, 0, 7], .2: [0, 0, -7], .3: [0, 0, 7], .4: [0, 0, -7]}}, 'shards': {'position': {0: [0, 3, 0]}, 'rotation': {0: [0, 0, 0], .4: [0, 120, 0]}}}, loop=True)
     vex.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], .3: [1.3, .8, 1.3], 1: [0, 0, 0]}}, 'head': {'position': {0: [0, 0, 0], 1: [0, 8, 0]}}, 'shards': {'scale': {0: [1, 1, 1], .5: [3, 3, 3], 1: [0, 0, 0]}}, 'right_arm': {'position': {0: [0, 0, 0], 1: [-6, 0, 0]}}})
     vex.save()
-    egg('distorted_vex', BODY, RIFT[1:])
+    egg('distorted_vex', [(28, 14, 46), *BODY[1:]], [
+        '................', '.a............a.', '.ba..........ab.', 'acba........abca',
+        '.acb...d...abca.', '..ac...cd..aca..', '...a....c...a...', '....KKK..KKK....',
+        '....Kdc..cdK....', '.......dc.......', '......cd........', '.......cd.......',
+        '........dc......', '.......cd.......', '................', '................'], {'a': RIFT[0], 'b': RIFT[1], 'c': RIFT[2], 'd': RIFT[3], 'K': (28, 14, 46)})
 
 
 def pendulum_specter():
@@ -575,7 +610,11 @@ def pendulum_specter():
     sp.animate('death', 1, {'root': {'scale': {0: [1, 1, 1], .5: [1, .8, 1], 1: [.6, .1, .6]}}, 'head': {'position': {0: [0, 0, 0], .4: [0, 3, 0], 1: [0, -14, -6]}, 'rotation': {0: [0, 0, 0], 1: [50, 0, 180]}},
                             'halo': {'position': {0: [0, 0, 0], 1: [0, 4, 12]}, 'rotation': {0: [0, 0, 0], 1: [0, 0, 540]}}, 'pendulum': {'position': {0: [0, 0, 0], .5: [0, -10, 0]}}})
     sp.save()
-    egg('pendulum_specter', VEIL, BRASS[1:])
+    egg('pendulum_specter', [(12, 14, 30), *VEIL[1:]], [
+        '................', '................', '................', '................',
+        '................', '.....abbbba.....', '....abwwwwba....', '...abwwKwwwba...',
+        '...abwwKwwwba...', '...abwwKKKwba...', '...abwwwwwwba...', '....abwwwwba....',
+        '.....aabbaa.....', '.......bd.......', '......bddb......', '.......bb.......'], {'a': BRASS[1], 'b': BRASS[3], 'd': BRASS[4], 'w': (232, 226, 206), 'K': (20, 24, 44)})
 
 
 def cotton(palette, seed=0):
@@ -662,7 +701,11 @@ def mist_ram():
     ram.animate('eat', 2, {'head': {'position': down, 'rotation': chew}})
     ram.animate('dissolve', .5, {'root': {'scale': {0: [1.6, .05, 1.6], .3: [.9, 1.12, .9], .5: [1, 1, 1]}}})
     ram.save()
-    egg('mist_ram', PUFF, HORN)
+    egg('mist_ram', [(118, 108, 164), *PUFF[1:]], [
+        '................', '................', '................', '................',
+        '.HHH........HHH.', 'HiiiH..ww..HiiiH', 'Hi.jiHwwwwHij.iH', 'Hij..Hffffhi.jiH',
+        '.HiiiffffffiiiH.', '..HHHKcffcKHHH..', '.....fffffff....', '.....gFFFFg.....',
+        '.....gFKKFg.....', '......gggg......', '................', '................'], {'H': HORN[0], 'h': HORN[0], 'i': HORN[2], 'j': HORN[3], 'w': PUFF[4], 'f': FACE[2], 'F': FACE[3], 'g': FACE[0], 'K': (40, 34, 60), 'c': (120, 226, 236)})
 
 
 def cloud_allay():
@@ -698,8 +741,9 @@ def cloud_allay():
     allay.cube(tail, (-.5, -.4, .6), (2, 2, 2), PUFF, wisp)
     allay.cube(body, (-2, 7.6, -1.5), (4, 1, 3), DAWN, scarf, inflate=.15)
     ends = allay.bone('scarf', 'body', (1, 8, 1.4), (24, 0, 0))
-    allay.cube(ends, (.6, 2.4, 1.5), (2, 6, 0), DAWN, ribbon)
-    allay.cube(ends, (-.8, 3.8, 1.7), (2, 4, 0), DAWN, ribbon, rotation=(0, 0, 14))
+    # As duas pontas caem lado a lado, abertas, sem uma cobrir a outra.
+    allay.cube(ends, (.1, 2.2, 1.9), (2, 6, 0), DAWN, ribbon, rotation=(0, 0, -7), pivot=(1, 8.2, 1.9))
+    allay.cube(ends, (-1.7, 4.2, 2.2), (2, 4, 0), DAWN, ribbon, rotation=(0, 0, 11), pivot=(-.6, 8.2, 2.2))
     head = allay.bone('head', 'body', (0, 8.5, 0))
     allay.cube(head, (-2.5, 8.6, -2.5), (5, 5, 5), SKY, eyes)
     allay.cube(head, (-3, 12.4, -3), (6, 2, 6), PUFF, puff)
@@ -708,8 +752,9 @@ def cloud_allay():
     allay.pair(head, head, (2.4, 10.8, -1), (1, 3, 3), PUFF, puff)
     left, right = allay.bone('left_arm', 'body', (1.5, 7.6, 0)), allay.bone('right_arm', 'body', (-1.5, 7.6, 0))
     allay.pair(left, right, (1.6, 3.8, -.5), (1, 4, 1), SKY, skin)
-    left, right = allay.bone('left_wing', 'body', (.6, 7.5, 1.3)), allay.bone('right_wing', 'body', (-.6, 7.5, 1.3))
-    for i, (length, turn) in enumerate(((8, 118), (7, 88), (5, 58))): allay.pair(left, right, (-.9, 7.5 - length, 1.4 + i * .2), (3, length, 0), PUFF, feather, rotation=(0, 0, turn), pivot=(.6, 7.5, 1.3))
+    left, right = allay.bone('left_wing', 'body', (2, 7, .8)), allay.bone('right_wing', 'body', (-2, 7, .8))
+    # Cada pena começa fora do eixo: as dos dois lados nunca se cruzam nas costas.
+    for i, (length, turn) in enumerate(((8, 118), (7, 88), (5, 58))): allay.pair(left, right, (.5, 6.2 - length, .5 + i * .3), (3, length, 0), PUFF, feather, rotation=(0, 0, turn), pivot=(2, 7, .8))
 
     def flap(sign, wide, length, times):
         step = length / times / 2
@@ -718,12 +763,16 @@ def cloud_allay():
     allay.animate('fly', 2, {'body': {'position': {0: [0, 0, 0], 1: [0, .9, 0], 2: [0, 0, 0]}, 'rotation': {0: [6, 0, 0], 1: [10, 0, 0], 2: [6, 0, 0]}},
                              'left_wing': flap(-1, 48, 2, 4), 'right_wing': flap(1, 48, 2, 4), 'tail': {'rotation': {0: [14, 0, 0], 1: [26, 0, 5], 2: [14, 0, 0]}},
                              'scarf': {'rotation': {0: [10, 0, 0], .5: [28, 0, 8], 1: [14, 0, 0], 1.5: [30, 0, -8], 2: [10, 0, 0]}},
-                             'left_arm': {'rotation': {0: [10, 0, 12], 1: [18, 0, 18], 2: [10, 0, 12]}}, 'right_arm': {'rotation': {0: [10, 0, -12], 1: [18, 0, -18], 2: [10, 0, -12]}}}, loop=True)
+                             'left_arm': {'rotation': {0: [10, 0, -12], 1: [18, 0, -18], 2: [10, 0, -12]}}, 'right_arm': {'rotation': {0: [10, 0, 12], 1: [18, 0, 18], 2: [10, 0, 12]}}}, loop=True)
     # Chamado do vento: braços para cima e um giro.
     allay.animate('call', 1, {'root': {'rotation': {0: [0, 0, 0], .8: [0, 360, 0], 1: [0, 360, 0]}, 'position': {0: [0, 0, 0], .4: [0, 3, 0], 1: [0, 0, 0]}}, 'scarf': {'rotation': {0: [0, 0, 0], .3: [60, 0, 0], .8: [60, 0, 0], 1: [0, 0, 0]}},
-                              'left_arm': {'rotation': {0: [0, 0, 0], .2: [0, 0, 150], .8: [0, 0, 150], 1: [0, 0, 0]}}, 'right_arm': {'rotation': {0: [0, 0, 0], .2: [0, 0, -150], .8: [0, 0, -150], 1: [0, 0, 0]}}})
+                              'left_arm': {'rotation': {0: [0, 0, 0], .2: [0, 0, -150], .8: [0, 0, -150], 1: [0, 0, 0]}}, 'right_arm': {'rotation': {0: [0, 0, 0], .2: [0, 0, 150], .8: [0, 0, 150], 1: [0, 0, 0]}}})
     allay.save()
-    egg('cloud_allay', PUFF, SKY[1:])
+    egg('cloud_allay', [(66, 92, 156), *SKY[1:]], [
+        '.....pppppp.....', '....pwwwwwwp....', '...pwwwwwwwwp...', '...pwwqwwqwwp...',
+        '....pq.pp.qp....', '................', '.p............p.', 'pwp..wK..Kw..pwp',
+        'pwwp.cK..Kc.pwwp', '.pw..........wp.', '...r........r...', '..tsssssssssst..',
+        '...ttttttsstt...', '.........sr.....', '.........st.....', '................'], {'w': PUFF[4], 'q': PUFF[2], 'p': PUFF[0], 'K': (52, 70, 128), 'c': GLOW[0], 'r': DAWN[2], 's': DAWN[1], 't': DAWN[0]})
 
 
 def memory_firefly():
@@ -759,8 +808,8 @@ def memory_firefly():
         orbit = swarm.bone(name, 'root', (0, height, 0), (0, round(angle, 1), 0))
         light = MEMORY if i % 4 == 0 else LIGHT
         swarm.cube(orbit, (radius, height, -1), (1, 1, 1), SHELL, carved(SHELL, i))
-        swarm.cube(orbit, (radius, height - .1, 0), (1, 1, 1), light, glow(light), inflate=.12 if i % 3 else .4)
-        swarm.cube(orbit, (radius - 1, height + 1.05, -.6), (3, 0, 1), LIGHT, wing)
+        swarm.cube(orbit, (radius, height - .3, .1), (1, 1, 1), light, glow(light), inflate=.12 if i % 3 else .35)
+        for side in (0, 1): swarm.cube(orbit, (radius + (.6 if side else -1.6), height + 1.15, -1.1), (2, 0, 1), LIGHT, wing, rotation=(0, 0, -32 if side else 32), pivot=(radius + .5, height + 1.15, -.6))
         spins[name] = {'rotation': {0: [0, 0, 0], 8: [0, 360 * turns, 0]}, 'position': {0: [0, 0, 0], 2: [0, bob, 0], 4: [0, 0, 0], 6: [0, -bob, 0], 8: [0, 0, 0]}}
     for i, (kind, x, y, z) in enumerate((('casa', -3, 8, 1), ('gente', 3, 5, -2), ('lua', 1, 11.5, 2))):
         name = 'memory' + str(i)
@@ -769,7 +818,11 @@ def memory_firefly():
         spins[name] = {'rotation': {0: [0, 0, 0], 8: [0, (360, -360, 360)[i], 0]}, 'position': {0: [0, 0, 0], 2 + i: [0, 1, 0], 8: [0, 0, 0]}}
     swarm.animate('swarm', 8, spins, loop=True)
     swarm.save()
-    egg('memory_firefly', [(38, 34, 74), (52, 46, 98), (68, 60, 122), (88, 80, 148)], LIGHT)
+    egg('memory_firefly', [(18, 16, 40), (38, 34, 74), (56, 50, 104), (76, 68, 136), (100, 92, 166)], [
+        '.....a....a.....', '......a..a......', '......a..a......', '................',
+        '.ww..........ww.', 'wyyw.c....c.wyyw', 'wyzyw......wyzyw', '.wyzy......yzyw.',
+        '..wyw......wyw..', '...bbbbbbbbbb...', '..bccccccccccb..', '..bcdddddddccb..',
+        '..bcddddddcccb..', '...bccddccccb...', '....bbbbbbbb....', '................'], {'a': (90, 82, 150), 'w': (92, 150, 206), 'y': LIGHT[1], 'z': LIGHT[2], 'c': LIGHT[1], 'd': LIGHT[2], 'b': LIGHT[0]})
 
 
 def windmill_sails():
@@ -990,7 +1043,7 @@ def nightmare_weaver():
     w.animate('spread', .4, breathe(pose(wing=(0, 12, 26), wing_tip=(0, 10, 14), hind_wing=(0, 24, -14), body=(-34, 0, 0), head=(30, 0, 0), jaw=(16, 0, 0), front_arm=(-50, 0, 40), back_arm=(-30, 0, 36), front_claw=(20, 0, 40), back_claw=(20, 0, 40), tail=(30, 0, 0), tail_mid=(22, 0, 0)), .4, 2.5), loop=True)
     # Mergulho: recolhe-se em lança, a boca aberta.
     w.animate('scream', .3, breathe(pose(wing=(0, -62, 34), wing_tip=(0, -58, 8), hind_wing=(0, -40, 10), body=(18, 0, 0), neck=(-24, 0, 0), head=(-26, 0, 0), jaw=(46, 0, 0), antenna=(-30, 0, 0), front_arm=(40, 0, -20), back_arm=(40, 0, -20), tail=(-16, 0, 0)), .3, 2), loop=True)
-    w.animate('dive', .3, breathe(pose(wing=(0, -58, 12), wing_tip=(0, -30, -6), hind_wing=(0, -44, 0), body=(26, 0, 0), head=(-20, 0, 0), jaw=(30, 0, 0), antenna=(-44, 0, 0), front_arm=(-70, 0, -14), back_arm=(50, 0, -16), front_claw=(26, 0, 48), tail=(-8, 0, 0), tail_mid=(-8, 0, 0)), .3, 1.5), loop=True)
+    w.animate('dive', .3, breathe(pose(wing=(0, -58, 12), wing_tip=(0, -30, -6), hind_wing=(0, -44, 9), body=(26, 0, 0), head=(-20, 0, 0), jaw=(30, 0, 0), antenna=(-44, 0, 0), front_arm=(-70, 0, -14), back_arm=(50, 0, -16), front_claw=(26, 0, 48), tail=(-8, 0, 0), tail_mid=(-8, 0, 0)), .3, 1.5), loop=True)
     hover = {**fly}
     hover.update({'left_wing': flaps(1, 13, .8), 'right_wing': flaps(-1, 13, .8), 'left_wing_tip': flaps(1, 20, .8, -.2), 'right_wing_tip': flaps(-1, 20, .8, -.2), 'left_hind_wing': flaps(1, 10, .8), 'right_hind_wing': flaps(-1, 10, .8),
                   'body': {**bob(.7, .8)['body'], 'rotation': {0: [16, 0, 4], .4: [16, 0, -4], .8: [16, 0, 4]}}, 'head': {'rotation': {0: [26, 0, 8], .4: [26, 0, -8], .8: [26, 0, 8]}}, 'jaw': {'rotation': {0: [22, 0, 0]}},

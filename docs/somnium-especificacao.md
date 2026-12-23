@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.9 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.9 completa as seções 3.1, 3.4, 12 e 14 ao planejar a Entrega 6. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.10 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.9 completa as seções 3.1, 3.4, 12 e 14 ao planejar a Entrega 6. A 1.10 registra o que mudou depois das primeiras partidas do autor: Asas, tema do Sonho, conquista do Cristal e pose da Sentinela. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -322,6 +322,8 @@ O Sino comum tem os três primeiros efeitos. Usar um Fragmento de Ametista conso
 - Tudo o que a Elytra faz, mantendo os encantamentos dela.
 - Agachar e pular no chão: impulso vertical de cerca de 8 blocos. Gasta 4 de durabilidade, recarga de 200 ticks. 🔷 Com 4 ou menos, não impulsiona.
 - Segurar agachar em voo: desce 40% mais devagar.
+- 🔷 Pular em voo: uma batida de asas empurra para onde se olha, até a velocidade de um foguete. Gasta 1 de durabilidade, a cada 40 ticks. É a vantagem sobre a Elytra: dá para subir e seguir voando sem pólvora.
+- 🔷 Modelo próprio de dois ossos: fechadas, dobram acima dos ombros; em voo, se abrem. A membrana vai da noite, no osso, ao pôr do sol, na borda.
 
 **Disco "Insônia"** (`music_disc_insomnia`): faixa original, comparador 13.
 
@@ -453,6 +455,7 @@ Saque soma até +1 por nível nos drops de mobs hostis. Hostis nascem com luz de
 - Sem ninguém olhando, avança rápido (velocidade 0,42) e ataca corpo a corpo.
 - 🔷 Congelada, recebe 75% menos dano. Armas de Vigília ignoram essa redução.
 - 🔷 Depois de atacar, fica 30 ticks parada e vulnerável, mesmo sem ser observada.
+- 🔷 A pose de corrida só vale enquanto ela sai do lugar. Vista ou parada, cobre os olhos com as mãos.
 
 A primeira Sentinela pode ser vencida sem Vigília, usando a janela depois do ataque ou insistindo com dano reduzido. Isso é necessário, porque a Essência que forja as armas vem dela.
 
@@ -616,7 +619,8 @@ Aba "Plano da Insônia", fundo de Pedra de Insônia. 🔷 O jogo só mostra a ab
 | `overworld_peace` | Paz na Superfície | `root` | Objetivo | Posicionar um Apanhador de Sonhos no Overworld |
 | `cloud_maestro` | Maestro das Nuvens | `root` | Tarefa | Ativar uma corrente de ar com o Sino de Mão |
 | `dont_blink` | Não Pisque | `root` | Tarefa | Derrotar uma Sentinela |
-| `spectral_awakening` | Despertar Espectral | `root` | Objetivo | Forjar qualquer peça de Vigília |
+| `first_crystal` | Olhos Abertos | `root` | Tarefa | Obter um Cristal de Vigília 🔷. O Cristal também libera as 8 receitas que o usam |
+| `spectral_awakening` | Despertar Espectral | `first_crystal` | Objetivo | Forjar qualquer peça de Vigília |
 | `back_in_time` | De Volta no Tempo | `root` | Desafio | Ser salvo do vazio pelo Pêndulo com menos de 6 HP |
 | `to_the_dial` | Rumo ao Mostrador | `root` | Tarefa | Obter o Mapa do Mostrador Partido |
 | `wake_nightmare` | Despertando o Pesadelo | `to_the_dial` | Tarefa | Quebrar uma Ampulheta no altar |
@@ -718,7 +722,7 @@ Animações do Tecelão: voo, abrir asas, grito, mergulho, pairar, exausto, tran
 
 **Acessibilidade:** todo aviso do chefe tem sinal visual **e** sonoro, com legenda. O sentido das engrenagens nunca é a única pista.
 
-As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição. 🔷 Na 1.0 são todos sintetizados pelos geradores do projeto, no estilo que o autor aprovou em 23/12/2026: música lenta de sinos e notas longas, ambientes graves e discretos, criaturas de pedra, metal e sopro, e avisos do chefe curtos e bem distintos entre si. Sons novos seguem esse estilo. O Phantom Rastejante não faz som parado, porque entregaria a camuflagem, e o Vagalume, intocável, só tem o som parado.
+As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição. 🔷 Na 1.0 são todos sintetizados pelos geradores do projeto, no estilo que o autor aprovou em 23/12/2026: música lenta (no Sonho, uma canção de ninar em piano abafado, calma, com coro distante e sem vento nem ruído), ambientes graves e discretos, criaturas de pedra, metal e sopro, e avisos do chefe curtos e bem distintos entre si. Sons novos seguem esse estilo. O Phantom Rastejante não faz som parado, porque entregaria a camuflagem, e o Vagalume, intocável, só tem o som parado.
 
 ---
 

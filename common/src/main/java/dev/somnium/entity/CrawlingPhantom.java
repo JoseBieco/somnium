@@ -99,7 +99,7 @@ public class CrawlingPhantom extends NightmareMonster {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(movement(phantom -> phantom.walkAnimation.isMoving() ? CRAWL : IDLE),
+        controllers.add(movement(phantom -> phantom.walkAnimation.speed() > 0.15F ? CRAWL : IDLE),
             new AnimationController<CrawlingPhantom>("action", 2, test -> PlayState.STOP).triggerableAnim("pounce", RawAnimation.begin().thenPlay("pounce")));
     }
 

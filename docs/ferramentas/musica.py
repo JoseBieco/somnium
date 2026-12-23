@@ -56,49 +56,60 @@ def breath(note, seconds, rng):
 def box(note, seconds=3.0): return struck(freq(note), BOX, seconds)
 
 
+FELT = ((1, 1, .9), (2, .3, 1.5), (3, .1, 2.4), (4, .04, 3.5))
+
+
+def felt(note, seconds=5.0):
+    """Piano abafado por feltro: ataque macio, poucos agudos, e o som morre devagar."""
+    return struck(freq(note), FELT, seconds, soft=.018) * np.minimum(1, (seconds - times(seconds)) / .6)
+
+
+def voices(notes, seconds, rng):
+    """Coro ao longe, de boca fechada: entra e sai como respiração."""
+    t, out = times(seconds), 0
+    for n in notes:
+        for detune in (-.0016, .0016):
+            drift = 1 + detune + .0022 * np.sin(2 * np.pi * rng.uniform(3.6, 4.4) * t + rng.uniform(0, 6)) * np.minimum(1, t / 2)
+            out = out + osc(freq(n) * drift, ((1, 1), (2, .22), (3, .06)), rng.uniform(0, 6))
+    return out / len(notes) / 2 * np.sin(np.pi * np.linspace(0, 1, len(t))) ** 1.4
+
+
 def dream():
-    """O tema do disco em ré maior, lento: caixinha de música, sopro e muito espaço."""
-    rng, beat = np.random.default_rng(21), 60 / 63
-    bar, bars = 3 * beat, 52
-    mix = Mix(bars * bar + 5)
-    chords = [(50, 57, 61, 66), (54, 57, 62, 69), (43, 55, 62, 66), (45, 57, 62, 64), (47, 54, 62, 69), (42, 57, 61, 66), (43, 59, 62, 69), (45, 57, 61, 64)]
-    away = [(40, 55, 62, 66), (43, 55, 62, 71), (47, 54, 62, 66), (45, 57, 64, 69), (40, 55, 59, 66), (45, 57, 62, 64)]
-    theme = [[(0, 74, 1), (1, 78, 1), (2, 76, 1)], [(0, 74, 2), (2, 69, 1)], [(0, 71, 1), (1, 74, 1), (2, 73, .5), (2.5, 71, .5)], [(0, 69, 1.5), (1.5, 73, 1.5)],
-             [(0, 81, 1), (1, 78, 1), (2, 79, 1)], [(0, 78, 2), (2, 73, 1)], [(0, 76, 1), (1, 74, 1), (2, 71, 1)], [(0, 73, 1), (1, 76, 1), (2, 69, 1)]]
-    counter = [(66, 3), (69, 3), (71, 3), (69, 3), (74, 3), (73, 3), (71, 3), (69, 3)]
-    for b in range(bars):
-        at = b * bar
-        chord = away[b - 28] if 28 <= b < 34 else chords[(b - 34 if b >= 34 else b - 4) % 8]
-        if b == bars - 1: chord = chords[0]
-        hush = min(1, (b + 1) / 3) * min(1, (bars - b) / 5)
-        mix.add(max(0, at - .5), pad(chord[1:], bar * 1.55, rng), .22 * hush, -.35, .55)
-        mix.add(max(0, at - .3), pad([n + 12 for n in chord[2:]], bar * 1.5, rng, 1800), .09 * hush, .4, .6)
-        low = times(bar * 1.2)
-        mix.add(at, osc(np.full(len(low), freq(chord[0])), ((1, 1), (2, .3))) * np.minimum(1, low / .3) * np.exp(-low * .7), .14 * hush, 0, .15)
-
-        def sing(line, gain, shift=0, voice=box, pan=-.1):
-            for start, note, length in line:
-                late = rng.normal(0, .012)
-                mix.add(at + start * beat + max(0, late), voice(note + shift), gain * hush * rng.uniform(.85, 1.05), pan, .5)
-
-        if 4 <= b < 12 or 20 <= b < 28: sing(theme[(b - 4) % 8], .5)
-        if 12 <= b < 28:
-            note, length = counter[(b - 4) % 8]
-            mix.add(at, breath(note, length * beat * 1.05, rng), .4 if b < 20 else .26, .3, .5)
-        if 12 <= b < 20 or 34 <= b < 42:  # arpejo que sobe e volta
-            for k, n in enumerate((chord[1], chord[2], chord[3], chord[1] + 12, chord[3], chord[2])): mix.add(at + k * beat / 2 + abs(rng.normal(0, .01)), box(n + 12, 1.8), .28 * hush, -.5 + k * .2, .55)
-        if 28 <= b < 34 and b % 2 == 0: sing([(.5, (86, 83, 81)[(b - 28) // 2], 2)], .3, pan=.5)
-        if 34 <= b < 42: sing(theme[(b - 34) % 8], .5, -12, pan=.1)
-        if 42 <= b < 50: sing(theme[(b - 42) % 8][:1 if b >= 46 else 2], .42)
-        if b == bars - 1: sing([(0, 74, 3), (.35, 78, 3), (.7, 81, 3), (1.1, 86, 3)], .3)
-    air = noise(rng, bars * bar + 5, 500, 2500)
-    mix.add(0, air * swing(bars * bar + 5, 9, .1, 1), .012, 0, .5)
-    return master(mix.finish(3.4, 5200)) * np.minimum(1, np.arange(mix.dry.shape[1])[::-1] / (RATE * 4))[:, None]
-
-
-# O tema do disco em ré menor: (tempo, nota).
-THEME = [[(0, 74), (1, 77), (2, 76)], [(0, 74), (2, 69)], [(0, 70), (1, 74), (2, 72), (2.5, 70)], [(0, 69), (1.5, 73)],
-         [(0, 81), (1, 77), (2, 79)], [(0, 77), (2, 74)], [(0, 75), (1, 74), (2, 70)], [(0, 73), (1, 76), (2, 69)]]
+    """Canção de ninar em ré maior: piano de feltro devagar, um coro distante e caixinha de música só como brilho."""
+    rng, beat, bars = np.random.default_rng(33), 1.0, 44
+    bar = 4 * beat
+    mix = Mix(bars * bar + 7)
+    D, Fs, G, A = (38, 57, 61, 64, 66), (42, 57, 61, 64, 69), (43, 59, 62, 66, 69), (45, 57, 62, 64, 69)
+    Bm, Em = (47, 57, 62, 66, 69), (40, 55, 59, 62, 66)
+    verse, bridge = [D, Fs, G, A, D, Fs, G, A], [Bm, Fs, Em, A, Bm, G, Em, A]
+    song = [[(0, 78, 2), (2, 76, 1), (3, 74, 1)], [(0, 73, 3), (3, 69, 1)], [(0, 71, 2), (2, 74, 1), (3, 78, 1)], [(0, 76, 4)],
+            [(0, 78, 2), (2, 81, 1), (3, 78, 1)], [(0, 76, 3), (3, 73, 1)], [(0, 74, 1.5), (1.5, 73, .5), (2, 71, 2)], [(0, 69, 2), (2, 71, 1), (3, 73, 1)]]
+    middle = [[(0, 74, 3), (3, 78, 1)], [(0, 76, 2), (2, 73, 2)], [(0, 71, 2), (2, 79, 2)], [(0, 76, 4)],
+              [(0, 81, 2), (2, 78, 2)], [(0, 79, 2), (2, 74, 2)], [(0, 76, 2), (2, 71, 2)], [(0, 73, 4)]]
+    plan = [(4, [D, G, D, A], None), (8, verse, song), (8, verse, song), (8, bridge, middle), (4, [G, D, G, A], None), (8, verse, song), (4, [G, D, G, D], None)]
+    b = 0
+    for part, (length, chords, melody) in enumerate(plan):
+        for k in range(length):
+            at, chord = b * bar, chords[k]
+            hush = min(1, (b + 1.5) / 3) * min(1, (bars - b + .5) / 4)
+            mix.add(max(0, at - .8), voices(chord[1:], bar * 1.6, rng), (.2 if part in (2, 3, 4) else .13) * hush, -.3, .7)
+            if part in (2, 3): mix.add(max(0, at - .8), voices([n + 12 for n in chord[3:]], bar * 1.6, rng), .07 * hush, .4, .75)
+            if b == bars - 1:  # o último acorde se abre e fica
+                for i, n in enumerate((38, 50, 57, 62, 66, 69, 76)): mix.add(at + i * .16, felt(n, 8), .3 * hush, -.4 + i * .13, .55)
+                b += 1
+                continue
+            mix.add(at, felt(chord[0], 6), .34 * hush, 0, .35)
+            # Sobe e desce uma vez por compasso, com a mão mais leve no alto.
+            for i, n in enumerate((chord[1], chord[2], chord[3], chord[4], chord[3], chord[2], chord[1])):
+                if part == 4 and i % 2: continue
+                mix.add(at + (i + 1) * beat / 2 + abs(rng.normal(0, .014)), felt(n, 4), (.2, .19, .17, .16, .14, .13, .12)[i] * hush * rng.uniform(.88, 1.08), -.35 + i * .1, .5)
+            for start, note, _ in melody[k] if melody else ():
+                mix.add(at + start * beat + .02 + abs(rng.normal(0, .012)), felt(note - (12 if part == 5 and k < 4 else 0), 5.5), .42 * hush * rng.uniform(.92, 1.04), .15, .55)
+            if part in (3, 5) and k % 2 == 1: mix.add(at + 2.5 * beat, band(box(chord[4] + 24, 3), None, 5000), .06 * hush, .6, .8)
+            if part == 4: mix.add(at + beat, band(box((86, 90, 88, 93)[k], 3.5), None, 5000), .09 * hush, .4, .8)
+            b += 1
+    out = mix.finish(5.5, 3000)
+    return master(np.stack([band(out[:, c], 35, 6500) for c in (0, 1)], axis=1))
 
 
 def nightmare():

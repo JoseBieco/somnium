@@ -39,15 +39,17 @@ import net.minecraft.world.phys.Vec3;
 /** Congela enquanto alguém a olha. */
 public class ParalysisSentinel extends NightmareMonster {
     public static final TagKey<Item> WAKEFULNESS_WEAPONS = TagKey.create(Registries.ITEM, Somnium.id("wakefulness_weapons"));
-    private static final int GRACE = 3, RECOVERY_TICKS = 30, STEP_INTERVAL = 10;
+    private static final int STRIDE = 3, GRACE = 3, RECOVERY_TICKS = 30, STEP_INTERVAL = 10;
     private static final float FROZEN_DAMAGE = 0.25F, STEP_VOLUME = 1.5F; // 24 blocos
     private static final EntityDataAccessor<Boolean> FROZEN = SynchedEntityData.defineId(ParalysisSentinel.class, EntityDataSerializers.BOOLEAN);
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), RUN = RawAnimation.begin().thenLoop("run");
-    /** Vista, ela fica na pose em que estava: no meio da corrida, de rosto descoberto; parada, com as mãos nos olhos. */
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), STILL = RawAnimation.begin().thenLoop("still"), RUN = RawAnimation.begin().thenLoop("run");
+    /** Correndo, o rosto aparece. Vista ou parada, ela é uma estátua com as mãos nos olhos. */
     private RawAnimation pose = IDLE;
 
     private int unseen = GRACE + 1;
     private int recovering;
+    /** Ticks desde o último passo de verdade. O contador de passos do jogo leva mais de um segundo para zerar, e ela correria parada. */
+    private int stopped = STRIDE + 1;
 
     public ParalysisSentinel(EntityType<? extends ParalysisSentinel> type, Level level) {
         super(type, level);
@@ -80,6 +82,9 @@ public class ParalysisSentinel extends NightmareMonster {
     /** Parada e vulnerável depois de atacar. */
     public boolean isRecovering() { return recovering > 0; }
 
+    /** Se a pose dela agora é a de corrida. */
+    public boolean isRunning() { return pose == RUN; }
+
     @Override
     public void tick() {
         if (level() instanceof ServerLevel level) {
@@ -91,8 +96,10 @@ public class ParalysisSentinel extends NightmareMonster {
         Vec3 before = position();
         super.tick();
         // Aqui e não no controlador, que só roda com ela na tela: a perseguição é sempre pelas costas.
-        if (!isFrozen()) pose = walkAnimation.isMoving() ? RUN : IDLE;
-        if (!level().isClientSide() && tickCount % STEP_INTERVAL == 0 && onGround() && position().subtract(before).horizontalDistanceSqr() > 1.0E-3)
+        boolean moved = position().subtract(before).horizontalDistanceSqr() > 1.0E-3;
+        stopped = moved ? 0 : Math.min(stopped + 1, STRIDE + 1);
+        pose = isFrozen() ? STILL : stopped <= STRIDE ? RUN : IDLE;
+        if (!level().isClientSide() && tickCount % STEP_INTERVAL == 0 && onGround() && moved)
             playSound(SomniumEntities.SENTINEL_STEP, STEP_VOLUME, 0.9F + random.nextFloat() * 0.2F);
     }
 
@@ -139,9 +146,9 @@ public class ParalysisSentinel extends NightmareMonster {
     @Override
     protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.paralysis_sentinel.death"); }
 
-    /** Congelada, ela para no meio do gesto em que foi vista. */
+    /** Vista, ela já está na pose de estátua: nenhum gesto acontece diante de quem olha. */
     @Override
-    protected double animationSpeed() { return isFrozen() && isAlive() ? 0 : 1; }
+    protected int transitionTicks() { return isFrozen() && isAlive() ? 0 : super.transitionTicks(); }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

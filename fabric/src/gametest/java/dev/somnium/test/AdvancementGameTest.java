@@ -35,7 +35,23 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class AdvancementGameTest {
-    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time");
+    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time");
+
+    /** O primeiro Cristal rende a conquista e mostra tudo o que se faz com ele. */
+    @GameTest
+    public void cristalAbreReceitas(GameTestHelper helper) {
+        var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        var recipes = List.of("wakefulness_sword_smithing", "wakefulness_pickaxe_smithing", "wakefulness_helmet_smithing", "wakefulness_chestplate_smithing", "wakefulness_leggings_smithing", "wakefulness_boots_smithing", "cloud_mantle", "astral_clock")
+            .stream().map(id -> ResourceKey.create(Registries.RECIPE, Somnium.id(id))).toList();
+        boolean before = recipes.stream().anyMatch(player.getRecipeBook()::contains);
+        player.getInventory().add(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL));
+        player.inventoryMenu.broadcastChanges();
+        var missing = recipes.stream().filter(key -> !player.getRecipeBook().contains(key)).toList();
+        boolean done = player.getAdvancements().getOrStartProgress(holder(player, "first_crystal")).isDone();
+        TestPlayers.leave(player);
+        helper.assertTrue(!before && missing.isEmpty() && done, "receitas que faltam: " + missing + ", conquista " + done);
+        helper.succeed();
+    }
 
     private static AdvancementHolder holder(ServerPlayer player, String id) { return player.level().getServer().getAdvancements().get(Somnium.id(id)); }
 

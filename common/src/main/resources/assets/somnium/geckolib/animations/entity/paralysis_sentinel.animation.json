@@ -214,6 +214,111 @@
    },
    "loop": true
   },
+  "still": {
+   "animation_length": 1,
+   "bones": {
+    "left_arm": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        -34,
+        0,
+        7
+       ]
+      }
+     }
+    },
+    "right_arm": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        -34,
+        0,
+        -7
+       ]
+      }
+     }
+    },
+    "left_forearm": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        -137,
+        0,
+        -24
+       ]
+      }
+     }
+    },
+    "right_forearm": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        -137,
+        0,
+        24
+       ]
+      }
+     }
+    },
+    "left_hand": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        8,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "right_hand": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        8,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "neck": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        16,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "left_leg": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        -4,
+        0,
+        -2
+       ]
+      }
+     }
+    },
+    "right_leg": {
+     "rotation": {
+      "0.000": {
+       "vector": [
+        5,
+        0,
+        3
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  },
   "run": {
    "animation_length": 0.7,
    "bones": {

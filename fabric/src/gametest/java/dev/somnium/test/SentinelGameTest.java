@@ -167,6 +167,33 @@ public class SentinelGameTest {
         });
     }
 
+    /** A pose de corrida só vale enquanto ela sai do lugar: não vista de frente, nem parada depois do golpe. */
+    @GameTest(maxTicks = 200)
+    public void soCorreAndando(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 40);
+        var player = player(arena, helper, 14, 0, AWAY);
+        ParalysisSentinel sentinel = arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
+        int[] ran = {0}, seen = {0}, still = {0};
+        Vec3[] last = {sentinel.position()};
+        helper.onEachTick(() -> {
+            boolean moved = sentinel.position().distanceTo(last[0]) > 0.02;
+            last[0] = sentinel.position();
+            still[0] = moved ? 0 : still[0] + 1;
+            if (moved && sentinel.isRunning()) ran[0]++;
+            if (still[0] > 6) helper.assertTrue(!sentinel.isRunning(), "corre sem sair do lugar há " + still[0] + " ticks");
+            if (ran[0] == 10 && seen[0] == 0) turn(player, LOOK);
+            if (ran[0] >= 10 && seen[0] < 30 && sentinel.isFrozen()) {
+                if (++seen[0] > 1) helper.assertTrue(!sentinel.isRunning(), "vista, ficou na pose de corrida");
+                if (seen[0] == 30) turn(player, AWAY);
+            }
+            if (!sentinel.isRecovering() || still[0] < 20) return;
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(seen[0] == 30, "nunca foi vista correndo");
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 100)
     public void queda(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 38);

@@ -20,6 +20,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.attribute.BedRule;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -39,6 +40,9 @@ abstract class ServerPlayerMixin {
     @Unique
     private int somnium$glided;
 
+    @Unique
+    private int somnium$beatAge = -TwilightWings.BEAT_TICKS;
+
     @WrapMethod(method = "startSleepInBed")
     private Either<Player.BedSleepingProblem, Unit> somnium$beginRitual(AbstractBedBlock bed, BlockState state, BedRule rule, BlockPos pos,
             Operation<Either<Player.BedSleepingProblem, Unit>> original) {
@@ -56,6 +60,15 @@ abstract class ServerPlayerMixin {
     /** Só roda quando o servidor vê o jogador sair do chão. */
     @Inject(method = "jumpFromGround", at = @At("HEAD"))
     private void somnium$launch(CallbackInfo ci) { TwilightWings.onJump((ServerPlayer) (Object) this); }
+
+    /** Folga de poucos ticks: os pacotes não chegam no mesmo compasso em que saíram. */
+    @Inject(method = "setLastClientInput", at = @At("HEAD"))
+    private void somnium$beatWings(Input input, CallbackInfo ci) {
+        ServerPlayer self = (ServerPlayer) (Object) this;
+        if (!input.jump() || self.getLastClientInput().jump() || self.tickCount - somnium$beatAge < TwilightWings.BEAT_TICKS - 5 || !TwilightWings.canBeat(self, 2)) return;
+        somnium$beatAge = self.tickCount;
+        TwilightWings.onBeat(self);
+    }
 
     @Inject(method = "disconnect()V", at = @At("HEAD"))
     private void somnium$leaveBed(CallbackInfo ci) { DreamTransitions.onDisconnect((ServerPlayer) (Object) this); }

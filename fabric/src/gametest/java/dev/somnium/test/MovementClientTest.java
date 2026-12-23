@@ -51,6 +51,7 @@ public class MovementClientTest implements FabricClientGameTest {
             passoDeNuvem();
             impulso();
             descida();
+            batida();
             mantoPorAsas();
             inversao();
             contorno();
@@ -191,6 +192,51 @@ public class MovementClientTest implements FabricClientGameTest {
         String all = "asas " + wings + ", Elytra " + elytra + "; agachado: asas " + slow + ", Elytra " + still;
         check(Math.abs(slow / still - 0.6) < 0.03 && Math.abs(elytra / wings - 1) < 0.03, all);
     }
+
+    /** Pulo em voo: só as Asas ganham velocidade, uma vez a cada 40 ticks, gastando 1. */
+    private void batida() {
+        check(Math.abs(beat(Items.ELYTRA)) < 0.1, "a Elytra ganhou velocidade");
+        double gained = beat(SomniumItems.TWILIGHT_WINGS);
+        int spent = damage();
+        check(gained > 0.6, "a batida deu só " + gained);
+        double before = speed();
+        tap();
+        client.waitTicks(2);
+        check(speed() < before + 0.1 && damage() <= spent + 1, "bateu de novo antes da hora");
+        client.waitTicks(40);
+        int worn = damage();
+        tap();
+        client.waitTicks(5);
+        check(speed() < 1.75 && damage() >= worn + 1, "a segunda batida: velocidade " + speed() + ", desgaste " + (damage() - worn));
+        // Fotos das asas abertas e fechadas, por trás.
+        client.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        client.runOnClient(mc -> mc.player.setXRot(55)); // vista de cima
+        client.waitTicks(4);
+        client.takeScreenshot("asas_em_voo");
+        place(EquipmentSlot.CHEST, new ItemStack(SomniumItems.TWILIGHT_WINGS), 1.5, 0);
+        client.waitTicks(20);
+        client.takeScreenshot("asas_fechadas");
+        client.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+    }
+
+    private double beat(Item item) {
+        place(EquipmentSlot.CHEST, ItemStack.EMPTY, 1.5, 0); // pousa: em pleno voo, o pulo que abre já seria uma batida
+        place(EquipmentSlot.CHEST, new ItemStack(item), 1.5, 90);
+        client.waitTicks(3);
+        tap();
+        client.waitTicks(12);
+        int spent = damage();
+        double before = speed();
+        tap();
+        client.waitTicks(2);
+        double after = speed();
+        client.waitTicks(3); // a tecla leva mais de um tick até o servidor
+        check(client.computeOnClient(mc -> mc.player.isFallFlying()), "parou de voar");
+        check(damage() - spent <= 2 && (item == Items.ELYTRA || damage() > spent), "desgaste da batida de " + item + ": " + (damage() - spent));
+        return after - before;
+    }
+
+    private double speed() { return client.computeOnClient(mc -> mc.player.getDeltaMovement().length()); }
 
     /** Quanto desce em 100 ticks de voo reto. */
     private double glide(Item item, boolean crouched) {

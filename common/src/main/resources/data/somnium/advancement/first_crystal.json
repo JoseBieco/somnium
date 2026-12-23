@@ -1,0 +1,31 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:wakefulness_crystal"
+    },
+    "title": {
+      "translate": "advancements.somnium.first_crystal.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.first_crystal.description"
+    }
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "somnium:wakefulness_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "somnium:root",
+  "parent": "somnium:first_crystal",
   "display": {
     "icon": {
       "id": "somnium:wakefulness_chestplate"

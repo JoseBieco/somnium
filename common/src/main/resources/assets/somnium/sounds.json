@@ -24,7 +24,7 @@
   "ambient.cloudgrove.loop": {
     "sounds": [
       {
-        "name": "somnium:ambient/cloudgrove/loop",
+        "name": "somnium:ambient/cloudgrove/loop", "volume": 0.6,
         "stream": true
       }
     ]
@@ -54,7 +54,7 @@
   "ambient.spectral_lavender_fields.loop": {
     "sounds": [
       {
-        "name": "somnium:ambient/spectral_lavender_fields/loop",
+        "name": "somnium:ambient/spectral_lavender_fields/loop", "volume": 0.6,
         "stream": true
       }
     ]

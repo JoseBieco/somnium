@@ -1,5 +1,14 @@
 # Histórico
 
+## 1.0.0-rc.2
+
+- Asas do Crepúsculo com modelo e ícone novos, e uma vantagem sobre a Elytra: pular em voo bate as asas e dá velocidade, sem foguete
+- Tema do Sonho refeito: uma canção de ninar em piano, com ambiente calmo no lugar do vento, e a música começa mais cedo
+- O primeiro Cristal de Vigília rende a conquista "Olhos Abertos" e avisa as receitas que o usam
+- A Sentinela não corre mais sem sair do lugar: parada ou vista, ela cobre os olhos
+- Ovos de criatura redesenhados no padrão atual do jogo, e ícone das Calças de Vigília endireitado
+- Corrigido: faces que se sobrepunham nos Vagalumes, no cachecol do Allay e em outras criaturas
+
 ## 1.0.0-rc.1
 
 Candidata à 1.0. Falta gente jogar do zero antes da versão final.

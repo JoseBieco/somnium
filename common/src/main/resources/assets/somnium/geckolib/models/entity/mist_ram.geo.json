@@ -318,7 +318,7 @@
         84,
         35
        ],
-       "inflate": 0.048
+       "inflate": 0.118
       },
       {
        "origin": [
@@ -569,7 +569,7 @@
         10,
         52
        ],
-       "inflate": 0.132,
+       "inflate": 0.202,
        "rotation": [
         -230.0,
         0,
@@ -769,7 +769,7 @@
         18,
         52
        ],
-       "inflate": 0.148,
+       "inflate": 0.218,
        "rotation": [
         -230.0,
         0,
@@ -851,7 +851,7 @@
         54,
         52
        ],
-       "inflate": 0.416
+       "inflate": 0.486
       }
      ],
      "parent": "root"
@@ -896,7 +896,7 @@
         78,
         52
        ],
-       "inflate": 0.448
+       "inflate": 0.518
       }
      ],
      "parent": "root"
@@ -941,7 +941,7 @@
         102,
         52
        ],
-       "inflate": 0.48
+       "inflate": 0.62
       }
      ],
      "parent": "root"
@@ -986,7 +986,7 @@
         0,
         64
        ],
-       "inflate": 0.512
+       "inflate": 0.652
       }
      ],
      "parent": "root"

@@ -20,8 +20,8 @@ No centro fica o **Sonho**: bosques de nuvem, campos de lavanda, criaturas mansa
 - **8 criaturas** e **1 chefe** em três fases
 - **6 estruturas**, de gazebos a uma torre invertida
 - **Equipamento de Vigília**: uma alternativa à Netherite, não um nível acima
-- **Itens que mudam o jeito de jogar**: uma ampulheta que atrasa o mundo, um pêndulo que devolve você no tempo, um manto que plana, asas que dão impulso
-- **13 conquistas** que servem de guia
+- **Itens que mudam o jeito de jogar**: uma ampulheta que atrasa o mundo, um pêndulo que devolve você no tempo, um manto que plana, asas que voam sem foguete
+- **14 conquistas** que servem de guia
 - Em português e inglês, com legendas para os sons
 
 ### Como começar
@@ -67,8 +67,8 @@ At its heart lies the **Dream**: cloud groves, lavender fields, gentle creatures
 - **8 creatures** and **1 boss** with three phases
 - **6 structures**, from gazebos to an inverted tower
 - **Wakefulness gear**: an alternative to Netherite, not a tier above it
-- **Items that change how you play**: an hourglass that slows the world, a pendulum that takes you back in time, a mantle that glides, wings that launch you
-- **13 advancements** that double as a guide
+- **Items that change how you play**: an hourglass that slows the world, a pendulum that takes you back in time, a mantle that glides, wings that need no fireworks
+- **14 advancements** that double as a guide
 - In English and Brazilian Portuguese, with sound subtitles
 
 ### Getting started

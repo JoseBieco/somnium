@@ -631,23 +631,32 @@ def drone(seconds, voices):
     return out / np.std(out)
 
 
+def lullaby(rng, seconds, notes, air):
+    """Um acorde aberto que respira, nota por nota, quase sem ar em volta. Tudo da escala de ré, para não brigar com a música."""
+    n, out = int(seconds * RATE), 0
+    for k, note in enumerate(notes):
+        for detune in (0, 1):  # o segundo som fica a poucas voltas do primeiro: um bate no outro devagar
+            hz = (round(freq(note) * seconds) + detune * 3) / seconds
+            breath = swing(seconds, 1 + (k * 2 + detune) % 3, 0, 1, rng.uniform(0, 6)) ** 1.5
+            out = out + osc(np.full(n, hz), ((1, 1), (2, .12)), rng.uniform(0, 6)) * breath / (1 + k * .35)
+    out = out / np.std(out)
+    return out + air * loop_noise(rng, seconds, 150, 550, 2) * swing(seconds, 2, .1, 1, 1)
+
+
 @sound('ambient/cloudgrove/loop', loop=True)
-def grove_loop(rng, i, seconds=24):
-    """Vento alto e macio sobre um acorde maior aberto."""
-    out = .55 * drone(seconds, ((146.8, 1, 1, 0), (220, .7, 2, 2), (293.7, .5, 1, 4), (370, .35, 3, 1), (440, .2, 2, 5)))
-    out += .9 * loop_noise(rng, seconds, 200, 900) * swing(seconds, 2, .25, 1, 1) + .3 * loop_noise(rng, seconds, 1200, 4500) * swing(seconds, 3, .05, 1, 3)
-    return room(out, 2.5, .4, 4000, circular=True)
+def grove_loop(rng, i, seconds=36):
+    """Nuvem dormindo: vozes graves e mornas, com um brilho raro."""
+    out = lullaby(rng, seconds, (50, 57, 62, 66, 69), .16)
+    for at, note in ((5, 81), (6.1, 78), (19.5, 86), (28, 74), (29.2, 81)): put(out, at, struck(freq(note), BOX, 3, soft=.03), .28, circular=True)
+    return room(out, 5, .55, 2600, circular=True)
 
 
 @sound('ambient/spectral_lavender_fields/loop', loop=True)
-def fields_loop(rng, i, seconds=24):
-    """Capim que passa em ondas, e insetos de vidro ao longe."""
-    out = .4 * drone(seconds, ((196, 1, 1, 1), (293.7, .7, 2, 3), (392, .4, 1, 5), (493.9, .25, 3, 0)))
-    for cycles, phase, gain in ((2, 0, .8), (3, 2, .5), (5, 4, .3)): out += gain * loop_noise(rng, seconds, 1500, 6500) * swing(seconds, cycles, 0, 1, phase) ** 2
-    out += .5 * loop_noise(rng, seconds, 200, 800) * swing(seconds, 1, .3, 1, 2)
-    for at in (2.2, 5.9, 10.3, 13.6, 18.1, 21.7):
-        for k in range(4): put(out, at + .09 * k, struck(freq(103 + (at > 12) * 2), BOX, .25, soft=.006), .16, circular=True)
-    return room(out, 2, .3, 6000, circular=True)
+def fields_loop(rng, i, seconds=36):
+    """O mesmo sono, mais claro e aberto."""
+    out = lullaby(rng, seconds, (55, 62, 66, 69, 74), .22)
+    for at, note in ((3.5, 86), (14, 83), (15.3, 78), (25.5, 81), (26.4, 86), (27.3, 90)): put(out, at, struck(freq(note), BOX, 2.6, soft=.03), .24, circular=True)
+    return room(out, 5, .55, 3200, circular=True)
 
 
 @sound('ambient/broken_clock_abyss/loop', loop=True)
@@ -666,17 +675,18 @@ def abyss_loop(rng, i, seconds=24):
 
 @sound('ambient/cloudgrove/addition1', 'ambient/cloudgrove/addition2', 'ambient/cloudgrove/addition3')
 def grove_addition(rng, i):
-    out = silence(4)
-    for k, n in enumerate(((74, 81, 78), (86, 81), (69, 74, 78, 81))[i]): put(out, .45 * k, struck(freq(n), BOX, 2.6, soft=.01), .6 - .08 * k)
-    return room(out, 3, .65, 5000)
+    """Três ou quatro notas de caixinha, como quem lembra um pedaço da canção."""
+    out = silence(5)
+    for k, n in enumerate(((78, 76, 74), (81, 78), (71, 74, 78, 76))[i]): put(out, .7 * k, struck(freq(n), BOX, 3, soft=.02), .5 - .07 * k)
+    return room(out, 4.5, .7, 3500)
 
 
 @sound('ambient/spectral_lavender_fields/addition1', 'ambient/spectral_lavender_fields/addition2', 'ambient/spectral_lavender_fields/addition3')
 def fields_addition(rng, i):
-    out = silence(3.5)
-    put(out, 0, whoosh(rng, 2.6, 700, 4500, .6), .5)
-    for k, n in enumerate(((79, 83), (86, 83, 79), (91, 86))[i]): put(out, .7 + .3 * k, struck(freq(n), BOX, 2, soft=.012), .35)
-    return room(out, 2.6, .6, 6000)
+    """Sinos de flor, muito longe."""
+    out = silence(4.5)
+    for k, n in enumerate(((81, 86), (86, 83, 78), (90, 86))[i]): put(out, .55 * k, struck(freq(n), BOX, 2.6, soft=.025), .4 - .06 * k)
+    return room(out, 4.5, .7, 3800)
 
 
 @sound('ambient/paralysis_forest/addition1', 'ambient/paralysis_forest/addition2', 'ambient/paralysis_forest/addition3')

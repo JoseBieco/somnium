@@ -296,7 +296,7 @@ VIGIL_ICONS = {
     'pickaxe': ['.....ooooo......', '....olwwwloo....', '.....ooolwmgo...', '........ogymoo..', '........osyglmo.', '.......osk.oolwo', '......osko..olwo', '.....osko...olwo', '....osko....olwo', '...osko.....olwo', '..osko.......olo', '.osko.........o.', '.oko............', '..o.............', '................', '................'],
     'helmet': ['................', '................', '.....oooooo.....', '....olwwllmo....', '...olwlgyllmo...', '..olllgyygmmdo..', '..ollmgyygmmdo..', '..olmmmggmmddo..', '..olmooooooddo..', '..olmo....oddo..', '..ommo....oddo..', '..oggo....oggo..', '...oo......oo...', '................', '................', '................'],
     'chestplate': ['................', '.ooo........ooo.', 'olwloo....oollmo', 'olwllooooooolmmo', 'ogglwllgyllmmggo', '.oolllgyygmmdoo.', '...ollgyygmdo...', '...olllgymmdo...', '...ollmmmmddo...', '...olmmmmmddo...', '...ollmmmmddo...', '...ogggggggo....', '...olmmmmddo....', '....oooooooo....', '................', '................'],
-    'leggings': ['................', '...oooooooooo...', '...oggyyyyggo...', '...olllmmmddo...', '...ollmmmmddo...', '...ollmoommdo...', '...ollmo.ommdo..', '...ollmo.ommdo..', '...olmmo.ommdo..', '...ogymo.ogydo..', '...olmmo.ommdo..', '...olmdo.omddo..', '...olmdo.omddo..', '...ooooo.ooooo..', '................', '................'],
+    'leggings': ['................', '...oooooooooo...', '...oggyyyyggo...', '...olwlmmmmdo...', '...ollmmmmddo...', '...ollmoommdo...', '...olmdoolmdo...', '...olmo..olmo...', '...ollo..olmo...', '...ogyo..ogyo...', '...ollo..olmo...', '...olmo..omdo...', '...olmo..omdo...', '...oooo..oooo...', '................', '................'],
     'boots': ['................', '................', '................', '..oooo....oooo..', '..ogyo....ogyo..', '..olmo....olmo..', '..olmo....olmo..', '..olmo....olmo..', '..olmdo..odlmo..', '.oolmdo..odlmoo.', 'olllmdo..odlmmdo', 'olmmmdo..odmmmdo', 'ogggggo..ogggggo', '.ooooo....ooooo.', '................', '................'],
 }
 
@@ -774,30 +774,59 @@ def astral_clock():
     return pixels(['......kkkk......', '.....kgYYgk.....', '......kggk......', '....kkgyygkk....', '...kgyoonnygk...', '..kgooYonAnngk..', '..kyoYYonnnnyk..', '.kgooooonnnAngk.', '.kyooooEennnnyk.', '.kgoYooeennnngk.', '..kyoooonAnnyk..', '..kgoooonnnngk..', '...kgyoonnygk...', '....kkgyygkk....', '......kkkk......', ''], DUSK)
 
 
+# Do osso à borda: noite, crepúsculo e o último sol.
+SUNSET = [(30, 24, 58), (50, 38, 92), (82, 58, 140), (128, 80, 176), (196, 96, 160), (238, 138, 116), (255, 200, 120)]
+
+
 def wings_item(broken=False):
-    rows = ['................', '....kk....kk....', '...kwpkkkkpwk...', '..kwlmkeekmlwk..', '..klmmdkkdmmlk..', '.kwlmddkkddmlwk.', '.klmdmdkkdmdmlk.', '.klmdndkkdndmlk.', 'kwldmndkkdnmdlwk', 'klmdndk..kdndmlk', 'klmdnek..kendmlk', 'kldnkk....kkndlk', 'klmnk......knmlk', 'kenk........knek', '.kk..........kk.', '']
-    im = pixels(rows, DUSK)
+    """Asas abertas, de pontas para cima."""
+    half = ['........', '..kkk...', '.kwwqk..', 'kwqbbwk.', 'kvbbnbwk', 'kvvbnnbw', 'krvvbnnb', 'karvvbnk', 'kakrvvnk', '.k.karvk', '...kakrk', '....kkak', '......k.', '........', '........', '........']
+    colors = {**DUSK, 'n': SUNSET[1], 'b': SUNSET[2], 'v': SUNSET[3], 'r': SUNSET[4], 'a': SUNSET[6], 'q': PALE[2]}
+    im = pixels([row + row[::-1] for row in half], colors)
     if broken:
-        for x, y in ((2, 7), (3, 8), (3, 9), (2, 11), (1, 12), (12, 5), (12, 6), (11, 7), (13, 10), (12, 11), (14, 12), (4, 6), (13, 13), (2, 13)): im.putpixel((x, y), (0, 0, 0, 0))
+        for x, y in ((1, 5), (2, 7), (3, 6), (5, 9), (4, 9), (6, 11), (10, 6), (13, 6), (12, 7), (9, 10), (10, 10), (14, 4)): im.putpixel((x, y), (0, 0, 0, 0))
     return im
 
 
 def wings_worn():
-    """Asa da Elytra (caixa 10x20x2 em 22,0), rasgada em fios na ponta."""
-    im = Image.new('RGBA', (64, 32)); r = random.Random(5)
-    for face, x0 in (('front', 24), ('back', 36)):
-        for x in range(10):
-            col = x if face == 'front' else 9 - x
-            end = 20 - (0, 3, 1, 5, 2, 0, 4, 1, 6, 3)[col]
-            for y in range(end):
-                rib = (col + y // 5) % 4 == 0
-                c = 'w' if rib and y < 14 else 'p' if rib else 'l' if y < 3 else 'd' if (col + y // 5) % 4 == 3 else 'mdmn'[r.randrange(4) if y > 9 else r.randrange(2)]
-                if y >= end - 2: c = 'e' if col % 2 == 0 else 'n'
-                im.putpixel((x0 + x, 2 + y), rgba(DUSK[c]))
-    for y in range(18):
-        for x in (22, 23, 34, 35): im.putpixel((x, 2 + y), rgba(DUSK['p' if y < 12 else 'd']))
-    for x in range(24, 44):
-        for y in range(2): im.putpixel((x, y), rgba(DUSK['w']))
+    """Folha de 64x64 do TwilightWingsModel: braço, antebraço e garra de osso, e as duas membranas, da borda da frente para a de trás."""
+    im = Image.new('RGBA', (64, 64)); r = random.Random(5)
+
+    def bones(x0, y0, w, h):
+        for y in range(h):
+            for x in range(w): im.putpixel((x0 + x, y0 + y), rgba(PALE[max(0, 3 - (x % 2) - (y > h * .7) - (y % 6 == 5))]))
+
+    def color(depth, rib, x, y):
+        """`depth` vai de 0, no osso, a 1, na borda."""
+        if rib: return PALE[2 if depth < .55 else 1]
+        if depth < .62 and (x * 7 + y * 13) % 29 == 0: return (236, 226, 255)  # estrelas
+        return SUNSET[min(6, max(0, int(depth ** 1.25 * 7 + ((x + y) % 2) * .35)))]
+
+    def membrane(x0, y0, w, h, paint):
+        for y in range(h):
+            for t in range(w):  # t: distância da borda da frente
+                c = paint(t, y)
+                if c: im.putpixel((x0 + w - 1 - t, y0 + y), rgba(c)); im.putpixel((x0 + w + t, y0 + y), rgba(c))
+
+    # Quatro dedos saem do punho; entre um e outro a borda é recortada em arco.
+    fingers = [(0, 21.5), (.42, 20), (.92, 17), (1.57, 14)]
+
+    def outer(t, y):
+        angle, far = math.atan2(t + .5, y + .5), math.hypot(t + .5, y + .5)
+        for (a, la), (b, lb) in zip(fingers, fingers[1:]):
+            if a <= angle <= b:
+                f = (angle - a) / (b - a)
+                edge = la + (lb - la) * f - 4.6 * math.sin(math.pi * f) ** .8
+                if far > edge: return None
+                near = min((angle - a), (b - angle)) * far
+                return color(far / edge, near < .55 and far > 2, t, y)
+
+    def inner(t, y):
+        edge = 7 + 5 * (y / 11) ** 1.3 - 1.6 * math.sin(math.pi * y / 11)
+        return None if t + .5 > edge else color((t + .5) / edge, abs(t - y * .75) < .6 and t > 1, t + 3, y)
+
+    bones(0, 0, 8, 13); bones(10, 0, 4, 21); bones(16, 0, 4, 4)
+    membrane(24, 0, 14, 21, outer); membrane(0, 24, 11, 12, inner)
     return im
 
 

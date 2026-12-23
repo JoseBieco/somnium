@@ -74,7 +74,7 @@ public final class SomniumItems {
         AstralClock.registerRule(registrar);
         ASTRAL_CLOCK = item(registrar, "astral_clock", AstralClock::new, described("item.somnium.astral_clock", 2).stacksTo(1).rarity(Rarity.EPIC));
         // Os mesmos componentes da Elytra, com o conserto trocado.
-        TWILIGHT_WINGS = item(registrar, "twilight_wings", Item::new, described("item.somnium.twilight_wings", 2).durability(432).rarity(Rarity.EPIC).component(DataComponents.GLIDER, Unit.INSTANCE)
+        TWILIGHT_WINGS = item(registrar, "twilight_wings", Item::new, described("item.somnium.twilight_wings", 3).durability(432).rarity(Rarity.EPIC).component(DataComponents.GLIDER, Unit.INSTANCE)
             .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("twilight_wings"))).setDamageOnHurt(false).build())
             .dispensed(DispenseBehaviorIds.EQUIPMENT).repairable(STELLAR_MEMBRANE));
         var disc = Somnium.id("music_disc.insomnia");

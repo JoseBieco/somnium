@@ -15,12 +15,22 @@ public final class CloudMovement {
 
     private static boolean jumped, wasJumping;
     private static int glided, step;
+    /** Idade do jogador na última batida de asa. */
+    private static int beatAge = -TwilightWings.BEAT_TICKS;
 
     private CloudMovement() {}
 
+    /** Ticks desde a última batida do jogador local, para a animação das asas. */
+    public static float sinceBeat(float age) { return age - beatAge; }
+
     public static void tick(LocalPlayer player) {
+        if (player.tickCount < beatAge) beatAge = -TwilightWings.BEAT_TICKS; // renasceu
         boolean jump = player.input.keyPresses.jump(), pressed = jump && !wasJumping;
         wasJumping = jump;
+        if (pressed && !player.getAbilities().flying && player.tickCount - beatAge >= TwilightWings.BEAT_TICKS && TwilightWings.canBeat(player, 4)) {
+            beatAge = player.tickCount;
+            player.setDeltaMovement(TwilightWings.beat(player.getDeltaMovement(), player.getLookAngle()));
+        }
         // O pulo comum, logo a seguir, não baixa uma velocidade maior que a dele.
         if (jump && player.onGround() && player.input.keyPresses.shift() && !player.getAbilities().flying && TwilightWings.canLaunch(player)) {
             var motion = player.getDeltaMovement();
