@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.0.0-rc.4
+- A Sentinela volta a perseguir: nota você assim que ninguém a olha, não esquece o caminho depois de encarada e caça quem a viu, mesmo através da Névoa ou de galhos
+- Mobs contornam os galhos de Paralisia em vez de ficarem empurrando-os
+
 ## 1.0.0-rc.3
 - Asas, memórias e outras peças finas das criaturas e do Moinho não ficam mais riscadas: frente e verso eram desenhados no mesmo plano.
 

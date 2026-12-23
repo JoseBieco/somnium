@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.10 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.9 completa as seções 3.1, 3.4, 12 e 14 ao planejar a Entrega 6. A 1.10 registra o que mudou depois das primeiras partidas do autor: Asas, tema do Sonho, conquista do Cristal e pose da Sentinela. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.11 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.9 completa as seções 3.1, 3.4, 12 e 14 ao planejar a Entrega 6. A 1.10 registra o que mudou depois das primeiras partidas do autor: Asas, tema do Sonho, conquista do Cristal e pose da Sentinela. A 1.11 detalha a caça da Sentinela. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -452,7 +452,7 @@ Saque soma até +1 por nível nos drops de mobs hostis. Hostis nascem com luz de
 
 **Sentinela da Paralisia.**
 - Congela enquanto **qualquer** jogador em Sobrevivência ou Aventura, a até 32 blocos e com visão livre, a tiver dentro de um cone de 70° à frente dos olhos. Blocos sólidos tiram a visão; a Névoa não.
-- Sem ninguém olhando, avança rápido (velocidade 0,42) e ataca corpo a corpo.
+- Sem ninguém olhando, avança rápido (velocidade 0,42) e ataca corpo a corpo. 🔷 Começa assim que o olhar some, sem demora, e quem a viu vira a presa mesmo que a Névoa ou um galho tape os olhos dela; sem visão, desiste após 60 ticks.
 - 🔷 Congelada, recebe 75% menos dano. Armas de Vigília ignoram essa redução.
 - 🔷 Depois de atacar, fica 30 ticks parada e vulnerável, mesmo sem ser observada.
 - 🔷 A pose de corrida só vale enquanto ela sai do lugar. Vista ou parada, cobre os olhos com as mãos.

@@ -194,6 +194,62 @@ public class SentinelGameTest {
         });
     }
 
+    /** Os galhos da Floresta são finos, mas barram: ela contorna em vez de empurrá-los. */
+    @GameTest(maxTicks = 300)
+    public void contornaGalhos(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 173);
+        var player = player(arena, helper, 12, 0, AWAY);
+        for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(5, 1, -5), arena.floor().offset(5, 3, 5))) arena.level().setBlock(pos, SomniumBlocks.PARALYSIS_BRANCH.defaultBlockState(), 2);
+        arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(player.getHealth() < 20, "ela não chegou ao jogador");
+            TestPlayers.leave(player);
+            arena.close();
+        });
+    }
+
+    /** Quem joga vira as costas por pouco tempo: ela já aproveita a primeira brecha, sem demorar a notar o jogador. */
+    @GameTest(maxTicks = 200)
+    public void brechaCurta(GameTestHelper helper) {
+        for (int i = 0; i < 6; i++) startles(helper, 160 + i, 40, false, i == 5);
+    }
+
+    /** Encarada por muito tempo no meio da perseguição, ela não esquece o caminho. */
+    @GameTest(maxTicks = 500)
+    public void encaradaLonga(GameTestHelper helper) {
+        for (int i = 0; i < 6; i++) startles(helper, 166 + i, 300, false, i == 5);
+    }
+
+    /** Quem a vê vira a presa, mesmo que ela não o enxergue: a Névoa e os galhos tapam só um dos lados. */
+    @GameTest(maxTicks = 200)
+    public void vistaAtravesDaNevoa(GameTestHelper helper) { startles(helper, 172, 40, true, true); }
+
+    /** Olha por {@code stare} ticks, dá as costas por 15, e mede quanto ela andou. Numa encarada longa, já vinha perseguindo. */
+    private static void startles(GameTestHelper helper, int slot, int stare, boolean mist, boolean last) {
+        var arena = NightmareArena.open(helper, slot);
+        if (mist) for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(8, 1, -20), arena.floor().offset(8, 6, 20))) arena.level().setBlock(pos, SomniumBlocks.SOLID_MIST.defaultBlockState(), 2);
+        var player = player(arena, helper, 18, 0, stare > 100 ? AWAY : LOOK);
+        var sentinel = arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, -10, 1, 0);
+        int[] tick = {stare > 100 ? -1 : 0}, moved = {0};
+        Vec3[] before = {sentinel.position()};
+        helper.onEachTick(() -> {
+            boolean step = sentinel.position().distanceTo(before[0]) > 0.02;
+            before[0] = sentinel.position();
+            if (tick[0] < 0) {
+                if (sentinel.getX() < arena.at(-4, 1, 0).x) return;
+                turn(player, LOOK);
+            }
+            int now = ++tick[0];
+            if (now == stare) turn(player, AWAY);
+            if (now > stare && step) moved[0]++;
+            if (now != stare + 15) return;
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(moved[0] >= 8, "depois de " + stare + " ticks vista, andou só " + moved[0] + " de 15");
+        });
+        if (last) helper.runAfterDelay(stare + (stare > 100 ? 160 : 40), helper::succeed);
+    }
+
     @GameTest(maxTicks = 100)
     public void queda(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 38);
