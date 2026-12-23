@@ -19,9 +19,10 @@ Somnium adds the **Insomnia Plane**, a dimension of floating islands you first r
 - A new dimension with **4 biomes**, original music and ambience
 - **8 creatures** and a **three-phase boss**
 - **6 structures** to explore, from peaceful gazebos to an upside-down tower
+- **Two new ores**, Lunarite and Umbrite, each strong in the other's half of the Plane
 - **Wakefulness gear**, an alternative to Netherite rather than a tier above it
 - Items that change how you move and fight: a time-slowing hourglass, a pendulum that cheats death, wings that need no fireworks
-- **4 treasure enchantments**, over 50 blocks and **14 advancements** that double as a guide
+- **4 treasure enchantments**, over 50 blocks and **16 advancements** that double as a guide
 
 **Contents:** [Getting started](#getting-started) · [Biomes](#biomes) · [Creatures](#creatures) · [Structures](#structures) · [The Nightmare Weaver](#the-nightmare-weaver) · [Items and recipes](#items-and-recipes) · [Enchantments](#enchantments) · [Blocks](#blocks) · [Advancements](#advancements) · [Installing](#installing) · [FAQ](#faq)
 
@@ -44,11 +45,12 @@ Ordinary beds do not work in the Plane, but they do not explode either. If you d
 ### A path to the end
 
 1. Gather Dream Wool and Dream Logs, then craft the Nightmare Bed.
-2. Walk past 600 blocks from the center and bring back Wakefulness Crystals and Essence from the Nightmare.
-3. Forge Wakefulness gear.
-4. Find a Forgotten Observatory. Its chest always holds a map to the boss arena.
-5. Craft a Dream Hourglass and break it on the altar of the Broken Dial.
-6. Defeat the Nightmare Weaver and use its Spindle to craft the Astral Clock or the Twilight Wings.
+2. Mine Lunarite in the Dream and make your first set. It is strongest in the Nightmare.
+3. Walk past 600 blocks from the center and bring back Wakefulness Crystals and Essence from the Nightmare.
+4. Forge Wakefulness gear from Lunarite or Umbrite pieces.
+5. Find a Forgotten Observatory. Its chest always holds a map to the boss arena.
+6. Craft a Dream Hourglass and break it on the altar of the Broken Dial.
+7. Defeat the Nightmare Weaver and use its Spindle to craft the Astral Clock or the Twilight Wings.
 
 ---
 
@@ -172,6 +174,8 @@ Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you l
 
 | Material | Where to find it |
 |---|---|
+| **Raw Lunarite** | Lunarite Ore in the Dream (stone pickaxe or better, works with Fortune) |
+| **Raw Umbrite** | Umbrite Ore in the Nightmare (iron pickaxe or better, works with Fortune) |
 | **Wakefulness Crystal** | Wakefulness Ore in the Nightmare (iron pickaxe or better, works with Fortune), Paralysis Crypts |
 | **Wakefulness Essence** | Paralysis Sentinels, Paralysis Crypts |
 | **Stellar Membrane** | Abyssal Phantoms, Inverted Towers, the Weaver |
@@ -180,20 +184,34 @@ Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you l
 
 ![Wakefulness gear, Cloud Mantle and Twilight Wings](docs/readme/gear.png)
 
+### Lunarite and Umbrite gear
+
+Between Iron and Diamond, crafted from ingots with the usual shapes: sword, pickaxe, axe, shovel, hoe, spear and armor. Each metal is strong **in the other's home**: Lunarite in the Nightmare, Umbrite in the Dream.
+
+| Piece | In the opposite half of the Plane |
+|---|---|
+| **Sword, axe, spear** | +2 damage to the Plane's creatures (except the Weaver) |
+| **Pickaxe, axe, shovel, hoe** | 25% faster mining |
+| **Each armor piece** | 4% less damage from the Plane's creatures, the Weaver included |
+
+The ores only appear in newly generated land. In an existing world, walk past what you have already explored.
+
 ### Wakefulness gear
 
-Diamond-level gear with powers made for the Plane. Forged at a Smithing Table from **Wakefulness Essence**, a **Diamond** piece and a **Wakefulness Crystal**.
+Diamond-level gear with powers made for the Plane. Forged at a Smithing Table from **Wakefulness Essence**, a **Lunarite or Umbrite** piece and a **Wakefulness Crystal**. Diamond pieces no longer work as a base.
 
 ![Wakefulness gear recipes](docs/readme/smithing-wakefulness.png)
 
 | Piece | Effect |
 |---|---|
 | **Sword** | +3 damage to the Plane's creatures (except the Weaver) and stops them from passing through walls for 2 seconds |
+| **Axe, spear** | +3 damage to the Plane's creatures (except the Weaver) |
 | **Pickaxe** | Breaks Insomnia Stone and Time Sand instantly. Grants Haste in the gloom |
-| **Helmet** | Immunity to Blindness and Darkness |
+| **Shovel** | Breaks Time Sand instantly |
+| **Helmet** | Immunity to Blindness and Darkness. Outlines the real Weaver among its copies |
 | **Chestplate** | 20% less damage from the Plane's creatures |
-| **Leggings** | Slowness and Levitation last half as long |
-| **Boots** | Ignore the pull of Insomnia Stone. 30% less fall damage |
+| **Leggings** | Slowness and Levitation last half as long. The Temporal Web cannot slow you |
+| **Boots** | Ignore the pull of Insomnia Stone. 30% less fall damage, or 50% after the Weaver's Gravity Inversion |
 | **Full set** | +10% speed in the gloom |
 
 ### Spectral Hand Bell
@@ -284,18 +302,20 @@ Dream and Paralysis wood, polished Insomnia Stone and Insomnia Bricks are crafte
 
 ## Advancements
 
-The 14 advancements form a trail from your first sleepless night to the last craft.
+The 16 advancements form a trail from your first sleepless night to the last craft.
 
 | Advancement | How |
 |---|---|
 | **Three Nights Awake** | Go three nights without sleep, then lie down holding a Clock |
+| **Silver of Dreams** | Mine Lunarite from the stone of the Dream |
+| **Against the Current** | Enter the Nightmare in full Lunarite armor |
 | **Shortcut to Dreams** | Return to the Plane using a Nightmare Bed |
 | **No Fall, No Fear** | Fall more than 15 blocks onto a Dense Cloud |
 | **Peace in the Overworld** | Hang a Dream Catcher in the Overworld to keep Phantoms away |
 | **Cloud Maestro** | Ring the Hand Bell near a Cloud Allay and ride the wind |
 | **Don't Blink** | Defeat a Paralysis Sentinel. It only moves while no one is looking |
 | **Eyes Wide Open** | Get a Wakefulness Crystal and see what it can make |
-| **Spectral Awakening** | At a Smithing Table, join Wakefulness Essence and Crystal to a Diamond piece |
+| **Spectral Awakening** | At a Smithing Table, join Wakefulness Essence and Crystal to a Lunarite or Umbrite piece |
 | **Back in Time** | Be saved from the void by the Pendulum with fewer than 3 hearts |
 | **To the Dial** | Find the map kept in a Forgotten Observatory, at the edge of the Dream |
 | **Waking the Nightmare** | Break a Dream Hourglass on the altar of the Broken Dial |

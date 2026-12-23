@@ -278,5 +278,9 @@
   "item.somnium.wakefulness_spear.desc.1": "Fere mais os seres oníricos",
   "item.somnium.wakefulness_helmet.desc.2": "Revela o Tecelão verdadeiro entre as cópias",
   "item.somnium.wakefulness_leggings.desc.2": "A Teia Temporal não as prende",
-  "item.somnium.wakefulness_boots.desc.2": "Amortece ainda mais a Inversão de Gravidade"
+  "item.somnium.wakefulness_boots.desc.2": "Amortece ainda mais a Inversão de Gravidade",
+  "advancements.somnium.first_lunarite.title": "Prata dos Sonhos",
+  "advancements.somnium.first_lunarite.description": "Minere Lunarita na pedra do Sonho",
+  "advancements.somnium.against_the_current.title": "Contra a Corrente",
+  "advancements.somnium.against_the_current.description": "Entre no Pesadelo com a armadura completa de Lunarita"
 }

@@ -278,5 +278,9 @@
   "item.somnium.wakefulness_spear.desc.1": "Hurts oneiric beings more",
   "item.somnium.wakefulness_helmet.desc.2": "Reveals the real Weaver among its copies",
   "item.somnium.wakefulness_leggings.desc.2": "The Temporal Web cannot slow them",
-  "item.somnium.wakefulness_boots.desc.2": "Softens Gravity Inversion falls even more"
+  "item.somnium.wakefulness_boots.desc.2": "Softens Gravity Inversion falls even more",
+  "advancements.somnium.first_lunarite.title": "Silver of Dreams",
+  "advancements.somnium.first_lunarite.description": "Mine Lunarite from the stone of the Dream",
+  "advancements.somnium.against_the_current.title": "Against the Current",
+  "advancements.somnium.against_the_current.description": "Enter the Nightmare in full Lunarite armor"
 }

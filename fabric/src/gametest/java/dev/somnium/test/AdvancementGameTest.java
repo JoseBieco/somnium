@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import dev.somnium.Somnium;
 import dev.somnium.boss.WeaverAltarBlockEntity;
+import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
@@ -26,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SmithingMenu;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,13 +37,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class AdvancementGameTest {
-    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time");
+    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current");
 
     /** O primeiro Cristal rende a conquista e mostra tudo o que se faz com ele. */
     @GameTest
     public void cristalAbreReceitas(GameTestHelper helper) {
         var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
-        var recipes = List.of("wakefulness_sword_smithing", "wakefulness_pickaxe_smithing", "wakefulness_helmet_smithing", "wakefulness_chestplate_smithing", "wakefulness_leggings_smithing", "wakefulness_boots_smithing", "cloud_mantle", "astral_clock")
+        var recipes = List.of("wakefulness_sword_smithing", "wakefulness_pickaxe_smithing", "wakefulness_helmet_smithing", "wakefulness_chestplate_smithing", "wakefulness_leggings_smithing", "wakefulness_boots_smithing", "wakefulness_axe_smithing", "wakefulness_shovel_smithing", "wakefulness_hoe_smithing", "wakefulness_spear_smithing", "cloud_mantle", "astral_clock")
             .stream().map(id -> ResourceKey.create(Registries.RECIPE, Somnium.id(id))).toList();
         boolean before = recipes.stream().anyMatch(player.getRecipeBook()::contains);
         player.getInventory().add(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL));
@@ -50,6 +52,45 @@ public class AdvancementGameTest {
         boolean done = player.getAdvancements().getOrStartProgress(holder(player, "first_crystal")).isDone();
         TestPlayers.leave(player);
         helper.assertTrue(!before && missing.isEmpty() && done, "receitas que faltam: " + missing + ", conquista " + done);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void primeiraLunarita(GameTestHelper helper) {
+        var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        var recipes = List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots").stream().map(piece -> ResourceKey.create(Registries.RECIPE, Somnium.id("lunarite_" + piece))).toList();
+        boolean before = has(player, "first_lunarite") || recipes.stream().anyMatch(player.getRecipeBook()::contains);
+        player.getInventory().add(new ItemStack(OreGear.LUNARITE.raw));
+        player.inventoryMenu.broadcastChanges();
+        var missing = recipes.stream().filter(key -> !player.getRecipeBook().contains(key)).toList();
+        boolean done = has(player, "first_lunarite");
+        TestPlayers.leave(player);
+        helper.assertTrue(!before && missing.isEmpty() && done, "receitas que faltam: " + missing + ", conquista " + done);
+        helper.succeed();
+    }
+
+    private static boolean wearing(NightmareArena arena, GameTestHelper helper, int pieces) {
+        var player = arena.player(helper, 0, 0);
+        var slots = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+        for (int i = 0; i < pieces; i++) player.setItemSlot(slots.get(i), new ItemStack(OreGear.LUNARITE.armor().get(i)));
+        for (int i = 0; i < 40; i++) {
+            player.tickCount++;
+            player.doTick();
+            player.tick();
+        }
+        boolean granted = has(player, "against_the_current");
+        TestPlayers.leave(player);
+        return granted;
+    }
+
+    @GameTest
+    public void contraACorrente(GameTestHelper helper) {
+        var dream = NightmareArena.openIn(helper, 6, Somnium.DREAM);
+        var nightmare = NightmareArena.openIn(helper, 6, Somnium.NIGHTMARE);
+        boolean home = wearing(dream, helper, 4), three = wearing(nightmare, helper, 3), four = wearing(nightmare, helper, 4);
+        dream.close();
+        nightmare.close();
+        helper.assertTrue(!home && !three && four, "4 no Sonho " + home + ", 3 no Pesadelo " + three + ", 4 no Pesadelo " + four);
         helper.succeed();
     }
 
