@@ -12,6 +12,7 @@ Candidata à 1.0. Falta gente jogar do zero antes da versão final.
 - Corrigido: com partículas no mínimo, ou a mais de 32 blocos, os avisos do Tecelão não apareciam
 - Quem já tinha vencido o Tecelão numa versão anterior ganha a conquista "Fim da Insônia" na próxima vitória
 - Corrigido: com o Sodium, a Névoa Solidificada não embaçava a visão; com shaders, os olhos das criaturas não acendiam
+- Corrigido: o nome do autor aparecia com letras trocadas na lista de mods
 - Licença MIT
 
 ## 0.5.0
