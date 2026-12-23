@@ -3,6 +3,7 @@ package dev.somnium.boss.attack;
 import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.WeaverArena;
 import dev.somnium.boss.WeaverAttack;
+import dev.somnium.item.WakefulnessItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,7 +31,7 @@ public final class Inversion implements WeaverAttack {
     public boolean run(NightmareWeaver boss, int tick) {
         if (boss.level() instanceof ServerLevel level)
             for (ServerPlayer player : WeaverArena.players(level, boss.center(), WeaverArena.REACH))
-                if (!player.isCreative()) player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, LIFT_TICKS, LIFT_LEVEL), boss);
+                if (!player.isCreative() && player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, LIFT_TICKS, LIFT_LEVEL), boss)) WakefulnessItems.softenNextFall(player);
         return false;
     }
 }

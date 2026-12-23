@@ -1,11 +1,14 @@
 package dev.somnium.test;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
 import dev.somnium.entity.Solidify;
+import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
@@ -44,14 +47,27 @@ public class WakefulnessGameTest {
         player.setItemSlot(EquipmentSlot.FEET, new ItemStack(WakefulnessItems.BOOTS));
     }
 
+    static List<Item> all() {
+        return List.of(WakefulnessItems.SWORD, WakefulnessItems.PICKAXE, WakefulnessItems.AXE, WakefulnessItems.SHOVEL, WakefulnessItems.HOE, WakefulnessItems.SPEAR, WakefulnessItems.HELMET, WakefulnessItems.CHESTPLATE, WakefulnessItems.LEGGINGS, WakefulnessItems.BOOTS);
+    }
+
+    /** As 20 peças que a ferraria aceita e no que cada uma vira. */
+    static Map<Item, Item> bases() {
+        var bases = new LinkedHashMap<Item, Item>();
+        for (OreGear gear : OreGear.ALL) {
+            var pieces = new ArrayList<>(gear.tools());
+            pieces.addAll(gear.armor());
+            for (int i = 0; i < pieces.size(); i++) bases.put(pieces.get(i), all().get(i));
+        }
+        return bases;
+    }
+
     @GameTest
     public void ferraria(GameTestHelper helper) {
         var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
         var unbreaking = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING);
-        Map<Item, Item> pieces = Map.of(Items.DIAMOND_SWORD, WakefulnessItems.SWORD, Items.DIAMOND_PICKAXE, WakefulnessItems.PICKAXE, Items.DIAMOND_HELMET, WakefulnessItems.HELMET,
-            Items.DIAMOND_CHESTPLATE, WakefulnessItems.CHESTPLATE, Items.DIAMOND_LEGGINGS, WakefulnessItems.LEGGINGS, Items.DIAMOND_BOOTS, WakefulnessItems.BOOTS);
-        pieces.forEach((diamond, expected) -> {
-            var base = new ItemStack(diamond);
+        bases().forEach((from, expected) -> {
+            var base = new ItemStack(from);
             base.enchant(unbreaking, 3);
             base.set(DataComponents.CUSTOM_NAME, Component.literal("Velha amiga"));
             base.setDamageValue(100);
@@ -60,16 +76,23 @@ public class WakefulnessGameTest {
             menu.getSlot(1).set(base);
             menu.getSlot(2).set(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL, 2));
             var result = menu.getSlot(3).getItem().copy();
-            helper.assertTrue(result.is(expected) && result.getDamageValue() == 100 && result.getMaxDamage() == base.getMaxDamage() && result.getEnchantments().getLevel(unbreaking) == 3 && "Velha amiga".equals(result.getHoverName().getString()),
-                diamond + " virou " + result + " com " + result.getComponentsPatch());
+            helper.assertTrue(result.is(expected) && result.getDamageValue() == 100 && result.getMaxDamage() == new ItemStack(expected).getMaxDamage() && result.getEnchantments().getLevel(unbreaking) == 3 && "Velha amiga".equals(result.getHoverName().getString()),
+                from + " virou " + result + " com " + result.getComponentsPatch());
             menu.getSlot(3).onTake(player, menu.getSlot(3).getItem());
-            helper.assertTrue(menu.getSlot(0).getItem().getCount() == 1 && menu.getSlot(1).getItem().isEmpty() && menu.getSlot(2).getItem().getCount() == 1, "gasto errado em " + diamond);
+            helper.assertTrue(menu.getSlot(0).getItem().getCount() == 1 && menu.getSlot(1).getItem().isEmpty() && menu.getSlot(2).getItem().getCount() == 1, "gasto errado em " + from);
         });
+        for (Item diamond : List.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.DIAMOND_AXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.DIAMOND_SPEAR, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)) {
+            var menu = new SmithingMenu(0, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), player.blockPosition()));
+            menu.getSlot(0).set(new ItemStack(SomniumItems.WAKEFULNESS_ESSENCE));
+            menu.getSlot(1).set(new ItemStack(diamond));
+            menu.getSlot(2).set(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL));
+            helper.assertTrue(menu.getSlot(3).getItem().isEmpty(), diamond + " ainda vira " + menu.getSlot(3).getItem());
+        }
         TestPlayers.leave(player);
         helper.succeed();
     }
 
-    private static float hit(ServerPlayer player, LivingEntity victim) {
+    static float hit(ServerPlayer player, LivingEntity victim) {
         for (int i = 0; i < 25; i++) player.doTick(); // carga cheia
         victim.damageCooldownTime = 0;
         float before = victim.getHealth();
@@ -84,9 +107,13 @@ public class WakefulnessGameTest {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WakefulnessItems.SWORD));
         float pig = hit(player, arena.spawn(EntityTypes.PIG, 1, 1, 0)), phantom = hit(player, arena.spawn(EntityTypes.PHANTOM, -1, 1, 0));
         double speed = player.getAttributeValue(Attributes.ATTACK_SPEED);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WakefulnessItems.AXE));
+        float axePig = hit(player, arena.spawn(EntityTypes.PIG, 1, 1, 0)), axePhantom = hit(player, arena.spawn(EntityTypes.PHANTOM, -1, 1, 0));
+        float spearPig = OreStrengthGameTest.stab(arena, player, WakefulnessItems.SPEAR, EntityTypes.PIG), spearPhantom = OreStrengthGameTest.stab(arena, player, WakefulnessItems.SPEAR, EntityTypes.PHANTOM);
         TestPlayers.leave(player);
         arena.close();
         helper.assertTrue(Math.abs(pig - 7) < 0.01 && Math.abs(phantom - 10) < 0.01, "porco " + pig + ", Phantom " + phantom);
+        helper.assertTrue(Math.abs(axePig - 9) < 0.01 && Math.abs(axePhantom - 12) < 0.01 && Math.abs(spearPig - 5) < 0.01 && Math.abs(spearPhantom - 8) < 0.01, "machado " + axePig + " e " + axePhantom + ", lança " + spearPig + " e " + spearPhantom);
         helper.assertTrue(Math.abs(speed - 1.6) < 1e-3, "velocidade " + speed);
         helper.succeed();
     }
@@ -131,7 +158,7 @@ public class WakefulnessGameTest {
         helper.succeed();
     }
 
-    private static float loss(ServerPlayer player, DamageSource source, float damage) {
+    static float loss(ServerPlayer player, DamageSource source, float damage) {
         player.setHealth(20);
         player.damageCooldownTime = 0;
         player.hurtServer(player.level(), source, damage);
@@ -229,6 +256,24 @@ public class WakefulnessGameTest {
         sequence.thenExecute(() -> TestPlayers.leave(player)).thenSucceed();
     }
 
+    @GameTest
+    public void pa(GameTestHelper helper) {
+        var player = TestPlayers.join(helper, new Vec3(1.5, 2, 1.5));
+        BlockPos target = new BlockPos(1, 2, 3);
+        player.setOnGround(true);
+        for (Block block : List.of(SomniumBlocks.TIME_SAND, Blocks.DIRT)) {
+            helper.setBlock(target, block);
+            float[] progress = new float[2];
+            for (int i = 0; i < 2; i++) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(i == 0 ? WakefulnessItems.SHOVEL : Items.DIAMOND_SHOVEL));
+                progress[i] = helper.getBlockState(target).getDestroyProgress(player, helper.getLevel(), helper.absolutePos(target));
+            }
+            helper.assertTrue(block == Blocks.DIRT ? progress[0] == progress[1] : progress[0] >= 1, block + ": " + progress[0] + ", Diamante " + progress[1]);
+        }
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+
     private static boolean faster(ServerPlayer player) {
         player.doTick();
         return Math.abs(player.getAttributeValue(Attributes.MOVEMENT_SPEED) - 0.11) < 1e-4;
@@ -263,7 +308,7 @@ public class WakefulnessGameTest {
         player.setYHeadRot(90);
         var sentinel = arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
         helper.startSequence().thenIdle(20).thenExecute(() -> {
-            for (Item weapon : List.of(WakefulnessItems.SWORD, WakefulnessItems.PICKAXE, Items.NETHERITE_SWORD)) {
+            for (Item weapon : List.of(WakefulnessItems.SWORD, WakefulnessItems.PICKAXE, WakefulnessItems.AXE, WakefulnessItems.SPEAR, Items.NETHERITE_SWORD)) {
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(weapon));
                 sentinel.setHealth(40);
                 sentinel.damageCooldownTime = 0;
@@ -278,7 +323,7 @@ public class WakefulnessGameTest {
 
     @GameTest
     public void reparo(GameTestHelper helper) {
-        for (Item item : List.of(WakefulnessItems.SWORD, WakefulnessItems.PICKAXE, WakefulnessItems.HELMET, WakefulnessItems.CHESTPLATE, WakefulnessItems.LEGGINGS, WakefulnessItems.BOOTS)) {
+        for (Item item : all()) {
             var stack = new ItemStack(item);
             helper.assertTrue(stack.isValidRepairItem(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL)) && !stack.isValidRepairItem(new ItemStack(Items.DIAMOND)), item + " aceita o reparo errado");
         }

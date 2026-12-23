@@ -1,5 +1,14 @@
 # Histórico
 
+## 1.1.0-alpha.1
+- Dois minérios: Lunarita, na Pedra Onírica do Sonho, e Umbrita, na Pedra de Insônia do Pesadelo. Cada um dá seis ferramentas, com lança, e armadura, entre o Ferro e o Diamante
+- Cada metal é forte no bioma do outro: fere mais os seres oníricos, protege deles e trabalha mais rápido
+- Vigília agora é forjada sobre uma peça de Lunarita ou Umbrita, e ganha machado, pá, enxada e lança
+- Contra o Tecelão: o elmo de Vigília revela o verdadeiro entre as cópias, as calças ignoram a Teia Temporal e as botas amortecem a Inversão de Gravidade
+- Conquistas novas: "Prata dos Sonhos" e "Contra a Corrente"
+- **Mundos já começados:** os minérios só nascem em áreas novas. Quem já explorou o centro precisa ir além do que visitou
+- **Peças de Diamante não servem mais de base** para Vigília. As de Vigília já prontas continuam iguais
+
 ## 1.0.0-rc.4
 - A Sentinela volta a perseguir: nota você assim que ninguém a olha, não esquece o caminho depois de encarada e caça quem a viu, mesmo através da Névoa ou de galhos
 - A corrida da Sentinela volta a aparecer na tela; desde a rc.2 ela deslizava com as mãos no rosto

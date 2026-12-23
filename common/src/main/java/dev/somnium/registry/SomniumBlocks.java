@@ -110,6 +110,12 @@ public final class SomniumBlocks {
     public static Block CLOCK_HAND;
     public static Block STONE_GEAR;
     public static Block WAKEFULNESS_ORE;
+    public static Block LUNARITE_ORE;
+    public static Block RAW_LUNARITE_BLOCK;
+    public static Block LUNARITE_BLOCK;
+    public static Block UMBRITE_ORE;
+    public static Block RAW_UMBRITE_BLOCK;
+    public static Block UMBRITE_BLOCK;
     public static Block SOLID_MIST;
     public static Block TIME_SAND;
 
@@ -194,6 +200,12 @@ public final class SomniumBlocks {
         INSOMNIA_BRICK_WALL = withItem(registrar, "insomnia_brick_wall", WallBlock::new, insomnia().forceSolidOn());
         STONE_GEAR = withItem(registrar, "stone_gear", RotatedPillarBlock::new, insomnia().mapColor(MapColor.COLOR_GRAY));
         WAKEFULNESS_ORE = withItem(registrar, "wakefulness_ore", p -> new DropExperienceBlock(UniformInt.of(3, 7), p), insomnia().strength(3.0F, 3.0F));
+        LUNARITE_ORE = withItem(registrar, "lunarite_ore", Block::new, mineral(MapColor.COLOR_LIGHT_GRAY, 3, false));
+        RAW_LUNARITE_BLOCK = withItem(registrar, "raw_lunarite_block", Block::new, mineral(MapColor.COLOR_LIGHT_BLUE, 5, false));
+        LUNARITE_BLOCK = withItem(registrar, "lunarite_block", Block::new, mineral(MapColor.COLOR_LIGHT_BLUE, 5, true));
+        UMBRITE_ORE = withItem(registrar, "umbrite_ore", Block::new, mineral(MapColor.COLOR_BLACK, 3, false));
+        RAW_UMBRITE_BLOCK = withItem(registrar, "raw_umbrite_block", Block::new, mineral(MapColor.COLOR_PURPLE, 5, false));
+        UMBRITE_BLOCK = withItem(registrar, "umbrite_block", Block::new, mineral(MapColor.COLOR_PURPLE, 5, true));
         SOLID_MIST = withItem(registrar, "solid_mist", p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
             .strength(0.3F).sound(BlockSoundSets.WOOL).noCollision().noOcclusion());
         TIME_SAND = withItem(registrar, "time_sand", RisingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.SAND));
@@ -227,6 +239,10 @@ public final class SomniumBlocks {
     private static BlockBehaviour.Properties flower() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).lightLevel(state -> 12)
             .pushReaction(PushReaction.POPPED);
+    }
+
+    private static BlockBehaviour.Properties mineral(MapColor color, float strength, boolean metal) {
+        return BlockBehaviour.Properties.of().mapColor(color).requiresCorrectToolForDrops().strength(strength, strength == 3 ? 3 : 6).sound(metal ? BlockSoundSets.METAL : BlockSoundSets.STONE);
     }
 
     private static BlockBehaviour.Properties insomnia() {

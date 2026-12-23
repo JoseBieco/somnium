@@ -170,7 +170,7 @@ public class SentinelGameTest {
     /** A pose de corrida só vale enquanto ela sai do lugar: não vista de frente, nem parada depois do golpe. */
     @GameTest(maxTicks = 200)
     public void soCorreAndando(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 40);
+        var arena = NightmareArena.open(helper, 201);
         var player = player(arena, helper, 14, 0, AWAY);
         ParalysisSentinel sentinel = arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
         int[] ran = {0}, seen = {0}, still = {0};
@@ -200,7 +200,8 @@ public class SentinelGameTest {
         var arena = NightmareArena.open(helper, 173);
         var player = player(arena, helper, 12, 0, AWAY);
         for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(5, 1, -5), arena.floor().offset(5, 3, 5))) arena.level().setBlock(pos, SomniumBlocks.PARALYSIS_BRANCH.defaultBlockState(), 2);
-        arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
+        // Já com o alvo: notar alguém atrás dos galhos leva de 2 a 40 segundos, e aqui só importa o caminho.
+        arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0).setTarget(player);
         helper.succeedWhen(() -> {
             helper.assertTrue(player.getHealth() < 20, "ela não chegou ao jogador");
             TestPlayers.leave(player);

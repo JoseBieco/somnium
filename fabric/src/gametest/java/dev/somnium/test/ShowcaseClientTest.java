@@ -111,6 +111,7 @@ public class ShowcaseClientTest implements FabricClientGameTest {
         });
         for (Subject subject : subjects) portrait(subject);
         dress("vigilia", 28, dev.somnium.item.WakefulnessItems.HELMET, dev.somnium.item.WakefulnessItems.CHESTPLATE, dev.somnium.item.WakefulnessItems.LEGGINGS, dev.somnium.item.WakefulnessItems.BOOTS, dev.somnium.item.WakefulnessItems.SWORD);
+        for (var gear : dev.somnium.item.OreGear.ALL) dress(gear.name, 28, gear.helmet, gear.chestplate, gear.leggings, gear.boots, gear.sword);
         dress("manto", 150, null, SomniumItems.CLOUD_MANTLE, null, null, null);
         dress("asas", 150, null, SomniumItems.TWILIGHT_WINGS, null, null, null);
     }

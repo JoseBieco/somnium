@@ -1,7 +1,7 @@
 """Ilustrações do README, a partir das fotos do ShowcaseClientTest.
 
 python docs/ferramentas/vitrine.py <pasta com as fotos>   (grava em docs/readme)
-A pasta tem ser_*_preto/branco.png, icones_0_*.png, icones.txt (página posição id) e as paisagens com o nome final.
+A pasta tem ser_*_preto/branco.png, icones_*.png, icones.txt (página posição id) e as paisagens com o nome final.
 """
 import glob
 import json
@@ -28,15 +28,15 @@ def cut(name):
     return Image.fromarray(np.dstack([np.clip(color, 0, 255), alpha * 255]).astype('uint8'), 'RGBA')
 
 
-SHEET = cut('icones_0')
-CELL = SHEET.width / 16
-SPOT = {line.split()[2]: int(line.split()[1]) for line in open(IN + 'icones.txt', encoding='utf8')}
+SHEETS = [cut(f'icones_{page}') for page in range(len(glob.glob(IN + 'icones_*_preto.png')))]
+CELL = SHEETS[0].width / 16
+SPOT = {line.split()[2]: (int(line.split()[0]), int(line.split()[1])) for line in open(IN + 'icones.txt', encoding='utf8')}
 
 
 def icon(item, size=96):
-    i = SPOT[item]
+    page, i = SPOT[item]
     x, y = (i % 16 + .5) * CELL, (i // 16 + .5) * CELL
-    return SHEET.crop((round(x) - 24, round(y) - 24, round(x) + 24, round(y) + 24)).resize((size, size), 0)
+    return SHEETS[page].crop((round(x) - 24, round(y) - 24, round(x) + 24, round(y) + 24)).resize((size, size), 0)
 
 
 def creature(name, height, width=None):
@@ -96,7 +96,7 @@ def smithing(file, title, recipes):
     for i, name in enumerate(recipes):
         data, y = recipe(name), 62 + i * 100
         for k, part in enumerate(('template', 'base', 'addition')):
-            slot(image, draw, 32 + k * 112, y, data[part])
+            slot(image, draw, 32 + k * 112, y, data[part] if isinstance(data[part], str) else data[part][0])
             if k: draw.text((32 + k * 112 - 14, y + 42), '+', SOFT, font(30, True), 'mm')
         arrow(draw, 364, y + 42)
         slot(image, draw, 438, y, data['result']['id'])
@@ -133,10 +133,10 @@ def portrait(name, color):
 
 
 def gear():
-    image, draw = panel(1000, 500)
-    for i, (name, title) in enumerate((('vigilia', 'Wakefulness armor and sword'), ('manto', 'Cloud Mantle'), ('asas', 'Twilight Wings'))):
+    image, draw = panel(1640, 500)
+    for i, (name, title) in enumerate((('lunarite', 'Lunarite armor and sword'), ('umbrite', 'Umbrite armor and sword'), ('vigilia', 'Wakefulness armor and sword'), ('manto', 'Cloud Mantle'), ('asas', 'Twilight Wings'))):
         x = 180 + i * 320
-        glow(image, x, 230, 130, ((96, 120, 200), (170, 200, 240), (230, 130, 110))[i])
+        glow(image, x, 230, 130, ((150, 180, 230), (190, 70, 90), (96, 120, 200), (170, 200, 240), (230, 130, 110))[i])
         body = creature(name, 390)
         image.alpha_composite(body, (x - body.width // 2, 30))
         draw.text((x, 456), title, TEXT, font(21, True), 'mm')
@@ -168,13 +168,14 @@ def banner():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name in ('nightmare_bed', 'dream_catcher', 'spectral_hand_bell', 'dream_hourglass', 'return_pendulum', 'cloud_mantle', 'astral_clock'): crafting(name)
-    smithing('smithing-wakefulness.png', 'Wakefulness gear (Smithing Table)', [f'wakefulness_{p}_smithing' for p in ('sword', 'pickaxe', 'helmet', 'chestplate', 'leggings', 'boots')])
+    smithing('smithing-wakefulness.png', 'Wakefulness gear (Lunarite or Umbrite base)', [f'wakefulness_{p}_smithing' for p in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'spear', 'helmet', 'chestplate', 'leggings', 'boots')])
+    catalogue('ore-gear.png', 'Lunarite and Umbrite gear', [f'{m}_{p}' for m in ('lunarite', 'umbrite') for p in 'sword pickaxe axe shovel hoe spear helmet chestplate leggings boots'.split()], 5)
     smithing('smithing-twilight-wings.png', 'Twilight Wings (Smithing Table)', ['twilight_wings'])
     dream, para, brick = (lambda s: [f'dream_{x}' for x in s.split()]), (lambda s: [f'paralysis_{x}' for x in s.split()]), 'insomnia_brick'
-    catalogue('blocks-dream.png', 'The Dream', dream('grass_block dirt stone log leaves sapling') + ['dense_cloud', 'dream_wool', 'dream_tall_grass', 'spectral_lavender', 'giant_spectral_lavender', 'light_strand'])
-    catalogue('blocks-nightmare.png', 'The Nightmare', ['insomnia_stone', 'wakefulness_ore', 'time_sand', 'solid_mist', 'stone_gear', 'spectral_cobweb'] + para('log branch') + ['pale_fingers', 'sleepless_eye', 'clock_hand', 'weaver_head'])
+    catalogue('blocks-dream.png', 'The Dream', dream('grass_block dirt stone log leaves sapling') + ['lunarite_ore', 'dense_cloud', 'dream_wool', 'dream_tall_grass', 'spectral_lavender', 'giant_spectral_lavender', 'light_strand'])
+    catalogue('blocks-nightmare.png', 'The Nightmare', ['insomnia_stone', 'umbrite_ore', 'wakefulness_ore', 'time_sand', 'solid_mist', 'stone_gear', 'spectral_cobweb'] + para('log branch') + ['pale_fingers', 'sleepless_eye', 'clock_hand', 'weaver_head'])
     catalogue('blocks-building.png', 'Building sets', dream('planks stairs slab fence fence_gate door trapdoor button pressure_plate wood') + ['stripped_dream_log', 'stripped_dream_wood'] + para('planks stairs slab fence wood') + ['polished_insomnia_stone', 'insomnia_bricks', brick + '_stairs', brick + '_slab', brick + '_wall'])
-    catalogue('items-materials.png', 'Materials', ['wakefulness_crystal', 'wakefulness_essence', 'stellar_membrane', 'spectral_gear', 'weaver_spindle', 'music_disc_insomnia'])
+    catalogue('items-materials.png', 'Materials', ['raw_lunarite', 'lunarite_ingot', 'raw_umbrite', 'umbrite_ingot', 'wakefulness_crystal', 'wakefulness_essence', 'stellar_membrane', 'spectral_gear', 'weaver_spindle', 'music_disc_insomnia'])
     for name in ('cloud_allay', 'mist_ram', 'memory_firefly'): portrait(name, (150, 190, 240))
     for name in ('abyssal_phantom', 'crawling_phantom', 'distorted_vex', 'paralysis_sentinel', 'pendulum_specter', 'nightmare_weaver'): portrait(name, (150, 90, 210))
     gear()

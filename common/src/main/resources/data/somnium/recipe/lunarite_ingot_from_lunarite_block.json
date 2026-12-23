@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "lunarite_ingot",
+  "ingredients": [
+    "somnium:lunarite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "somnium:lunarite_ingot"
+  }
+}

@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import dev.somnium.boss.FightRules.Attack;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -87,7 +88,7 @@ public class TemporalWeb extends Entity {
         for (Player player : level.getEntitiesOfClass(Player.class, getBoundingBox(), player -> !hurt.contains(player) && touches(player))) {
             if (!player.hurtServer(level, damageSources().indirectMagic(this, boss), DAMAGE)) continue;
             hurt.add(player);
-            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SLOW_TICKS, 1), boss);
+            if (!WakefulnessItems.wearsLeggings(player)) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, SLOW_TICKS, 1), boss);
         }
     }
 

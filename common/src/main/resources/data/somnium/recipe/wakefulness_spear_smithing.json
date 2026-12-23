@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "somnium:wakefulness_essence",
+  "base": [
+    "somnium:lunarite_spear",
+    "somnium:umbrite_spear"
+  ],
+  "addition": "somnium:wakefulness_crystal",
+  "result": {
+    "id": "somnium:wakefulness_spear"
+  }
+}

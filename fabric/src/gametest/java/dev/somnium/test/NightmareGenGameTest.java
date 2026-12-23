@@ -104,7 +104,7 @@ public class NightmareGenGameTest {
     public void sonhoLimpo(GameTestHelper helper) {
         ServerLevel plane = plane(helper);
         var chunks = NightmareBlocksGameTest.chunks(plane, 50, 300, NightmareBlocksGameTest.NIGHTMARE.negate());
-        for (Block block : new Block[] {SomniumBlocks.PARALYSIS_LOG, SomniumBlocks.SPECTRAL_COBWEB, SomniumBlocks.STONE_GEAR, SomniumBlocks.TIME_SAND, SomniumBlocks.WAKEFULNESS_ORE, SomniumBlocks.INSOMNIA_BRICKS})
+        for (Block block : new Block[] {SomniumBlocks.PARALYSIS_LOG, SomniumBlocks.SPECTRAL_COBWEB, SomniumBlocks.STONE_GEAR, SomniumBlocks.TIME_SAND, SomniumBlocks.WAKEFULNESS_ORE, SomniumBlocks.UMBRITE_ORE, SomniumBlocks.INSOMNIA_BRICKS})
             helper.assertValueEqual(NightmareBlocksGameTest.count(plane, chunks, block), 0, block + " no Sonho");
         helper.succeed();
     }

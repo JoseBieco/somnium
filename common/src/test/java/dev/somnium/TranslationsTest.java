@@ -24,8 +24,8 @@ class TranslationsTest {
     /** A dica precisa caber na tela pequena. */
     private static final int LONGEST_LINE = 56;
     private static final Map<String, Integer> DESCRIBED = Map.ofEntries(Map.entry("item.somnium.return_pendulum", 2), Map.entry("item.somnium.dream_hourglass", 2), Map.entry("item.somnium.spectral_hand_bell", 2),
-        Map.entry("item.somnium.cloud_mantle", 1), Map.entry("item.somnium.twilight_wings", 2), Map.entry("item.somnium.astral_clock", 2), Map.entry("item.somnium.wakefulness_sword", 2), Map.entry("item.somnium.wakefulness_pickaxe", 1),
-        Map.entry("item.somnium.wakefulness_helmet", 1), Map.entry("item.somnium.wakefulness_chestplate", 1), Map.entry("item.somnium.wakefulness_leggings", 1), Map.entry("item.somnium.wakefulness_boots", 1), Map.entry("block.somnium.dream_catcher", 1));
+        Map.entry("item.somnium.cloud_mantle", 1), Map.entry("item.somnium.twilight_wings", 2), Map.entry("item.somnium.astral_clock", 2), Map.entry("item.somnium.wakefulness_sword", 2), Map.entry("item.somnium.wakefulness_pickaxe", 1), Map.entry("item.somnium.wakefulness_axe", 1), Map.entry("item.somnium.wakefulness_shovel", 1), Map.entry("item.somnium.wakefulness_spear", 1),
+        Map.entry("item.somnium.wakefulness_helmet", 2), Map.entry("item.somnium.wakefulness_chestplate", 1), Map.entry("item.somnium.wakefulness_leggings", 2), Map.entry("item.somnium.wakefulness_boots", 2), Map.entry("block.somnium.dream_catcher", 1));
 
     private static Map<String, String> language(String code) throws IOException {
         var texts = new TreeMap<String, String>();
@@ -55,6 +55,8 @@ class TranslationsTest {
         var used = new TreeSet<String>();
         find(CODE, IN_CODE, used);
         find(RESOURCES.resolve("data"), IN_JSON, used);
+        for (String ore : List.of("lunarite", "umbrite")) for (String piece : List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots")) used.add("item.somnium." + ore + "_" + piece + ".desc.1");
+        for (String ore : List.of("lunarite", "umbrite")) used.add("item.somnium." + ore + "_axe.desc.2");
         DESCRIBED.forEach((item, lines) -> { for (int i = 1; i <= lines; i++) used.add(item + ".desc." + i); });
         for (String track : List.of("dream", "nightmare", "boss")) used.add("somnium.music." + track); // o jogo mostra em "tocando agora"
         assertTrue(used.size() > 40, "achou só " + used);

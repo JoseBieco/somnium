@@ -66,7 +66,7 @@ public class NightmareWeaver extends NightmareMonster {
 
     public static final double HALF_WIDTH = 1.25;
     private static final double ORBIT = 10, ORBIT_HEIGHT = 7, ORBIT_SPEED = 0.35, RETURN_SPEED = 0.7;
-    private static final float WAKEFULNESS_BONUS = 1.25F, FLYING_DAMAGE = 0.25F;
+    private static final float WAKEFULNESS_BONUS = 1.25F, AWAKENING_BONUS = 1.25F, FLYING_DAMAGE = 0.25F;
     private static final int TRANSITION_TICKS = 40, REST_TICKS = 10, DEATH_TICKS = 60, CLOCK_TICKS = 20, CLONE_TICKS = 240, STUN_TICKS = 50, POCKET_TICKS = 160;
     /** Só projéteis: quem luta anda normal lá dentro. */
     private static final TimeZone POCKET = new TimeZone(4, 1, 0.15, Projectile.class::isInstance);
@@ -326,15 +326,17 @@ public class NightmareWeaver extends NightmareMonster {
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (transitionTicks > 0 || source.getEntity() != null && !WeaverArena.isWithin(center(), source.getEntity(), WeaverArena.REACH)) return false;
             if (!isOpen()) damage *= FLYING_DAMAGE;
-            if (isWakefulness(source.getWeaponItem())) damage *= WAKEFULNESS_BONUS;
+            damage *= weaponBonus(source.getWeaponItem());
         }
         boolean hurt = super.hurtServer(level, source, damage);
         if (hurt && source.getEntity() instanceof ServerPlayer player) attackers.add(player.getUUID());
         return hurt;
     }
 
-    private boolean isWakefulness(@Nullable ItemStack weapon) {
-        return weapon != null && (weapon.is(ParalysisSentinel.WAKEFULNESS_WEAPONS) || SomniumEnchantments.level(registryAccess(), weapon, SomniumEnchantments.AWAKENING) > 0);
+    /** Vigília e Despertar não se somam: vale o maior. */
+    private float weaponBonus(@Nullable ItemStack weapon) {
+        if (weapon == null) return 1;
+        return Math.max(weapon.is(ParalysisSentinel.WAKEFULNESS_WEAPONS) ? WAKEFULNESS_BONUS : 1, SomniumEnchantments.level(registryAccess(), weapon, SomniumEnchantments.AWAKENING) > 0 ? AWAKENING_BONUS : 1);
     }
 
     /** Um golpe não atravessa uma fase inteira. */

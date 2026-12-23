@@ -269,7 +269,7 @@ Lã Onírica e Areia do Tempo são blocos usados como ingrediente.
 
 ### 6.2 Equipamento de Vigília
 
-Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome e desgaste.
+**A partir da 1.1, a base é a peça de Lunarita ou Umbrita, e não a de Diamante: vale `somnium-1.1-especificacao.md`, seção 3.3.** Ferramentas e armadura mantêm encantamentos, nome e desgaste.
 
 | Peça | Atributos | Efeito próprio |
 |---|---|---|

@@ -17,12 +17,16 @@
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
         "recipes": [
-          "somnium:wakefulness_sword_smithing",
-          "somnium:wakefulness_pickaxe_smithing",
           "somnium:wakefulness_helmet_smithing",
           "somnium:wakefulness_chestplate_smithing",
           "somnium:wakefulness_leggings_smithing",
-          "somnium:wakefulness_boots_smithing"
+          "somnium:wakefulness_boots_smithing",
+          "somnium:wakefulness_sword_smithing",
+          "somnium:wakefulness_pickaxe_smithing",
+          "somnium:wakefulness_axe_smithing",
+          "somnium:wakefulness_shovel_smithing",
+          "somnium:wakefulness_hoe_smithing",
+          "somnium:wakefulness_spear_smithing"
         ]
       }
     }

@@ -10,6 +10,7 @@ import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.TemporalWeb;
 import dev.somnium.boss.WeaverArena;
 import dev.somnium.entity.DistortedVex;
+import dev.somnium.item.WakefulnessItems;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -21,6 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,12 +31,12 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Mede a duração da luta; não faz parte da suíte. Um jogador automático de Diamante com Proteção IV desvia com
- * reação humana, erra um desvio em cinco, acerta metade das flechas e, morto, volta logo à luta. O grupo forte tem
- * Afiação V, Força II e Poder V: o melhor que se faz em Sobrevivência.
+ * Mede a duração da luta; não faz parte da suíte. Um jogador automático desvia com reação
+ * humana, erra um desvio em cinco, acerta metade das flechas e, morto, volta logo à luta. Um grupo usa Diamante com
+ * Proteção IV; o outro, Vigília completa sem encantamento. O golpe da espada é o mesmo: a diferença é o bônus do chefe.
  */
 public class WeaverFightMeasure {
-    private static final int FIGHTS = 10, LIMIT = 18_000;
+    private static final int FIGHTS = 20, LIMIT = 18_000;
     private static final double RUN = 0.26, SWORD_REACH = 3;
 
     @GameTest(maxTicks = LIMIT + 200)
@@ -45,11 +47,11 @@ public class WeaverFightMeasure {
             fighters.forEach(fighter -> fighter.tick(now));
             if (now < LIMIT && fighters.stream().anyMatch(fighter -> fighter.end == 0)) return;
             Map<String, Integer> deaths = new TreeMap<>();
-            for (boolean strong : new boolean[] {false, true}) {
-                var group = fighters.stream().filter(fighter -> fighter.strong == strong).toList();
+            for (boolean wakefulness : new boolean[] {false, true}) {
+                var group = fighters.stream().filter(fighter -> fighter.wakefulness == wakefulness).toList();
                 List<Integer> times = new ArrayList<>(group.stream().map(fighter -> fighter.end == 0 ? LIMIT : fighter.end).toList());
                 Collections.sort(times);
-                System.out.println("MEDE luta " + (strong ? "forte" : "simples") + ": minutos " + times.stream().map(t -> Math.round(t / 120.0) / 10.0).toList() + ", mortes " + group.stream().map(fighter -> fighter.deaths).toList()
+                System.out.println("MEDE luta " + (wakefulness ? "vigília" : "diamante") + ": minutos " + times.stream().map(t -> Math.round(t / 120.0) / 10.0).toList() + ", mortes " + group.stream().map(fighter -> fighter.deaths).toList()
                     + ", dano por espada " + Math.round(group.stream().mapToDouble(fighter -> fighter.bySword).sum() / group.size()) + " e arco " + Math.round(group.stream().mapToDouble(fighter -> fighter.byBow).sum() / group.size()));
                 group.forEach(fighter -> fighter.causes.forEach((cause, n) -> deaths.merge(cause, n, Integer::sum)));
             }
@@ -65,7 +67,7 @@ public class WeaverFightMeasure {
         private final ServerPlayer player;
         private final NightmareWeaver boss;
         private final RandomSource random;
-        private final boolean strong;
+        private final boolean wakefulness;
         private final Map<String, Integer> causes = new TreeMap<>(), wounds = new TreeMap<>();
         private float health = 20;
         private int end, deaths, airborne = -1, seen, swing, shot, busy, apples = 8;
@@ -74,9 +76,9 @@ public class WeaverFightMeasure {
         private NightmareWeaver.Act before = NightmareWeaver.Act.FLY;
         private Vec3 spot, threat;
 
-        Fighter(GameTestHelper helper, NightmareArena arena, boolean strong, int seed) {
+        Fighter(GameTestHelper helper, NightmareArena arena, boolean wakefulness, int seed) {
             this.arena = arena;
-            this.strong = strong;
+            this.wakefulness = wakefulness;
             random = RandomSource.create(seed);
             player = arena.player(helper, 6, 0);
             boss = WeaverGameTest.boss(arena, 350, 350);
@@ -85,6 +87,15 @@ public class WeaverFightMeasure {
         }
 
         private void dress() {
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+            if (wakefulness) {
+                player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(WakefulnessItems.HELMET));
+                player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(WakefulnessItems.CHESTPLATE));
+                player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(WakefulnessItems.LEGGINGS));
+                player.setItemSlot(EquipmentSlot.FEET, new ItemStack(WakefulnessItems.BOOTS));
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WakefulnessItems.SWORD));
+                return;
+            }
             var protection = arena.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PROTECTION);
             Map<EquipmentSlot, Item> armor = Map.of(EquipmentSlot.HEAD, Items.DIAMOND_HELMET, EquipmentSlot.CHEST, Items.DIAMOND_CHESTPLATE, EquipmentSlot.LEGS, Items.DIAMOND_LEGGINGS, EquipmentSlot.FEET, Items.DIAMOND_BOOTS);
             armor.forEach((slot, item) -> {
@@ -93,7 +104,6 @@ public class WeaverFightMeasure {
                 player.setItemSlot(slot, stack);
             });
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
-            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
         }
 
         void tick(int now) {
@@ -146,7 +156,7 @@ public class WeaverFightMeasure {
                 player.setPos(spot.x, arena.at(0, 1, 0).y + height, spot.z);
                 if (height > 0) return;
                 airborne = -1;
-                player.hurtServer(arena.level(), player.damageSources().fall(), 7);
+                player.hurtServer(arena.level(), player.damageSources().fall(), 7 * (float) player.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER));
                 return;
             }
             Vec3 middle = arena.at(0, 1, 0), goal = null;
@@ -201,14 +211,14 @@ public class WeaverFightMeasure {
             if (WeaverArena.distance(boss.center(), target.position()) > WeaverArena.REACH) return;
             var arrow = new Arrow(arena.level(), player, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
             float health = target.getHealth();
-            target.hurtServer(arena.level(), arena.level().damageSources().arrow(arrow, player), (6 + random.nextInt(5)) * (strong ? 2 : 1));
+            target.hurtServer(arena.level(), arena.level().damageSources().arrow(arrow, player), (6 + random.nextInt(5)));
             if (target == boss) byBow += health - target.getHealth();
         }
 
         private float strike(LivingEntity victim) {
             swing = 13;
             float health = victim.getHealth();
-            victim.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), strong ? 7 + 3 + 6 : 7);
+            victim.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 7);
             return health - victim.getHealth();
         }
 

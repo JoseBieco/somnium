@@ -8,6 +8,12 @@
     "somnium:insomnia_brick_slab",
     "somnium:insomnia_brick_wall",
     "somnium:stone_gear",
-    "somnium:wakefulness_ore"
+    "somnium:wakefulness_ore",
+    "somnium:lunarite_ore",
+    "somnium:raw_lunarite_block",
+    "somnium:lunarite_block",
+    "somnium:umbrite_ore",
+    "somnium:raw_umbrite_block",
+    "somnium:umbrite_block"
   ]
 }

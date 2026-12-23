@@ -1,7 +1,10 @@
 {
   "type": "minecraft:smithing_transform",
   "template": "somnium:wakefulness_essence",
-  "base": "minecraft:diamond_leggings",
+  "base": [
+    "somnium:lunarite_leggings",
+    "somnium:umbrite_leggings"
+  ],
   "addition": "somnium:wakefulness_crystal",
   "result": {
     "id": "somnium:wakefulness_leggings"
