@@ -213,15 +213,39 @@ public class WeaverPhaseOneGameTest {
         });
     }
 
+    /** Ficar na borda não é abrigo: o golpe chega, e o chefe volta para pairar sobre o piso. */
+    @GameTest(maxTicks = 200)
+    public void paradoNaBeira(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 152);
+        var player = arena.player(helper, 19, 0);
+        var boss = boss(arena, -2);
+        dive(helper, arena, player, boss, now -> {
+            if (now == 80) end(helper, arena, player, player.getHealth() == 8 && !boss.isOpen(), "vida " + player.getHealth() + ", aberto " + boss.isOpen());
+        });
+    }
+
+    @GameTest(maxTicks = 200)
+    public void desvioNaBeira(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 153);
+        var player = arena.player(helper, 19, 0);
+        var boss = boss(arena, -2);
+        boolean[] open = {false};
+        dive(helper, arena, player, boss, now -> {
+            if (now == 10) player.setPos(arena.at(19, 1, 3));
+            open[0] |= boss.isOpen();
+            if (now == 80) end(helper, arena, player, player.getHealth() == 20 && open[0] && WeaverArena.distance(arena.floor(), boss.position()) < 16.01, "vida " + player.getHealth() + ", abriu " + open[0] + ", em " + boss.position());
+        });
+    }
+
     @GameTest(maxTicks = 100)
     public void beira(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 100);
         WeaverGameTest.ticks(helper, now -> {
             if (now != 5) return;
-            Vec3 from = arena.at(0, 8, 0), below = Dive.end(arena.level(), from, arena.at(21, -5, 0), arena.floor()), sky = Dive.end(arena.level(), from, arena.at(15, 60, 15), arena.floor());
+            Vec3 from = arena.at(0, 8, 0), below = Dive.end(arena.level(), from, arena.at(40, -5, 0), arena.floor()), sky = Dive.end(arena.level(), from, arena.at(35, 60, 35), arena.floor());
             double floor = arena.at(0, 1, 0).y;
             arena.close();
-            for (Vec3 end : new Vec3[] {below, sky}) helper.assertTrue(WeaverArena.distance(arena.floor(), end) <= 16.001 && end.y >= floor + 1.5 && end.y <= floor + 22, "termina em " + end);
+            for (Vec3 end : new Vec3[] {below, sky}) helper.assertTrue(WeaverArena.distance(arena.floor(), end) <= 28.001 && end.y >= floor + 1.5 && end.y <= floor + 22, "termina em " + end);
             helper.succeed();
         });
     }

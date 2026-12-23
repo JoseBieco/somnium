@@ -54,6 +54,25 @@ public class WeaverPhaseTwoGameTest {
         });
     }
 
+    /** Cair na fase 3 durante o aviso cancela o que é só da fase 2. */
+    @GameTest(maxTicks = 200)
+    public void avisoInterrompido(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 154);
+        var player = arena.player(helper, 0, 0);
+        var boss = WeaverGameTest.boss(arena, 106, 350);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            if (now == 5) boss.begin(Attack.CLONES);
+            if (now == 10) boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 100);
+            if (now < 40) return;
+            int left = all(arena, WeaverClone.class).size(), phase = boss.phase();
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(phase == 3 && left == 0, "fase " + phase + " com " + left + " cópias");
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 100)
     public void acertarClone(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 111);

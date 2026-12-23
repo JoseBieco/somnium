@@ -64,7 +64,7 @@ public final class Dive implements WeaverAttack {
             boss.flyTo(end, SPEED);
             return true;
         }
-        if (opens && !hit) boss.open(OPEN_TICKS, end, false);
+        if (opens && !hit) boss.open(OPEN_TICKS, WeaverArena.pull(boss.center(), end, WeaverArena.INNER), false);
         return false;
     }
 
@@ -80,11 +80,10 @@ public final class Dive implements WeaverAttack {
             if (touched.add(player)) hit |= player.hurtServer(level, boss.damageSources().mobAttack(boss), DAMAGE);
     }
 
-    /** Onde o mergulho termina: sobre o alvo, dentro da arena, antes do primeiro bloco que nada quebra. */
+    /** Onde o mergulho termina: sobre o alvo, até as ilhas em volta, antes do primeiro bloco que nada quebra. */
     public static Vec3 end(ServerLevel level, Vec3 from, Vec3 aim, BlockPos center) {
-        Vec3 middle = WeaverArena.above(center, 0);
-        double away = WeaverArena.distance(center, aim), shrink = away > WeaverArena.INNER ? WeaverArena.INNER / away : 1;
-        Vec3 goal = new Vec3(middle.x + (aim.x - middle.x) * shrink, Math.clamp(aim.y, middle.y + HOVER, middle.y + CEILING), middle.z + (aim.z - middle.z) * shrink);
+        double floor = WeaverArena.above(center, 0).y;
+        Vec3 near = WeaverArena.pull(center, aim, WeaverArena.REACH), goal = new Vec3(near.x, Math.clamp(near.y, floor + HOVER, floor + CEILING), near.z);
         int steps = Math.max(1, Mth.ceil(from.distanceTo(goal) * 4));
         Vec3 last = from;
         for (int i = 1; i <= steps; i++) {

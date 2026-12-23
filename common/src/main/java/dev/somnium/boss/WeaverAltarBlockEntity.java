@@ -194,7 +194,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
 
     public void tick(ServerLevel level) {
         long now = level.getGameTime();
-        int missed = lastTick == 0 ? 0 : (int) Math.clamp(now - lastTick - 1, 0, REFORM_TICKS);
+        // De antes de o servidor ligar não conta: quem lutava ainda está voltando.
+        boolean thisSession = lastTick > 0 && now - lastTick <= level.getServer().getTickCount();
+        int missed = thisSession ? (int) Math.clamp(now - lastTick - 1, 0, REFORM_TICKS) : 0;
         lastTick = now;
         if (!rewards.isEmpty() && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, worldPosition.getX() + 0.5, worldPosition.getY() + 1.3, worldPosition.getZ() + 0.5, 4, 0.4, 0.3, 0.4, 0);
         boolean wanted = state == State.FIGHTING && boss != null && boss.phase() == 3;

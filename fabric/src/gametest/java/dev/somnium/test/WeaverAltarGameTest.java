@@ -205,6 +205,32 @@ public class WeaverAltarGameTest {
         });
     }
 
+    /** O servidor caiu e demorou a ter gente de volta: a espera não conta como abandono. */
+    @GameTest(maxTicks = 100)
+    public void servidorReligado(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 155);
+        var player = arena.player(helper, 3, 0);
+        altar(arena);
+        BlockPos pos = arena.floor().above();
+        WeaverGameTest.ticks(helper, now -> {
+            var level = arena.level();
+            if (now == 5) touch(arena, player, hourglass());
+            if (now == 6) bosses(arena).getFirst().setHealth(100);
+            if (now == 10) {
+                var saved = altar(arena).saveWithFullMetadata(level.registryAccess());
+                saved.putLong("last_tick", level.getGameTime() - level.getServer().getTickCount() - 500);
+                level.removeBlockEntity(pos);
+                level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess()));
+            }
+            if (now != 14) return;
+            var altar = altar(arena);
+            String seen = altar.state() + ", vida " + altar.health() + ", chefes " + bosses(arena).size();
+            close(arena, player);
+            helper.assertTrue(seen.equals("FIGHTING, vida 100.0, chefes 1"), seen);
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 1500)
     public void recarregaEDerrota(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 85);

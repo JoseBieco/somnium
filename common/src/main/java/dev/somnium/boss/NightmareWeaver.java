@@ -346,6 +346,7 @@ public class NightmareWeaver extends NightmareMonster {
         if (now <= phase()) return;
         setPhase(now);
         cloneTicks = 0;
+        if (kind == Attack.CLONES || kind == Attack.CALL) endAttack(); // só da fase 2
         if (now != 2) return;
         endAttack();
         openTicks = 0;
@@ -394,6 +395,7 @@ public class NightmareWeaver extends NightmareMonster {
     public void die(DamageSource source) {
         super.die(source);
         endAttack();
+        bar.setProgress(0);
         if (altar != null && level() instanceof ServerLevel level) altar.onDefeated(level, this);
     }
 
