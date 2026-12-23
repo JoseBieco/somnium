@@ -120,12 +120,15 @@ public class ForestClientTest implements FabricClientGameTest {
             mob.setTarget(p);
             plane(p).addFreshEntity(mob);
         });
+        int[] ran = {0};
         for (int i = 0; i < 100; i++) {
             client.waitTicks(1);
+            client.runOnClient(mc -> { for (var e : mc.level.entitiesForRendering()) if (e instanceof dev.somnium.entity.ParalysisSentinel sentinel && sentinel.isRunning()) ran[0]++; });
             boolean[] near = {false};
             server(p -> near[0] = !plane(p).getEntitiesOfClass(dev.somnium.entity.ParalysisSentinel.class, p.getBoundingBox().inflate(5)).isEmpty());
             if (near[0]) break;
         }
+        check(ran[0] >= 10, "perseguindo, ela só apareceu correndo por " + ran[0] + " ticks");
         server(p -> p.teleportTo(plane(p), p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 0, 0, true));
         client.waitTicks(10);
         client.takeScreenshot("floresta_flagrada");

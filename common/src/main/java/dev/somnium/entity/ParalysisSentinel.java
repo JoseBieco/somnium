@@ -35,6 +35,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** Congela enquanto alguém a olha. */
 public class ParalysisSentinel extends NightmareMonster {
@@ -47,6 +48,8 @@ public class ParalysisSentinel extends NightmareMonster {
     private RawAnimation pose = IDLE;
 
     private int unseen = GRACE + 1;
+    /** O último a olhar para ela, até ela o escolher como alvo. */
+    private @Nullable Player watcher;
     private int recovering;
     /** Ticks desde o último passo de verdade. O contador de passos do jogo leva mais de um segundo para zerar, e ela correria parada. */
     private int stopped = STRIDE + 1;
@@ -67,7 +70,16 @@ public class ParalysisSentinel extends NightmareMonster {
         goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.5));
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        // Sem o sorteio do jogo: as brechas em que ninguém a olha são curtas demais para demorar a notar alguém.
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 0, true, false, null) {
+            /** Quem a viu vira a presa, mesmo com um galho ou a Névoa tapando os olhos dela. */
+            @Override
+            protected void findTarget() {
+                super.findTarget();
+                if (target == null && watcher != null && watcher.level() == level() && mob.canAttack(watcher)) target = watcher;
+                watcher = null;
+            }
+        });
     }
 
     @Override
@@ -89,8 +101,13 @@ public class ParalysisSentinel extends NightmareMonster {
     public void tick() {
         if (level() instanceof ServerLevel level) {
             if (recovering > 0) recovering--;
-            unseen = isWatched(level) ? 0 : Math.min(unseen + 1, GRACE + 1);
+            Player seenBy = watcher(level);
+            if (seenBy != null) watcher = seenBy;
+            unseen = seenBy != null ? 0 : Math.min(unseen + 1, GRACE + 1);
+            boolean released = isFrozen() && unseen > GRACE;
             entityData.set(FROZEN, unseen <= GRACE);
+            // O jogo conta o tempo congelada como tempo presa no caminho, e desistiria dele.
+            if (released) getNavigation().recomputePath();
             if (isImmobile()) setDeltaMovement(0, getDeltaMovement().y, 0);
         }
         Vec3 before = position();
@@ -103,15 +120,15 @@ public class ParalysisSentinel extends NightmareMonster {
             playSound(SomniumEntities.SENTINEL_STEP, STEP_VOLUME, 0.9F + random.nextFloat() * 0.2F);
     }
 
-    private boolean isWatched(ServerLevel level) {
+    private @Nullable Player watcher(ServerLevel level) {
         Vec3[] points = {position().add(0, 0.1, 0), getBoundingBox().getCenter(), getEyePosition()};
         for (Player player : level.players()) {
             if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
             Vec3 eye = player.getEyePosition(), look = player.getViewVector(1);
             for (Vec3 point : points)
-                if (GazeRules.isSeen(eye, look, point) && level.clip(new ClipContext(eye, point, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) return true;
+                if (GazeRules.isSeen(eye, look, point) && level.clip(new ClipContext(eye, point, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) return player;
         }
-        return false;
+        return null;
     }
 
     @Override
