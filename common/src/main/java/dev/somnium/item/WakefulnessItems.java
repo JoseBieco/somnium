@@ -58,8 +58,8 @@ public final class WakefulnessItems {
     private WakefulnessItems() {}
 
     public static void register(Registrar registrar) {
-        SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, new Item.Properties().sword(TOOL, 3, -2.4F));
-        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, new Item.Properties().pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> new Tool(List.of(
+        SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_sword", 2).sword(TOOL, 3, -2.4F));
+        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_pickaxe", 1).pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> new Tool(List.of(
             Tool.Rule.minesAndDrops(context.getOrThrow(INSTANT), INSTANT_SPEED),
             Tool.Rule.deniesDrops(context.getOrThrow(TOOL.incorrectBlocksForDrops())),
             Tool.Rule.minesAndDrops(context.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), TOOL.speed())), 1, 1, true)));
@@ -71,7 +71,7 @@ public final class WakefulnessItems {
     }
 
     private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
-        return SomniumItems.item(registrar, name, Item::new, extra.apply(new Item.Properties().humanoidArmor(ARMOR, type)));
+        return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium." + name, 1).humanoidArmor(ARMOR, type)));
     }
 
     private static boolean wears(LivingEntity entity, EquipmentSlot slot, Item piece) { return entity.getItemBySlot(slot).is(piece); }

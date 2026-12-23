@@ -175,7 +175,7 @@ public final class SomniumBlocks {
         SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         DREAM_CATCHER = withItem(registrar, "dream_catcher", DreamCatcherBlock::new,
-            wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED));
+            wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium.dream_catcher", 1));
         registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
         registrar.pointOfInterest(LavenderWard.POI, SPECTRAL_LAVENDER);
 

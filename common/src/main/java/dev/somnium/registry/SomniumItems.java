@@ -1,7 +1,9 @@
 package dev.somnium.registry;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 
 import dev.somnium.Somnium;
 import dev.somnium.item.DreamHourglass;
@@ -9,12 +11,14 @@ import dev.somnium.item.ReturnPendulum;
 import dev.somnium.item.SpectralHandBellItem;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.platform.Registrar;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -27,6 +31,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
@@ -54,28 +59,36 @@ public final class SomniumItems {
     public static void register(Registrar registrar) {
         var ring = Somnium.id("item.spectral_hand_bell.ring");
         HAND_BELL_RING = registrar.register(BuiltInRegistries.SOUND_EVENT, ring, () -> SoundEvent.createVariableRangeEvent(ring));
-        SPECTRAL_HAND_BELL = item(registrar, "spectral_hand_bell", SpectralHandBellItem::new, new Item.Properties().stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS));
+        SPECTRAL_HAND_BELL = item(registrar, "spectral_hand_bell", SpectralHandBellItem::new, described("item.somnium.spectral_hand_bell", 2).stacksTo(1).useCooldown(HAND_BELL_COOLDOWN_SECONDS));
         HOURGLASS_USES = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("hourglass_uses"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, DreamHourglass.USES)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
-        DREAM_HOURGLASS = item(registrar, "dream_hourglass", DreamHourglass::new, new Item.Properties().stacksTo(1).component(HOURGLASS_USES, DreamHourglass.USES).useCooldown(DreamHourglass.COOLDOWN_SECONDS));
+        DREAM_HOURGLASS = item(registrar, "dream_hourglass", DreamHourglass::new, described("item.somnium.dream_hourglass", 2).stacksTo(1).component(HOURGLASS_USES, DreamHourglass.USES).useCooldown(DreamHourglass.COOLDOWN_SECONDS));
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
         WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
-        CLOUD_MANTLE = item(registrar, "cloud_mantle", Item::new, new Item.Properties().humanoidArmor(new ArmorMaterial(15, Map.of(ArmorType.CHESTPLATE, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0,
+        CLOUD_MANTLE = item(registrar, "cloud_mantle", Item::new, described("item.somnium.cloud_mantle", 1).humanoidArmor(new ArmorMaterial(15, Map.of(ArmorType.CHESTPLATE, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0,
             TagKey.create(Registries.ITEM, Somnium.id("repairs_cloud_mantle")), ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("cloud_mantle"))), ArmorType.CHESTPLATE));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
-        RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, new Item.Properties().durability(64).repairable(SPECTRAL_GEAR));
+        RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, described("item.somnium.return_pendulum", 2).durability(64).repairable(SPECTRAL_GEAR));
         WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         WEAVER_SPINDLE = item(registrar, "weaver_spindle", Item::new, new Item.Properties().rarity(Rarity.EPIC));
         AstralClock.registerRule(registrar);
-        ASTRAL_CLOCK = item(registrar, "astral_clock", AstralClock::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+        ASTRAL_CLOCK = item(registrar, "astral_clock", AstralClock::new, described("item.somnium.astral_clock", 2).stacksTo(1).rarity(Rarity.EPIC));
         // Os mesmos componentes da Elytra, com o conserto trocado.
-        TWILIGHT_WINGS = item(registrar, "twilight_wings", Item::new, new Item.Properties().durability(432).rarity(Rarity.EPIC).component(DataComponents.GLIDER, Unit.INSTANCE)
+        TWILIGHT_WINGS = item(registrar, "twilight_wings", Item::new, described("item.somnium.twilight_wings", 2).durability(432).rarity(Rarity.EPIC).component(DataComponents.GLIDER, Unit.INSTANCE)
             .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("twilight_wings"))).setDamageOnHurt(false).build())
             .dispensed(DispenseBehaviorIds.EQUIPMENT).repairable(STELLAR_MEMBRANE));
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
+    }
+
+    /** O que o item faz, em linhas curtas {@code <key>.desc.1}, {@code .2}...: a dica do jogo não quebra linha. */
+    static Item.Properties described(String key, int lines) { return described(new Item.Properties(), key, lines); }
+
+    public static Item.Properties described(Item.Properties properties, String key, int lines) {
+        List<Component> lore = IntStream.rangeClosed(1, lines).<Component>mapToObj(line -> Component.translatable(key + ".desc." + line).withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false))).toList();
+        return properties.component(DataComponents.LORE, new ItemLore(lore));
     }
 
     public static Item item(Registrar registrar, String name, Function<Item.Properties, Item> factory, Item.Properties properties) {

@@ -10,6 +10,7 @@ import dev.somnium.item.CloudMantle;
 import dev.somnium.item.TwilightWings;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.travel.DreamTransitions;
+import dev.somnium.travel.InsomniaHint;
 import dev.somnium.travel.Rewind;
 import dev.somnium.travel.RitualRules;
 import net.minecraft.core.BlockPos;
@@ -65,5 +66,6 @@ abstract class ServerPlayerMixin {
         somnium$glided = CloudMantle.tick(self, somnium$glided);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
+        InsomniaHint.tick(self);
     }
 }

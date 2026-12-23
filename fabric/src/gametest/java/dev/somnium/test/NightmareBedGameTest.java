@@ -2,12 +2,19 @@ package dev.somnium.test;
 
 import java.util.List;
 
+import dev.somnium.Somnium;
+import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.travel.DreamTransitions;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,6 +57,84 @@ public class NightmareBedGameTest {
 
     @GameTest
     public void quebrarACabeceira(GameTestHelper helper) { breakAndCount(helper, new BlockPos(3, 2, 4)); }
+
+    /** Jogador ao lado de uma Cama já pronta; a posição da Cama vem dele. */
+    private static ServerPlayer nextToBed(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 7, 1, 7)) helper.setBlock(pos, Blocks.STONE);
+        helper.getLevel().setBlockAndUpdate(helper.absolutePos(new BlockPos(3, 2, 3)), SomniumBlocks.NIGHTMARE_BED.defaultBlockState());
+        return TestPlayers.join(helper, new Vec3(2.5, 2, 2.5));
+    }
+
+    private static void use(GameTestHelper helper, ServerPlayer player, int ticks) {
+        DreamTransitions.beginBed(player, helper.absolutePos(new BlockPos(3, 2, 3)));
+        for (int i = 0; i < ticks; i++) DreamTransitions.tick(player);
+    }
+
+    private static boolean dreaming(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }
+
+    @GameTest
+    public void escurece(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        use(helper, player, 1);
+        var dark = player.getEffect(MobEffects.BLINDNESS);
+        boolean hidden = dark != null && !dark.isVisible() && !dark.showIcon();
+        for (int i = 0; i < 39; i++) DreamTransitions.tick(player);
+        boolean arrived = dreaming(player), clear = !player.hasEffect(MobEffects.BLINDNESS);
+        TestPlayers.leave(player);
+        helper.assertTrue(hidden && arrived && clear, "escureceu " + dark + ", chegou " + arrived + ", clareou " + clear);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void cancelada(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        use(helper, player, 10);
+        player.hurtTime = 10;
+        DreamTransitions.tick(player);
+        boolean hurt = player.hasEffect(MobEffects.BLINDNESS);
+        player.hurtTime = 0;
+        use(helper, player, 10);
+        player.setPos(player.position().add(3, 0, 0));
+        DreamTransitions.tick(player);
+        boolean walked = player.hasEffect(MobEffects.BLINDNESS);
+        TestPlayers.leave(player);
+        helper.assertTrue(!hurt && !walked, "continuou escuro: dano " + hurt + ", andou " + walked);
+        helper.succeed();
+    }
+
+    /** Vale para a Cegueira que já existia e para a que chega durante a espera. */
+    @GameTest
+    public void cegueiraAlheia(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 400));
+        use(helper, player, 10);
+        player.hurtTime = 10;
+        DreamTransitions.tick(player);
+        boolean before = player.hasEffect(MobEffects.BLINDNESS);
+        player.hurtTime = 0;
+        player.removeEffect(MobEffects.BLINDNESS);
+        use(helper, player, 10);
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 400));
+        player.hurtTime = 10;
+        DreamTransitions.tick(player);
+        boolean during = player.hasEffect(MobEffects.BLINDNESS);
+        TestPlayers.leave(player);
+        helper.assertTrue(before && during, "a que existia " + before + ", a que chegou " + during);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void elmoDeVigilia(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(WakefulnessItems.HELMET));
+        use(helper, player, 1);
+        boolean dark = player.hasEffect(MobEffects.BLINDNESS);
+        for (int i = 0; i < 39; i++) DreamTransitions.tick(player);
+        boolean arrived = dreaming(player);
+        TestPlayers.leave(player);
+        helper.assertTrue(!dark && arrived, "escureceu " + dark + ", chegou " + arrived);
+        helper.succeed();
+    }
 
     @GameTest
     public void receita(GameTestHelper helper) {

@@ -60,7 +60,8 @@
             "dev.somnium.test.TravelDataGameTest",
             "dev.somnium.test.VegetationGameTest",
             "dev.somnium.test.WoodGameTest",
-            "dev.somnium.test.AdvancementGameTest"
+            "dev.somnium.test.AdvancementGameTest",
+            "dev.somnium.test.RitualHintGameTest"
         ]
     },
     "depends": {

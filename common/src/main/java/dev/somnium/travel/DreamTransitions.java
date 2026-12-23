@@ -12,6 +12,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Entrada e saída do Plano da Insônia. Só roda no servidor. */
 public final class DreamTransitions {
-    private static final int PORTAL_TICKS = 40, RITUAL_TICKS = 100, BED_TICKS = 40;
+    private static final int PORTAL_TICKS = 40, RITUAL_TICKS = 100, BED_TICKS = 40, DARK_TICKS = BED_TICKS + 20;
     private static final double BED_MAX_DISTANCE = 2;
 
     /** Contagens só em memória: sair do jogo cancela a travessia. */
@@ -30,7 +32,8 @@ public final class DreamTransitions {
 
     private static final Map<ServerPlayer, BedUse> USING_BED = new WeakHashMap<>();
 
-    private record BedUse(BlockPos bed, Vec3 start, int ticks) {}
+    /** @param darkened se a Cegueira que o jogador tem veio daqui */
+    private record BedUse(BlockPos bed, Vec3 start, int ticks, boolean darkened) {}
 
     private DreamTransitions() {}
 
@@ -58,16 +61,31 @@ public final class DreamTransitions {
 
     private static void tickBed(ServerPlayer player) {
         BedUse use = USING_BED.remove(player);
-        if (use == null || player.hurtTime > 0 || player.position().distanceTo(use.start) > BED_MAX_DISTANCE
-            || !player.level().getBlockState(use.bed).is(SomniumBlocks.NIGHTMARE_BED)) return;
-        if (use.ticks + 1 < BED_TICKS) USING_BED.put(player, new BedUse(use.bed, use.start, use.ticks + 1));
-        else if (inPlane(player)) {
+        if (use == null) return;
+        boolean cancelled = player.hurtTime > 0 || player.position().distanceTo(use.start) > BED_MAX_DISTANCE || !player.level().getBlockState(use.bed).is(SomniumBlocks.NIGHTMARE_BED);
+        if (!cancelled && use.ticks + 1 < BED_TICKS) {
+            USING_BED.put(player, new BedUse(use.bed, use.start, use.ticks + 1, use.darkened));
+            return;
+        }
+        if (use.darkened) brighten(player);
+        if (cancelled) return;
+        if (inPlane(player)) {
             SomniumSavedData.get(player.level().getServer()).setLastBed(player.getUUID(), use.bed);
             leave(player);
         } else {
             enter(player, new ReturnPoint(player.level().dimension(), use.bed));
             SomniumTriggers.NIGHTMARE_BED.trigger(player);
         }
+    }
+
+    private static boolean darken(ServerPlayer player) {
+        return !player.hasEffect(MobEffects.BLINDNESS) && player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DARK_TICKS, 0, false, false, false));
+    }
+
+    /** Uma Cegueira que chegou durante a espera mostra ícone, e essa fica. */
+    private static void brighten(ServerPlayer player) {
+        var blindness = player.getEffect(MobEffects.BLINDNESS);
+        if (blindness != null && !blindness.showIcon()) player.removeEffect(MobEffects.BLINDNESS);
     }
 
     private static boolean inPlane(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }
@@ -83,7 +101,7 @@ public final class DreamTransitions {
         }
         // Segurar o botão usa a Cama várias vezes: só a primeira conta.
         BedUse current = USING_BED.get(player);
-        if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0));
+        if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0, darken(player) || current != null && current.darkened));
     }
 
     /** Leva ao Plano: ao lado da última Cama usada lá para sair ou, sem ela, à Clareira. */
