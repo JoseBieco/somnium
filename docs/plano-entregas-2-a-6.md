@@ -4,7 +4,7 @@ Continua `plano-entregas-0-e-1.md`. A referência de valores é `somnium-especif
 
 ## Como usar
 
-Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados estão em `plano-entrega-2.md`, `plano-entrega-3.md`, `plano-entrega-4.md` e `plano-entrega-5.md`. Onde divergirem deste roteiro, valem eles.
+Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados estão em `plano-entrega-2.md`, `plano-entrega-3.md`, `plano-entrega-4.md`, `plano-entrega-5.md` e `plano-entrega-6.md`. Onde divergirem deste roteiro, valem eles.
 
 Este documento define **o quê, em que ordem e como provar**. Não traz passo a passo de código. Ao começar uma entrega, transformar as tarefas dela em um plano detalhado, no formato do plano das Entregas 0 e 1, já com o que a entrega anterior ensinou.
 
@@ -540,6 +540,18 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 | 5.5 | Mergulho durante os Clones entregaria o verdadeiro | Vira Agulhas | Leitura |
 | 5.7 | Reduzir a velocidade em voo não dá 40%: ela volta na conta seguinte | Reduzir só o deslocamento | Código |
 | Ordem | O altar precisa do chefe para ser testado | Chefe antes do altar | Leitura |
+
+### Ao detalhar a Entrega 6
+
+| Onde | Problema | Correção | Como sei |
+|---|---|---|---|
+| 6.4 | A pista do ritual ficaria na conquista-raiz, que só aparece depois de entrar | Aviso no chat após 3 noites | Código |
+| 6.1 | Quem já está no Plano num mundo da 0.5.0 não ganharia `root` | Critério de lugar, não de travessia | Código |
+| 6.2 | O jogo só toca música de chefe no End, e ela seguiria após a luta | Ajuste no cliente | Código |
+| 6.3 | Deitar na Cama do Pesadelo zeraria a insônia e pularia a noite | Só escurece | Código |
+| 6.4 | "Overworld" e "Ampulheta dos Sonhos" não batem com os nomes do jogo e do mod | Trocados | Arquivos de idioma |
+| 6.5 | Sodium e Iris foram dados como sem versão para a 26.4.1 | Têm, desde dezembro | Modrinth |
+| 6.6 | Já existe um mod "Somnium" no Modrinth | Nome da página a decidir | Modrinth |
 
 ## Riscos do conjunto, do maior para o menor
 

@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.8 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.9 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.9 completa as seções 3.1, 3.4, 12 e 14 ao planejar a Entrega 6. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -80,6 +80,8 @@ Camas de palha também servem. Como elas se destroem ao levantar, a volta nesse 
 
 > **Atenção na implementação:** o jogo zera `time_since_rest` quando o jogador deita. A condição 2 precisa ser lida **antes** disso e guardada até o fim dos 100 ticks. Cancelar o ritual conta como descanso.
 
+🔷 **Pista.** Com 72.000 ticks sem dormir, na Superfície e sem nunca ter visitado o Plano, o jogador recebe um aviso no chat, repetido a cada 24.000 ticks: "Você não dorme há três noites. Com um Relógio na mão, a cama leva a outro lugar."
+
 ### 3.2 Ponto de chegada fixo
 
 🔷 A chegada é na **Clareira do Despertar**, uma ilha própria centrada em X=0, Z=0, com o piso em Y=100. As coordenadas do Overworld não influenciam: qualquer jogador chega ao mesmo lugar, sempre em Sonho.
@@ -102,7 +104,7 @@ Só há um portal. Na primeira visita, quem se afasta precisa voltar a pé ou co
 
 ### 3.4 Cama do Pesadelo (`nightmare_bed`)
 
-- Uso: botão direito, 40 ticks deitado, em qualquer hora do dia. Dano cancela.
+- Uso: botão direito, 40 ticks de espera com a tela escurecendo 🔷, em qualquer hora do dia. Dano cancela. O jogador não deita: o sono do jogo zeraria a insônia e contaria para pular a noite.
 - No Overworld, leva ao Plano da Insônia. No Plano, leva ao Overworld. Em outras dimensões, mostra uma mensagem e não faz nada.
 - Não define ponto de renascimento, não passa a noite, não zera a insônia e nunca explode.
 - 🔷 **Atalho de exploração:** a última Cama usada para sair do Plano vira o ponto de chegada seguinte daquele jogador. Se ela for destruída ou ficar obstruída, ele volta a chegar na Clareira. Sem isso, cada ida à arena custaria mais de 1.400 blocos de caminhada.
@@ -604,14 +606,14 @@ Experiência: 500 se for a primeira vitória de algum participante, 150 nas dema
 
 ## 12. Conquistas
 
-Aba "Plano da Insônia", fundo de Pedra de Insônia.
+Aba "Plano da Insônia", fundo de Pedra de Insônia. 🔷 O jogo só mostra a aba depois da primeira conquista. Por isso `root` vale para qualquer entrada.
 
 | ID | Título | Pai | Tipo | Critério |
 |---|---|---|---|---|
-| `root` | Três Noites em Claro | n/a | Tarefa | Entrar no Plano pelo ritual |
+| `root` | Três Noites em Claro | n/a | Tarefa | Estar no Plano, por qualquer entrada 🔷. O texto fala do ritual |
 | `shortcut` | Atalho para os Sonhos | `root` | Tarefa | Entrar usando a Cama do Pesadelo |
 | `no_fall` | Sem Queda, Sem Medo | `root` | Tarefa | Cair mais de 15 blocos sobre Nuvem Densa |
-| `overworld_peace` | Paz no Overworld | `root` | Objetivo | Posicionar um Apanhador de Sonhos no Overworld |
+| `overworld_peace` | Paz na Superfície | `root` | Objetivo | Posicionar um Apanhador de Sonhos no Overworld |
 | `cloud_maestro` | Maestro das Nuvens | `root` | Tarefa | Ativar uma corrente de ar com o Sino de Mão |
 | `dont_blink` | Não Pisque | `root` | Tarefa | Derrotar uma Sentinela |
 | `spectral_awakening` | Despertar Espectral | `root` | Objetivo | Forjar qualquer peça de Vigília |
@@ -716,7 +718,7 @@ Animações do Tecelão: voo, abrir asas, grito, mergulho, pairar, exausto, tran
 
 **Acessibilidade:** todo aviso do chefe tem sinal visual **e** sonoro, com legenda. O sentido das engrenagens nunca é a única pista.
 
-As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição.
+As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição. 🔷 Na 1.0 são todos sintetizados pelos geradores do projeto. O Phantom Rastejante não faz som parado, porque entregaria a camuflagem, e o Vagalume, intocável, só tem o som parado.
 
 ---
 
@@ -765,5 +767,7 @@ Tudo aqui pode mudar. As primeiras têm mais impacto.
 | 17 | Baú final da Torre dá Âncora Temporal I a III | O nível não estava escrito, e o III não existia em lugar nenhum | 10.1 |
 | 18 | Vagalumes guiam a Gazebo e Moinho | As outras estruturas ficam fora do alcance da busca deles | 9.2 |
 | 19 | O Tecelão recebe um quarto do dano em voo e paira 50 ticks ao errar o Mergulho | Medido: com metade e 70 ticks a luta durava uns 3 minutos | 11.3 |
+| 20 | O jogo avisa do ritual uma vez por dia, após 3 noites sem dormir, até a primeira visita | A aba de conquistas só aparece depois de entrar, então nada ensinaria | 3.1 |
+| 21 | Textos usam "Superfície", como o jogo em português | "Overworld" não aparece no Minecraft traduzido | 12 |
 
 Os números de vida, dano, loot e espaçamento são ponto de partida e só se confirmam jogando.
