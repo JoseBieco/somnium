@@ -1,0 +1,34 @@
+# Histórico
+
+## 1.0.0-rc.1
+
+Candidata à 1.0. Falta gente jogar do zero antes da versão final.
+
+- 13 conquistas que mostram o caminho, e um aviso depois de três noites sem dormir
+- Descrição curta nos itens que fazem algo fora do comum
+- Sons próprios para criaturas, chefe, itens, portal e biomas, com legenda
+- Música do Sonho, do Pesadelo e da luta contra o Tecelão
+- A Cama do Pesadelo escurece a tela enquanto leva você
+- Corrigido: com partículas no mínimo, ou a mais de 32 blocos, os avisos do Tecelão não apareciam
+- Licença MIT
+
+## 0.5.0
+
+- O Tecelão de Pesadelos, o Fuso, o Relógio Astral, as Asas do Crepúsculo, o disco "Insônia" e a cabeça-troféu
+
+## 0.4.0
+
+- Seis estruturas, baús e o mapa da arena
+
+## 0.3.0
+
+- Pesadelo: blocos, minério, cinco criaturas hostis, equipamento de Vigília, Ampulheta, Pêndulo, Manto e quatro encantamentos
+- Arte refeita em todo o mod
+
+## 0.2.0
+
+- Sonho: árvores, lagos, lavandas, três criaturas, Apanhador de Sonhos e Sino de Mão
+
+## 0.1.0
+
+- O Plano da Insônia, o ritual de entrada, a Cama do Pesadelo e o portal

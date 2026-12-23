@@ -32,6 +32,46 @@ def rgba(c, a=255): return (*c, a)
 def new(): return Image.new('RGBA', (16, 16), (0, 0, 0, 0))
 
 
+def icon():
+    """Ícone do mod: um olho que não fecha, com um relógio no lugar da íris. De um lado o Sonho, do outro o Pesadelo."""
+    n = 64
+    im = Image.new('RGBA', (n, n))
+    r = random.Random(4)
+    day, night = [(151, 164, 234), (176, 178, 240), (206, 196, 246), (232, 216, 250)], [(20, 14, 34), (32, 22, 52), (48, 32, 72), (66, 42, 92)]
+    for y in range(n):
+        for x in range(n):
+            edge = 32 + round(3 * math.sin(y * .35) + 1.5 * math.sin(y * .9))
+            pal = day if x < edge else night
+            im.putpixel((x, y), rgba(pal[min(3, int((y + (x * 7 + y * 3) % 5) / n * 3.7))]))
+    for cx, cy, w in ((10, 14, 9), (21, 8, 6), (8, 52, 10), (22, 57, 8)):  # nuvens
+        for y in range(-3, 3):
+            for x in range(-w, w + 1):
+                if (x / w) ** 2 + (y / 3) ** 2 < 1 and cx + x < 30: im.putpixel((max(0, cx + x), cy + y), rgba(CLOUD[3 if y < 0 else 1]))
+    for _ in range(16): im.putpixel((r.randrange(38, 63), r.choice([*range(2, 17), *range(48, 62)])), rgba(EYE[r.choice((2, 3))]))
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x - 31.5, y - 31.5
+            lid = 19 * (1 - (abs(dx) / 30) ** 1.9) if abs(dx) < 30 else -1
+            far = math.hypot(dx, dy)
+            if abs(dy) > lid + 2.6: continue
+            if abs(dy) > lid: color = GOLD[1] if dx < 0 else EYE[1]
+            elif abs(dy) > lid - 1.5: color = (60, 40, 92) if dx < 0 else (12, 8, 20)
+            elif far > 17: color = (244, 240, 255) if far < 22 else (212, 204, 236)
+            elif far > 15: color = GOLD[2 if dy < 0 else 1]
+            elif far > 13.6: color = (52, 30, 84)
+            else: color = EYE[2] if far > 12 else EYE[1] if far > 8 else (98, 48, 164) if far > 4.5 else (46, 20, 80)
+            im.putpixel((x, y), rgba(color))
+    for h in range(12):  # horas
+        a = h * math.pi / 6
+        for d in ((10.5, 11.5) if h % 3 == 0 else (11.5,)): im.putpixel((round(31.5 + d * math.sin(a)), round(31.5 - d * math.cos(a))), rgba(EYE[3]))
+    for angle, size in ((-55, 6.5), (25, 9.5)):  # ponteiros
+        a = math.radians(angle)
+        for k in range(int(size * 2)):
+            for off in (0, .8): im.putpixel((round(31.5 + k / 2 * math.sin(a) + off * math.cos(a)), round(31.5 - k / 2 * math.cos(a) + off * math.sin(a))), rgba(GOLD[2]))
+    for x, y in ((25, 24), (26, 24), (25, 25)): im.putpixel((x, y), (255, 255, 255, 255))
+    im.resize((256, 256), Image.NEAREST).save('common/src/main/resources/assets/somnium/icon.png')
+
+
 def noise(pal, seed, weights=None, clump=2):
     """Manchas que se repetem sem emenda."""
     r = random.Random(seed)
@@ -796,6 +836,7 @@ def main():
     save(strand(), 'block/light_strand'); save(tall_grass(False), 'block/dream_tall_grass'); save(tall_grass(True), 'block/dream_tall_grass_bloom')
     save(clock_hand(False), 'block/clock_hand'); save(clock_hand(True), 'block/clock_hand_light')
     save(catcher(), 'block/dream_catcher'); save(bell(), 'item/spectral_hand_bell')
+    icon()
 
     save(shut_eye(dead_bark(), DEAD[0], DEAD[4]), 'block/paralysis_log_shut'); save(open_eye(), 'block/paralysis_log_open'); save(eye_light(), 'block/paralysis_log_eye_light')
     save(fingers(), 'block/pale_fingers'); save(sleepless(False), 'block/sleepless_eye'); save(sleepless(True), 'block/sleepless_eye_light')
