@@ -4,7 +4,7 @@ Continua `plano-entregas-0-e-1.md`. A referência de valores é `somnium-especif
 
 ## Como usar
 
-Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados estão em `plano-entrega-2.md`, `plano-entrega-3.md` e `plano-entrega-4.md`. Onde divergirem deste roteiro, valem eles.
+Revisado em 22/12/2026 contra a versão 0.1.0 do mod e o código do jogo 26.4.1. As correções estão listadas no fim. Os planos detalhados estão em `plano-entrega-2.md`, `plano-entrega-3.md`, `plano-entrega-4.md` e `plano-entrega-5.md`. Onde divergirem deste roteiro, valem eles.
 
 Este documento define **o quê, em que ordem e como provar**. Não traz passo a passo de código. Ao começar uma entrega, transformar as tarefas dela em um plano detalhado, no formato do plano das Entregas 0 e 1, já com o que a entrega anterior ensinou.
 
@@ -338,11 +338,11 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 - **Depende de:** Entrega 4
 - **Faz:** `FightRules`, código puro: fase por porcentagem de vida, vida por número de jogadores, próximo ataque da sequência, recargas, contagem de abandono.
 - **Prova (JUnit):**
-  - 350 de vida: 228 é fase 1, 227 é fase 2, 105 é fase 2, 104 é fase 3.
+  - 350 de vida: 228 é fase 1, 227 é fase 2, 106 é fase 2, 105 é fase 3.
   - 1, 2, 3, 4 e 5 jogadores: 350, 525, 700, 875 e 1.024. Com 10, continua 1.024.
   - Fase 1: Agulhas, Teia, Agulhas, Teia, Mergulho, e recomeça.
   - Fase 3: Espiral após cada 3 ataques comuns. Clones nunca.
-  - Um golpe que leva de 70% a 20% passa pela transição da fase 2 e só depois vai à fase 3.
+  - Um golpe que levaria de 70% a 20% para em 65%, na transição da fase 2.
 
 ### 5.2 Altar, invocação e abandono (M)
 
@@ -387,11 +387,10 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 ### 5.6 Fim da luta e recompensas (M)
 
 - **Depende de:** 5.5
-- **Faz:** participantes, loot por jogador, primeira vitória salva em `SomniumSavedData`, itens reservados por 60 segundos, `weaver_spindle`, `weaver_head`, `music_disc_insomnia` com áudio provisório, limpeza da arena.
+- **Faz:** participantes, loot por jogador, primeira vitória salva em `SomniumSavedData`, recompensa guardada no altar, `weaver_spindle`, `weaver_head`, `music_disc_insomnia` com áudio provisório, limpeza da arena.
 - **Prova (GT):**
   - 3 participantes: 3 Fusos. Quem só assistiu a 60 blocos: nenhum.
-  - Quem lutou, morreu e renasceu longe **recebe**, porque causou dano. O item fica na arena com a reserva dele. 🔷 Se o dono não voltar, qualquer um pega depois dos 60 segundos.
-  - Funil não pega item reservado, e a reserva acaba aos 1.200 ticks. Os dois precisam de código: o jogo só aplica a reserva a jogadores, e ela não expira sozinha.
+  - Quem lutou, morreu e renasceu longe **recebe**, porque causou dano. 🔷 O altar guarda a parte de cada um, sem prazo.
   - Experiência: 500 se alguém venceu pela primeira vez, 150 se não.
   - Segunda vitória do mesmo jogador: disco a 15% e cabeça a 25%, em 10.000 simulações.
   - Depois da morte: zero clones, Vexes invocados, teias e bolsões.
@@ -527,6 +526,20 @@ A produção de assets corre em paralelo ao código. Enquanto o definitivo não 
 | 4.7 | Limpar até Y 124 deixaria árvores cortadas no ar | Até Y 148 | Especificação e código |
 | 4.8 | 10.000 aberturas falhariam por acaso cerca de 1 vez em 20 numa chance de 50% | 40.000 | Conta |
 | 4.8 | Vagalumes não alcançam Observatório, Cripta nem Torre | Só Gazebo e Moinho | Medido |
+
+### Ao detalhar a Entrega 5
+
+| Onde | Problema | Correção | Como sei |
+|---|---|---|---|
+| 5.3, 5.8 | Com 350 de vida, a luta duraria de 0,7 a 2,3 minutos, não de 4 a 8 | Metade do dano em voo, e medir antes da arte | Conta |
+| 5.1 | Uma Maça em queda pularia fases | Um golpe não atravessa 65% nem 30% | Conta |
+| 5.1 | 105 de 350 é 30% exatos, e o roteiro dizia fase 2 | Fase 3 | Especificação |
+| 5.2 | Chefe e altar salvos em lugares diferentes poderiam se duplicar numa queda | Só o altar é salvo | Leitura |
+| 5.6 | Reserva de 60 segundos perderia o Fuso de quem morreu longe | Guardado no altar | Leitura |
+| 5.5 | Bolsão posto com `place` sobraria após a morte do chefe | O chefe renova a zona a cada tick | Código |
+| 5.5 | Mergulho durante os Clones entregaria o verdadeiro | Vira Agulhas | Leitura |
+| 5.7 | Reduzir a velocidade em voo não dá 40%: ela volta na conta seguinte | Reduzir só o deslocamento | Código |
+| Ordem | O altar precisa do chefe para ser testado | Chefe antes do altar | Leitura |
 
 ## Riscos do conjunto, do maior para o menor
 

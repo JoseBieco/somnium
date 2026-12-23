@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.6 do documento, 22/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.7 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -318,7 +318,7 @@ O Sino comum tem os três primeiros efeitos. Usar um Fragmento de Ametista conso
 
 **Asas do Crepúsculo** (`twilight_wings`), durabilidade 432, reparo com Membrana Estelar.
 - Tudo o que a Elytra faz, mantendo os encantamentos dela.
-- Agachar e pular no chão: impulso vertical de cerca de 8 blocos. Gasta 4 de durabilidade, recarga de 200 ticks.
+- Agachar e pular no chão: impulso vertical de cerca de 8 blocos. Gasta 4 de durabilidade, recarga de 200 ticks. 🔷 Com 4 ou menos, não impulsiona.
 - Segurar agachar em voo: desce 40% mais devagar.
 
 **Disco "Insônia"** (`music_disc_insomnia`): faixa original, comparador 13.
@@ -521,12 +521,12 @@ Espaçamento em chunks: distância média / separação mínima.
 - 6 ilhas de Nuvem Densa de 4×4, 6 blocos abaixo da borda, cada uma com corrente de ar permanente que devolve à plataforma. 🔷 As permanentes dão 3 segundos de Queda Lenta a quem passa, para a volta não ferir.
 - Espaço livre de 24 blocos acima do piso.
 - 🔷 O piso fica no meio da faixa das ilhas (Y 70 a 170). A estrutura limpa o terreno num cilindro de raio 28, de Y 90 a 148, antes de construir: o relevo vai até 124, e uma árvore passa mais 20.
-- 🔷 Piso, pilares, altar e casulo são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram.
+- 🔷 Piso, pilares, altar e casulo são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram, se `mob_griefing` permitir. Pilar e piso param o mergulho.
 
 ### 11.2 Invocação e tentativas
 
 - O chefe dorme em um casulo no centro. **Só** quebrar uma Ampulheta Onírica no altar o desperta. 🔷 A opção do sino com Membrana Estelar foi removida: ela tornava a Ampulheta desnecessária.
-- 🔷 **Novas tentativas são grátis.** Depois de receber uma Ampulheta, o altar fica carregado até o chefe morrer. Se todos morrerem, basta tocar o altar.
+- 🔷 **Novas tentativas são grátis.** Depois de receber uma Ampulheta, o altar fica carregado até o chefe morrer. Se todos morrerem, basta tocar o altar. No Pacífico ele não desperta.
 - Derrotado o chefe, o casulo se refaz em 1.200 ticks e exige nova Ampulheta.
 
 ### 11.3 Atributos
@@ -539,8 +539,11 @@ Espaçamento em chunks: distância média / separação mínima.
 | Imune a | Queda, sufocamento, Lentidão, Levitação, empurrão |
 | 🔷 Tag | Está em `#somnium:oneiric` (vale o Peitoral) e em `#somnium:no_flat_bonus`, que a espada e Despertar consultam para não somar bônus fixo |
 | Vulnerável a | +25% de dano de arma de Vigília **ou** com Despertar. Não acumula entre si nem soma os bônus fixos da espada e do encantamento 🔷 |
+| Dano em voo 🔷 | Metade. Pairando, atordoado ou exausto, recebe tudo. Sem isso a luta duraria cerca de 1 a 2 minutos |
+| Trava de fase 🔷 | Um golpe nunca leva a vida abaixo de 65% ou de 30% de uma vez |
+| Alcance 🔷 | Dano vindo de mais de 28 blocos do centro não conta |
 
-**Limite da luta.** Se nenhum jogador vivo ficar a até 48 blocos do centro por 200 ticks, o chefe volta ao casulo e regenera 5% da vida por segundo. Quem tocar o altar antes do fim retoma a luta com a vida atual.
+**Limite da luta.** Se nenhum jogador vivo ficar a até 48 blocos do centro por 200 ticks, o chefe volta ao casulo e regenera 5% da vida por segundo. Quem tocar o altar antes do fim retoma a luta com a vida atual e a mesma vida máxima. 🔷 Curado por inteiro, a próxima luta é nova e conta os jogadores outra vez. 🔷 Criativo conta como presença, mas não é alvo; Espectador não conta.
 
 ### 11.4 Fases
 
@@ -551,8 +554,8 @@ As trocas de fase seguem a porcentagem da vida máxima. "Aviso" é o tempo entre
 | Ataque | Aviso | Efeito |
 |---|---|---|
 | Agulhas de Insônia | 16 ticks: asas abrem, partículas roxas, som de corda esticando | 5 projéteis em leque, 7 de dano cada. Escudo bloqueia |
-| Teia Temporal | 30 ticks: linhas translúcidas em X ou cruz sob o jogador | Linhas sólidas por 60 ticks: 5 de dano mágico e Lentidão II por 60 ticks |
-| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. **Se errar, paira a 1,5 bloco do chão por 70 ticks** |
+| Teia Temporal | 30 ticks: linhas translúcidas em X ou cruz sob o jogador | Linhas sólidas por 60 ticks: 5 de dano mágico e Lentidão II por 60 ticks, uma vez por jogador 🔷 |
+| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. **Se errar ou for bloqueado com escudo 🔷, paira a 1,5 bloco do chão por 70 ticks** |
 
 **Fase 2, Espelho de Ilusões (65% a 30%).** Transição de 40 ticks invulnerável, céu escurece. Um ataque a cada 70 ticks. Mantém os ataques da Fase 1 e acrescenta:
 
@@ -561,7 +564,7 @@ As trocas de fase seguem a porcentagem da vida máxima. "Aviso" é o tempo entre
 | Clones Oníricos | 440 ticks | 20 ticks: névoa no centro | 3 Tecelões em pontos opostos, por até 240 ticks. Clones têm 1 HP e projéteis sem dano. Acertar um aplica Cegueira por 60 ticks |
 | Chamado da Paralisia | 600 ticks | 20 ticks | Invoca Vexes Distorcidos até o máximo de 2 ativos |
 
-Como achar o verdadeiro: só as engrenagens dele giram no sentido horário e só ele faz tique-taque grave. O Sino de Mão destrói os clones e atordoa o real por 50 ticks, uma vez por uso de Clones.
+Como achar o verdadeiro: só as engrenagens dele giram no sentido horário e só ele faz tique-taque grave. O Sino de Mão destrói os clones e atordoa o real por 50 ticks, uma vez por uso de Clones. 🔷 Se alcançar um dos três, atinge todos. 🔷 Com clones em campo, o Mergulho dá lugar às Agulhas: só o verdadeiro mergulharia.
 
 **Fase 3, Colapso Temporal (30% a 0%).** O mostrador acende em azul e dourado. Um ataque a cada 56 ticks. Sem Clones. A cada 3 ataques comuns, executa a Espiral Final.
 
@@ -575,7 +578,7 @@ Respostas à Inversão: Manto, Pêndulo, poção de Queda Lenta ou balde de águ
 
 ### 11.5 Recompensas
 
-🔷 **Participante** é quem causou dano ao chefe ou estava a até 48 blocos quando ele morreu, e entrou na luta.
+🔷 **Participante** é quem causou dano ao chefe ou esteve a até 28 blocos do centro durante a luta.
 
 | Item | Chance | Quantidade | Regra |
 |---|---|---|---|
@@ -586,7 +589,7 @@ Respostas à Inversão: Manto, Pêndulo, poção de Queda Lenta ou balde de águ
 | Disco "Insônia" | 100% na 1ª vitória do jogador, 15% depois | 1 | Por participante 🔷 |
 | Cabeça do Tecelão | 100% na 1ª vitória do jogador, 25% depois | 1 | Por participante 🔷 |
 
-Experiência: 500 se for a primeira vitória de algum participante, 150 nas demais. Itens por participante só podem ser pegos pelo dono nos primeiros 60 segundos.
+Experiência: 500 se for a primeira vitória de algum participante, 150 nas demais. 🔷 Os itens por participante ficam guardados no altar, sem prazo: cada um toca e recebe os seus. Quem morreu longe ou saiu do servidor não perde o Fuso. Os demais caem no chão, para quem pegar.
 
 ### 11.6 Critérios de aceite
 
