@@ -840,7 +840,158 @@ def head_eye():
     return pixels([''.join('E' if abs(x - 7.5) + abs(y - 7.5) < 5 else 'e' for x in range(16)) for y in range(16)], DUSK)
 
 
+# Lunarita: lisa, com meias-luas. Umbrita: angulosa, com veios vermelhos.
+MINERAL = {
+    'lunarite': {'o': (52, 62, 98), 'd': (104, 122, 168), 'm': (150, 172, 212), 'l': (194, 212, 238), 'w': (238, 246, 255), 'a': (72, 104, 190), 'A': (110, 158, 240), 's': (120, 102, 164), 'k': (74, 60, 112)},
+    'umbrite': {'o': (16, 9, 26), 'd': (40, 24, 58), 'm': (62, 38, 88), 'l': (94, 62, 126), 'w': (138, 100, 172), 'a': (170, 30, 52), 'A': (244, 78, 84), 's': (64, 54, 80), 'k': (33, 27, 44)},
+}
+# m: metal, a e A: detalhe, s: cabo. O contorno e a luz saem da silhueta.
+MINERAL_ICONS = {
+    'lunarite': {
+        'sword': ['', '.............m', '............mm', '...........mAm', '..........mAm', '.........mAm', '........mAm', '.......mAm', '...m..mAm', '..m..mAm', '..mm.am', '...mmm', '...smmm', '..s...mm', '.A'],
+        'pickaxe': ['', '....mmmmm', '..mmmmmmmmm', '........mAmm', '.........mmmm', '........s.mmm', '.......s...mmm', '......s....mmm', '.....s.....mmm', '....s......mm', '...s.......mm', '..s........m', '.s', '', ''],
+        'axe': ['', '.......mmm', '.....mmmmmm', '....mmmmmmms', '....mAmmmmsm', '....mAmmmsmm', '....mAmmsm', '.....mmsm', '......s', '.....s', '....s', '...s', '..s', '', ''],
+        'shovel': ['', '..........mmm', '.........mmmmm', '........mmAAmm', '........mAmmmm', '........mmmmm', '.........smm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', ''],
+        'hoe': ['', '....mmmmm', '...mmmmmmmm', '...m....mAmm', '.........mmm', '.........s', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', '.s', ''],
+        'spear': ['', '............mm', '...........mAm', '..........mAm', '.........mmm', '........amm', '.......sa', '......s', '.....s', '....s', '...s', '..s', '.s', '', ''],
+        'helmet': ['', '', '.....mmmmmm', '....mmmmmmmm', '...mmmmAmmmmm', '...mmmAAmmmmm', '...mmmAAmmmmm', '...mmmmAAmmmm', '...mmmmmmmmmm', '...mmm....mmm', '...mmm....mmm', '...mm......mm'],
+        'chestplate': ['', '..mmm....mmm', '.mmmmm..mmmmm', '.mmmmmmmmmmmm', '.mmmmmmAmmmmm', '..m.mmAAmmm.m', '....mmAAmmm', '....mmmAAmm', '....mmmmmmm', '....mmmmmmm', '....maaaaam', '....mmmmmmm', '.....mmmmm'],
+        'leggings': ['', '....mmmmmmm', '....maaaaam', '....mmmmmmm', '....mmmmmmm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm', '....mAm.mAm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm'],
+        'boots': ['', '', '', '...mmm...mmm', '...mam...mam', '...mmm...mmm', '...mmm...mmm', '...mmm...mmm', '..mmmm...mmmm', '.mmmmm...mmmmm', '.mAmmm...mmmAm', '.mmmmm...mmmmm'],
+        'ingot': ['', '', '', '', '', '......mmmmm', '....mmmmmmmm', '..mmmmmmmmmmm', '..mmmmAAmmmmm', '..mmmAAmmmmmm', '..mmmmmmmmmm', '..mmmmmmmm', '..mmmmm'],
+        'raw': ['', '', '......mmm', '....mmmmmm', '...mmmAAmmm', '..mmmAAmmmmm', '..mmmAmmmmmmm', '..mmmAAmmmmmm', '..mmmmAAmmmmm', '...mmmmmmmmm', '...mmmmmmmm', '.....mmmmm'],
+    },
+    'umbrite': {
+        'sword': ['', '............mm', '...........mmm', '..........mAm', '.........mAmm', '........mAm', '......mmAm', '.......Amm', '..m..mAm', '.mmmmAmm', '...mmam', '...mmm', '..s.mmm', '.s....m', 'A'],
+        'pickaxe': ['', '..mmmmm', '...mmmAmmm', '......mAAmm', '.........mmmm', '........s.mAmm', '.......s..mAm', '......s....Amm', '.....s.....mm', '....s......mmm', '...s........m', '..s.........m', '.s', '', ''],
+        'axe': ['', '...m...mm', '....mmmmmmm', '....mmmAmmms', '....mAAmmmsm', '...mmAmmmsmmm', '....mAmmsm', '...mmmmsm', '......s', '.....s', '....s', '...s', '..s', '', ''],
+        'shovel': ['', '............mm', '.........mmmmm', '........mmmAmm', '........mmAmm', '........mAAmm', '........msmm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', ''],
+        'hoe': ['', '...mmmmmm', '..mm.mmAAmm', '..m.....mAmm', '..m......mm', '.........sm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', '.s', ''],
+        'spear': ['', '.............m', '...........mmm', '.........mmAm', '..........Amm', '........mam', '.......smmm', '......s.m', '.....s', '....s', '...s', '..s', '.s', '', ''],
+        'helmet': ['', '..m.........m', '..mm..mm...mm', '..mmmmmmmmmmm', '...mmmmAmmmm', '...mmmmAmmmm', '...mmmAAmmmm', '...mmmAmmmmm', '...mmmmmmmmm', '...mm.....mm', '...mmm...mmm', '....m.....m'],
+        'chestplate': ['.m..........m', '.mmmm....mmmm', '..mmmm..mmmm', '.mmmmmmmmmmmm', '.mm.mmAmmm.mm', '..m.mmAAmm.m', '....mmmAmm', '....mmAAmm', '....mmAmmm', '....mmmmmm', '....mammam', '....mmmmmm', '.....m..m'],
+        'leggings': ['', '....mmmmmmm', '....mmaaamm', '...mmmmmmmmm', '....mmmmmmm', '....mAm.mAm', '....mAm.mAm', '...mmmm.mmmm', '....mAm.mAm', '....mmm.mmm', '....mmm.mmm', '....mm...mm', '....m.....m'],
+        'boots': ['', '', '..m........m', '..mmmm..mmmm', '...mAm..mAm', '...mAm..mAm', '...mmm..mmm', '..mmmm..mmmm', '...mmm..mmm', '..mmmm..mmmm', '.mmaam..maamm', 'mmmmmm..mmmmmm'],
+        'ingot': ['', '', '', '', '', '......mmmmm', '....mmmmAmmm', '..mmmmmAAmmmm', '..mmmmAmmmmmm', '..mmAAmmmmmmm', '..mAmmmmmmm', '..mmmmmmmm', '..mmmmm'],
+        'raw': ['', '.......m', '......mmm..m', '...m.mmAmmmm', '...mmmmAmmmm', '..mmmmAAmmmm', '..mmAmAmmmmmm', '...mAAmmmAmm', '..mmmAmmAAmmm', '..mmmmmmAmmm', '....mmmmmmm', '.....mm.mm'],
+    },
+}
+
+
+def mineral_icon(rows, pal):
+    """Pinta uma silhueta: contorno escuro em volta, claro onde a luz bate (cima e esquerda), escuro do outro lado."""
+    solid = {(x, y): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != '.'}
+    im = new()
+    for (x, y), c in solid.items():
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            p = (x + dx, y + dy)
+            if p not in solid and 0 <= p[0] < 16 and 0 <= p[1] < 16: im.putpixel(p, rgba(pal['o' if c != 's' else 'k']))
+    for (x, y), c in solid.items():
+        lit, shaded = (x - 1, y) not in solid or (x, y - 1) not in solid, (x + 1, y) not in solid or (x, y + 1) not in solid
+        if c == 'm': c = 'l' if lit and shaded else 'w' if lit and (x + y) % 3 == 0 else 'l' if lit else 'd' if shaded else 'm'
+        im.putpixel((x, y), rgba(pal[c]))
+    return im
+
+
+def mineral_ore(kind):
+    pal = MINERAL[kind]
+    im = facets(STONES, 14, 8) if kind == 'lunarite' else facets(INSOMNIA, 15)
+    shadow = STONES[0] if kind == 'lunarite' else INSOMNIA[0]
+    moon = ((1, 0, 'w'), (2, 0, 'l'), (0, 1, 'w'), (1, 1, 'm'), (0, 2, 'l'), (1, 2, 'd'), (1, 3, 'm'), (2, 3, 'd'))
+    shard = ((1, 0, 'w'), (0, 1, 'l'), (1, 1, 'A'), (2, 1, 'm'), (1, 2, 'a'), (2, 2, 'A'), (3, 2, 'o'), (2, 3, 'm'), (0, 2, 'm'))
+    for x, y in ((2, 1), (10, 2), (6, 6), (12, 9), (2, 10), (8, 12)):
+        chip = moon if kind == 'lunarite' else shard
+        for dx, dy, _ in chip:
+            if y + dy + 1 < 16: im.putpixel((x + dx, y + dy + 1), rgba(shadow))
+        for dx, dy, c in chip: im.putpixel((x + dx, y + dy), rgba(pal[c]))
+    return im
+
+
+def mineral_block(kind):
+    pal = MINERAL[kind]
+    im = bevel(new(), 0, 0, 16, 16, [pal[c] for c in 'odmlw'], 71)
+    if kind == 'lunarite':
+        for y in range(16):
+            for x in range(16):
+                if math.hypot(x - 7.5, y - 7.5) < 4.6 and math.hypot(x - 9.6, y - 6.4) > 3.8: im.putpixel((x, y), rgba(pal['w' if x + y < 13 else 'A']))
+    else:
+        for x, y in ((3, 1), (4, 2), (4, 3), (5, 4), (6, 5), (6, 6), (7, 7), (8, 7), (9, 8), (9, 9), (10, 10), (11, 11), (11, 12), (12, 13), (10, 6), (11, 5), (12, 4), (5, 8), (4, 9), (3, 10)):
+            im.putpixel((x, y), rgba(pal['A'])); im.putpixel((x, y + 1), rgba(pal['a']))
+    return im
+
+
+def mineral_raw_block(kind):
+    pal = MINERAL[kind]
+    im = facets([pal[c] for c in 'odmlw'], 83 if kind == 'lunarite' else 91, 9)
+    r = random.Random(5)
+    for _ in range(9 if kind == 'lunarite' else 14): im.putpixel((r.randrange(16), r.randrange(16)), rgba(pal[r.choice('aA')]))
+    return im
+
+
+def spear_in_hand(pal, spikes):
+    """32x32, de baixo à esquerda até a ponta em cima à direita, como o modelo do jogo espera."""
+    im = Image.new('RGBA', (32, 32))
+    metal = {}
+    for i in range(24): metal[(2 + i, 29 - i)] = 's'
+    for i in range(8):
+        wide = min(i + 1, 8 - i, 3) if not spikes else (3, 1, 3, 2, 2, 1, 1, 1)[i]
+        for w in range(-wide + 1, wide):
+            x, y = 22 + i + (w + 1) // 2, 9 - i + w // 2
+            if 0 < x < 31 and 0 < y < 31: metal[(x, y)] = 'A' if w == 0 else 'm'
+    for x, y in ((19, 12), (20, 11), (20, 12), (21, 11)): metal[(x, y)] = 'a'
+    for (x, y), c in metal.items():
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            p = (x + dx, y + dy)
+            if p not in metal: im.putpixel(p, rgba(pal['k' if c == 's' else 'o']))
+    for (x, y), c in metal.items():
+        if c == 'm': c = 'w' if (x - 1, y) not in metal or (x, y - 1) not in metal else 'd' if (x + 1, y) not in metal or (x, y + 1) not in metal else 'l'
+        im.putpixel((x, y), rgba(pal[c]))
+    return im
+
+
+def mineral_armor(kind, legs):
+    """Textura vestida, 64x32, no desenho de caixas do jogo."""
+    pal = MINERAL[kind]; smooth = kind == 'lunarite'
+    im = Image.new('RGBA', (64, 32))
+    def box(x, y, w, h, d, top=0, bottom=None, front=()):
+        bottom = h if bottom is None else bottom
+        for i in range(2 * (w + d)):
+            jag = 0 if smooth else (0, 1, 2, 1)[i % 4]  # a Umbrita termina em pontas
+            for j in range(top, bottom - jag):
+                side = i in (0, d - 1, d, d + w - 1, d + w, 2 * d + w - 1, 2 * d + w)
+                c = 'w' if j == top else 'l' if side or j == top + 1 else 'd' if j >= bottom - jag - 2 else 'm'
+                if smooth and j == bottom - 2: c = 'a'
+                if not smooth and (i * 5 + j * 3) % 17 == 0 and j > top: c = 'a'
+                im.putpixel((x + i, y + d + j), rgba(pal[c]))
+        for i, j, c in front: im.putpixel((x + d + i, y + d + j), rgba(pal[c]))
+        if top == 0:
+            for i in range(w):
+                for j in range(d): im.putpixel((x + d + i, y + j), rgba(pal['w' if i + j < 3 else 'l' if i + j < w else 'm']))
+    moon = ((4, 1, 'w'), (3, 1, 'A'), (3, 2, 'w'), (3, 3, 'A'), (4, 4, 'w'), (2, 2, 'A'), (2, 3, 'A'), (5, 4, 'A'))
+    vein = ((3, 0, 'A'), (3, 1, 'A'), (4, 2, 'A'), (4, 3, 'a'), (3, 4, 'A'), (3, 5, 'a'), (5, 1, 'a'))
+    mark = moon if smooth else vein
+    if legs:
+        box(16, 16, 8, 12, 4, top=7); box(0, 16, 4, 12, 4, bottom=10, front=() if smooth else ((1, 3, 'A'), (2, 4, 'A'), (1, 5, 'a')))
+        return im
+    box(0, 0, 8, 8, 8, bottom=7, front=mark)
+    for x in range(9, 15):
+        for y in range(13, 16): im.putpixel((x, y), (0, 0, 0, 0))
+    box(16, 16, 8, 12, 4, bottom=11, front=[(i, j + 2, c) for i, j, c in mark])
+    box(40, 16, 4, 12, 4, bottom=5 if smooth else 7)
+    box(0, 16, 4, 12, 4, top=7)
+    return im
+
+
+def minerals():
+    for kind, pal in MINERAL.items():
+        save(mineral_ore(kind), f'block/{kind}_ore'); save(mineral_block(kind), f'block/{kind}_block'); save(mineral_raw_block(kind), f'block/raw_{kind}_block')
+        for name, rows in MINERAL_ICONS[kind].items(): save(mineral_icon(rows, pal), f'item/raw_{kind}' if name == 'raw' else f'item/{kind}_{name}')
+        save(spear_in_hand(pal, kind == 'umbrite'), f'item/{kind}_spear_in_hand')
+        save(mineral_armor(kind, False), f'entity/equipment/humanoid/{kind}'); save(mineral_armor(kind, True), f'entity/equipment/humanoid_leggings/{kind}')
+
+
 def main():
+    minerals()
     save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')
     save(wings_worn(), 'entity/equipment/wings/twilight_wings'); save(head_bone(), 'block/weaver_head'); save(head_eye(), 'block/weaver_head_eye'); save(facets(DEAD, 62), 'block/weaver_head_hollow')
     for kind in ('hour', 'hand', 'gear'): save(dial_light(kind), f'block/dial_stone_{kind}_lit')

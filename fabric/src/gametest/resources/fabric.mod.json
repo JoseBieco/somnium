@@ -15,6 +15,8 @@
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
+            "dev.somnium.test.OreGearGameTest",
+            "dev.somnium.test.OreGenGameTest",
             "dev.somnium.test.WeaverGameTest",
             "dev.somnium.test.WeaverAltarGameTest",
             "dev.somnium.test.WeaverPhaseOneGameTest",

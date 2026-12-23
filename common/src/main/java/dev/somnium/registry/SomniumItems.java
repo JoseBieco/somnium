@@ -7,6 +7,7 @@ import java.util.stream.IntStream;
 
 import dev.somnium.Somnium;
 import dev.somnium.item.DreamHourglass;
+import dev.somnium.item.OreGear;
 import dev.somnium.item.ReturnPendulum;
 import dev.somnium.item.SpectralHandBellItem;
 import dev.somnium.item.WakefulnessItems;
@@ -68,6 +69,7 @@ public final class SomniumItems {
             TagKey.create(Registries.ITEM, Somnium.id("repairs_cloud_mantle")), ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("cloud_mantle"))), ArmorType.CHESTPLATE));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
         RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, described("item.somnium.return_pendulum", 2).durability(64).repairable(SPECTRAL_GEAR));
+        OreGear.register(registrar);
         WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         WEAVER_SPINDLE = item(registrar, "weaver_spindle", Item::new, new Item.Properties().rarity(Rarity.EPIC));

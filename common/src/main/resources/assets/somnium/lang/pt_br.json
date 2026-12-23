@@ -216,5 +216,15 @@
   "subtitles.somnium.awakening_portal": "Portal sussurra",
   "somnium.music.dream": "Somnium - Caixinha de Nuvens",
   "somnium.music.nightmare": "Somnium - O Relógio Parou",
-  "somnium.music.boss": "Somnium - A Tecelagem"
+  "somnium.music.boss": "Somnium - A Tecelagem",
+  "block.somnium.lunarite_ore": "Minério de Lunarita",
+  "block.somnium.raw_lunarite_block": "Bloco de Lunarita Bruta",
+  "block.somnium.lunarite_block": "Bloco de Lunarita",
+  "item.somnium.raw_lunarite": "Lunarita Bruta",
+  "item.somnium.lunarite_ingot": "Lingote de Lunarita",
+  "block.somnium.umbrite_ore": "Minério de Umbrita",
+  "block.somnium.raw_umbrite_block": "Bloco de Umbrita Bruta",
+  "block.somnium.umbrite_block": "Bloco de Umbrita",
+  "item.somnium.raw_umbrite": "Umbrita Bruta",
+  "item.somnium.umbrite_ingot": "Lingote de Umbrita"
 }

@@ -14,6 +14,12 @@
     "somnium:dial_stone",
     "somnium:weaver_altar",
     "somnium:weaver_cocoon",
-    "somnium:weaver_head"
+    "somnium:weaver_head",
+    "somnium:lunarite_ore",
+    "somnium:raw_lunarite_block",
+    "somnium:lunarite_block",
+    "somnium:umbrite_ore",
+    "somnium:raw_umbrite_block",
+    "somnium:umbrite_block"
   ]
 }

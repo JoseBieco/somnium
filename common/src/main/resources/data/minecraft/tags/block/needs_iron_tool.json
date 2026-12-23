@@ -1,5 +1,8 @@
 {
   "values": [
-    "somnium:wakefulness_ore"
+    "somnium:wakefulness_ore",
+    "somnium:umbrite_ore",
+    "somnium:raw_umbrite_block",
+    "somnium:umbrite_block"
   ]
 }

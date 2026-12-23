@@ -216,5 +216,15 @@
   "subtitles.somnium.awakening_portal": "Portal whispers",
   "somnium.music.dream": "Somnium - Music Box of Clouds",
   "somnium.music.nightmare": "Somnium - The Clock Stopped",
-  "somnium.music.boss": "Somnium - The Weaving"
+  "somnium.music.boss": "Somnium - The Weaving",
+  "block.somnium.lunarite_ore": "Lunarite Ore",
+  "block.somnium.raw_lunarite_block": "Block of Raw Lunarite",
+  "block.somnium.lunarite_block": "Block of Lunarite",
+  "item.somnium.raw_lunarite": "Raw Lunarite",
+  "item.somnium.lunarite_ingot": "Lunarite Ingot",
+  "block.somnium.umbrite_ore": "Umbrite Ore",
+  "block.somnium.raw_umbrite_block": "Block of Raw Umbrite",
+  "block.somnium.umbrite_block": "Block of Umbrite",
+  "item.somnium.raw_umbrite": "Raw Umbrite",
+  "item.somnium.umbrite_ingot": "Umbrite Ingot"
 }

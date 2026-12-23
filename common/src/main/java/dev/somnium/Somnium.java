@@ -30,7 +30,7 @@ public final class Somnium {
     public static final String MOD_ID = "somnium";
     public static final Logger LOG = LoggerFactory.getLogger("Somnium");
     public static final ResourceKey<Level> INSOMNIA_PLANE = ResourceKey.create(Registries.DIMENSION, id("insomnia_plane"));
-    public static final TagKey<Biome> NIGHTMARE = TagKey.create(Registries.BIOME, id("nightmare"));
+    public static final TagKey<Biome> NIGHTMARE = TagKey.create(Registries.BIOME, id("nightmare")), DREAM = TagKey.create(Registries.BIOME, id("dream"));
 
     private Somnium() {}
 
