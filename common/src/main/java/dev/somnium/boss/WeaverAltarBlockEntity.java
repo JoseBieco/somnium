@@ -66,6 +66,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private boolean charged;
     private float health, maxHealth;
     private int away, reformTicks;
+    /** Último tick do mundo em que rodou; 0 se nunca. Com a área descarregada só este altar para, o mundo não. */
+    private long lastTick;
     private final Set<UUID> participants = new HashSet<>();
     /** O que cada um ainda não veio buscar. */
     private final Map<UUID, List<ItemStack>> rewards = new HashMap<>();
@@ -191,36 +193,48 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     }
 
     public void tick(ServerLevel level) {
+        long now = level.getGameTime();
+        int missed = lastTick == 0 ? 0 : (int) Math.clamp(now - lastTick - 1, 0, REFORM_TICKS);
+        lastTick = now;
         if (!rewards.isEmpty() && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, worldPosition.getX() + 0.5, worldPosition.getY() + 1.3, worldPosition.getZ() + 0.5, 4, 0.4, 0.3, 0.4, 0);
         boolean wanted = state == State.FIGHTING && boss != null && boss.phase() == 3;
         if ((lit == null || lit != wanted) && light(level, center(), wanted)) lit = wanted;
         switch (state) {
-            case FIGHTING -> fight(level);
+            case FIGHTING -> fight(level, missed);
             case REFORMING -> {
                 setChanged();
-                if (++reformTicks >= REFORM_TICKS && placeCocoon(level)) state = State.SLEEPING;
+                reformTicks += 1 + missed;
+                if (reformTicks >= REFORM_TICKS && placeCocoon(level)) state = State.SLEEPING;
             }
             case SLEEPING -> {
                 placeCocoon(level);
-                if (health < maxHealth) {
-                    health = Math.min(maxHealth, health + maxHealth * HEAL_PER_TICK);
-                    setChanged();
-                }
+                heal(1 + missed);
                 if (level.getGameTime() % PULSE_TICKS == 0) pulse(level);
             }
         }
     }
 
-    private void fight(ServerLevel level) {
+    private void heal(int ticks) {
+        if (health >= maxHealth) return;
+        health = Math.min(maxHealth, health + maxHealth * HEAL_PER_TICK * ticks);
+        setChanged();
+    }
+
+    private void fight(ServerLevel level, int missed) {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             sleep();
+            return;
+        }
+        if (away + missed >= LEAVE_TICKS) { // foram todos embora e a área descarregou
+            sleep();
+            heal(away + missed - LEAVE_TICKS);
             return;
         }
         if (boss == null || boss.isRemoved()) create(level);
         health = boss.getHealth();
         participants.addAll(boss.attackers());
         for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) participants.add(player.getUUID());
-        away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + 1 : 0;
+        away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + missed + 1 : 0;
         setChanged();
         if (away >= LEAVE_TICKS) sleep();
     }
@@ -249,6 +263,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         output.putFloat("health", health);
         output.putFloat("max_health", maxHealth);
         output.putInt("reform_ticks", reformTicks);
+        output.putInt("away", away);
+        output.putLong("last_tick", lastTick);
         output.store("participants", UUIDUtil.CODEC_SET, participants);
         output.store("rewards", REWARDS, rewards);
     }
@@ -261,6 +277,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         health = input.getFloatOr("health", 0);
         maxHealth = input.getFloatOr("max_health", 0);
         reformTicks = input.getIntOr("reform_ticks", 0);
+        away = input.getIntOr("away", 0);
+        lastTick = input.getLongOr("last_tick", 0);
         rewards.clear();
         input.read("rewards", REWARDS).orElse(Map.of()).forEach((id, items) -> rewards.put(id, new ArrayList<>(items)));
         participants.clear();

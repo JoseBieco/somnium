@@ -178,6 +178,33 @@ public class WeaverAltarGameTest {
         return WeaverAltarBlockEntity.at(level, arena.floor());
     }
 
+    /** Todos morreram e foram para casa: o chunk descarrega, mas o tempo do abandono conta. */
+    @GameTest(maxTicks = 400)
+    public void areaDescarregada(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 151);
+        var player = arena.player(helper, 3, 0);
+        altar(arena);
+        BlockPos pos = arena.floor().above();
+        var saved = new net.minecraft.nbt.CompoundTag[1];
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) touch(arena, player, hourglass());
+            if (now == 6) bosses(arena).getFirst().setHealth(100);
+            if (now == 10 || now == 65) {
+                saved[0] = altar(arena).saveWithFullMetadata(arena.level().registryAccess());
+                arena.level().removeBlockEntity(pos);
+            }
+            if (now == 60 || now == 295) arena.level().setBlockEntity(BlockEntity.loadStatic(pos, arena.level().getBlockState(pos), saved[0], arena.level().registryAccess()));
+            if (now == 63) helper.assertTrue(altar(arena).state() == State.FIGHTING && bosses(arena).size() == 1, "50 ticks fora encerraram a luta");
+            if (now < 298) return;
+            var altar = altar(arena);
+            String seen = altar.state() + ", vida " + altar.health() + ", chefes " + bosses(arena).size() + ", carregado " + altar.isCharged();
+            boolean ok = altar.state() == State.SLEEPING && bosses(arena).isEmpty() && altar.isCharged() && altar.health() > 120 && altar.health() < 135;
+            close(arena, player);
+            helper.assertTrue(ok, "230 ticks fora: " + seen);
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 1500)
     public void recarregaEDerrota(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 85);

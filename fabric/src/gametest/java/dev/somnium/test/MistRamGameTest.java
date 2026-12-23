@@ -148,24 +148,24 @@ public class MistRamGameTest {
         helper.succeed();
     }
 
-    @GameTest(maxTicks = 130)
+    @GameTest(maxTicks = 400)
     public void recarga(GameTestHelper helper) {
         var ram = onIsland(helper, 500, 41);
         ram.setNoAi(true);
         force(ram, true); // sem jogador perto, o chunk descarrega e leva o carneiro
-        helper.assertTrue(attack(helper, ram, 1) >= 4, "não se desfez");
-        helper.runAfterDelay(100, () -> {
-            double moved = attack(helper, ram, 1);
-            helper.assertTrue(moved == 0, "desfez-se antes da hora: " + moved);
-        });
-        helper.runAfterDelay(101, () -> {
-            // Logo após um golpe, só um mais forte passa pela proteção do jogo.
-            double moved = attack(helper, ram, 2);
-            force(ram, false);
-            ram.discard();
-            helper.assertTrue(moved >= 4, "não se desfez de novo: " + moved);
-            helper.succeed();
-        });
+        // O chunk forçado demora a pôr o carneiro para andar; antes disso a proteção de um golpe não passa.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ram.tickCount > 0, "o carneiro não começou a andar"))
+            .thenExecute(() -> helper.assertTrue(attack(helper, ram, 1) >= 4, "não se desfez"))
+            .thenExecuteAfter(99, () -> {
+                double moved = attack(helper, ram, 1);
+                helper.assertTrue(moved == 0, "desfez-se antes da hora: " + moved);
+            }).thenExecuteAfter(2, () -> {
+                // Logo após um golpe, só um mais forte passa pela proteção do jogo.
+                double moved = attack(helper, ram, 2);
+                force(ram, false);
+                ram.discard();
+                helper.assertTrue(moved >= 4, "não se desfez de novo: " + moved);
+            }).thenSucceed();
     }
 
     private static void force(MistRam ram, boolean forced) {
