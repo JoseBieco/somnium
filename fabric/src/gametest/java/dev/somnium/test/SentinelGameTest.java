@@ -170,7 +170,7 @@ public class SentinelGameTest {
     /** A pose de corrida só vale enquanto ela sai do lugar: não vista de frente, nem parada depois do golpe. */
     @GameTest(maxTicks = 200)
     public void soCorreAndando(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 40);
+        var arena = NightmareArena.open(helper, 201);
         var player = player(arena, helper, 14, 0, AWAY);
         ParalysisSentinel sentinel = arena.spawn(SomniumEntities.PARALYSIS_SENTINEL, 0, 1, 0);
         int[] ran = {0}, seen = {0}, still = {0};
