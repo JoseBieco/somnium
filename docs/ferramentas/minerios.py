@@ -146,7 +146,7 @@ def wakefulness():
         else: item_model(name, 'handheld')
         tag(f'minecraft/tags/item/{family}.json', f'somnium:{name}')
         if piece in ('axe', 'spear'): tag('somnium/tags/item/wakefulness_weapons.json', f'somnium:{name}')
-    for piece, line, english_line in (('helmet', 'Revela o Tecelão verdadeiro entre as cópias', 'Reveals the real Weaver among its copies'), ('leggings', 'A Teia Temporal não as prende', 'The Temporal Web cannot slow them'),
+    for piece, line, english_line in (('helmet', 'Revela o Tecelão verdadeiro entre as cópias', 'Reveals the real Weaver among its copies'), ('leggings', 'A Teia Temporal não deixa você lento', 'The Temporal Web cannot slow you'),
                                       ('boots', 'Amortece ainda mais a Inversão de Gravidade', 'Softens Gravity Inversion falls even more')):
         text(f'item.somnium.wakefulness_{piece}.desc.2', line, english_line)
     tag('somnium/tags/block/wakefulness_shovel_instant.json', 'somnium:time_sand')

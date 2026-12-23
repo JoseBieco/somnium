@@ -54,10 +54,11 @@ Lutador automático, Vigília completa sem encantamento. Bônus das armas contra
 | +20% | 10 | 3,6 · 4,0 · 4,3 · 4,4 · 4,4 · 4,7 · 5,0 · 5,1 · 5,2 · 7,0 | 4,55 |
 | +25%, 2ª medição | 10 | 3,3 · 3,9 · 4,3 · 4,4 · 4,4 · 4,4 · 4,4 · 4,7 · 4,7 · 6,9 | 4,4 |
 
-O bônus ficou em +25%: as 15 lutas juntas têm mediana de 4,4. Uma parte delas ainda termina antes dos 4 minutos. Se as partidas de pessoas acharem a luta curta, +20% é o próximo passo.
+O bônus ficou em +25%: as 15 lutas juntas têm mediana de 4,4. Cerca de um terço termina antes dos 4 minutos. O lutador usa o elmo, mas não mira pelo contorno: quem mirar deve vencer um pouco mais cedo. Se as partidas de pessoas acharem a luta curta, +20% é o próximo passo.
 
 ## O que falta
 
 - Partidas de pessoas com os minérios: se a quantidade agrada e se a escolha entre os dois conjuntos aparece no jogo.
 - O contorno foi conferido pelo estado no cliente, e não por foto.
+- O mod auxiliar e o registro do mundo da rc.3 e dos dois clientes não ficam no repositório, só os resultados acima.
 - Linux e latência alta não foram testados.
