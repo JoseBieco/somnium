@@ -144,7 +144,7 @@
   "advancements.somnium.first_crystal.title": "Olhos Abertos",
   "advancements.somnium.first_crystal.description": "Obtenha um Cristal de Vigília e veja o que dá para criar",
   "advancements.somnium.spectral_awakening.title": "Despertar Espectral",
-  "advancements.somnium.spectral_awakening.description": "Na Bancada de Ferraria, una Essência e Cristal de Vigília a uma peça de Diamante",
+  "advancements.somnium.spectral_awakening.description": "Na Bancada de Ferraria, una Essência e Cristal de Vigília a uma peça de Lunarita ou Umbrita",
   "advancements.somnium.back_in_time.title": "De Volta no Tempo",
   "advancements.somnium.back_in_time.description": "Seja salvo do vazio pelo Pêndulo com menos de 3 corações",
   "advancements.somnium.to_the_dial.title": "Rumo ao Mostrador",
@@ -268,5 +268,12 @@
   "item.somnium.umbrite_axe.desc.2": "No Sonho, trabalha mais rápido",
   "item.somnium.umbrite_shovel.desc.1": "No Sonho, trabalha mais rápido",
   "item.somnium.umbrite_hoe.desc.1": "No Sonho, trabalha mais rápido",
-  "item.somnium.umbrite_spear.desc.1": "No Sonho, fere mais os seres oníricos"
+  "item.somnium.umbrite_spear.desc.1": "No Sonho, fere mais os seres oníricos",
+  "item.somnium.wakefulness_axe": "Machado de Vigília",
+  "item.somnium.wakefulness_axe.desc.1": "Fere mais os seres oníricos",
+  "item.somnium.wakefulness_shovel": "Pá de Vigília",
+  "item.somnium.wakefulness_shovel.desc.1": "Desfaz Areia do Tempo na hora",
+  "item.somnium.wakefulness_hoe": "Enxada de Vigília",
+  "item.somnium.wakefulness_spear": "Lança de Vigília",
+  "item.somnium.wakefulness_spear.desc.1": "Fere mais os seres oníricos"
 }

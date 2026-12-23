@@ -877,6 +877,14 @@ MINERAL_ICONS = {
     },
 }
 
+# As quatro peças de Vigília da Entrega 7: o mesmo azul, com ouro no encaixe.
+VIGIL_TOOLS = {
+    'axe': ['', '...m...mm', '...mm.mmmm', '...mmmmmmms', '...mmmmmAsa', '...mmmmAsAa', '...mm.mmaam', '...m...sa', '.......s', '......s', '.....s', '....s', '...a', '..A', ''],
+    'shovel': ['', '...........mmm', '.........mmmmm', '........mmmmmm', '........mmmmmm', '........mmmmm', '........aAmm', '.......aAa', '.......sa', '......s', '.....s', '....s', '...a', '..A', ''],
+    'hoe': ['', '...mmmmmm', '..mmmmmmmAa', '..mm...mmAsa', '..m.....aaa', '.........s', '........s', '.......s', '......s', '.....s', '....s', '...a', '..A', '', ''],
+    'spear': ['', '.............m', '...........mm', '..........mmm', '.........mmm', '.......a.mm', '.......aAa', '.......saa', '......s.', '.....s', '....s', '...s', '..a', '.A', ''],
+}
+
 
 def mineral_icon(rows, pal):
     """Pinta uma silhueta: contorno escuro em volta, claro onde a luz bate (cima e esquerda), escuro do outro lado."""
@@ -988,6 +996,9 @@ def minerals():
         for name, rows in MINERAL_ICONS[kind].items(): save(mineral_icon(rows, pal), f'item/raw_{kind}' if name == 'raw' else f'item/{kind}_{name}')
         save(spear_in_hand(pal, kind == 'umbrite'), f'item/{kind}_spear_in_hand')
         save(mineral_armor(kind, False), f'entity/equipment/humanoid/{kind}'); save(mineral_armor(kind, True), f'entity/equipment/humanoid_leggings/{kind}')
+    gold = VIGIL | {'a': VIGIL['g'], 'A': VIGIL['y'], 'd': VIGIL['m'], 'm': VIGIL['l'], 'l': VIGIL['w']}
+    for name, rows in VIGIL_TOOLS.items(): save(mineral_icon(rows, gold), f'item/wakefulness_{name}')
+    save(spear_in_hand(gold, False), 'item/wakefulness_spear_in_hand')
 
 
 def main():

@@ -24,7 +24,7 @@ class TranslationsTest {
     /** A dica precisa caber na tela pequena. */
     private static final int LONGEST_LINE = 56;
     private static final Map<String, Integer> DESCRIBED = Map.ofEntries(Map.entry("item.somnium.return_pendulum", 2), Map.entry("item.somnium.dream_hourglass", 2), Map.entry("item.somnium.spectral_hand_bell", 2),
-        Map.entry("item.somnium.cloud_mantle", 1), Map.entry("item.somnium.twilight_wings", 2), Map.entry("item.somnium.astral_clock", 2), Map.entry("item.somnium.wakefulness_sword", 2), Map.entry("item.somnium.wakefulness_pickaxe", 1),
+        Map.entry("item.somnium.cloud_mantle", 1), Map.entry("item.somnium.twilight_wings", 2), Map.entry("item.somnium.astral_clock", 2), Map.entry("item.somnium.wakefulness_sword", 2), Map.entry("item.somnium.wakefulness_pickaxe", 1), Map.entry("item.somnium.wakefulness_axe", 1), Map.entry("item.somnium.wakefulness_shovel", 1), Map.entry("item.somnium.wakefulness_spear", 1),
         Map.entry("item.somnium.wakefulness_helmet", 1), Map.entry("item.somnium.wakefulness_chestplate", 1), Map.entry("item.somnium.wakefulness_leggings", 1), Map.entry("item.somnium.wakefulness_boots", 1), Map.entry("block.somnium.dream_catcher", 1));
 
     private static Map<String, String> language(String code) throws IOException {

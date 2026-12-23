@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 import com.google.gson.JsonParser;
 import dev.somnium.Somnium;
 import dev.somnium.item.OreGear;
-import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumItems;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -61,7 +60,7 @@ public class ProgressionGameTest {
         explore("Pesadelo", List.of("paralysis_forest", "broken_clock_abyss"));
         craft(helper);
         // Sem abrir um baú sequer: a sorte não pode trancar o caminho.
-        need(helper, "forjar o equipamento", WakefulnessItems.SWORD, WakefulnessItems.PICKAXE, WakefulnessItems.HELMET, WakefulnessItems.CHESTPLATE, WakefulnessItems.LEGGINGS, WakefulnessItems.BOOTS);
+        need(helper, "forjar o equipamento", WakefulnessGameTest.all().toArray(Item[]::new));
         for (var pieces : List.of(OreGear.UMBRITE.tools(), OreGear.UMBRITE.armor())) need(helper, "se equipar no Pesadelo", pieces.toArray(Item[]::new));
         need(helper, "despertar o Tecelão", SomniumItems.DREAM_HOURGLASS);
         gather("baús", table -> table.startsWith("chests/"));

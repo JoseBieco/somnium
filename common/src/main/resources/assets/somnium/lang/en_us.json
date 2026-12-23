@@ -144,7 +144,7 @@
   "advancements.somnium.first_crystal.title": "Eyes Wide Open",
   "advancements.somnium.first_crystal.description": "Get a Wakefulness Crystal and see what it can make",
   "advancements.somnium.spectral_awakening.title": "Spectral Awakening",
-  "advancements.somnium.spectral_awakening.description": "At a Smithing Table, join Wakefulness Essence and Crystal to a Diamond piece",
+  "advancements.somnium.spectral_awakening.description": "At a Smithing Table, join Wakefulness Essence and Crystal to a Lunarite or Umbrite piece",
   "advancements.somnium.back_in_time.title": "Back in Time",
   "advancements.somnium.back_in_time.description": "Be saved from the void by the Pendulum with fewer than 3 hearts",
   "advancements.somnium.to_the_dial.title": "To the Dial",
@@ -268,5 +268,12 @@
   "item.somnium.umbrite_axe.desc.2": "In the Dream, works faster",
   "item.somnium.umbrite_shovel.desc.1": "In the Dream, works faster",
   "item.somnium.umbrite_hoe.desc.1": "In the Dream, works faster",
-  "item.somnium.umbrite_spear.desc.1": "In the Dream, hurts oneiric beings more"
+  "item.somnium.umbrite_spear.desc.1": "In the Dream, hurts oneiric beings more",
+  "item.somnium.wakefulness_axe": "Wakefulness Axe",
+  "item.somnium.wakefulness_axe.desc.1": "Hurts oneiric beings more",
+  "item.somnium.wakefulness_shovel": "Wakefulness Shovel",
+  "item.somnium.wakefulness_shovel.desc.1": "Breaks Time Sand instantly",
+  "item.somnium.wakefulness_hoe": "Wakefulness Hoe",
+  "item.somnium.wakefulness_spear": "Wakefulness Spear",
+  "item.somnium.wakefulness_spear.desc.1": "Hurts oneiric beings more"
 }

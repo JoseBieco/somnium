@@ -214,13 +214,13 @@ public class AdvancementGameTest {
         player.getInventory().add(new ItemStack(WakefulnessItems.SWORD));
         player.inventoryMenu.broadcastChanges();
         helper.assertFalse(has(player, "spectral_awakening"), "ganhou só por ter a peça");
-        for (Item diamond : List.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS)) {
+        for (Item base : WakefulnessGameTest.bases().keySet()) {
             var menu = new SmithingMenu(0, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), player.blockPosition()));
             menu.getSlot(0).set(new ItemStack(SomniumItems.WAKEFULNESS_ESSENCE));
-            menu.getSlot(1).set(new ItemStack(diamond));
+            menu.getSlot(1).set(new ItemStack(base));
             menu.getSlot(2).set(new ItemStack(SomniumItems.WAKEFULNESS_CRYSTAL));
             menu.getSlot(3).onTake(player, menu.getSlot(3).getItem());
-            helper.assertTrue(has(player, "spectral_awakening"), "forjar com " + diamond + " não conta");
+            helper.assertTrue(has(player, "spectral_awakening"), "forjar com " + base + " não conta");
             forget(player, "spectral_awakening");
         }
         TestPlayers.leave(player);

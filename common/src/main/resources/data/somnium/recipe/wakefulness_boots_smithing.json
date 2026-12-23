@@ -1,7 +1,10 @@
 {
   "type": "minecraft:smithing_transform",
   "template": "somnium:wakefulness_essence",
-  "base": "minecraft:diamond_boots",
+  "base": [
+    "somnium:lunarite_boots",
+    "somnium:umbrite_boots"
+  ],
   "addition": "somnium:wakefulness_crystal",
   "result": {
     "id": "somnium:wakefulness_boots"

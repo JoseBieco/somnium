@@ -9,6 +9,7 @@ import dev.somnium.entity.Solidify;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -41,7 +42,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class WakefulnessItems {
     public static final TagKey<EntityType<?>> ONEIRIC = TagKey.create(Registries.ENTITY_TYPE, Somnium.id("oneiric")), NO_FLAT_BONUS = TagKey.create(Registries.ENTITY_TYPE, Somnium.id("no_flat_bonus"));
     private static final TagKey<Item> REPAIRS = TagKey.create(Registries.ITEM, Somnium.id("repairs_wakefulness"));
-    private static final TagKey<Block> INSTANT = TagKey.create(Registries.BLOCK, Somnium.id("wakefulness_instant"));
+    private static final TagKey<Block> INSTANT = TagKey.create(Registries.BLOCK, Somnium.id("wakefulness_instant")), SHOVEL_INSTANT = TagKey.create(Registries.BLOCK, Somnium.id("wakefulness_shovel_instant"));
 
     // Números do Diamante, com reparo próprio.
     private static final ToolMaterial TOOL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 8, 3, 10, REPAIRS);
@@ -59,15 +60,22 @@ public final class WakefulnessItems {
 
     public static void register(Registrar registrar) {
         SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_sword", 2).sword(TOOL, 3, -2.4F));
-        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_pickaxe", 1).pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> new Tool(List.of(
-            Tool.Rule.minesAndDrops(context.getOrThrow(INSTANT), INSTANT_SPEED),
-            Tool.Rule.deniesDrops(context.getOrThrow(TOOL.incorrectBlocksForDrops())),
-            Tool.Rule.minesAndDrops(context.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), TOOL.speed())), 1, 1, true)));
+        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_pickaxe", 1).pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> digger(context, INSTANT, BlockTags.MINEABLE_WITH_PICKAXE)));
+        AXE = SomniumItems.item(registrar, "wakefulness_axe", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_axe", 1).axe(TOOL, 5, -3));
+        SHOVEL = SomniumItems.item(registrar, "wakefulness_shovel", Item::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_shovel", 1).shovel(TOOL, 1.5F, -3)
+            .delayedComponent(DataComponents.TOOL, context -> digger(context, SHOVEL_INSTANT, BlockTags.MINEABLE_WITH_SHOVEL)));
+        HOE = SomniumItems.item(registrar, "wakefulness_hoe", Item::new, new Item.Properties().hoe(TOOL, -3, 0));
+        SPEAR = SomniumItems.item(registrar, "wakefulness_spear", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_spear", 1).spear(TOOL, 1.05F, 1.075F, 0.5F, 3, 10, 6.5F, 5.1F, 10, 4.6F));
         HELMET = armor(registrar, "wakefulness_helmet", ArmorType.HELMET, Function.identity());
         CHESTPLATE = armor(registrar, "wakefulness_chestplate", ArmorType.CHESTPLATE, Function.identity());
         LEGGINGS = armor(registrar, "wakefulness_leggings", ArmorType.LEGGINGS, Function.identity());
         BOOTS = armor(registrar, "wakefulness_boots", ArmorType.BOOTS, properties -> properties.attributes(ARMOR.createAttributes(ArmorType.BOOTS).withModifierAdded(Attributes.FALL_DAMAGE_MULTIPLIER,
             new AttributeModifier(Somnium.id("wakefulness_boots"), FALL_REDUCTION, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)));
+    }
+
+    /** Como a ferramenta comum, mas o que está em {@code instant} sai na hora. */
+    private static Tool digger(HolderGetter.Provider blocks, TagKey<Block> instant, TagKey<Block> mineable) {
+        return new Tool(List.of(Tool.Rule.minesAndDrops(blocks.getOrThrow(instant), INSTANT_SPEED), Tool.Rule.deniesDrops(blocks.getOrThrow(TOOL.incorrectBlocksForDrops())), Tool.Rule.minesAndDrops(blocks.getOrThrow(mineable), TOOL.speed())), 1, 1, true);
     }
 
     private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
@@ -112,11 +120,15 @@ public final class WakefulnessItems {
         else speed.removeModifier(SET_BONUS);
     }
 
-    private static class Sword extends Item {
-        Sword(Properties properties) { super(properties); }
+    private static class Weapon extends Item {
+        Weapon(Properties properties) { super(properties); }
 
         @Override
         public float getAttackDamageBonus(Entity victim, float damage, DamageSource source) { return takesFlatBonus(victim) ? ONEIRIC_BONUS : 0; }
+    }
+
+    private static class Sword extends Weapon {
+        Sword(Properties properties) { super(properties); }
 
         @Override
         public void hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {

@@ -125,6 +125,35 @@ def gear(x, portuguese, english):
     write(ASSETS + f'equipment/{x}.json', {'layers': {layer: [{'texture': f'somnium:{x}'}] for layer in ('humanoid', 'humanoid_leggings')}})
 
 
+
+SMITHED = {'axe': ('Machado', 'Axe', 'Fere mais os seres oníricos', 'Hurts oneiric beings more'), 'shovel': ('Pá', 'Shovel', 'Desfaz Areia do Tempo na hora', 'Breaks Time Sand instantly'),
+           'hoe': ('Enxada', 'Hoe', None, None), 'spear': ('Lança', 'Spear', 'Fere mais os seres oníricos', 'Hurts oneiric beings more')}
+
+
+def wakefulness():
+    """As dez peças de Vigília saem de Lunarita ou Umbrita; quatro delas são da Entrega 7."""
+    for piece, (_, family, _, _) in GEAR.items():
+        name = f'wakefulness_{piece}'
+        write(DATA + f'somnium/recipe/{name}_smithing.json', {'type': 'minecraft:smithing_transform', 'template': 'somnium:wakefulness_essence', 'base': [f'somnium:lunarite_{piece}', f'somnium:umbrite_{piece}'],
+            'addition': 'somnium:wakefulness_crystal', 'result': {'id': f'somnium:{name}'}})
+        if piece not in SMITHED: continue
+        unlock = read(DATA + 'somnium/advancement/recipes/wakefulness_sword_smithing.json', None)
+        write(DATA + f'somnium/advancement/recipes/{name}_smithing.json', json.loads(json.dumps(unlock).replace('wakefulness_sword', name)))
+        portuguese, english, line, english_line = SMITHED[piece]
+        text(f'item.somnium.{name}', f'{portuguese} de Vigília', f'Wakefulness {english}')
+        if line: text(f'item.somnium.{name}.desc.1', line, english_line)
+        if piece == 'spear': spear_model(name)
+        else: item_model(name, 'handheld')
+        tag(f'minecraft/tags/item/{family}.json', f'somnium:{name}')
+        if piece in ('axe', 'spear'): tag('somnium/tags/item/wakefulness_weapons.json', f'somnium:{name}')
+    tag('somnium/tags/block/wakefulness_shovel_instant.json', 'somnium:time_sand')
+    path = DATA + 'somnium/advancement/spectral_awakening.json'
+    forged = read(path, None)
+    forged['criteria']['forged']['conditions']['recipes'] = [f'somnium:wakefulness_{piece}_smithing' for piece in GEAR]
+    write(path, forged)
+    text('advancements.somnium.spectral_awakening.description', 'Na Bancada de Ferraria, una Essência e Cristal de Vigília a uma peça de Lunarita ou Umbrita', 'At a Smithing Table, join Wakefulness Essence and Crystal to a Lunarite or Umbrite piece')
+
+
 def veins(x, stone, count, biomes):
     write(DATA + f'somnium/worldgen/feature/{x}_ore.json', {'type': 'minecraft:ore', 'discard_chance_on_air_exposure': 0.0, 'size': 5, 'targets': [
         {'state': f'somnium:{x}_ore', 'target': {'predicate_type': 'minecraft:block_match', 'block': f'somnium:{stone}'}}]})
@@ -142,5 +171,6 @@ if __name__ == '__main__':
     for mineral, names in MINERALS.items():
         materials(mineral, *names)
         gear(mineral, *names)
+    wakefulness()
     veins('lunarite', 'dream_stone', 12, ('cloudgrove', 'spectral_lavender_fields'))
     veins('umbrite', 'insomnia_stone', 10, ('paralysis_forest', 'broken_clock_abyss'))
