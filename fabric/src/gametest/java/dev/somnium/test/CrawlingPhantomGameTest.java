@@ -21,6 +21,8 @@ public class CrawlingPhantomGameTest {
     private static void approach(GameTestHelper helper, int slot, double distance, boolean crouching, boolean attacks) {
         var arena = NightmareArena.open(helper, slot);
         var phantom = arena.spawn(SomniumEntities.CRAWLING_PHANTOM, 0, 1, 0);
+        // Sem passear: a margem é de 10 cm. O bote não usa esta velocidade.
+        phantom.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
         ServerPlayer[] player = {null};
         int[] tick = {0};
         helper.onEachTick(() -> {
@@ -95,19 +97,22 @@ public class CrawlingPhantomGameTest {
         });
     }
 
-    @GameTest
+    @GameTest(maxTicks = 40)
     public void sinos(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 17);
         var near = arena.spawn(SomniumEntities.CRAWLING_PHANTOM, 0, 1, 0);
-        for (var source : BellEffects.Source.values()) for (int distance : new int[] {16, 17}) {
-            near.removeAllEffects();
-            BellEffects.ring(arena.level(), near.position().add(distance, 0, 0), source);
-            var glow = near.getEffect(MobEffects.GLOWING);
-            boolean expected = distance == 16 && source != BellEffects.Source.NOTE_BLOCK;
-            helper.assertTrue(expected ? glow != null && glow.getDuration() == 200 : glow == null, source + " a " + distance + ": " + glow);
-        }
-        arena.close();
-        helper.succeed();
+        // O chunk leva um instante para mostrar o mob às buscas.
+        helper.runAfterDelay(10, () -> {
+            for (var source : BellEffects.Source.values()) for (int distance : new int[] {16, 17}) {
+                near.removeAllEffects();
+                BellEffects.ring(arena.level(), near.position().add(distance, 0, 0), source);
+                var glow = near.getEffect(MobEffects.GLOWING);
+                boolean expected = distance == 16 && source != BellEffects.Source.NOTE_BLOCK;
+                helper.assertTrue(expected ? glow != null && glow.getDuration() == 200 : glow == null, source + " a " + distance + ": " + glow);
+            }
+            arena.close();
+            helper.succeed();
+        });
     }
 
     @GameTest(maxTicks = 40)
