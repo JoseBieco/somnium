@@ -275,5 +275,8 @@
   "item.somnium.wakefulness_shovel.desc.1": "Breaks Time Sand instantly",
   "item.somnium.wakefulness_hoe": "Wakefulness Hoe",
   "item.somnium.wakefulness_spear": "Wakefulness Spear",
-  "item.somnium.wakefulness_spear.desc.1": "Hurts oneiric beings more"
+  "item.somnium.wakefulness_spear.desc.1": "Hurts oneiric beings more",
+  "item.somnium.wakefulness_helmet.desc.2": "Reveals the real Weaver among its copies",
+  "item.somnium.wakefulness_leggings.desc.2": "The Temporal Web cannot slow them",
+  "item.somnium.wakefulness_boots.desc.2": "Softens Gravity Inversion falls even more"
 }

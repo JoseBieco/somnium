@@ -2,9 +2,12 @@ package dev.somnium.item;
 
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
+import dev.somnium.boss.NightmareWeaver;
+import dev.somnium.boss.WeaverClone;
 import dev.somnium.entity.Solidify;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumItems;
@@ -16,6 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -27,6 +31,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
@@ -50,8 +55,10 @@ public final class WakefulnessItems {
         ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("wakefulness")));
 
     private static final float ONEIRIC_BONUS = 3, ONEIRIC_PROTECTION = 0.8F, INSTANT_SPEED = 60;
-    private static final double FALL_REDUCTION = -0.3, SET_SPEED = 0.1;
-    private static final int SOLID_TICKS = 40, HASTE_TICKS = 60;
+    private static final double FALL_REDUCTION = -0.3, INVERSION_FALL = 0.5, SET_SPEED = 0.1, CLONE_RANGE = 64;
+    private static final int SOLID_TICKS = 40, HASTE_TICKS = 60, REVEAL_TICKS = 40, SOFT_FALL_TICKS = 140;
+    /** Até quando a próxima queda de cada um é a da Inversão. */
+    private static final Map<ServerPlayer, Long> SOFT_FALLS = new WeakHashMap<>();
     private static final AttributeModifier SET_BONUS = new AttributeModifier(Somnium.id("wakefulness_set"), SET_SPEED, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
     public static Item SWORD, PICKAXE, AXE, SHOVEL, HOE, SPEAR, HELMET, CHESTPLATE, LEGGINGS, BOOTS;
@@ -79,7 +86,7 @@ public final class WakefulnessItems {
     }
 
     private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
-        return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium." + name, 1).humanoidArmor(ARMOR, type)));
+        return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium." + name, type == ArmorType.CHESTPLATE ? 1 : 2).humanoidArmor(ARMOR, type)));
     }
 
     /** O bônus fixo contra seres oníricos vale neste alvo? */
@@ -90,7 +97,7 @@ public final class WakefulnessItems {
     public static boolean wearsBoots(LivingEntity entity) { return wears(entity, EquipmentSlot.FEET, BOOTS); }
 
     private static boolean wearsAll(LivingEntity entity) {
-        return wears(entity, EquipmentSlot.HEAD, HELMET) && wears(entity, EquipmentSlot.CHEST, CHESTPLATE) && wears(entity, EquipmentSlot.LEGS, LEGGINGS) && wearsBoots(entity);
+        return wears(entity, EquipmentSlot.HEAD, HELMET) && wears(entity, EquipmentSlot.CHEST, CHESTPLATE) && wearsLeggings(entity) && wearsBoots(entity);
     }
 
     /** O elmo recusa este efeito? */
@@ -100,11 +107,27 @@ public final class WakefulnessItems {
 
     /** As calças cortam a Lentidão e a Levitação pela metade. */
     public static MobEffectInstance shorten(LivingEntity entity, MobEffectInstance effect) {
-        return (effect.is(MobEffects.SLOWNESS) || effect.is(MobEffects.LEVITATION)) && wears(entity, EquipmentSlot.LEGS, LEGGINGS) ? effect.withScaledDuration(0.5F) : effect;
+        return (effect.is(MobEffects.SLOWNESS) || effect.is(MobEffects.LEVITATION)) && wearsLeggings(entity) ? effect.withScaledDuration(0.5F) : effect;
     }
 
-    /** O dano que chega à armadura de quem usa o peitoral. */
+    public static boolean wearsLeggings(LivingEntity entity) { return wears(entity, EquipmentSlot.LEGS, LEGGINGS); }
+
+    /** O elmo mostra a {@code viewer} que este é o Tecelão verdadeiro, depois de um tempo entre as cópias. */
+    public static boolean marksReal(Player viewer, Entity entity) {
+        return entity instanceof NightmareWeaver && !(entity instanceof WeaverClone) && wears(viewer, EquipmentSlot.HEAD, HELMET)
+            && !entity.level().getEntitiesOfClass(WeaverClone.class, entity.getBoundingBox().inflate(CLONE_RANGE), clone -> clone.tickCount >= REVEAL_TICKS).isEmpty();
+    }
+
+    /** A Inversão de Gravidade acabou de jogar este jogador para cima. */
+    public static void softenNextFall(ServerPlayer player) { SOFT_FALLS.put(player, player.level().getGameTime() + SOFT_FALL_TICKS); }
+
+    /** O dano que chega à armadura de quem usa o peitoral, ou as botas depois da Inversão. */
     public static float protect(LivingEntity entity, DamageSource source, float damage) {
+        if (source.is(DamageTypeTags.IS_FALL) && entity instanceof ServerPlayer player) {
+            Long until = SOFT_FALLS.remove(player);
+            // A queda já chega aqui com o corte das botas; o total é que vira metade.
+            return until != null && player.level().getGameTime() <= until && wearsBoots(player) ? damage * (float) (INVERSION_FALL / (1 + FALL_REDUCTION)) : damage;
+        }
         return source.getEntity() != null && source.getEntity().is(ONEIRIC) && wears(entity, EquipmentSlot.CHEST, CHESTPLATE) ? damage * ONEIRIC_PROTECTION : damage;
     }
 

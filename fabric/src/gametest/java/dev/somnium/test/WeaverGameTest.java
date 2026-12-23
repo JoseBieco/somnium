@@ -113,6 +113,7 @@ public class WeaverGameTest {
             boss.open(1000, arena.at(0, 2.5, 0), false);
             float diamond = hit(player, boss, new ItemStack(Items.DIAMOND_SWORD));
             float wakefulness = hit(player, boss, new ItemStack(WakefulnessItems.SWORD));
+            float diamondAwakened = hit(player, boss, awakened(helper, Items.DIAMOND_SWORD));
             float both = hit(player, boss, awakened(helper, WakefulnessItems.SWORD));
             float[] arrows = new float[2];
             var bows = new ItemStack[] {new ItemStack(Items.BOW), awakened(helper, Items.BOW)};
@@ -127,6 +128,7 @@ public class WeaverGameTest {
             near(helper, "diamante", diamond, 6.30);
             near(helper, "em voo", flying, 1.75 * (1 - (6 - 1.75 / 2) / 25)); // um quarto do golpe, antes da armadura
             near(helper, "Vigília", wakefulness, 8.18);
+            near(helper, "Diamante com Despertar", diamondAwakened, 8.18);
             near(helper, "Vigília com Despertar", both, 8.18);
             near(helper, "flecha comum", arrows[0], 8 * (1 - (6 - 4.0) / 25));
             near(helper, "flecha com Despertar", arrows[1], 10 * (1 - 1.2 / 25));

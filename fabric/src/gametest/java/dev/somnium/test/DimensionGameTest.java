@@ -84,7 +84,7 @@ public class DimensionGameTest {
                 land = true;
                 helper.assertTrue(pos.getY() >= 64 && pos.getY() <= 176, "bloco em y=" + pos.getY());
                 helper.assertTrue(state.is(SomniumBlocks.DREAM_GRASS_BLOCK) || state.is(SomniumBlocks.DREAM_DIRT) || state.is(SomniumBlocks.DREAM_STONE)
-                    || state.is(SomniumBlocks.INSOMNIA_STONE), "bloco inesperado: " + state);
+                    || state.is(SomniumBlocks.INSOMNIA_STONE) || state.is(SomniumBlocks.LUNARITE_ORE) || state.is(SomniumBlocks.UMBRITE_ORE) || state.is(SomniumBlocks.WAKEFULNESS_ORE), "bloco inesperado: " + state);
             }
             if (land) withLand++;
         }
