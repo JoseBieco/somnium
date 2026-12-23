@@ -109,7 +109,7 @@ public class ForestClientTest implements FabricClientGameTest {
         look(stage, 0, 4, -4, 0, 2);
         client.waitTicks(20);
         client.takeScreenshot("floresta_poses");
-        // Ela persegue pelas costas; ao virar, o jogador a flagra congelada no meio da corrida, de rosto descoberto.
+        // Ela persegue pelas costas; ao virar, o jogador a encontra parada, com as mãos nos olhos.
         server(p -> {
             fill(p, stage.offset(-20, 0, 8), stage.offset(20, 14, 24), Blocks.AIR);
             p.setGameMode(GameType.SURVIVAL);
