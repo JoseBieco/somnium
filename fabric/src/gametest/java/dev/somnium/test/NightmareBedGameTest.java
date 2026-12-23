@@ -102,6 +102,19 @@ public class NightmareBedGameTest {
         helper.succeed();
     }
 
+    /** O jogo salva o jogador logo depois: a tela escura voltaria com ele. */
+    @GameTest
+    public void saiuDoJogoNaEspera(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        use(helper, player, 10);
+        boolean dark = player.hasEffect(MobEffects.BLINDNESS);
+        player.disconnect();
+        boolean after = player.hasEffect(MobEffects.BLINDNESS);
+        TestPlayers.leave(player);
+        helper.assertTrue(dark && !after, "escuro na espera " + dark + ", salvo com ele " + after);
+        helper.succeed();
+    }
+
     /** Vale para a Cegueira que já existia e para a que chega durante a espera. */
     @GameTest
     public void cegueiraAlheia(GameTestHelper helper) {

@@ -718,7 +718,7 @@ Animações do Tecelão: voo, abrir asas, grito, mergulho, pairar, exausto, tran
 
 **Acessibilidade:** todo aviso do chefe tem sinal visual **e** sonoro, com legenda. O sentido das engrenagens nunca é a única pista.
 
-As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição. 🔷 Na 1.0 são todos sintetizados pelos geradores do projeto. O Phantom Rastejante não faz som parado, porque entregaria a camuflagem, e o Vagalume, intocável, só tem o som parado.
+As trilhas e os sons precisam ser originais ou ter licença que permita redistribuição. 🔷 Na 1.0 são todos sintetizados pelos geradores do projeto, no estilo que o autor aprovou em 23/12/2026: música lenta de sinos e notas longas, ambientes graves e discretos, criaturas de pedra, metal e sopro, e avisos do chefe curtos e bem distintos entre si. Sons novos seguem esse estilo. O Phantom Rastejante não faz som parado, porque entregaria a camuflagem, e o Vagalume, intocável, só tem o som parado.
 
 ---
 

@@ -14,7 +14,7 @@ Texto pronto para colar na página. O nome da página é **Somnium: Plano da Ins
 
 No centro fica o **Sonho**: bosques de nuvem, campos de lavanda, criaturas mansas e o que você precisa para se mover pelo ar. Quanto mais longe, mais perto do **Pesadelo**: estátuas que só andam quando você não olha, relógios que atrasam o seu passo, masmorras e um chefe, o **Tecelão de Pesadelos**.
 
-- **4 biomas**, cada um com árvores, som e música próprios
+- **4 biomas**, cada um com paisagem e som próprios, e música para o Sonho, o Pesadelo e o chefe
 - **8 criaturas** e **1 chefe** em três fases
 - **6 estruturas**, de gazebos a uma torre invertida
 - **Equipamento de Vigília**: uma alternativa à Netherite, não um nível acima
@@ -32,7 +32,7 @@ Fique três noites sem dormir. O jogo avisa quando chegar a hora e diz o que faz
 - **Fabric API** e **GeckoLib 5.6** ou mais novo
 - Obrigatório no cliente **e** no servidor
 
-Funciona em mundos que já existem: a dimensão é nova. **Antes de remover o mod**, volte à Superfície e guarde os itens: quem sai do jogo dentro do Plano reaparece na Superfície nas mesmas coordenadas, e pode ser no ar ou dentro de pedra.
+Funciona em mundos que já existem: a dimensão é nova. **Antes de remover o mod, faça uma cópia do mundo:** os itens e blocos do Somnium somem de vez, mesmo guardados em baús. Volte também à Superfície: quem sai do jogo dentro do Plano reaparece nas mesmas coordenadas, e pode ser no ar, dentro de pedra ou abaixo do mundo.
 
 ### O que ele não faz
 
@@ -46,6 +46,7 @@ Funciona em mundos que já existem: a dimensão é nova. **Antes de remover o mo
 - Um lago na borda da Clareira central pode escorrer
 - Uma árvore pode nascer sobre a Cripta; dá para quebrá-la
 - Com a última Cama do Pesadelo cercada e encostada no portal, a chegada pode cair dentro dele
+- Com shader, a Névoa Solidificada pode não embaçar a visão de quem está dentro dela
 - Flecha de ejetor e veneno ferem o Tecelão mesmo sem jogador por perto
 
 ### Créditos
@@ -60,7 +61,7 @@ Feito por José Bieco. Sons, músicas e texturas são originais. Usa a GeckoLib,
 
 At its heart lies the **Dream**: cloud groves, lavender fields, gentle creatures and everything you need to move through the air. The farther you go, the closer you get to the **Nightmare**: statues that only walk while you look away, clocks that drag your steps, dungeons, and a boss, the **Nightmare Weaver**.
 
-- **4 biomes**, each with its own trees, ambience and music
+- **4 biomes**, each with its own landscape and ambience, and music for the Dream, the Nightmare and the boss
 - **8 creatures** and **1 boss** with three phases
 - **6 structures**, from gazebos to an inverted tower
 - **Wakefulness gear**: an alternative to Netherite, not a tier above it
@@ -78,7 +79,7 @@ Stay awake for three nights. The game tells you when it is time, and what to do.
 - **Fabric API** and **GeckoLib 5.6** or newer
 - Required on both client **and** server
 
-It works in existing worlds: the dimension is new. **Before removing the mod**, go back to the Overworld and store your items: anyone who logged out inside the Plane reappears in the Overworld at the same coordinates, which may be mid-air or inside stone.
+It works in existing worlds: the dimension is new. **Before removing the mod, back up your world:** Somnium items and blocks are gone for good, even inside chests. Also go back to the Overworld: anyone who logged out inside the Plane reappears at the same coordinates, which may be mid-air, inside stone or below the world.
 
 ### What it does not do
 
@@ -92,6 +93,7 @@ It works in existing worlds: the dimension is new. **Before removing the mod**, 
 - A pond at the edge of the central Clearing may spill
 - A tree may grow on top of the Crypt; you can break it
 - If your last Nightmare Bed is walled in against the portal, you may arrive inside the portal
+- With shaders, Solid Mist may not blur your view from inside
 - Dispenser arrows and poison hurt the Weaver even with no player around
 
 ### Credits

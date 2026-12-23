@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(FogRenderer.class)
+/** Antes dos outros (1000 é o padrão): o Sodium copia a neblina neste mesmo ponto, e copiaria a de antes. */
+@Mixin(value = FogRenderer.class, priority = 900)
 abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void somnium$mist(Camera camera, int renderDistance, DeltaTracker delta, float darken, ClientLevel level, boolean bossFog, CallbackInfoReturnable<FogData> result) {

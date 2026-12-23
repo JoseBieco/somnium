@@ -427,9 +427,6 @@ public class NightmareWeaver extends NightmareMonster {
     @Override
     protected SoundEvent getDeathSound() { return SomniumSounds.of("entity.nightmare_weaver.death"); }
 
-    @Override
-    public float getVoicePitch() { return 0.5F + random.nextFloat() * 0.1F; }
-
     /** Só as engrenagens do verdadeiro giram no sentido do relógio. */
     protected boolean isReal() { return true; }
 

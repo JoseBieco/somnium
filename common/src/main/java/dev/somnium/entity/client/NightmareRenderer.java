@@ -1,6 +1,5 @@
 package dev.somnium.entity.client;
 
-import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.base.RenderPassInfo;
@@ -19,7 +18,7 @@ public class NightmareRenderer<T extends LivingEntity & GeoAnimatable> extends G
     public NightmareRenderer(EntityRendererProvider.Context context, EntityType<T> type, float shadow) {
         super(context, type);
         shadowRadius = shadow;
-        withRenderLayer(new AutoGlowingGeoLayer<>(this) {
+        withRenderLayer(new GlowLayer<>(this) {
             @Override
             protected @Nullable RenderType getRenderType(LivingEntityRenderState state) { return glows(state) ? super.getRenderType(state) : null; }
         });

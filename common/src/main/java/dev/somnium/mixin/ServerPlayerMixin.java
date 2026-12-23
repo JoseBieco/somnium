@@ -57,6 +57,9 @@ abstract class ServerPlayerMixin {
     @Inject(method = "jumpFromGround", at = @At("HEAD"))
     private void somnium$launch(CallbackInfo ci) { TwilightWings.onJump((ServerPlayer) (Object) this); }
 
+    @Inject(method = "disconnect()V", at = @At("HEAD"))
+    private void somnium$leaveBed(CallbackInfo ci) { DreamTransitions.onDisconnect((ServerPlayer) (Object) this); }
+
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
     @Inject(method = "doTick", at = @At("TAIL"))
     private void somnium$tickTransitions(CallbackInfo ci) {

@@ -24,6 +24,15 @@ public class SoundGameTest {
         helper.succeed();
     }
 
+    /** Os sons do Tecelão já nascem graves. Tocados mais devagar, a morte acabaria depois de o corpo sumir. */
+    @GameTest
+    public void oTecelaoFalaNoTomGravado(GameTestHelper helper) {
+        var boss = dev.somnium.registry.SomniumEntities.NIGHTMARE_WEAVER.create(helper.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        float pitch = boss.getVoicePitch();
+        helper.assertTrue(pitch > 0.75F && pitch < 1.25F, Component.literal("tom " + pitch));
+        helper.succeed();
+    }
+
     @GameTest
     public void cadaBiomaTemSomEMusica(GameTestHelper helper) {
         int[] found = {0};

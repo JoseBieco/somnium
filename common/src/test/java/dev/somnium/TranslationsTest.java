@@ -56,6 +56,7 @@ class TranslationsTest {
         find(CODE, IN_CODE, used);
         find(RESOURCES.resolve("data"), IN_JSON, used);
         DESCRIBED.forEach((item, lines) -> { for (int i = 1; i <= lines; i++) used.add(item + ".desc." + i); });
+        for (String track : List.of("dream", "nightmare", "boss")) used.add("somnium.music." + track); // o jogo mostra em "tocando agora"
         assertTrue(used.size() > 40, "achou só " + used);
         for (String code : List.of("pt_br", "en_us")) {
             var missing = new TreeSet<>(used);

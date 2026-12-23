@@ -78,6 +78,12 @@ public final class DreamTransitions {
         }
     }
 
+    /** Quem sai do jogo durante a espera desiste da Cama. */
+    public static void onDisconnect(ServerPlayer player) {
+        BedUse use = USING_BED.remove(player);
+        if (use != null && use.darkened) brighten(player);
+    }
+
     private static boolean darken(ServerPlayer player) {
         return !player.hasEffect(MobEffects.BLINDNESS) && player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DARK_TICKS, 0, false, false, false));
     }
