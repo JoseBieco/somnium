@@ -7,6 +7,7 @@ import com.mojang.datafixers.util.Either;
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
 import dev.somnium.item.CloudMantle;
+import dev.somnium.item.TwilightWings;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.Rewind;
@@ -50,6 +51,10 @@ abstract class ServerPlayerMixin {
         }
         return result;
     }
+
+    /** Só roda quando o servidor vê o jogador sair do chão. */
+    @Inject(method = "jumpFromGround", at = @At("HEAD"))
+    private void somnium$launch(CallbackInfo ci) { TwilightWings.onJump((ServerPlayer) (Object) this); }
 
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
     @Inject(method = "doTick", at = @At("TAIL"))

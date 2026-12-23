@@ -125,7 +125,7 @@ public class WeaverGameTest {
             TestPlayers.leave(player);
             arena.close();
             near(helper, "diamante", diamond, 6.30);
-            near(helper, "em voo", flying, 3.5 * (1 - (6 - 3.5 / 2) / 25)); // metade do golpe, antes da armadura
+            near(helper, "em voo", flying, 1.75 * (1 - (6 - 1.75 / 2) / 25)); // um quarto do golpe, antes da armadura
             near(helper, "Vigília", wakefulness, 8.18);
             near(helper, "Vigília com Despertar", both, 8.18);
             near(helper, "flecha comum", arrows[0], 8 * (1 - (6 - 4.0) / 25));
@@ -173,7 +173,7 @@ public class WeaverGameTest {
             }
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(lost[0] == 0 && lost[1] > 3, "a 29: " + lost[0] + ", a 27: " + lost[1]);
+            helper.assertTrue(lost[0] == 0 && lost[1] > 1, "a 29: " + lost[0] + ", a 27: " + lost[1]);
             helper.succeed();
         });
     }

@@ -66,7 +66,7 @@ public class NightmareWeaver extends NightmareMonster {
 
     public static final double HALF_WIDTH = 1.25;
     private static final double ORBIT = 10, ORBIT_HEIGHT = 7, ORBIT_SPEED = 0.35, RETURN_SPEED = 0.7;
-    private static final float WAKEFULNESS_BONUS = 1.25F, FLYING_DAMAGE = 0.5F;
+    private static final float WAKEFULNESS_BONUS = 1.25F, FLYING_DAMAGE = 0.25F;
     private static final int TRANSITION_TICKS = 40, REST_TICKS = 10, DEATH_TICKS = 60, CLOCK_TICKS = 20, CLONE_TICKS = 240, STUN_TICKS = 50, POCKET_TICKS = 160;
     /** Só projéteis: quem luta anda normal lá dentro. */
     private static final TimeZone POCKET = new TimeZone(4, 1, 0.15, Projectile.class::isInstance);

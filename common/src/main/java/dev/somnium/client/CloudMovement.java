@@ -2,6 +2,7 @@ package dev.somnium.client;
 
 import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.item.CloudMantle;
+import dev.somnium.item.TwilightWings;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -20,6 +21,13 @@ public final class CloudMovement {
     public static void tick(LocalPlayer player) {
         boolean jump = player.input.keyPresses.jump(), pressed = jump && !wasJumping;
         wasJumping = jump;
+        // O pulo comum, logo a seguir, não baixa uma velocidade maior que a dele.
+        if (jump && player.onGround() && player.input.keyPresses.shift() && !player.getAbilities().flying && TwilightWings.canLaunch(player)) {
+            var motion = player.getDeltaMovement();
+            player.setDeltaMovement(motion.x, TwilightWings.LAUNCH_SPEED, motion.z);
+            step = 0;
+            return;
+        }
         if (CloudMantle.isSupported(player) || player.getAbilities().flying || player.isFallFlying()) {
             jumped = false;
             glided = 0;

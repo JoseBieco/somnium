@@ -10,6 +10,8 @@ import dev.somnium.item.SpectralHandBellItem;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -18,6 +20,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
+import dev.somnium.item.AstralClock;
+import net.minecraft.util.Unit;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +45,8 @@ public final class SomniumItems {
     public static Item WAKEFULNESS_ESSENCE;
     public static Item WEAVER_SPINDLE;
     public static Item MUSIC_DISC_INSOMNIA;
+    public static Item ASTRAL_CLOCK;
+    public static Item TWILIGHT_WINGS;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -58,6 +66,12 @@ public final class SomniumItems {
         WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
         WEAVER_SPINDLE = item(registrar, "weaver_spindle", Item::new, new Item.Properties().rarity(Rarity.EPIC));
+        AstralClock.registerRule(registrar);
+        ASTRAL_CLOCK = item(registrar, "astral_clock", AstralClock::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+        // Os mesmos componentes da Elytra, com o conserto trocado.
+        TWILIGHT_WINGS = item(registrar, "twilight_wings", Item::new, new Item.Properties().durability(432).rarity(Rarity.EPIC).component(DataComponents.GLIDER, Unit.INSTANCE)
+            .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("twilight_wings"))).setDamageOnHurt(false).build())
+            .dispensed(DispenseBehaviorIds.EQUIPMENT).repairable(STELLAR_MEMBRANE));
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));

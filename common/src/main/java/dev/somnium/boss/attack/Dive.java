@@ -21,7 +21,7 @@ public final class Dive implements WeaverAttack {
     public static final double HOVER = 1.5;
     private static final double SPEED = 1.2, CEILING = 22, CORE = 0.5;
     private static final float DAMAGE = 12;
-    private static final int OPEN_TICKS = 70;
+    private static final int OPEN_TICKS = 50;
 
     /** Se errar abre a guarda. Na Espiral, só o fim dela abre. */
     private final boolean opens;

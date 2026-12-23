@@ -121,5 +121,12 @@
   "item.somnium.music_disc_insomnia": "Disco Musical",
   "jukebox_song.somnium.insomnia": "Somnium - Insônia",
   "block.somnium.weaver_head": "Cabeça do Tecelão",
-  "somnium.weaver_altar.reward": "O altar guarda a sua parte. Toque nele quando quiser."
+  "somnium.weaver_altar.reward": "O altar guarda a sua parte. Toque nele quando quiser.",
+  "item.somnium.astral_clock": "Relógio Astral",
+  "item.somnium.twilight_wings": "Asas do Crepúsculo",
+  "gamerule.somnium.astral_clock": "Permitir o Relógio Astral",
+  "somnium.astral_clock.only_overworld": "O Relógio Astral só alcança o céu do Overworld",
+  "somnium.astral_clock.disabled": "O Relógio Astral está desligado neste mundo",
+  "somnium.astral_clock.clear_already": "O céu já está limpo",
+  "somnium.astral_clock.no_levels": "Faltam níveis de experiência: são %s"
 }

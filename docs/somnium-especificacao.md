@@ -298,7 +298,7 @@ Ferramentas e armadura partem da peça de Diamante e mantêm encantamentos, nome
 - Em combate: bolha de raio 5 por 80 ticks. Projéteis congelam e mobs comuns ficam 80% mais lentos. Não afeta chefes nem jogadores. Gasta 1, recarga de 900 ticks.
 - No altar: é consumida inteira, com qualquer durabilidade restante, e desperta o Tecelão.
 
-**Sino de Mão Espectral** (`spectral_hand_bell`), recarga de 120 ticks, raio 16.
+**Sino de Mão Espectral** (`spectral_hand_bell`), recarga de 120 ticks, raio 16 (18 para o Tecelão 🔷, que voa a 7 blocos do piso).
 - Atordoa Vexes Distorcidos por 60 ticks.
 - Revela Phantoms Rastejantes com contorno por 200 ticks.
 - Faz Allays de Nuvem criarem correntes de ar.
@@ -539,7 +539,7 @@ Espaçamento em chunks: distância média / separação mínima.
 | Imune a | Queda, sufocamento, Lentidão, Levitação, empurrão |
 | 🔷 Tag | Está em `#somnium:oneiric` (vale o Peitoral) e em `#somnium:no_flat_bonus`, que a espada e Despertar consultam para não somar bônus fixo |
 | Vulnerável a | +25% de dano de arma de Vigília **ou** com Despertar. Não acumula entre si nem soma os bônus fixos da espada e do encantamento 🔷 |
-| Dano em voo 🔷 | Metade. Pairando, atordoado ou exausto, recebe tudo. Sem isso a luta duraria cerca de 1 a 2 minutos |
+| Dano em voo 🔷 | Um quarto. Pairando, atordoado ou exausto, recebe tudo. Medido com 5 lutas de um jogador automático de Diamante com Proteção IV, espada e arco sem encantamento: mediana de 4,5 minutos. Com Afiação V, Força II e Poder V: 2,6 minutos |
 | Trava de fase 🔷 | Um golpe nunca leva a vida abaixo de 65% ou de 30% de uma vez |
 | Alcance 🔷 | Dano vindo de mais de 28 blocos do centro não conta |
 
@@ -555,7 +555,7 @@ As trocas de fase seguem a porcentagem da vida máxima. "Aviso" é o tempo entre
 |---|---|---|
 | Agulhas de Insônia | 16 ticks: asas abrem, partículas roxas, som de corda esticando | 5 projéteis em leque, 7 de dano cada. Escudo bloqueia |
 | Teia Temporal | 30 ticks: linhas translúcidas em X ou cruz sob o jogador | Linhas sólidas por 60 ticks: 5 de dano mágico e Lentidão II por 60 ticks, uma vez por jogador 🔷 |
-| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. **Se errar ou for bloqueado com escudo 🔷, paira a 1,5 bloco do chão por 70 ticks** |
+| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. **Se errar ou for bloqueado com escudo 🔷, paira a 1,5 bloco do chão por 50 ticks** |
 
 **Fase 2, Espelho de Ilusões (65% a 30%).** Transição de 40 ticks invulnerável, céu escurece. Um ataque a cada 70 ticks. Mantém os ataques da Fase 1 e acrescenta:
 
@@ -764,5 +764,6 @@ Tudo aqui pode mudar. As primeiras têm mais impacto.
 | 16 | O pulo extra do Manto zera a queda, e planar desce 0,1 bloco por tick | Faltavam os valores | 6.3 |
 | 17 | Baú final da Torre dá Âncora Temporal I a III | O nível não estava escrito, e o III não existia em lugar nenhum | 10.1 |
 | 18 | Vagalumes guiam a Gazebo e Moinho | As outras estruturas ficam fora do alcance da busca deles | 9.2 |
+| 19 | O Tecelão recebe um quarto do dano em voo e paira 50 ticks ao errar o Mergulho | Medido: com metade e 70 ticks a luta durava uns 3 minutos | 11.3 |
 
 Os números de vida, dano, loot e espaçamento são ponto de partida e só se confirmam jogando.

@@ -121,5 +121,12 @@
   "item.somnium.music_disc_insomnia": "Music Disc",
   "jukebox_song.somnium.insomnia": "Somnium - Insomnia",
   "block.somnium.weaver_head": "Weaver's Head",
-  "somnium.weaver_altar.reward": "The altar is keeping your share. Touch it whenever you like."
+  "somnium.weaver_altar.reward": "The altar is keeping your share. Touch it whenever you like.",
+  "item.somnium.astral_clock": "Astral Clock",
+  "item.somnium.twilight_wings": "Twilight Wings",
+  "gamerule.somnium.astral_clock": "Allow the Astral Clock",
+  "somnium.astral_clock.only_overworld": "The Astral Clock only reaches the Overworld sky",
+  "somnium.astral_clock.disabled": "The Astral Clock is disabled in this world",
+  "somnium.astral_clock.clear_already": "The sky is already clear",
+  "somnium.astral_clock.no_levels": "Not enough experience levels: it takes %s"
 }

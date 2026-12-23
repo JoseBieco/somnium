@@ -150,7 +150,7 @@ public class WeaverPhaseOneGameTest {
                 double up = boss.getY() - arena.at(0, 1, 0).y;
                 helper.assertTrue(Math.abs(up - 1.5) < 0.01 && Math.abs(boss.getX() - arena.at(6, 0, 0).x) < 0.01, "pairou em " + boss.position());
             }
-            if (now == 130) end(helper, arena, player, player.getHealth() == 20 && Math.abs(open[0] - 70) <= 1, "vida " + player.getHealth() + ", aberto " + open[0]);
+            if (now == 105) end(helper, arena, player, player.getHealth() == 20 && Math.abs(open[0] - 50) <= 1, "vida " + player.getHealth() + ", aberto " + open[0]);
         });
     }
 
