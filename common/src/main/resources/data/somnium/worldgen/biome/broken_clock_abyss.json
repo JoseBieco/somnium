@@ -41,7 +41,11 @@
       {
         "particle": {
           "type": "minecraft:dust",
-          "color": [1.0, 0.7, 0.29],
+          "color": [
+            1.0,
+            0.7,
+            0.29
+          ],
           "scale": 0.7
         },
         "probability": 0.002
@@ -79,9 +83,7 @@
     ],
     [],
     [
-      "somnium:clock_hand_patch"
-    ],
-    [
+      "somnium:clock_hand_patch",
       "somnium:mist_band"
     ]
   ],

@@ -114,4 +114,20 @@ public class DialGameTest {
         StructureSite.release(plane, start);
         helper.succeed();
     }
+
+    /** A arena e a Torre são as últimas a nascer: o que viesse depois encheria de Névoa ou de Areia o espaço que elas abrem. */
+    @GameTest
+    public void nadaVemDepois(GameTestHelper helper) {
+        var registries = StructureSite.plane(helper).registryAccess();
+        int last = net.minecraft.world.level.levelgen.GenerationStep.Decoration.TOP_LAYER_MODIFICATION.ordinal();
+        for (String name : java.util.List.of("broken_dial", "inverted_pendulum_tower")) {
+            var structure = registries.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValueOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, dev.somnium.Somnium.id(name)));
+            helper.assertTrue(structure.step().ordinal() == last, name + " nasce antes da vegetação");
+        }
+        for (String name : java.util.List.of("broken_clock_abyss", "paralysis_forest", "cloudgrove", "spectral_lavender_fields")) {
+            var features = registries.lookupOrThrow(net.minecraft.core.registries.Registries.BIOME).getValueOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, dev.somnium.Somnium.id(name))).getGenerationSettings().features();
+            helper.assertTrue(features.size() <= last || features.get(last).size() == 0, name + " gera algo depois das estruturas");
+        }
+        helper.succeed();
+    }
 }

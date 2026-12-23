@@ -7,7 +7,7 @@
       "spawns": []
     }
   },
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "layers": [
     [
       "somnium:tower/floor_1_a",

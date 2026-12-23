@@ -518,7 +518,7 @@ Espaçamento em chunks: distância média / separação mínima.
 
 - Plataforma circular de 36 blocos de diâmetro, piso em Y=100, sem muros.
 - 12 pilares no raio 15, com 4 a 7 blocos de altura. Servem de cobertura.
-- 6 ilhas de Nuvem Densa de 4×4, 6 blocos abaixo da borda, cada uma com corrente de ar permanente que devolve à plataforma.
+- 6 ilhas de Nuvem Densa de 4×4, 6 blocos abaixo da borda, cada uma com corrente de ar permanente que devolve à plataforma. 🔷 As permanentes dão 3 segundos de Queda Lenta a quem passa, para a volta não ferir.
 - Espaço livre de 24 blocos acima do piso.
 - 🔷 O piso fica no meio da faixa das ilhas (Y 70 a 170). A estrutura limpa o terreno num cilindro de raio 28, de Y 90 a 148, antes de construir: o relevo vai até 124, e uma árvore passa mais 20.
 - 🔷 Piso, pilares, altar e casulo são sempre indestrutíveis. Blocos colocados por jogadores são permitidos, mas os mergulhos do chefe os quebram.
