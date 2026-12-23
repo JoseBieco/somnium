@@ -1,17 +1,25 @@
 package dev.somnium.test;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import dev.somnium.Somnium;
 import dev.somnium.item.OreGear;
 import dev.somnium.registry.SomniumBlocks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +30,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -87,6 +96,72 @@ public class OreGearGameTest {
             WoodGameTest.craft(helper, 1, 1, List.of(new ItemStack(metal)), gear.ingot, 9);
             WoodGameTest.craft(helper, 3, 3, Collections.nCopies(9, new ItemStack(gear.raw)), raw, 1);
             WoodGameTest.craft(helper, 1, 1, List.of(new ItemStack(raw)), gear.raw, 9);
+        }
+        helper.succeed();
+    }
+
+    private static double of(Item item, Holder<Attribute> attribute, double base, EquipmentSlot slot) { return new ItemStack(item).get(DataComponents.ATTRIBUTE_MODIFIERS).compute(attribute, base, slot); }
+
+    @GameTest
+    public void numeros(GameTestHelper helper) {
+        for (OreGear gear : OreGear.ALL) {
+            var hits = gear.tools().stream().map(tool -> of(tool, Attributes.ATTACK_DAMAGE, 1, EquipmentSlot.MAINHAND)).toList();
+            helper.assertTrue(hits.equals(List.of(6.5, 4.5, 9.0, 5.0, 1.0, 3.5)), gear.name + ", espada, picareta, machado, pá, enxada, lança: " + hits);
+            for (Item tool : gear.tools()) helper.assertTrue(new ItemStack(tool).getMaxDamage() == 750, tool + " dura " + new ItemStack(tool).getMaxDamage());
+            var slots = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+            var worn = new ArrayList<String>();
+            for (int i = 0; i < 4; i++) worn.add(of(gear.armor().get(i), Attributes.ARMOR, 0, slots.get(i)) + "/" + of(gear.armor().get(i), Attributes.ARMOR_TOUGHNESS, 0, slots.get(i)) + "/" + new ItemStack(gear.armor().get(i)).getMaxDamage());
+            helper.assertTrue(worn.equals(List.of("3.0/1.0/264", "7.0/1.0/384", "5.0/1.0/360", "2.0/1.0/312")), gear.name + ", defesa/resistência/durabilidade: " + worn);
+        }
+        helper.succeed();
+    }
+
+    @GameTest
+    public void mineraComoFerro(GameTestHelper helper) {
+        for (OreGear gear : OreGear.ALL) {
+            var pickaxe = new ItemStack(gear.pickaxe);
+            helper.assertTrue(pickaxe.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()) && !pickaxe.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()) && !pickaxe.isCorrectToolForDrops(Blocks.ANCIENT_DEBRIS.defaultBlockState()), gear.name + " minera o que não devia, ou o contrário");
+            helper.assertTrue(pickaxe.getDestroySpeed(Blocks.STONE.defaultBlockState()) == 7, "velocidade " + pickaxe.getDestroySpeed(Blocks.STONE.defaultBlockState()));
+        }
+        helper.succeed();
+    }
+
+    @GameTest
+    public void encantaEConserta(GameTestHelper helper) {
+        var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        for (OreGear gear : OreGear.ALL) {
+            var other = gear == OreGear.LUNARITE ? OreGear.UMBRITE : OreGear.LUNARITE;
+            var suits = Map.of(gear.sword, Enchantments.SHARPNESS, gear.pickaxe, Enchantments.EFFICIENCY, gear.axe, Enchantments.EFFICIENCY, gear.shovel, Enchantments.EFFICIENCY, gear.hoe, Enchantments.EFFICIENCY,
+                gear.spear, Enchantments.LUNGE, gear.helmet, Enchantments.PROTECTION, gear.chestplate, Enchantments.PROTECTION, gear.leggings, Enchantments.PROTECTION, gear.boots, Enchantments.PROTECTION);
+            suits.forEach((item, enchantment) -> {
+                var stack = new ItemStack(item);
+                int value = stack.get(DataComponents.ENCHANTABLE).value();
+                helper.assertTrue(value == (gear.armor().contains(item) ? 12 : 14) && enchantments.getOrThrow(enchantment).value().canEnchant(stack), item + ": " + value + ", recusa " + enchantment);
+                helper.assertTrue(stack.isValidRepairItem(new ItemStack(gear.ingot)) && !stack.isValidRepairItem(new ItemStack(other.ingot)) && !stack.isValidRepairItem(new ItemStack(Items.DIAMOND)), item + " aceita o reparo errado");
+            });
+        }
+        helper.succeed();
+    }
+
+    @GameTest
+    public void receitas(GameTestHelper helper) {
+        for (OreGear gear : OreGear.ALL) {
+            var shapes = new LinkedHashMap<Item, String>();
+            shapes.put(gear.helmet, "XXX/X X");
+            shapes.put(gear.chestplate, "X X/XXX/XXX");
+            shapes.put(gear.leggings, "XXX/X X/X X");
+            shapes.put(gear.boots, "X X/X X");
+            shapes.put(gear.sword, "X/X/#");
+            shapes.put(gear.pickaxe, "XXX/ # / # ");
+            shapes.put(gear.axe, "XX/X#/ #");
+            shapes.put(gear.shovel, "X/#/#");
+            shapes.put(gear.hoe, "XX/ #/ #");
+            shapes.put(gear.spear, "  X/ # /#  ");
+            shapes.forEach((item, shape) -> {
+                var rows = shape.split("/");
+                var grid = shape.replace("/", "").chars().mapToObj(c -> c == 'X' ? new ItemStack(gear.ingot) : c == '#' ? new ItemStack(Items.STICK) : ItemStack.EMPTY).toList();
+                WoodGameTest.craft(helper, rows[0].length(), rows.length, grid, item, 1);
+            });
         }
         helper.succeed();
     }

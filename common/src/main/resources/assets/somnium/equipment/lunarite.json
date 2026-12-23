@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "somnium:lunarite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "somnium:lunarite"
+      }
+    ]
+  }
+}
