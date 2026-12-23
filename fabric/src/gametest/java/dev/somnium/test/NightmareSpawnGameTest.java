@@ -43,6 +43,7 @@ public class NightmareSpawnGameTest {
         helper.succeedWhen(() -> {
             helper.assertTrue(arena.level().getBrightness(LightLayer.BLOCK, lit) == 1 && arena.level().getBrightness(LightLayer.BLOCK, dark) == 0, "luz ainda não chegou");
             for (EntityType<?> type : hostiles()) {
+                if (!type.canSerialize()) continue; // só existem na luta do Tecelão
                 int inDark = 0, inLight = 0;
                 for (int i = 0; i < 100; i++) {
                     if (SpawnPlacements.checkSpawnRules(type, arena.level(), EntitySpawnReason.NATURAL, dark, arena.level().getRandom())) inDark++;

@@ -101,7 +101,7 @@ public final class TimeZones {
             placed.removeIf(p -> p.ticks-- <= 0);
             for (Placed p : placed) {
                 apply(level, p.center, p.zone);
-                outline(level, p);
+                outline(level, p.center, p.zone.radius());
             }
         }
         for (var entry : STATES.entrySet()) {
@@ -121,9 +121,9 @@ public final class TimeZones {
     }
 
     /** Pontos na casca da esfera, para se ver até onde ela vai. */
-    private static void outline(ServerLevel level, Placed p) {
+    public static void outline(ServerLevel level, Vec3 center, double radius) {
         for (int i = 0; i < OUTLINE_PARTICLES; i++) {
-            Vec3 dot = p.center.add(new Vec3(level.getRandom().nextGaussian(), level.getRandom().nextGaussian(), level.getRandom().nextGaussian()).normalize().scale(p.zone.radius()));
+            Vec3 dot = center.add(new Vec3(level.getRandom().nextGaussian(), level.getRandom().nextGaussian(), level.getRandom().nextGaussian()).normalize().scale(radius));
             level.sendParticles(OUTLINE, dot.x, dot.y, dot.z, 1, 0, 0, 0, 0);
         }
     }

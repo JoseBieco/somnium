@@ -1,6 +1,8 @@
 package dev.somnium;
 
+import dev.somnium.boss.client.NeedleRenderer;
 import dev.somnium.boss.client.WeaverRenderer;
+import dev.somnium.boss.client.WebRenderer;
 import dev.somnium.entity.client.CloudAllayRenderer;
 import dev.somnium.entity.client.CrawlingPhantomRenderer;
 import dev.somnium.entity.client.MemoryFireflyRenderer;
@@ -29,6 +31,9 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.PARALYSIS_SENTINEL, context -> new NightmareRenderer<>(context, SomniumEntities.PARALYSIS_SENTINEL, 0.4F));
         registrar.renderer(SomniumEntities.PENDULUM_SPECTER, context -> new NightmareRenderer<>(context, SomniumEntities.PENDULUM_SPECTER, 0.4F));
         registrar.renderer(SomniumEntities.NIGHTMARE_WEAVER, WeaverRenderer::new);
+        registrar.renderer(SomniumEntities.WEAVER_CLONE, WeaverRenderer::new);
+        registrar.renderer(SomniumEntities.INSOMNIA_NEEDLE, NeedleRenderer::new);
+        registrar.renderer(SomniumEntities.TEMPORAL_WEB, WebRenderer::new);
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);
     }
 }

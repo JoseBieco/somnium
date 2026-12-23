@@ -2,6 +2,7 @@ package dev.somnium.sound;
 
 import java.util.List;
 
+import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
 import dev.somnium.entity.DistortedVex;
@@ -17,6 +18,8 @@ public final class BellEffects {
     public enum Source { BELL, HAND_BELL, NOTE_BLOCK }
 
     private static final double RADIUS = 16;
+    /** Da beira do mostrador ao mais próximo dos três, contando a altura do voo. */
+    private static final double WEAVER_RADIUS = 18;
     private static final int REVEAL_TICKS = 200;
 
     private BellEffects() {}
@@ -26,9 +29,12 @@ public final class BellEffects {
         if (source == Source.NOTE_BLOCK) return;
         for (CrawlingPhantom phantom : near(level, pos, CrawlingPhantom.class)) phantom.addEffect(new MobEffectInstance(MobEffects.GLOWING, REVEAL_TICKS));
         for (DistortedVex vex : near(level, pos, DistortedVex.class)) vex.stun(level, DistortedVex.STUN_TICKS);
+        if (source == Source.HAND_BELL) near(level, pos, NightmareWeaver.class, WEAVER_RADIUS).stream().findFirst().ifPresent(weaver -> weaver.hearHandBell(level));
     }
 
-    private static <T extends Entity> List<T> near(ServerLevel level, Vec3 pos, Class<T> type) {
-        return level.getEntitiesOfClass(type, AABB.ofSize(pos, RADIUS * 2 + 2, RADIUS * 2 + 2, RADIUS * 2 + 2), entity -> entity.distanceToSqr(pos) <= RADIUS * RADIUS);
+    private static <T extends Entity> List<T> near(ServerLevel level, Vec3 pos, Class<T> type) { return near(level, pos, type, RADIUS); }
+
+    private static <T extends Entity> List<T> near(ServerLevel level, Vec3 pos, Class<T> type, double radius) {
+        return level.getEntitiesOfClass(type, AABB.ofSize(pos, radius * 2 + 2, radius * 2 + 2, radius * 2 + 2), entity -> entity.distanceToSqr(pos) <= radius * radius);
     }
 }

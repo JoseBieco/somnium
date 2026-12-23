@@ -1,19 +1,34 @@
 {
   "variants": {
-    "part=0": {
+    "lit=false,part=0": {
       "model": "somnium:block/dial_stone"
     },
-    "part=1": {
+    "lit=true,part=0": {
+      "model": "somnium:block/dial_stone"
+    },
+    "lit=false,part=1": {
       "model": "somnium:block/dial_stone_ring"
     },
-    "part=2": {
+    "lit=true,part=1": {
+      "model": "somnium:block/dial_stone_ring"
+    },
+    "lit=false,part=2": {
       "model": "somnium:block/dial_stone_hour"
     },
-    "part=3": {
+    "lit=true,part=2": {
+      "model": "somnium:block/dial_stone_hour_lit"
+    },
+    "lit=false,part=3": {
       "model": "somnium:block/dial_stone_hand"
     },
-    "part=4": {
+    "lit=true,part=3": {
+      "model": "somnium:block/dial_stone_hand_lit"
+    },
+    "lit=false,part=4": {
       "model": "somnium:block/dial_stone_gear"
+    },
+    "lit=true,part=4": {
+      "model": "somnium:block/dial_stone_gear_lit"
     }
   }
 }

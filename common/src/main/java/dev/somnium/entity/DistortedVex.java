@@ -1,5 +1,7 @@
 package dev.somnium.entity;
 
+import dev.somnium.boss.NightmareWeaver;
+import dev.somnium.boss.WeaverArena;
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -37,6 +39,7 @@ public class DistortedVex extends Vex implements GeoEntity {
 
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private int stunTicks;
+    private @Nullable NightmareWeaver boss;
 
     public DistortedVex(EntityType<? extends DistortedVex> type, Level level) { super(type, level); }
 
@@ -72,8 +75,30 @@ public class DistortedVex extends Vex implements GeoEntity {
         setNoGravity(!((Solidify) this).somnium$isSolid());
     }
 
+    /** Passa a servir o Tecelão: não sai de perto dele, não vai para o disco e some com ele. */
+    public void serve(NightmareWeaver boss) {
+        this.boss = boss;
+        setBoundOrigin(boss.center().above(4));
+    }
+
+    public boolean serves(NightmareWeaver boss) { return this.boss == boss; }
+
+    @Override
+    public boolean shouldBeSaved() { return boss == null && super.shouldBeSaved(); }
+
     @Override
     public void tick() {
+        if (boss != null && !level().isClientSide()) {
+            if (boss.isRemoved() || !boss.isAlive()) {
+                discard();
+                return;
+            }
+            double away = WeaverArena.distance(boss.center(), position());
+            if (away > WeaverArena.INNER) {
+                Vec3 middle = Vec3.atBottomCenterOf(boss.center());
+                setPos(middle.x + (getX() - middle.x) * WeaverArena.INNER / away, getY(), middle.z + (getZ() - middle.z) * WeaverArena.INNER / away);
+            }
+        }
         super.tick(); // o Vex religa o voo aqui
         if (level().isClientSide() || stunTicks == 0) return;
         if (--stunTicks == 0) entityData.set(STUNNED, false);

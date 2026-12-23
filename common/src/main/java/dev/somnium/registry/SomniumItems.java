@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -36,6 +37,8 @@ public final class SomniumItems {
     public static DataComponentType<Integer> HOURGLASS_USES;
     public static Item SPECTRAL_GEAR;
     public static Item WAKEFULNESS_ESSENCE;
+    public static Item WEAVER_SPINDLE;
+    public static Item MUSIC_DISC_INSOMNIA;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -47,13 +50,17 @@ public final class SomniumItems {
         HOURGLASS_USES = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("hourglass_uses"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, DreamHourglass.USES)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         DREAM_HOURGLASS = item(registrar, "dream_hourglass", DreamHourglass::new, new Item.Properties().stacksTo(1).component(HOURGLASS_USES, DreamHourglass.USES).useCooldown(DreamHourglass.COOLDOWN_SECONDS));
         STELLAR_MEMBRANE = item(registrar, "stellar_membrane", Item::new, new Item.Properties());
-        WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+        WAKEFULNESS_ESSENCE = item(registrar, "wakefulness_essence", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
         CLOUD_MANTLE = item(registrar, "cloud_mantle", Item::new, new Item.Properties().humanoidArmor(new ArmorMaterial(15, Map.of(ArmorType.CHESTPLATE, 3), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0,
             TagKey.create(Registries.ITEM, Somnium.id("repairs_cloud_mantle")), ResourceKey.create(EquipmentAssets.ROOT_ID, Somnium.id("cloud_mantle"))), ArmorType.CHESTPLATE));
         SPECTRAL_GEAR = item(registrar, "spectral_gear", Item::new, new Item.Properties());
         RETURN_PENDULUM = item(registrar, "return_pendulum", ReturnPendulum::new, new Item.Properties().durability(64).repairable(SPECTRAL_GEAR));
         WakefulnessItems.register(registrar);
         WAKEFULNESS_CRYSTAL = item(registrar, "wakefulness_crystal", Item::new, new Item.Properties());
+        WEAVER_SPINDLE = item(registrar, "weaver_spindle", Item::new, new Item.Properties().rarity(Rarity.EPIC));
+        var disc = Somnium.id("music_disc.insomnia");
+        registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
+        MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
     }
 

@@ -34,23 +34,29 @@ public class WeaverGameTest {
 
     static double flat(Vec3 a, Vec3 b) { return Math.hypot(a.x - b.x, a.z - b.z); }
 
-    @GameTest(maxTicks = 6200)
+    @GameTest(maxTicks = 700)
     public void orbita(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 70);
         var boss = boss(arena, 350, 350);
         Vec3[] before = {boss.position()};
         int[] still = {0};
-        ticks(helper, now -> {
+        ticks(helper, tick -> { for (int now = tick * 10; now < tick * 10 + 10; now++) {
+            // Dez ticks do chefe por tick do teste: seis mil não precisam de cinco minutos.
+            if (now % 10 != 0) {
+                boss.tickCount++;
+                boss.tick();
+            }
             helper.assertTrue(boss.isAlive(), "sumiu no tick " + now);
             double from = flat(boss.position(), arena.at(0, 0, 0)), up = boss.getY() - arena.at(0, 1, 0).y;
             if (now > 60) helper.assertTrue(from <= 11 && up >= 6 && up <= 8, "a " + from + " do centro e " + up + " de altura");
             still[0] = boss.position().distanceTo(before[0]) < 0.05 ? still[0] + 1 : 0;
             before[0] = boss.position();
             helper.assertTrue(still[0] < 20, "parado em " + boss.position());
-            if (now < 6000) return;
+            if (now < 6000) continue;
             arena.close();
             helper.succeed();
-        });
+            return;
+        } });
     }
 
     @GameTest(maxTicks = 100)

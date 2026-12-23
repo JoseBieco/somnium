@@ -3,6 +3,7 @@ package dev.somnium;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import dev.somnium.boss.WeaverSounds;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
@@ -38,6 +39,7 @@ public final class Somnium {
     public static void init(Registrar registrar) {
         SomniumBlocks.register(registrar);
         SomniumEntities.register(registrar);
+        WeaverSounds.register(registrar);
         SomniumItems.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("shallow_pond"), () -> ShallowPondFeature.CODEC);

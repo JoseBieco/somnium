@@ -655,6 +655,22 @@ def hour_light():
     return im
 
 
+def dial_light(kind):
+    """A fase 3 acende o próprio desenho: ponteiro dourado, engrenagem azul, hora azul de miolo dourado."""
+    if kind == 'hour':
+        im = hour_light()
+        for y in range(16):
+            for x in range(16):
+                if im.getpixel((x, y))[3]: im.putpixel((x, y), rgba(AMBER[2] if x in (7, 8) else AWAKE[3]))
+        return im
+    im, base, plain = new(), dial(kind), dial()
+    for y in range(16):
+        for x in range(16):
+            c = base.getpixel((x, y))
+            if c != plain.getpixel((x, y)): im.putpixel((x, y), rgba((AMBER if kind == 'hand' else AWAKE)[2 if sum(c[:3]) > 330 else 1]))
+    return im
+
+
 def altar(light):
     """Encaixe de ampulheta: dois triângulos que se tocam."""
     im = new() if light else dial()
@@ -680,7 +696,30 @@ def cocoon(light):
     return im
 
 
+def needle():
+    """Comprida em V: a ponta fica embaixo, para onde ela voa."""
+    im = new()
+    for y in range(16):
+        half = 1 + min(y, 3) if y < 4 else max(0, 4 - (y - 4) * 4 // 11)
+        for x in range(8 - half, 8 + half): im.putpixel((x, y), rgba(EYE[3] if x in (7, 8) else EYE[2] if y > 3 else EYE[1], 255 if x in (7, 8) else 200))
+    im.putpixel((7, 15), rgba(EYE[3])); im.putpixel((8, 15), rgba(EYE[3]))
+    return im
+
+
+def temporal_web():
+    """Repete em V: dois fios de borda e fios cruzados."""
+    im = new()
+    for y in range(16):
+        for x in (1, 14): im.putpixel((x, y), rgba(EYE[3]))
+        for x in (2, 13): im.putpixel((x, y), rgba(EYE[1], 130))
+        a = abs(y - 7.5)
+        for x in (int(7.5 - a * .7), int(8.5 + a * .7)): im.putpixel((x, y), rgba(EYE[2], 220))
+    return im
+
+
 def main():
+    for kind in ('hour', 'hand', 'gear'): save(dial_light(kind), f'block/dial_stone_{kind}_lit')
+    save(needle(), 'entity/insomnia_needle'); save(temporal_web(), 'entity/temporal_web')
     save(dial(), 'block/dial_stone'); save(hour_light(), 'block/dial_stone_hour_light')
     for kind in ('ring', 'hour', 'hand', 'gear'): save(dial(kind), 'block/dial_stone_' + kind)
     save(altar(False), 'block/weaver_altar_top'); save(altar(True), 'block/weaver_altar_light'); save(cocoon(False), 'block/weaver_cocoon'); save(cocoon(True), 'block/weaver_cocoon_light')

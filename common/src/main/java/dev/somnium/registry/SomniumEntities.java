@@ -1,7 +1,10 @@
 package dev.somnium.registry;
 
 import dev.somnium.Somnium;
+import dev.somnium.boss.InsomniaNeedle;
 import dev.somnium.boss.NightmareWeaver;
+import dev.somnium.boss.TemporalWeb;
+import dev.somnium.boss.WeaverClone;
 import dev.somnium.entity.AbyssalPhantom;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
@@ -46,6 +49,9 @@ public final class SomniumEntities {
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
     public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
     public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
+    public static EntityType<WeaverClone> WEAVER_CLONE;
+    public static EntityType<InsomniaNeedle> INSOMNIA_NEEDLE;
+    public static EntityType<TemporalWeb> TEMPORAL_WEB;
     public static SoundEvent SENTINEL_STEP;
 
     private SomniumEntities() {}
@@ -61,6 +67,10 @@ public final class SomniumEntities {
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
         NIGHTMARE_WEAVER = entity(registrar, "nightmare_weaver", EntityType.Builder.of(NightmareWeaver::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(NIGHTMARE_WEAVER, NightmareWeaver.createAttributes());
+        WEAVER_CLONE = entity(registrar, "weaver_clone", EntityType.Builder.of(WeaverClone::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(WEAVER_CLONE, NightmareWeaver.createAttributes());
+        INSOMNIA_NEEDLE = entity(registrar, "insomnia_needle", EntityType.Builder.<InsomniaNeedle>of(InsomniaNeedle::new, MobCategory.MISC).sized(0.4F, 0.4F).noSave().clientTrackingRange(6).updateInterval(2));
+        TEMPORAL_WEB = entity(registrar, "temporal_web", EntityType.Builder.<TemporalWeb>of(TemporalWeb::new, MobCategory.MISC).sized(TemporalWeb.LENGTH, 1).fireImmune().noSave().clientTrackingRange(6));
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 

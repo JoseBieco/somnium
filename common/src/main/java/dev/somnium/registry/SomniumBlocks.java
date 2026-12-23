@@ -1,6 +1,7 @@
 package dev.somnium.registry;
 
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 import dev.somnium.Somnium;
@@ -19,6 +20,8 @@ import dev.somnium.block.SpectralLavenderBlock;
 import dev.somnium.block.ThinBranchBlock;
 import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.block.WeaverAltarBlock;
+import dev.somnium.block.WeaverHeadBlock;
+import dev.somnium.boss.WeaverAltarBlockEntity;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,6 +47,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -118,6 +122,9 @@ public final class SomniumBlocks {
         WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
 
     private SomniumBlocks() {}
+
+    public static Block WEAVER_HEAD;
+    public static BlockEntityType<WeaverAltarBlockEntity> WEAVER_ALTAR_ENTITY;
 
     public static void register(Registrar registrar) {
         DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", p -> new DreamGrassBlock(p, ResourceKey.create(Registries.BLOCK, Somnium.id("dream_dirt"))),
@@ -202,6 +209,8 @@ public final class SomniumBlocks {
 
         DIAL_STONE = block(registrar, "dial_stone", DialStoneBlock::new, arena().mapColor(MapColor.COLOR_GRAY));
         WEAVER_ALTAR = block(registrar, "weaver_altar", WeaverAltarBlock::new, arena().mapColor(MapColor.GOLD));
+        WEAVER_ALTAR_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("weaver_altar"), () -> new BlockEntityType<>(WeaverAltarBlockEntity::new, Set.of(WEAVER_ALTAR)));
+        WEAVER_HEAD = withItem(registrar, "weaver_head", WeaverHeadBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1).sound(BlockSoundSets.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
         WEAVER_COCOON = block(registrar, "weaver_cocoon", Block::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.WOOL));
 
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
