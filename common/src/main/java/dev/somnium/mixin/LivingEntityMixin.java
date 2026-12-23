@@ -2,6 +2,7 @@ package dev.somnium.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.somnium.enchantment.SomniumEnchantments;
+import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.travel.Rewind;
@@ -45,7 +46,10 @@ public abstract class LivingEntityMixin {
     }
 
     @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
-    private float somnium$chestplate(float damage, DamageSource source) { return WakefulnessItems.protect((LivingEntity) (Object) this, source, damage); }
+    private float somnium$armor(float damage, DamageSource source) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        return OreGear.protect(self, source, WakefulnessItems.protect(self, source, damage));
+    }
 
     /** Antes do Totem, que assim continua na mão. */
     @Inject(method = "checkTotemDeathProtection", at = @At("HEAD"), cancellable = true)

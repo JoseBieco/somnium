@@ -69,7 +69,7 @@ public class WakefulnessGameTest {
         helper.succeed();
     }
 
-    private static float hit(ServerPlayer player, LivingEntity victim) {
+    static float hit(ServerPlayer player, LivingEntity victim) {
         for (int i = 0; i < 25; i++) player.doTick(); // carga cheia
         victim.damageCooldownTime = 0;
         float before = victim.getHealth();
@@ -131,7 +131,7 @@ public class WakefulnessGameTest {
         helper.succeed();
     }
 
-    private static float loss(ServerPlayer player, DamageSource source, float damage) {
+    static float loss(ServerPlayer player, DamageSource source, float damage) {
         player.setHealth(20);
         player.damageCooldownTime = 0;
         player.hurtServer(player.level(), source, damage);

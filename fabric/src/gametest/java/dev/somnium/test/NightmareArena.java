@@ -8,9 +8,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,7 +23,21 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
     /** Cada teste usa um {@code slot} só dele. */
     static NightmareArena open(GameTestHelper helper, int slot) {
         ServerLevel plane = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
-        var arena = new NightmareArena(plane, new BlockPos(slot * 320, 200, -3000));
+        return build(plane, new BlockPos(slot * 320, 200, -3000));
+    }
+
+    /** No bioma pedido. Os {@code slot} são contados à parte dos de {@link #open}; no Sonho vão de 0 a 7, em volta do centro. */
+    static NightmareArena openIn(GameTestHelper helper, int slot, TagKey<Biome> biome) {
+        ServerLevel plane = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+        double angle = slot * Math.PI / 4;
+        BlockPos floor = biome == Somnium.DREAM ? BlockPos.containing(424 * Math.cos(angle), 200, 424 * Math.sin(angle))
+            : plane.findClosestBiome3d(found -> found.is(biome), new BlockPos(slot * 640, 200, -6000), 600, 32, 64).getFirst().atY(200);
+        helper.assertTrue(plane.getBiome(floor).is(biome), floor + " não é " + biome);
+        return build(plane, floor);
+    }
+
+    private static NightmareArena build(ServerLevel plane, BlockPos floor) {
+        var arena = new NightmareArena(plane, floor);
         arena.force(true);
         for (BlockPos pos : BlockPos.betweenClosed(arena.floor.offset(-HALF, 0, -HALF), arena.floor.offset(HALF, 0, HALF)))
             plane.setBlock(pos, SomniumBlocks.INSOMNIA_BRICKS.defaultBlockState(), 2 | 16);

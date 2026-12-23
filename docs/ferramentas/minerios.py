@@ -95,6 +95,10 @@ GEAR = {
     'spear': (['  X', ' # ', '#  '], 'spears', 'Lança', 'Spear'),
 }
 
+WEAPON = ('fere mais os seres oníricos', 'hurts oneiric beings more')
+TOOL = ('trabalha mais rápido', 'works faster')
+ARMOR = ('protege dos seres oníricos', 'protects from oneiric beings')
+
 
 def spear_model(name):
     """Um ícone no inventário e outro modelo, comprido, na mão."""
@@ -113,6 +117,9 @@ def gear(x, portuguese, english):
         else: item_model(f'{x}_{piece}', 'generated' if family.endswith('armor') else 'handheld')
         tag(f'minecraft/tags/item/{family}.json', f'somnium:{x}_{piece}')
         text(f'item.somnium.{x}_{piece}', f'{name} de {portuguese}', f'{english} {english_name}')
+        where = ('No Pesadelo', 'In the Nightmare') if x == 'lunarite' else ('No Sonho', 'In the Dream')
+        lines = [ARMOR] if family.endswith('armor') else [WEAPON] * (piece in ('sword', 'axe', 'spear')) + [TOOL] * (piece in ('pickaxe', 'axe', 'shovel', 'hoe'))
+        for i, line in enumerate(lines, 1): text(f'item.somnium.{x}_{piece}.desc.{i}', f'{where[0]}, {line[0]}', f'{where[1]}, {line[1]}')
     tag('minecraft/tags/item/cluster_max_harvestables.json', f'somnium:{x}_pickaxe')
     tag(f'somnium/tags/item/repairs_{x}.json', ingot)
     write(ASSETS + f'equipment/{x}.json', {'layers': {layer: [{'texture': f'somnium:{x}'}] for layer in ('humanoid', 'humanoid_leggings')}})

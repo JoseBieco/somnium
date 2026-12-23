@@ -53,7 +53,7 @@ public final class WakefulnessItems {
     private static final int SOLID_TICKS = 40, HASTE_TICKS = 60;
     private static final AttributeModifier SET_BONUS = new AttributeModifier(Somnium.id("wakefulness_set"), SET_SPEED, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-    public static Item SWORD, PICKAXE, HELMET, CHESTPLATE, LEGGINGS, BOOTS;
+    public static Item SWORD, PICKAXE, AXE, SHOVEL, HOE, SPEAR, HELMET, CHESTPLATE, LEGGINGS, BOOTS;
 
     private WakefulnessItems() {}
 
@@ -73,6 +73,9 @@ public final class WakefulnessItems {
     private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
         return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium." + name, 1).humanoidArmor(ARMOR, type)));
     }
+
+    /** O bônus fixo contra seres oníricos vale neste alvo? */
+    static boolean takesFlatBonus(Entity victim) { return victim.is(ONEIRIC) && !victim.is(NO_FLAT_BONUS); }
 
     private static boolean wears(LivingEntity entity, EquipmentSlot slot, Item piece) { return entity.getItemBySlot(slot).is(piece); }
 
@@ -113,7 +116,7 @@ public final class WakefulnessItems {
         Sword(Properties properties) { super(properties); }
 
         @Override
-        public float getAttackDamageBonus(Entity victim, float damage, DamageSource source) { return victim.is(ONEIRIC) && !victim.is(NO_FLAT_BONUS) ? ONEIRIC_BONUS : 0; }
+        public float getAttackDamageBonus(Entity victim, float damage, DamageSource source) { return takesFlatBonus(victim) ? ONEIRIC_BONUS : 0; }
 
         @Override
         public void hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
