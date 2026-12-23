@@ -68,6 +68,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private int away, reformTicks;
     /** Último tick do mundo em que rodou; 0 se nunca. Com a área descarregada só este altar para, o mundo não. */
     private long lastTick;
+    /** Muda a cada vez que o programa abre. A espera até alguém voltar a um servidor religado não é abandono. */
+    private static final long SESSION = new java.util.Random().nextLong();
     private final Set<UUID> participants = new HashSet<>();
     /** O que cada um ainda não veio buscar. */
     private final Map<UUID, List<ItemStack>> rewards = new HashMap<>();
@@ -194,9 +196,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
 
     public void tick(ServerLevel level) {
         long now = level.getGameTime();
-        // De antes de o servidor ligar não conta: quem lutava ainda está voltando.
-        boolean thisSession = lastTick > 0 && now - lastTick <= level.getServer().getTickCount();
-        int missed = thisSession ? (int) Math.clamp(now - lastTick - 1, 0, REFORM_TICKS) : 0;
+        int missed = lastTick == 0 ? 0 : (int) Math.clamp(now - lastTick - 1, 0, REFORM_TICKS);
         lastTick = now;
         if (!rewards.isEmpty() && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, worldPosition.getX() + 0.5, worldPosition.getY() + 1.3, worldPosition.getZ() + 0.5, 4, 0.4, 0.3, 0.4, 0);
         boolean wanted = state == State.FIGHTING && boss != null && boss.phase() == 3;
@@ -267,6 +267,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         output.putInt("reform_ticks", reformTicks);
         output.putInt("away", away);
         output.putLong("last_tick", lastTick);
+        output.putLong("session", SESSION);
         output.store("participants", UUIDUtil.CODEC_SET, participants);
         output.store("rewards", REWARDS, rewards);
     }
@@ -280,7 +281,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         maxHealth = input.getFloatOr("max_health", 0);
         reformTicks = input.getIntOr("reform_ticks", 0);
         away = input.getIntOr("away", 0);
-        lastTick = input.getLongOr("last_tick", 0);
+        lastTick = input.getLongOr("session", 0) == SESSION ? input.getLongOr("last_tick", 0) : 0;
         rewards.clear();
         input.read("rewards", REWARDS).orElse(Map.of()).forEach((id, items) -> rewards.put(id, new ArrayList<>(items)));
         participants.clear();

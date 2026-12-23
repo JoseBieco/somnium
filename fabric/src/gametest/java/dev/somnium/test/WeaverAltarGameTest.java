@@ -218,7 +218,9 @@ public class WeaverAltarGameTest {
             if (now == 6) bosses(arena).getFirst().setHealth(100);
             if (now == 10) {
                 var saved = altar(arena).saveWithFullMetadata(level.registryAccess());
-                saved.putLong("last_tick", level.getGameTime() - level.getServer().getTickCount() - 500);
+                saved.putLong("last_tick", Math.max(1, level.getGameTime() - level.getServer().getTickCount() + 1));
+                saved.putLong("session", saved.getLongOr("session", 0) + 1);
+                saved.putInt("away", 199); // qualquer tick contado a mais já encerraria a luta
                 level.removeBlockEntity(pos);
                 level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess()));
             }

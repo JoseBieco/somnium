@@ -1,6 +1,6 @@
 # Somnium: especificação do mod
 
-Versão 1.7 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
+Versão 1.8 do documento, 23/12/2026. As versões 1.1 a 1.4 ajustam pontos técnicos encontrados ao planejar as entregas. A 1.5 registra a revisão de arte: seção 4.5 e blocos marcados "arte". A 1.6 completa a seção 10 e a 11.1 com o que se mediu ao planejar a Entrega 4. A 1.7 completa a seção 11 ao planejar a Entrega 5: dano em voo, trava de fase e recompensa guardada no altar. A 1.8 troca números da 11.3 pelo que a luta medida pediu. A 1.3 vem da revisão das Entregas 2 a 6 contra o código da 26.4.1; a lista do que mudou está no fim do roteiro. Substitui `plano-inicial.txt` como referência. Onde os dois divergirem, vale este.
 
 **Como ler.** 🔷 marca o que não estava no plano inicial, ou estava em conflito, e foi decidido ao escrever esta especificação. A seção 16 reúne as principais decisões para revisão. O resto vem do plano inicial. Tempos em ticks: 20 ticks = 1 segundo. Dano e vida em HP: 2 HP = 1 coração. Valores de dano valem para a dificuldade Normal.
 
@@ -543,7 +543,7 @@ Espaçamento em chunks: distância média / separação mínima.
 | Trava de fase 🔷 | Um golpe nunca leva a vida abaixo de 65% ou de 30% de uma vez |
 | Alcance 🔷 | Dano vindo de mais de 28 blocos do centro não conta |
 
-**Limite da luta.** Se nenhum jogador vivo ficar a até 48 blocos do centro por 200 ticks, o chefe volta ao casulo e regenera 5% da vida por segundo. Quem tocar o altar antes do fim retoma a luta com a vida atual e a mesma vida máxima. 🔷 Curado por inteiro, a próxima luta é nova e conta os jogadores outra vez. 🔷 Criativo conta como presença, mas não é alvo; Espectador não conta.
+**Limite da luta.** Se nenhum jogador vivo ficar a até 48 blocos do centro por 200 ticks, o chefe volta ao casulo e regenera 5% da vida por segundo. Quem tocar o altar antes do fim retoma a luta com a vida atual e a mesma vida máxima. 🔷 Curado por inteiro, a próxima luta é nova e conta os jogadores outra vez. 🔷 O tempo com a arena descarregada conta; o tempo com o servidor desligado, não: quem lutava retoma de onde parou. 🔷 Criativo conta como presença, mas não é alvo; Espectador não conta.
 
 ### 11.4 Fases
 
@@ -555,7 +555,7 @@ As trocas de fase seguem a porcentagem da vida máxima. "Aviso" é o tempo entre
 |---|---|---|
 | Agulhas de Insônia | 16 ticks: asas abrem, partículas roxas, som de corda esticando | 5 projéteis em leque, 7 de dano cada. Escudo bloqueia |
 | Teia Temporal | 30 ticks: linhas translúcidas em X ou cruz sob o jogador | Linhas sólidas por 60 ticks: 5 de dano mágico e Lentidão II por 60 ticks, uma vez por jogador 🔷 |
-| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. **Se errar ou for bloqueado com escudo 🔷, paira a 1,5 bloco do chão por 50 ticks** |
+| Mergulho Rasante | 24 ticks: grito agudo, mira travada | Linha reta, 12 de dano. 🔷 Alcança até as ilhas em volta. **Se errar ou for bloqueado com escudo 🔷, paira a 1,5 bloco do chão por 50 ticks** |
 
 **Fase 2, Espelho de Ilusões (65% a 30%).** Transição de 40 ticks invulnerável, céu escurece. Um ataque a cada 70 ticks. Mantém os ataques da Fase 1 e acrescenta:
 
