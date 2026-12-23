@@ -6,6 +6,7 @@ import java.util.WeakHashMap;
 
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData.ReturnPoint;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -63,7 +64,10 @@ public final class DreamTransitions {
         else if (inPlane(player)) {
             SomniumSavedData.get(player.level().getServer()).setLastBed(player.getUUID(), use.bed);
             leave(player);
-        } else enter(player, new ReturnPoint(player.level().dimension(), use.bed));
+        } else {
+            enter(player, new ReturnPoint(player.level().dimension(), use.bed));
+            SomniumTriggers.NIGHTMARE_BED.trigger(player);
+        }
     }
 
     private static boolean inPlane(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }

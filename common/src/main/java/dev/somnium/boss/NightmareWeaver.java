@@ -281,12 +281,13 @@ public class NightmareWeaver extends NightmareMonster {
         return all;
     }
 
-    /** O Sino de Mão desfaz as cópias e o deixa atordoado. Sem cópias, ele não liga. */
-    public void hearHandBell(ServerLevel level) {
-        if (!hasClones()) return;
+    /** O Sino de Mão desfaz as cópias e o deixa atordoado. Sem cópias, ele não liga e devolve falso. */
+    public boolean hearHandBell(ServerLevel level) {
+        if (!hasClones()) return false;
         for (WeaverClone clone : clones) if (!clone.isRemoved()) clone.vanish(level);
         cloneTicks = 0;
         open(STUN_TICKS, position(), false);
+        return true;
     }
 
     /** Volta para a altura da órbita. */

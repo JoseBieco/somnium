@@ -17,9 +17,11 @@ import net.minecraft.world.phys.Vec3;
 final class TestPlayers {
     private TestPlayers() {}
 
-    static ServerPlayer join(GameTestHelper helper, Vec3 relative) {
+    static ServerPlayer join(GameTestHelper helper, Vec3 relative) { return join(helper, relative, UUID.randomUUID()); }
+
+    static ServerPlayer join(GameTestHelper helper, Vec3 relative, UUID id) {
         var level = helper.getLevel();
-        var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "somnium-test"), false);
+        var cookie = CommonListenerCookie.createInitial(new GameProfile(id, "somnium-test"), false);
         var player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);

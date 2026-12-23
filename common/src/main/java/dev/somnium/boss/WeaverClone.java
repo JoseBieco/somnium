@@ -67,7 +67,7 @@ public class WeaverClone extends NightmareWeaver {
     }
 
     @Override
-    public void hearHandBell(ServerLevel level) { if (real != null) real.hearHandBell(level); }
+    public boolean hearHandBell(ServerLevel level) { return real != null && real.hearHandBell(level); }
 
     void vanish(ServerLevel level) {
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH, getX(), getY(0.5), getZ(), 40, 1.5, 0.8, 1.5, 0.1);

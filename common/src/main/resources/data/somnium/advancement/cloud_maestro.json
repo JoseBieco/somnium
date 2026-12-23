@@ -1,0 +1,24 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:spectral_hand_bell"
+    },
+    "title": {
+      "translate": "advancements.somnium.cloud_maestro.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.cloud_maestro.description"
+    }
+  },
+  "criteria": {
+    "updraft": {
+      "trigger": "somnium:bell_updraft"
+    }
+  },
+  "requirements": [
+    [
+      "updraft"
+    ]
+  ]
+}

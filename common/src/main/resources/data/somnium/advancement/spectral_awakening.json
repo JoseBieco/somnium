@@ -1,0 +1,35 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:wakefulness_chestplate"
+    },
+    "title": {
+      "translate": "advancements.somnium.spectral_awakening.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.spectral_awakening.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "forged": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "somnium:wakefulness_sword_smithing",
+          "somnium:wakefulness_pickaxe_smithing",
+          "somnium:wakefulness_helmet_smithing",
+          "somnium:wakefulness_chestplate_smithing",
+          "somnium:wakefulness_leggings_smithing",
+          "somnium:wakefulness_boots_smithing"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "forged"
+    ]
+  ]
+}

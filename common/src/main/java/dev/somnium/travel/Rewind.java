@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Rewind {
     public static final int WINDOW = 100, COOLDOWN = 600;
     private static final int RESCUE_COST = 4, SPARK_INTERVAL = 5;
-    private static final float RESCUE_HEALTH = 4;
+    private static final float RESCUE_HEALTH = 4, NARROW_ESCAPE = 6;
     private static final Map<ServerPlayer, Point> POINTS = new WeakHashMap<>();
 
     private record Point(ServerLevel level, Vec3 pos, float yaw, float pitch, EntityDimensions body, long until) {}
@@ -80,7 +81,11 @@ public final class Rewind {
         Point point = POINTS.get(player);
         if (point == null) return;
         // O jogo só machuca bem abaixo do fundo, tarde demais para o ponto ainda valer.
-        if (player.getY() < player.level().getMinY() && !player.isCreative() && !player.isSpectator() && rescue(player)) return;
+        float health = player.getHealth();
+        if (player.getY() < player.level().getMinY() && !player.isCreative() && !player.isSpectator() && rescue(player)) {
+            if (health < NARROW_ESCAPE) SomniumTriggers.VOID_RESCUE.trigger(player);
+            return;
+        }
         long left = point.until - point.level.getGameTime();
         if (left < 0) finish(player);
         else if (left % SPARK_INTERVAL == 0) point.level.sendParticles(player, ParticleTypes.END_ROD, false, false, point.pos.x, point.pos.y + 1, point.pos.z, 1, 0.15, 0.4, 0.15, 0);

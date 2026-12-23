@@ -1,0 +1,25 @@
+package dev.somnium.registry;
+
+import dev.somnium.Somnium;
+import dev.somnium.platform.Registrar;
+import net.minecraft.advancements.triggers.PlayerTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+/** Gatilhos de conquista para o que o jogo não percebe sozinho. */
+public final class SomniumTriggers {
+    public static PlayerTrigger NIGHTMARE_BED, CLOUD_LANDING, BELL_UPDRAFT, BELL_CLONES, VOID_RESCUE, ALTAR_WOKEN, WEAVER_DEFEATED;
+
+    private SomniumTriggers() {}
+
+    public static void register(Registrar registrar) {
+        NIGHTMARE_BED = trigger(registrar, "nightmare_bed");
+        CLOUD_LANDING = trigger(registrar, "cloud_landing");
+        BELL_UPDRAFT = trigger(registrar, "bell_updraft");
+        BELL_CLONES = trigger(registrar, "bell_clones");
+        VOID_RESCUE = trigger(registrar, "void_rescue");
+        ALTAR_WOKEN = trigger(registrar, "altar_woken");
+        WEAVER_DEFEATED = trigger(registrar, "weaver_defeated");
+    }
+
+    private static PlayerTrigger trigger(Registrar registrar, String name) { return registrar.register(BuiltInRegistries.TRIGGER_TYPES, Somnium.id(name), PlayerTrigger::new); }
+}

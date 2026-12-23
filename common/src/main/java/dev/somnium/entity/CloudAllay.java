@@ -90,12 +90,14 @@ public class CloudAllay extends PathfinderMob implements GeoEntity {
     }
 
     /** Um sino tocou por perto. */
-    public void hearBell(ServerLevel level) {
-        if (!isAlive() || level.getGameTime() < nextDraft) return;
+    /** @return se criou a corrente */
+    public boolean hearBell(ServerLevel level) {
+        if (!isAlive() || level.getGameTime() < nextDraft) return false;
         nextDraft = level.getGameTime() + COOLDOWN;
         Updraft.spawn(level, new Vec3(getX(), draftBase(level), getZ()), DRAFT_TICKS);
         level.playSound(null, blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.NEUTRAL, 1, 1.4F);
         triggerAnim("action", "call");
+        return true;
     }
 
     private double draftBase(ServerLevel level) {

@@ -1,0 +1,24 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:dense_cloud"
+    },
+    "title": {
+      "translate": "advancements.somnium.no_fall.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.no_fall.description"
+    }
+  },
+  "criteria": {
+    "landed": {
+      "trigger": "somnium:cloud_landing"
+    }
+  },
+  "requirements": [
+    [
+      "landed"
+    ]
+  ]
+}

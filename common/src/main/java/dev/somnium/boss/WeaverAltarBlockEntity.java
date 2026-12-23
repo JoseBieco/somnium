@@ -13,6 +13,7 @@ import dev.somnium.Somnium;
 import dev.somnium.block.DialStoneBlock;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
 import dev.somnium.worldgen.structure.DialPiece;
 import net.minecraft.core.BlockPos;
@@ -102,6 +103,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (waiting != null) {
             for (ItemStack stack : waiting) player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
             level.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1, 0.7F);
+            SomniumTriggers.WEAVER_DEFEATED.trigger(player); // quem estava fora na vitória ganha aqui
             setChanged();
             return;
         }
@@ -122,6 +124,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (!charged) {
             hourglass.consume(1, player);
             charged = true;
+            SomniumTriggers.ALTAR_WOKEN.trigger(player);
             level.playSound(null, worldPosition, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 2, 0.7F);
         }
         wake(level);
@@ -185,7 +188,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         var loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
         rewards.computeIfAbsent(id, player -> new ArrayList<>()).addAll(loot);
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
-        if (player != null) player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
+        if (player == null) return;
+        player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
+        SomniumTriggers.WEAVER_DEFEATED.trigger(player);
     }
 
     /** Se alguém que lutou ainda não tinha vencido. */

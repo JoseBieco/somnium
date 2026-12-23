@@ -26,7 +26,7 @@ public class PendulumGameTest {
     private static final Vec3 POINT = new Vec3(1.5, 2, 1.5), AWAY = new Vec3(5.5, 2, 5.5);
 
     /** No ponto, com o Pêndulo na mochila, já vulnerável. */
-    private static ServerPlayer ready(GameTestHelper helper) {
+    static ServerPlayer ready(GameTestHelper helper) {
         for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) helper.setBlock(x, 1, z, Blocks.STONE);
         var player = TestPlayers.join(helper, POINT);
         player.hasChangedDimension();
@@ -46,7 +46,7 @@ public class PendulumGameTest {
 
     private static double off(GameTestHelper helper, ServerPlayer player) { return player.position().distanceTo(helper.absoluteVec(POINT)); }
 
-    private static void die(ServerPlayer player, DamageSource source) {
+    static void die(ServerPlayer player, DamageSource source) {
         player.damageCooldownTime = 0;
         player.hurtServer(player.level(), source, 1000);
     }

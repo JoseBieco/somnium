@@ -1,0 +1,28 @@
+{
+  "parent": "somnium:wake_nightmare",
+  "display": {
+    "icon": {
+      "id": "somnium:weaver_spindle"
+    },
+    "title": {
+      "translate": "advancements.somnium.insomnia_end.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.insomnia_end.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "somnium:weaver_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "defeated"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

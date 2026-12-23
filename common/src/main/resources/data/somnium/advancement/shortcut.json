@@ -1,0 +1,24 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:nightmare_bed"
+    },
+    "title": {
+      "translate": "advancements.somnium.shortcut.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.shortcut.description"
+    }
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "somnium:nightmare_bed"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ]
+}
