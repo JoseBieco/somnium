@@ -1,6 +1,7 @@
 package dev.somnium.registry;
 
 import dev.somnium.Somnium;
+import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.entity.AbyssalPhantom;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
@@ -44,6 +45,7 @@ public final class SomniumEntities {
     public static EntityType<DistortedVex> DISTORTED_VEX;
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
     public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
+    public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
     public static SoundEvent SENTINEL_STEP;
 
     private SomniumEntities() {}
@@ -57,6 +59,8 @@ public final class SomniumEntities {
         DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
         PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
+        NIGHTMARE_WEAVER = entity(registrar, "nightmare_weaver", EntityType.Builder.of(NightmareWeaver::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(NIGHTMARE_WEAVER, NightmareWeaver.createAttributes());
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 

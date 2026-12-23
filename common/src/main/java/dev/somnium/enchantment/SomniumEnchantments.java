@@ -1,12 +1,14 @@
 package dev.somnium.enchantment;
 
 import dev.somnium.Somnium;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
@@ -23,9 +25,12 @@ public final class SomniumEnchantments {
     private static ResourceKey<Enchantment> key(String name) { return ResourceKey.create(Registries.ENCHANTMENT, Somnium.id(name)); }
 
     public static int level(LivingEntity entity, EquipmentSlot slot, ResourceKey<Enchantment> key) {
-        var stack = entity.getItemBySlot(slot);
+        return level(entity.registryAccess(), entity.getItemBySlot(slot), key);
+    }
+
+    public static int level(RegistryAccess registries, ItemStack stack, ResourceKey<Enchantment> key) {
         if (!stack.isEnchanted()) return 0;
-        return entity.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack)).orElse(0);
+        return registries.lookupOrThrow(Registries.ENCHANTMENT).get(key).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack)).orElse(0);
     }
 
     /** Lucidez encurta Náusea, Lentidão e Escuridão. */

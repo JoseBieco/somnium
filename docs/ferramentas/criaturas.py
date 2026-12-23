@@ -805,7 +805,25 @@ def windmill_sails():
     sails.save()
 
 
+def nightmare_weaver():
+    """Provisório: caixas no tamanho final, para acertar a luta antes da arte."""
+    w = Creature('nightmare_weaver', 256, 256, (10, 6))
+    root = w.bone('root')
+    body = w.bone('body', 'root', (0, 18, 0))
+    w.cube(body, (-10, 6, -10), (20, 26, 20), NIGHT)
+    left, right = w.bone('left_wing', 'body', (10, 26, 0)), w.bone('right_wing', 'body', (-10, 26, 0))
+    w.pair(left, right, (10, 25, -14), (62, 1, 28), NIGHT)
+    for name, y in (('outer_ring', 12), ('inner_ring', 24)):
+        ring = w.bone(name, 'body', (0, y, 0))
+        w.cube(ring, (-16, y, -1), (32, 2, 2), BRASS)
+    for name in ('fly', 'spread', 'scream', 'dive', 'hover', 'exhausted', 'transition'): w.animate(name, 1.2, {'left_wing': flaps(1, 20, 1.2), 'right_wing': flaps(-1, 20, 1.2)}, loop=True)
+    w.animate('death', 3, {'root': {'rotation': {0: [0, 0, 0], 3: [90, 0, 0]}}})
+    for name, turn in (('gears_clockwise', -360), ('gears_counter', 360)): w.animate(name, 6, {'outer_ring': {'rotation': {0: [0, 0, 0], 6: [0, turn, 0]}}, 'inner_ring': {'rotation': {0: [0, 0, 0], 6: [0, turn, 0]}}}, loop=True)
+    w.save()
+
+
 if __name__ == '__main__':
+    nightmare_weaver()
     windmill_sails()
     abyssal_phantom()
     crawling_phantom()
