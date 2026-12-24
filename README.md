@@ -4,7 +4,7 @@
 
 **Stay awake for three nights. Then lie down holding a clock.**
 
-Somnium adds the **Insomnia Plane**, a dimension of floating islands you first reach by going without sleep. At its heart lies the **Dream**: cloud groves, lavender fields and gentle creatures. The farther you walk, the closer you get to the **Nightmare**: statues that move only while you look away, clocks that drag your steps, and the boss behind it all, the **Nightmare Weaver**.
+Somnium adds the **Insomnia Plane**, a dimension of floating islands you first reach by going without sleep. At its heart lies the **Dream**: cloud groves, lavender fields and mostly gentle creatures. The farther you walk, the closer you get to the **Nightmare**: statues that move only while you look away, clocks that drag your steps, and the boss behind it all, the **Nightmare Weaver**.
 
 | | |
 |---|---|
@@ -17,12 +17,12 @@ Somnium adds the **Insomnia Plane**, a dimension of floating islands you first r
 **What you get**
 
 - A new dimension with **4 biomes**, original music and ambience
-- **8 creatures** and a **three-phase boss**
+- **12 creatures** and a **three-phase boss**
 - **6 structures** to explore, from peaceful gazebos to an upside-down tower
 - **Two new ores**, Lunarite and Umbrite, each strong in the other's half of the Plane
 - **Wakefulness gear**, an alternative to Netherite rather than a tier above it
 - Items that change how you move and fight: a time-slowing hourglass, a pendulum that cheats death, wings that need no fireworks
-- **4 treasure enchantments**, over 50 blocks and **16 advancements** that double as a guide
+- **4 treasure enchantments**, over 50 blocks and **18 advancements** that double as a guide
 
 **Contents:** [Getting started](#getting-started) · [Biomes](#biomes) · [Creatures](#creatures) · [Structures](#structures) · [The Nightmare Weaver](#the-nightmare-weaver) · [Items and recipes](#items-and-recipes) · [Enchantments](#enchantments) · [Blocks](#blocks) · [Advancements](#advancements) · [Installing](#installing) · [FAQ](#faq)
 
@@ -34,7 +34,7 @@ Somnium adds the **Insomnia Plane**, a dimension of floating islands you first r
 
 1. **Stay awake for three nights.** The game sends you a message when you are ready.
 2. **Lie down in any bed while holding a Clock.** After five seconds you wake up in the Awakening Clearing. The Clock is not consumed.
-3. **Look around the Dream.** No hostile creature spawns within 128 blocks of the center.
+3. **Look around the Dream.** No hostile creature spawns within 200 blocks of the center. Past that, watch for Sleepwalkers and for a ram that never blinks.
 4. **Go home** through the Awakening Portal in the Clearing.
 5. **Build a Nightmare Bed.** It takes you there and back whenever you like, with no need to stay awake.
 
@@ -45,7 +45,7 @@ Ordinary beds do not work in the Plane, but they do not explode either. If you d
 ### A path to the end
 
 1. Gather Dream Wool and Dream Logs, then craft the Nightmare Bed.
-2. Mine Lunarite in the Dream and make your first set. It is strongest in the Nightmare.
+2. Mine Lunarite in the Dream and make your first set. It is strongest in the Nightmare, and one piece is enough to calm the hostile creatures of the Dream.
 3. Walk past 600 blocks from the center and bring back Wakefulness Crystals and Essence from the Nightmare.
 4. Forge Wakefulness gear from Lunarite or Umbrite pieces.
 5. Find a Forgotten Observatory. Its chest always holds a map to the boss arena.
@@ -93,6 +93,8 @@ Shattered gears and giant clock hands in amber air, with sand that falls upward.
 | ![Cloud Allay](docs/readme/mob-cloud-allay.png) | **Cloud Allay**<br>20 HP, peaceful<br><br>Ring a Spectral Hand Bell nearby and it opens a rising draft that lifts you through the air. |
 | ![Mist Ram](docs/readme/mob-mist-ram.png) | **Mist Ram**<br>8 HP, peaceful<br><br>Shear it for 1 to 3 Dream Wool and breed it with Spectral Lavender. When hit, it dissolves into mist and reappears a few blocks away. |
 | ![Memory Firefly](docs/readme/mob-memory-firefly.png) | **Memory Firefly**<br>Cannot be hurt<br><br>Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo or a Windmill. |
+| ![Sleepwalker](docs/readme/mob-sleepwalker.png) | **Sleepwalker**<br>26 HP, 5 damage<br><br>Walks in its sleep and wakes to noise: running, jumping, breaking blocks, shooting. It goes to where it *heard* you, so stop, sneak and step aside.<br><br>**Drops:** 0 to 1 Raw Lunarite, rarely a Cloud Step book |
+| ![Sleepless Ram](docs/readme/mob-sleepless-ram.png) | **Sleepless Ram**<br>16 HP, 6 damage<br><br>Hides among Mist Rams, but never blinks or grazes. Come within 3 blocks, or try to shear it, and it opens its mouth and charges in a straight line.<br><br>**Drops:** 1 to 3 Dream Wool |
 
 ### The Nightmare
 
@@ -103,6 +105,12 @@ Shattered gears and giant clock hands in amber air, with sand that falls upward.
 | ![Distorted Vex](docs/readme/mob-distorted-vex.png) | **Distorted Vex**<br>14 HP, 6 damage<br><br>Attacks through walls. The sound of a bell or of amethyst stuns it for 3 seconds.<br><br>**Drops:** 0 to 1 Amethyst Shard |
 | ![Paralysis Sentinel](docs/readme/mob-paralysis-sentinel.png) | **Paralysis Sentinel**<br>40 HP, 10 damage<br><br>Frozen while anyone watches it, fast when nobody does. A frozen Sentinel takes only a quarter of the damage, unless you use a Wakefulness weapon. It is open for 1.5 seconds after it strikes.<br><br>**Drops:** 1 Wakefulness Essence |
 | ![Pendulum Specter](docs/readme/mob-pendulum-specter.png) | **Pendulum Specter**<br>45 HP, 6 damage<br><br>Bends time within 6 blocks. Every 4 seconds its aura switches between speeding everything up and slowing everything down.<br><br>**Drops:** 1 to 2 Spectral Gears, 0 to 2 Time Sand |
+| ![Bark Eye](docs/readme/mob-bark-eye.png) | **Bark Eye**<br>18 HP, 4 damage per tear<br><br>Closed, it is just another knot in a Paralysis tree. When you step in front of it, it opens, shoots tears and calls Crawling Phantoms and Vexes.<br><br>**Drops:** 0 to 2 Raw Umbrite |
+| ![Cuckoo](docs/readme/mob-cuckoo.png) | **Cuckoo**<br>20 HP, 6 damage<br><br>A little house on the ground. It creaks, then the bird leaps up to 12 blocks. Closed, the house takes a quarter of the damage: strike while the door is open. A Pendulum Specter's aura changes its rhythm.<br><br>**Drops:** 0 to 1 Spectral Gear |
+
+### The truce
+
+Wear **one piece of Lunarite armor** and Sleepwalkers and Sleepless Rams leave you alone. **One piece of Umbrite armor** does the same with Bark Eyes and Cuckoos. Hit one of them and that pair hunts you again for 30 seconds. The other creatures, and the Weaver, do not care what you wear.
 
 ---
 
@@ -304,13 +312,15 @@ Dream and Paralysis wood, polished Insomnia Stone and Insomnia Bricks are crafte
 
 ## Advancements
 
-The 16 advancements form a trail from your first sleepless night to the last craft.
+The 18 advancements form a trail from your first sleepless night to the last craft.
 
 | Advancement | How |
 |---|---|
 | **Three Nights Awake** | Go three nights without sleep, then lie down holding a Clock |
 | **Silver of Dreams** | Mine Lunarite from the stone of the Dream |
 | **Against the Current** | Enter the Nightmare in full Lunarite armor |
+| **One of Us** | Wearing a piece of Lunarite or Umbrite, spend 5 seconds in peace beside a creature that would attack you |
+| **Black Sheep** | Defeat a Sleepless Ram |
 | **Shortcut to Dreams** | Return to the Plane using a Nightmare Bed |
 | **No Fall, No Fear** | Fall more than 15 blocks onto a Dense Cloud |
 | **Peace in the Overworld** | Hang a Dream Catcher in the Overworld to keep Phantoms away |

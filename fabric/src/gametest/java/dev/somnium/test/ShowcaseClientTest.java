@@ -108,6 +108,10 @@ public class ShowcaseClientTest implements FabricClientGameTest {
             subjects.add(subject(mc, SomniumEntities.PARALYSIS_SENTINEL, 3.6F));
             subjects.add(subject(mc, SomniumEntities.PENDULUM_SPECTER, 3.6F));
             subjects.add(subject(mc, SomniumEntities.NIGHTMARE_WEAVER, 6.5F));
+            subjects.add(subject(mc, SomniumEntities.SLEEPWALKER, 3.4F));
+            subjects.add(subject(mc, SomniumEntities.SLEEPLESS_RAM, 2.2F));
+            subjects.add(subject(mc, SomniumEntities.BARK_EYE, 1.8F));
+            subjects.add(subject(mc, SomniumEntities.CUCKOO, 2.4F));
         });
         for (Subject subject : subjects) portrait(subject);
         dress("vigilia", 28, dev.somnium.item.WakefulnessItems.HELMET, dev.somnium.item.WakefulnessItems.CHESTPLATE, dev.somnium.item.WakefulnessItems.LEGGINGS, dev.somnium.item.WakefulnessItems.BOOTS, dev.somnium.item.WakefulnessItems.SWORD);

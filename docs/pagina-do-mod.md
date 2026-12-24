@@ -14,14 +14,14 @@ Texto pronto para colar na página. O nome da página é **Somnium: Plano da Ins
 
 **Somnium** acrescenta o **Plano da Insônia**, uma dimensão de ilhas flutuantes a que se chega ficando sem dormir.
 
-No centro fica o **Sonho**: bosques de nuvem, campos de lavanda, criaturas mansas e o que você precisa para se mover pelo ar. Quanto mais longe, mais perto do **Pesadelo**: estátuas que só andam quando você não olha, relógios que atrasam o seu passo, masmorras e um chefe, o **Tecelão de Pesadelos**.
+No centro fica o **Sonho**: bosques de nuvem, campos de lavanda, criaturas quase sempre mansas e o que você precisa para se mover pelo ar. Quanto mais longe, mais perto do **Pesadelo**: estátuas que só andam quando você não olha, relógios que atrasam o seu passo, masmorras e um chefe, o **Tecelão de Pesadelos**.
 
 - **4 biomas**, cada um com paisagem e som próprios, e música para o Sonho, o Pesadelo e o chefe
-- **8 criaturas** e **1 chefe** em três fases
+- **12 criaturas** e **1 chefe** em três fases
 - **6 estruturas**, de gazebos a uma torre invertida
 - **Equipamento de Vigília**: uma alternativa à Netherite, não um nível acima
 - **Itens que mudam o jeito de jogar**: uma ampulheta que atrasa o mundo, um pêndulo que devolve você no tempo, um manto que plana, asas que voam sem foguete
-- **14 conquistas** que servem de guia
+- **18 conquistas** que servem de guia
 - Em português e inglês, com legendas para os sons
 
 ### Como começar
@@ -61,14 +61,14 @@ Feito por José Bieco. Sons, músicas e texturas são originais. Usa a GeckoLib,
 
 **Somnium** adds the **Insomnia Plane**, a dimension of floating islands you reach by going without sleep.
 
-At its heart lies the **Dream**: cloud groves, lavender fields, gentle creatures and everything you need to move through the air. The farther you go, the closer you get to the **Nightmare**: statues that only walk while you look away, clocks that drag your steps, dungeons, and a boss, the **Nightmare Weaver**.
+At its heart lies the **Dream**: cloud groves, lavender fields, mostly gentle creatures and everything you need to move through the air. The farther you go, the closer you get to the **Nightmare**: statues that only walk while you look away, clocks that drag your steps, dungeons, and a boss, the **Nightmare Weaver**.
 
 - **4 biomes**, each with its own landscape and ambience, and music for the Dream, the Nightmare and the boss
-- **8 creatures** and **1 boss** with three phases
+- **12 creatures** and **1 boss** with three phases
 - **6 structures**, from gazebos to an inverted tower
 - **Wakefulness gear**: an alternative to Netherite, not a tier above it
 - **Items that change how you play**: an hourglass that slows the world, a pendulum that takes you back in time, a mantle that glides, wings that need no fireworks
-- **14 advancements** that double as a guide
+- **18 advancements** that double as a guide
 - In English and Brazilian Portuguese, with sound subtitles
 
 ### Getting started

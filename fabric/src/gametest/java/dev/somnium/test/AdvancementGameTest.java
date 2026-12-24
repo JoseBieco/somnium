@@ -37,7 +37,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class AdvancementGameTest {
-    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current", "truce");
+    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current", "truce", "black_sheep");
 
     /** O primeiro Cristal rende a conquista e mostra tudo o que se faz com ele. */
     @GameTest
@@ -246,6 +246,23 @@ public class AdvancementGameTest {
         TestPlayers.leave(player);
         arena.close();
         helper.assertTrue(dead && !other && mine, "mortas " + dead + ", outro dano " + other + ", jogador " + mine);
+        helper.succeed();
+    }
+
+    /** Só o Insone conta, e só pela mão do jogador. */
+    @GameTest(maxTicks = 60)
+    public void ovelhaNegra(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 280);
+        var player = arena.player(helper, 0, 0);
+        var hit = arena.level().damageSources().playerAttack(player);
+        arena.spawn(SomniumEntities.SLEEPLESS_RAM, 5, 1, 0).hurtServer(arena.level(), arena.level().damageSources().generic(), 100_000);
+        arena.spawn(SomniumEntities.SLEEPWALKER, 0, 1, 5).hurtServer(arena.level(), hit, 100_000);
+        boolean before = has(player, "black_sheep");
+        arena.spawn(SomniumEntities.SLEEPLESS_RAM, -5, 1, 0).hurtServer(arena.level(), hit, 100_000);
+        boolean after = has(player, "black_sheep");
+        TestPlayers.leave(player);
+        arena.close();
+        helper.assertTrue(!before && after, "antes " + before + ", depois " + after);
         helper.succeed();
     }
 
