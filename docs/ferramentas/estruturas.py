@@ -736,7 +736,7 @@ def manor_wing(room):
     return w
 
 
-def giant_room():
+def bedroom():
     """Quarto Gigante, dentro da ala alta do Casarão. As posições repetem RoomLayout.java; aqui o meio do piso é (14, 0, 14), e no arquivo, (20, 4, 21)."""
     c, edge, top = 14, 28, 15
     m = Model(29, 16, 29)
@@ -780,7 +780,10 @@ def giant_room():
         for z in (-8, 0, 8):
             for part in range(3): m.set(c + x, 1 + part, c + z, f'giant_lamp[lit=true,part={part}]')
     m.set(c, 1, c + 7, 'music_box[facing=south]')
-    manor_wing(m).save('giant_room')
+    return m
+
+
+def giant_room(): manor_wing(bedroom()).save('giant_room')
 
 
 if __name__ == '__main__':

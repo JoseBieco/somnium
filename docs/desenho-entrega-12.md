@@ -1,6 +1,6 @@
 # Entrega 12: o Casarão dos Armários (desenho)
 
-À espera do sim do autor. Recorte de `somnium-2.0-especificacao.md` (seções 3.2, 8.1, 9.1 e 10). Onde divergirem, vale este. Versão: `2.0.0-alpha.3`.
+Aprovado em 24/12/2026, com a forma A. Recorte de `somnium-2.0-especificacao.md` (seções 3.2, 8.1, 9.1 e 10). Onde divergirem, vale este. Versão: `2.0.0-alpha.3`.
 
 **Por quê:** o quarto e a luta estão aprovados, mas só existem por comando. Esta entrega dá a eles uma casa, um caminho e um jeito de achar.
 

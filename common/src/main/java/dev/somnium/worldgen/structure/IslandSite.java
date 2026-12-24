@@ -13,7 +13,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 public final class IslandSite {
     /** A Clareira, construída depois, limparia o que estivesse mais perto que isto. */
     public static final int CENTER_GAP = 64;
-    private static final int STEP = 16, LOWEST_LAND = 64, THINNEST = 4, THICKEST = 40;
+    static final int LOWEST_LAND = 64;
+    private static final int STEP = 16, THINNEST = 4, THICKEST = 40;
     private static final int[][] OFFSETS = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};
     /** Cantos e centro primeiro: reprovam a maioria dos lugares ruins com 5 colunas em vez de 25. */
     private static final int[] ORDER = {0, 4, 20, 24, 12, 2, 10, 14, 22, 1, 3, 5, 6, 7, 8, 9, 11, 13, 15, 16, 17, 18, 19, 21, 23};
@@ -86,7 +87,14 @@ public final class IslandSite {
         return context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
     }
 
-    private static Rotation door(int[] heights, int floor) {
+    /** As 25 alturas de uma grade de {@code footprint} blocos em volta do ponto. */
+    static int[] heights(Structure.GenerationContext context, int x, int z, int footprint) {
+        int[] heights = new int[25];
+        for (int cell = 0; cell < 25; cell++) heights[cell] = top(context, x + along(cell % 5, footprint), z + along(cell / 5, footprint));
+        return heights;
+    }
+
+    static Rotation door(int[] heights, int floor) {
         int south = 0, west = 0, north = 0, east = 0;
         for (int i = 1; i < 4; i++) {
             south += Math.abs(heights[20 + i] - floor);

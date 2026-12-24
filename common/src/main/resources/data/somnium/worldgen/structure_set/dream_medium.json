@@ -25,6 +25,10 @@
       {
         "other_set": "somnium:hanging_windmill",
         "chunk_count": 3
+      },
+      {
+        "other_set": "somnium:wardrobe_manor",
+        "chunk_count": 6
       }
     ],
     "locate_offset": [

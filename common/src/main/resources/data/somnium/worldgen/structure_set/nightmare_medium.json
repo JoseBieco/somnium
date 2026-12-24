@@ -29,6 +29,10 @@
       {
         "other_set": "somnium:dream_medium",
         "chunk_count": 4
+      },
+      {
+        "other_set": "somnium:wardrobe_manor",
+        "chunk_count": 6
       }
     ],
     "locate_offset": [
