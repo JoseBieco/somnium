@@ -14,7 +14,7 @@
 | O Ursinho não se perde nem se duplica | Provado: `PatchedBearGameTest`, 8 testes, também no Criativo |
 | Mapa em metade dos baús do Quarto Trancado | 22 de 40 baús num mundo de verdade, todos marcando a casa |
 | Shaders; dois computadores | **Não provado** |
-| Fotos e percurso aprovados | **Espera o autor** |
+| Fotos e percurso aprovados | Aprovados pelo autor |
 
 ## Vida do Bicho-Papão: de 400 para 440
 
