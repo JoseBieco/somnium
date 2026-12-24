@@ -40,13 +40,19 @@ public class ManorClientTest implements FabricClientGameTest {
                 house = (ManorIslandPiece) built.getPieces().getFirst();
             });
             shot("longe", 34, 24, 100, 25, 24, 30);
-            shot("frente", 14, 9, 72, 27, 20, 30);
-            shot("lado", 76, 30, 62, 24, 22, 24);
-            shot("fundos", -22, 26, -20, 22, 22, 20);
-            shot("hall", 30, 5, 36, 29, 6, 16);
-            shot("corredor", 14, 10, 34, 14, 9, 10);
-            shot("jantar", 17, 3, 35, 12, 2, 16);
-            shot("galeria", 6, 12, 46, 30, 19, 40);
+            shot("frente", 14, 9, 72, 27, 14, 30);
+            shot("lado", 72, 14, 50, 30, 10, 22);
+            shot("hall", 31, 4, 35, 27, 4, 16);
+            shot("hall_volta", 29, 9, 17, 27, 2, 34);
+            shot("jantar", 17, 4, 34, 12, 1, 18);
+            shot("cozinha", 7, 4, 34, 4, 1, 26);
+            shot("biblioteca", 36, 4, 12, 20, 1, 10);
+            shot("armario", 17, 10, 18, 11, 9, 18);
+            shot("corredor", 34, 10, 11, 12, 9, 11);
+            shot("corredor_oeste", 14, 10, 34, 14, 9, 16);
+            shot("sotao", 22, 37, 14, 24, 34, 31);
+            shot("sotao_volta", 20, 37, 30, 25, 34, 10);
+            shot("torre", 40, 24, 37, 43, 22, 38);
         } finally {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();

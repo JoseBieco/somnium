@@ -22,7 +22,7 @@ public class ManorGameTest {
     private static final String ID = "wardrobe_manor";
     /** Onde se tem de chegar a pé, na ordem do caminho. */
     private static final List<Spot> PATH = List.of(new Spot("alpendre", 31, 1, 40), new Spot("hall", 31, 1, 30), new Spot("jantar", 11, 1, 28), new Spot("cozinha", 5, 1, 32), new Spot("biblioteca", 23, 1, 11),
-        new Spot("patamar", 29, 5, 18), new Spot("mezanino", 22, 8, 17), new Spot("corredor", 14, 8, 28), new Spot("começo da galeria", 13, 8, 39), new Spot("varanda", 31, 19, 40), new Spot("Quarto", 24, 19, 24),
+        new Spot("patamar", 29, 5, 18), new Spot("mezanino", 22, 8, 17), new Spot("corredor", 13, 8, 28), new Spot("começo da galeria", 13, 8, 39), new Spot("varanda", 31, 19, 40), new Spot("Quarto", 24, 19, 24),
         new Spot("sótão", 14, 34, 23), new Spot("alto da torre", 42, 22, 36));
 
     private record Spot(String name, int x, int y, int z) {}
@@ -54,6 +54,33 @@ public class ManorGameTest {
             helper.assertTrue(!shortcut.contains(at(start, 24, 19, 24)) && !shortcut.contains(at(start, 31, 19, 40)), Rotation.values()[i] + ": há um atalho até o Quarto");
             StructureSite.release(plane, start);
         }
+        helper.succeed();
+    }
+
+    /** O corredor: doze armários inquietos, dois com visita e um Rastejante solto. No jardim, uma Sentinela. */
+    @GameTest(maxTicks = 100)
+    public void conteudo(GameTestHelper helper) {
+        ServerLevel plane = StructureSite.plane(helper);
+        var start = fake(plane, new BlockPos(9000, 100, -3400), Rotation.CLOCKWISE_90);
+        for (var chunk : StructureSite.chunks(start)) StructureSite.place(plane, start, chunk);
+        int restless = 0, guests = 0, dark = 0;
+        var chests = new java.util.TreeSet<String>();
+        for (BlockPos pos : BlockPos.betweenClosed(at(start, 0, 0, 0), at(start, 47, 45, 67))) {
+            var entity = plane.getBlockEntity(pos);
+            if (entity instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity box && box.getLootTable() != null) chests.add(box.getLootTable().identifier().getPath());
+            if (entity instanceof dev.somnium.block.FurnitureBlockEntity furniture && furniture.isRestless()) {
+                restless++;
+                if (furniture.saveCustomOnly(plane.registryAccess()).getBooleanOr("guest", false)) guests++;
+                if (pos.getY() == at(start, 0, 8, 0).getY() && plane.getBlockState(pos).getValue(dev.somnium.block.WardrobeBlock.OPEN) == 0) dark++;
+            }
+        }
+        var box = net.minecraft.world.phys.AABB.encapsulatingFullBlocks(at(start, 0, 0, 0), at(start, 47, 45, 67));
+        var mobs = plane.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box).stream().map(mob -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath()).sorted().toList();
+        plane.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box).forEach(net.minecraft.world.entity.Entity::discard);
+        StructureSite.release(plane, start);
+        helper.assertTrue(restless == 12 && guests == 2 && dark == 12, "inquietos " + restless + ", com visita " + guests + ", fechados " + dark);
+        helper.assertTrue(chests.containsAll(List.of("chests/manor_attic", "chests/manor_common", "chests/manor_library", "chests/manor_wardrobe")), "baús " + chests);
+        helper.assertTrue(mobs.equals(List.of("crawling_phantom", "paralysis_sentinel")), "criaturas " + mobs);
         helper.succeed();
     }
 

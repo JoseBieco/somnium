@@ -10,6 +10,7 @@ DX, DZ, FIRST, UP = 4, 1, 7, 14
 X0, X1, Z0, Z1 = 9, 39, 7, 37  # paredes de fora, no prumo das da ala
 WALL_X, WALL_Z = 19, 15  # paredes de dentro: a oeste do hall e ao norte dele
 TOWER, TOWER_R, TOWER_TOP = (42, 36), 4, 34
+OAK = 'mc:stripped_dark_oak_log'  # por dentro: a viga clara de fora pesaria demais
 SHAFT = (8, 22)  # por dentro da chaminé
 POSTS = (3, 11, 19, 27)
 PLANKS, BRICK, STONE, TILES = 'paralysis_planks', 'insomnia_bricks', 'polished_insomnia_stone', 'mc:deepslate_tiles'
@@ -97,7 +98,7 @@ def lower():
                 mezzanine = inside and z <= WALL_Z + 5 and (x <= 24 or x >= 34)
                 if edge: block = (BRICK if y < 3 else timber(a, y % FIRST, along))
                 elif y == 0: block = PLANKS
-                elif inner: block = PLANKS if y % FIRST else BEAM + f"[axis={'x' if z == WALL_Z else 'z'}]"
+                elif inner: block = PLANKS if y % FIRST else OAK + f"[axis={'x' if z == WALL_Z else 'z'}]"
                 elif y == FIRST and (not inside or mezzanine): block = PLANKS
                 else: block = 'air'
                 m.set(x, y, z, block)
@@ -181,7 +182,7 @@ def facade(m, sides):
 def paper(rng, y, kinds):
     """Rodapé de tábua, papel de parede, e mais rasgo perto do chão."""
     if y % FIRST == 1: return PLANKS
-    if y % FIRST == 6: return 'polished_insomnia_stone' if y < FIRST else BEAM + '[axis=x]'
+    if y % FIRST == 6: return 'polished_insomnia_stone' if y < FIRST else OAK + '[axis=x]'
     return rng.choice(kinds) if rng.random() > (.28 if y % FIRST == 2 else .08) else 'torn_wallpaper'
 
 
@@ -196,7 +197,7 @@ def lining(m):
                 here = m.get(x, y, z)
                 if wall:
                     if here == 'air' and not (x > 37 and z > 32) and all(m.get(a, y, b) not in ('air', 'lit_window') for a, b in wall): m.set(x, y, z, paper(rng, y, kinds(x, y, z)))
-                elif (x == WALL_X and z > WALL_Z or z == WALL_Z) and here == PLANKS and y != FIRST: m.set(x, y, z, BEAM + '[axis=y]' if (x + z) % 6 == 0 else paper(rng, y, kinds(x, y, z)))
+                elif (x == WALL_X and z > WALL_Z or z == WALL_Z) and here == PLANKS and y != FIRST: m.set(x, y, z, OAK + '[axis=y]' if (x + z) % 6 == 0 else paper(rng, y, kinds(x, y, z)))
 
 
 def rug(m, x0, y, z0, x1, z1):
@@ -218,7 +219,7 @@ def lamp(m, x, y, z):
 def beams(m, y, along, x0, x1, z0, z1, at):
     for k in at:
         for x, z in ([(a, k) for a in range(x0, x1 + 1)] if along == 'x' else [(k, b) for b in range(z0, z1 + 1)]):
-            if m.get(x, y, z) == 'air': m.set(x, y, z, BEAM + f'[axis={along}]')
+            if m.get(x, y, z) == 'air': m.set(x, y, z, OAK + f'[axis={along}]')
 
 
 def hall(m):
@@ -234,7 +235,7 @@ def hall(m):
             r = abs(dx) + abs(dz)
             if r <= 3: m.set(cx + dx, 0, cz + dz, 'mc:cracked_deepslate_tiles')
             if r == 2 and dx * dz == 0: m.set(cx + dx, 1, cz + dz, 'mc:candle[candles=3,lit=%s]' % str(dx < 0 or dz > 0).lower())
-            elif r == 1 or r == 0: m.set(cx + dx, 1, cz + dz, BEAM + f"[axis={'x' if dx else 'z' if dz else 'y'}]")
+            elif r == 1 or r == 0: m.set(cx + dx, 1, cz + dz, OAK + f"[axis={'x' if dx else 'z' if dz else 'y'}]")
     m.fill(cx, 2, cz, cx, 3, cz, 'mc:iron_chain[axis=y]'); m.fill(cx, 11, 27, cx, 12, 27, 'mc:iron_chain[axis=y]')
     for x, z in ((cx + 2, cz + 2), (cx - 1, cz - 3)): m.set(x, 1, z, 'spectral_cobweb')
     for i, x in enumerate((27, 28, 30, 31)): m.set(x, 6 + (i in (1, 2)), WALL_Z + 1, f'picture_frame[facing=south,image={(0, 1, 5, 2)[i]}]')
@@ -245,6 +246,8 @@ def hall(m):
     wardrobe(m, 26, 1, 35, 'north'); m.set(27, 1, 35, 'bedside_table[facing=north,open=true]'); m.set(27, 2, 35, 'mc:candle[candles=1,lit=true]')
     for x in (22, 23): m.set(x, 1, 35, 'paralysis_stairs[facing=south]')
     m.set(36, 1, 28, 'paralysis_stairs[facing=west]'); m.set(36, 1, 27, 'bedside_table[facing=west,open=false]'); m.set(36, 2, 27, 'mc:potted_dead_bush')
+    for x in (24, 34): m.set(x, FIRST + 2, 20, 'mc:candle[candles=3,lit=true]')
+    for x in (27, 31): m.set(x, 5, 21, 'paralysis_fence'); m.set(x, 6, 21, 'mc:lantern[hanging=false]')
     m.set(21, 1, 17, 'letter_block'); m.set(22, 1, 17, 'letter_block'); m.set(21, 2, 17, 'letter_block'); m.set(37, 1, 17, 'mc:decorated_pot')
     m.set(36, 1, 18, 'spectral_cobweb')
 
@@ -291,7 +294,7 @@ def library(m):
     for x in range(X0 + 1, X1):
         for z, skip in ((8, (15, 16, 17, 23, 24, 25, 31, 32, 33)), (14, (*range(10, 13), *range(21, 26)))):
             if x in skip: continue
-            for y in range(1, 6): m.set(x, y, z, BEAM + '[axis=y]' if x % 7 == 0 else 'mc:chiseled_bookshelf[facing=%s,slot_0_occupied=true,slot_1_occupied=false,slot_2_occupied=true,slot_3_occupied=true,slot_4_occupied=false,slot_5_occupied=true]' % ('south' if z == 8 else 'north') if rng.random() < .22 else 'mc:bookshelf')
+            for y in range(1, 6): m.set(x, y, z, OAK + '[axis=y]' if x % 7 == 0 else 'mc:chiseled_bookshelf[facing=%s,slot_0_occupied=true,slot_1_occupied=false,slot_2_occupied=true,slot_3_occupied=true,slot_4_occupied=false,slot_5_occupied=true]' % ('south' if z == 8 else 'north') if rng.random() < .22 else 'mc:bookshelf')
     for y in range(1, 6): m.set(19, y, 9, 'mc:ladder[facing=south]')  # a escada que corria no trilho
     for x in range(10, 15): m.set(x, 5, 9, 'mc:iron_chain[axis=x]')
     rug(m, 28, 0, 10, 33, 12)
@@ -305,14 +308,15 @@ def library(m):
 def corridor(m):
     """Doze armários que se abrem no escuro, e abajures apagados que qualquer um pode acender. É a regra da luta, sem o chefe."""
     y = FIRST + 1
-    rug(m, 11, FIRST, 10, 37, 12); rug(m, 13, FIRST, 13, 15, 35)
+    for x in range(11, 38): m.set(x, y, 11, 'mc:red_carpet')  # passadeira solta: retalho no piso apareceria no teto de baixo
+    for z in range(12, 36): m.set(14, y, z, 'mc:red_carpet')
     beams(m, UP - 1, 'z', 0, 0, 8, 14, (18, 26, 34)); beams(m, UP - 1, 'x', X0 + 1, WALL_X - 1, 0, 0, (20, 24, 30))
     niches = [(x, 9, 'south') for x in (12, 20, 28, 36)] + [(x, 14, 'north') for x in (27, 32)] + [(11, z, 'east') for z in (18, 26, 32)] + [(18, z, 'west') for z in (18, 26, 32)]
     for i, (x, z, facing) in enumerate(niches):
         across = (1, 0) if facing in ('north', 'south') else (0, 1); back = {'north': (0, 1), 'south': (0, -1), 'east': (-1, 0), 'west': (1, 0)}[facing]
         for side in (-1, 1):
             px, pz = x + side * across[0], z + side * across[1]
-            m.fill(px, y, pz, px, y + 2, pz, BEAM + '[axis=y]'); m.set(px, y + 3, pz, 'letter_block' if (i + side) % 5 == 0 else 'patchwork')
+            m.fill(px, y, pz, px, y + 2, pz, OAK + '[axis=y]'); m.set(px, y + 3, pz, 'letter_block' if (i + side) % 5 == 0 else 'patchwork')
         m.set(x, y + 2, z, f'paralysis_stairs[facing={OPPOSITE[facing]},half=top]'); m.set(x, y + 3, z, 'patchwork')
         data = {'restless': Byte(1), 'guest': Byte(i in (2, 7))}
         if i in (1, 4, 6, 9): data['LootTable'] = 'somnium:chests/manor_wardrobe'
@@ -368,7 +372,22 @@ def attic(m):
     for x, dy, z in ((29, 0, 11), (30, 0, 11), (30, 0, 12), (29, 1, 11), (31, 0, 11), (16, 0, 25), (17, 0, 25)): put(x, dy, z, 'patchwork')
     wardrobe(m, 24, y, 10, 'south'); m.chest(26, y, 10, 'manor_attic'); put(22, 0, 10, 'mc:barrel[facing=up]'); put(21, 0, 10, 'mc:barrel[facing=south]'); put(22, 1, 10, 'mc:candle[candles=3,lit=true]')
     for x, z in ((15, 18), (32, 30), (28, 10), (20, 31)): put(x, 0, z, 'spectral_cobweb')
-    for x in (19, 29): put(x, 0, 18, 'paralysis_fence'); put(x, 1, 18, 'paralysis_fence')
+    for x in (X0, X1):  # a mureta sob a água do telhado
+        for z in range(Z0, Z1 + 1):
+            for k in range(20, 27):
+                if m.get(x, k, z) is not None: break
+                m.set(x, k, z, PLANKS)
+    for z in (15, 23, 29):  # pontaletes e linhas do telhado
+        for x in (19, 29): m.fill(x, y, z, x, y + 5, z, OAK + '[axis=y]')
+        for x in range(14, 35):
+            if m.get(x, y + 6, z) in (None, 'air'): m.set(x, y + 6, z, OAK + '[axis=x]')
+    rng = random.Random(41); pile = ('mc:barrel[facing=up]', 'patchwork', 'letter_block', 'mc:bookshelf', 'mc:decorated_pot', 'patchwork', 'mc:barrel[facing=east]', 'mc:white_wool')
+    for z in range(9, 35):  # o que se encosta e se esquece
+        for x in (12, 13, 14, 33, 34, 35):
+            if rng.random() < .42 and not 21 <= z <= 24: put(x, 0, z, rng.choice(pile)); rng.random() < .3 and put(x, 1, z, rng.choice(pile[1:3]))
+    for x, z in ((21, 17), (22, 17), (21, 18), (22, 18)): put(x, 0, z, 'paralysis_fence'); put(x, 1, z, 'mc:white_carpet')  # mesa coberta com lençol
+    for i, x in enumerate(range(24, 30)): put(x, 0, 16, 'letter_block' if i % 2 else 'mc:cut_copper_slab[type=bottom]')  # trenzinho
+    m.set(24, y + 5, 23, 'mc:lantern[hanging=true]')
     put(32, 0, 20, 'small_music_box[facing=west]')
 
 
