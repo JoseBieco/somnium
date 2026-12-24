@@ -78,7 +78,8 @@ public final class SomniumEntities {
         ABYSSAL_PHANTOM = monster(registrar, "abyssal_phantom", EntityType.Builder.of(AbyssalPhantom::new, MobCategory.MONSTER).sized(1.4F, 0.7F).eyeHeight(0.4F).clientTrackingRange(10), AbyssalPhantom.createAttributes());
         CRAWLING_PHANTOM = monster(registrar, "crawling_phantom", EntityType.Builder.of(CrawlingPhantom::new, MobCategory.MONSTER).sized(1.1F, 0.6F).eyeHeight(0.4F).clientTrackingRange(8), CrawlingPhantom.createAttributes());
         DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
-        PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
+        // Sem a marca do Pacífico: ela some sozinha, e as estátuas ficam.
+        PARALYSIS_SENTINEL = hostile(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes(), Monster::checkMonsterSpawnRules);
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
         SLEEPWALKER = monster(registrar, "sleepwalker", EntityType.Builder.of(Sleepwalker::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8), Sleepwalker.createAttributes(), Sleepwalker::canSpawn);
         SLEEPLESS_RAM = monster(registrar, "sleepless_ram", EntityType.Builder.of(SleeplessRam::new, MobCategory.MONSTER).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10), SleeplessRam.createAttributes());
@@ -125,7 +126,11 @@ public final class SomniumEntities {
     }
 
     private static <T extends Monster> EntityType<T> monster(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes, SpawnPlacements.SpawnPredicate<T> rules) {
-        EntityType<T> type = entity(registrar, name, builder.notInPeaceful());
+        return hostile(registrar, name, builder.notInPeaceful(), attributes, rules);
+    }
+
+    private static <T extends Monster> EntityType<T> hostile(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes, SpawnPlacements.SpawnPredicate<T> rules) {
+        EntityType<T> type = entity(registrar, name, builder);
         registrar.attributes(type, attributes);
         registrar.spawnPlacement(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, rules);
         spawnEgg(registrar, name, type);

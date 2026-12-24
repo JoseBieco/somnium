@@ -32,6 +32,7 @@
             "dev.somnium.test.CrawlingPhantomGameTest",
       "dev.somnium.test.DistortedVexGameTest",
       "dev.somnium.test.SentinelGameTest",
+      "dev.somnium.test.StatueGameTest",
       "dev.somnium.test.TimeZoneGameTest",
       "dev.somnium.test.SpecterGameTest",
       "dev.somnium.test.WakefulnessGameTest",
