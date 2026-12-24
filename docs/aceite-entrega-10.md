@@ -1,12 +1,12 @@
-# Aceite da Entrega 10 (1.1.0-rc.1)
+# Aceite da Entrega 10 (1.1.0)
 
-24/12/2026, Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.0, GeckoLib 5.6. Medido com o jar da `1.1.0-alpha.4`; a `1.1.0-rc.1` só muda o número da versão e os textos.
+24/12/2026, Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.0, GeckoLib 5.6. Medido com o jar da `1.1.0-alpha.4`; a `1.1.0-rc.1` e a `1.1.0` só mudam o número da versão e os textos.
 
 | # | Critério | Situação |
 |---|---|---|
 | 10.1 | Mundo da 1.0 abre na 1.1 sem perder nada | Provado |
 | 10.2 | 5 jogadores acima de 18 TPS | Provado: 20,0 |
-| 10.3 | Partida do zero ao Fuso | Falta: depende de uma pessoa, com `guia-de-partida.md` |
+| 10.3 | Partida do zero ao Fuso | Não registrado. A `1.1.0` foi preparada a pedido do autor sem essa partida |
 | 10.4 | README, página, imagens e histórico em dia | Provado: textos revistos frase a frase |
 | – | Servidor com dois clientes nos lugares da Entrega 9 | Provado; não tinha sido feito na Entrega 9 |
 
@@ -45,10 +45,16 @@ Na primeira rodada ela acordou antes da hora: o teste punha os jogadores no ar, 
 
 ## Testes automáticos
 
-`./gradlew build`, `:fabric:runGameTest` e `:fabric:runClientGameTest` na `1.1.0-rc.1`: testes de regras, 414 GameTests e todos os testes de tela aprovados.
+`./gradlew build`, `:fabric:runGameTest` e `:fabric:runClientGameTest` na `1.1.0-rc.1` e de novo na `1.1.0`: testes de regras, 414 GameTests e todos os testes de tela aprovados.
+
+Na primeira rodada da `1.1.0`, `StructureBaseGameTest.umaVezSo` falhou uma vez ("4 baús e 2 mobs"). O defeito era do teste: ele procurava as criaturas antes de a área terminar de carregar, com o computador ocupado por duas suítes. A busca agora espera a área; a suíte inteira passou em seguida.
+
+O jar final também abriu num servidor dedicado com dois clientes, e as 6 conferências do Círculo de Estátuas passaram.
+
+O jar da `1.1.0` tem os mesmos 1.514 arquivos do da rc.1, iguais byte a byte, menos os dois que guardam o número da versão.
 
 ## O que falta
 
-- As partidas de pessoas, que também seguram a `1.0.0`.
+- Uma partida completa de uma pessoa, do zero ao Fuso, com `guia-de-partida.md`. Só ela diz quanto demora o caminho e se a luta é justa. A `1.0.0` esperava pela mesma partida e não foi lançada; a `1.1.0` inclui tudo dela.
 - Sodium, Iris, JEI, Xaero's Minimap e Mod Menu foram testados na 1.0, não na 1.1.
 - Linux e conexão lenta não foram testados.
