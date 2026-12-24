@@ -42,6 +42,9 @@
     "somnium:night_light",
     "somnium:torn_wallpaper",
     "somnium:checkered_tiles",
-    "somnium:porcelain_tiles"
+    "somnium:porcelain_tiles",
+    "somnium:wardrobe",
+    "somnium:bedside_table",
+    "somnium:small_music_box"
   ]
 }

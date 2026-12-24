@@ -9,6 +9,7 @@ O Casarão dos Armários inteiro, em volta do Quarto. Ele nasce sozinho na Flore
 - **Ursinho Remendado:** mora no Hall. Uma Lã Onírica conserta o braço, e ele segue você pela casa. Na luta, acende um abajur a cada 10 segundos e aponta por onde o Bicho-Papão vai sair; no Esconde-esconde, só cobre os olhos. Não morre. Depois da vitória, agachar e clicar com a mão vazia o leva para casa, onde ele guarda 1 item.
 - **Quatro blocos:** Papel de Parede Rasgado, Piso Xadrez, Azulejo de Porcelana e Quadro, com seis imagens.
 - **Três móveis:** Guarda-roupa, com 27 espaços; Criado-mudo, com 9; e Caixinha de Música, que toca o tema do Casarão ou os discos do mod.
+- **Bicho-Papão:** vida de 400 para 440.
 - **Mapa do Casarão** em metade dos baús do Quarto Trancado.
 
 ## 2.0.0-alpha.2

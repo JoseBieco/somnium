@@ -56,6 +56,8 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/updraft:** `entity/updraft/start`
 
+**entity/patched_bear:** `entity/patched_bear/hum1`, `entity/patched_bear/hum2`, `entity/patched_bear/hum3`, `entity/patched_bear/mend`, `entity/patched_bear/squeak1`, `entity/patched_bear/squeak2`, `entity/patched_bear/squeak3`
+
 **item/astral_clock:** `item/astral_clock/use`
 
 **item/bogeyman_hanger:** `item/bogeyman_hanger/catch`, `item/bogeyman_hanger/hit`, `item/bogeyman_hanger/throw`
@@ -70,4 +72,4 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **music:** `music/bogeyman`, `music/boss`, `music/dream`, `music/nightmare`
 
-**records:** `records/insomnia`
+**records:** `records/insomnia`, `records/insomnia_box`, `records/manor`

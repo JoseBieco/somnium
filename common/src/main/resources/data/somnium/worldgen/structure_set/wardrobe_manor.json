@@ -16,15 +16,15 @@
       },
       {
         "other_set": "somnium:inverted_pendulum_tower",
-        "chunk_count": 6
+        "chunk_count": 5
       },
       {
         "other_set": "somnium:allay_gazebo",
-        "chunk_count": 6
+        "chunk_count": 5
       },
       {
         "other_set": "somnium:hanging_windmill",
-        "chunk_count": 6
+        "chunk_count": 5
       }
     ],
     "locate_offset": [
@@ -35,7 +35,7 @@
     "min_radius": 800,
     "salt": 1864214,
     "separation": 10,
-    "spacing": 28
+    "spacing": 24
   },
   "structures": [
     {
