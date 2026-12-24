@@ -811,5 +811,21 @@
     "sounds": [
       "somnium:entity/bogeyman/grab"
     ]
+  },
+  "music_disc.manor": {
+    "sounds": [
+      {
+        "name": "somnium:records/manor",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.insomnia_box": {
+    "sounds": [
+      {
+        "name": "somnium:records/insomnia_box",
+        "stream": true
+      }
+    ]
   }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium:polished_insomnia_stone",
+    "D": "somnium:dream_stone"
+  },
+  "pattern": [
+    "#D",
+    "D#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium:checkered_tiles"
+  }
+}

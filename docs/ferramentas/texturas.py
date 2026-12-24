@@ -2,7 +2,7 @@
 import math
 import os
 import random
-from PIL import Image
+from PIL import Image, ImageDraw
 
 OUT = 'common/src/main/resources/assets/somnium/textures/'
 WOOD = [(74, 60, 112), (94, 78, 136), (120, 102, 164), (139, 121, 183), (160, 143, 201)]
@@ -1420,7 +1420,70 @@ def sleeve():
     return im
 
 
+def torn_wallpaper():
+    """O papel desbotado, arrancado em duas tiras que deixam ver a tábua."""
+    im, wood = wallpaper(True), planks(DEAD)
+    left, right = (4, 4, 5, 5, 6, 5, 4, 3, 3, 2, 2, 3, 2, 1, 1, 0), (0, 0, 0, 1, 1, 2, 2, 4, 5, 5, 6, 7, 6, 6, 7, 7)
+    for y in range(16):
+        for x in range(16):
+            a, b = left[y], 16 - right[y]
+            if 0 < a and 1 <= x < 1 + a or x >= b: im.putpixel((x, y), wood.getpixel((x, y))[:3] + (255,))
+            elif a and x == 1 + a or x == b - 1 and right[y]: im.putpixel((x, y), rgba(PAPER[3]))  # a beirada enrolada pega a luz
+    return im
+
+
+def tiles(light, dark, seed):
+    """Quatro ladrilhos de 8 com rejunte, luz no alto à esquerda e uma quina lascada."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            u, v, pal = x % 8, y % 8, light if (x // 8 + y // 8) % 2 == 0 else dark
+            tone = 0 if u == 7 or v == 7 else 3 if u == 0 or v == 0 else 1 if (x * 5 + y * 3 + seed) % 11 == 0 else 2
+            im.putpixel((x, y), rgba(pal[tone]))
+    for x, y in ((8, 6), (9, 6), (8, 5), (6, 14)): im.putpixel((x, y), rgba(DEAD[1]))
+    return im
+
+
+def porcelain():
+    """Azulejo branco com uma florzinha petróleo no encontro das quatro peças."""
+    white = [(132, 134, 140), (176, 178, 180), (196, 198, 196), (218, 219, 212)]; im = tiles(white, white, 4)
+    for cx, cy in ((3, 3), (11, 11)):
+        for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0)): im.putpixel((cx + dx, cy + dy), rgba(PETROL[3]))
+        im.putpixel((cx, cy), rgba(MUSTARD[2]))
+    return im
+
+
+PICTURES = 6
+
+
+def picture(which):
+    """Quem morava aqui. Ninguém tem rosto."""
+    im = new(); d = ImageDraw.Draw(im); box = lambda a, b, color: d.rectangle((*a, *b), fill=rgba(color))
+    skin, night = PAPER[3], [(24, 26, 48), (38, 44, 72)]
+    box((0, 0), (15, 15), PETROL[1] if which in (0, 2) else WINE[0] if which in (1, 5) else night[0])
+    if which == 0:  # a dona da casa
+        box((5, 4), (10, 6), WINE[1]); box((6, 5), (9, 9), skin); box((5, 5), (5, 10), WINE[1]); box((10, 5), (10, 10), WINE[1]); box((3, 11), (12, 13), WINE[2]); box((6, 10), (9, 10), PAPER[1]); box((7, 11), (8, 11), MUSTARD[3])
+    elif which == 1:  # o de chapéu
+        box((5, 3), (10, 5), DEAD[0]); box((4, 5), (11, 5), DEAD[3]); box((6, 6), (9, 9), skin); box((4, 10), (11, 13), DEAD[2]); box((7, 10), (8, 12), PAPER[2]); box((7, 11), (7, 11), WINE[3])
+    elif which == 2:  # a criança e o ursinho
+        box((5, 5), (8, 6), MUSTARD[1]); box((5, 7), (8, 9), skin); box((4, 10), (9, 13), PETROL[3]); box((10, 9), (12, 13), MUSTARD[2]); box((10, 8), (10, 8), MUSTARD[1]); box((12, 8), (12, 8), MUSTARD[1]); box((11, 10), (11, 10), DEAD[0])
+    elif which == 3:  # a casa
+        box((2, 11), (13, 13), PETROL[0]); box((5, 7), (10, 11), DEAD[3]); box((6, 5), (9, 6), WINE[1]); box((7, 4), (8, 4), WINE[1]); box((6, 8), (6, 9), AMBER[1]); box((9, 8), (9, 9), AMBER[0]); box((11, 3), (12, 4), PAPER[3]); box((3, 4), (3, 4), PAPER[2])
+    elif which == 4:  # o armário entreaberto
+        box((4, 3), (11, 13), PETROL[2]); box((4, 3), (11, 3), WINE[2]); box((7, 4), (9, 13), DEAD[0]); box((7, 7), (7, 7), AMBER[1]); box((9, 7), (9, 7), AMBER[1]); box((6, 8), (6, 8), MUSTARD[3]); box((2, 13), (13, 13), DEAD[1])
+    else:  # a família, com um deles riscado
+        for x, color in ((2, PETROL[2]), (6, WINE[2]), (10, MUSTARD[1])): box((x + 1, 6), (x + 2, 8), skin); box((x, 9), (x + 3, 13), color)
+        for i in range(4): im.putpixel((10 + i, 5 + i), rgba(DEAD[0])); im.putpixel((13 - i, 5 + i), rgba(DEAD[0]))
+    for i in range(16):  # moldura
+        for x, y, tone in ((i, 0, 3), (0, i, 2), (i, 15, 1), (15, i, 1)): im.putpixel((x, y), rgba(MUSTARD[tone]))
+        if 0 < i < 15:
+            for x, y in ((i, 1), (1, i), (i, 14), (14, i)): im.putpixel((x, y), rgba(MUSTARD[0]))
+    return im
+
+
 def main():
+    save(torn_wallpaper(), 'block/torn_wallpaper'); save(tiles([PAPER[0], PAPER[1], PAPER[2], PAPER[3]], DEAD[:4], 0), 'block/checkered_tiles'); save(porcelain(), 'block/porcelain_tiles')
+    for i in range(PICTURES): save(picture(i), f'block/picture_{i}')
     os.makedirs(OUT + 'mob_effect', exist_ok=True); save(hanger(), 'item/bogeyman_hanger'); save(courage(), 'mob_effect/courage'); save(sleeve(), 'entity/grabbing_sleeve')
     save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
     for kind in GLYPHS: save(letter_block(kind), f'block/letter_block_{kind}')

@@ -9,6 +9,9 @@ from sintese import *
 from sons import LULLABY, bowed, clockwork, whoosh
 
 BEAT = 60 / 88
+# O tema do disco e do Tecelão, em ré menor: (tempo, nota).
+THEME = [[(0, 74), (1, 77), (2, 76)], [(0, 74), (2, 69)], [(0, 70), (1, 74), (2, 72), (2.5, 70)], [(0, 69), (1.5, 73)],
+         [(0, 81), (1, 77), (2, 79)], [(0, 77), (2, 74)], [(0, 75), (1, 74), (2, 70)], [(0, 73), (1, 76), (2, 69)]]
 
 
 class Mix:
@@ -322,7 +325,34 @@ def insomnia():
     return mix
 
 
-TRACKS = {'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+def music_box(melody, chords, beat, bars, seed, sharp=0):
+    """Só a caixinha: a melodia, um baixo e dois toques por compasso. Perde corda no fim. Mono, para tocar de um lugar."""
+    rng, mix = np.random.default_rng(seed), np.zeros(int((bars * 3 * beat + 4) * RATE))
+    for bar in range(bars):
+        slow = max(0, bar - bars + 4) * .05
+        at, chord = bar * 3 * beat + slow * max(0, bar - bars + 4), chords[bar % len(chords)]
+        put(mix, at, worn_bell(chord[0] + 24, 2.2), .1)
+        for k in (1, 2): put(mix, at + k * (beat + slow), worn_bell(chord[1 + k % 2] + 12, 1.4), .06)
+        if bar >= 2:
+            for start, note, *_ in melody[(bar - 2) % len(melody)]:
+                put(mix, at + start * (beat + slow) + rng.uniform(0, .012), box(note + 12 + sharp, 2.4), .24)
+                if bar % 16 >= 10: put(mix, at + start * (beat + slow) + .02, box(note + 24 + sharp, 1.2), .06)
+        for k in range(6): put(mix, at + k * beat / 2, tick(rng, k % 2), .012)  # os dentes do cilindro
+    mix = mix + .25 * room(mix, 1.2, 1, 4200, seed=seed)[:len(mix)]
+    return mix * .6 / np.abs(mix).max() * np.minimum(1, np.arange(len(mix))[::-1] / (RATE * 2))
+
+
+def manor():
+    """O tema do Casarão: a cantiga do Quarto como era antes de alguém entrar no armário, em tom maior emprestado e sem pressa."""
+    return music_box(LULLABY, [(33, 57, 60), (29, 57, 60), (24, 55, 60), (31, 55, 59), (26, 57, 62), (28, 56, 59), (28, 56, 64), (33, 57, 60)], 60 / 112, 34, 21)
+
+
+def insomnia_box():
+    """O disco "Insônia" em caixinha."""
+    return music_box(THEME, [(38, 57, 62), (34, 53, 62), (31, 55, 58), (33, 52, 61)], BEAT, 34, 22)
+
+
+TRACKS = {'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

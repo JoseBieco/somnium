@@ -14,6 +14,8 @@
     "somnium:lunarite_block",
     "somnium:umbrite_ore",
     "somnium:raw_umbrite_block",
-    "somnium:umbrite_block"
+    "somnium:umbrite_block",
+    "somnium:checkered_tiles",
+    "somnium:porcelain_tiles"
   ]
 }

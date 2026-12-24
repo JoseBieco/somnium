@@ -24,6 +24,7 @@ public final class SomniumSounds {
         "entity.abyssal_phantom.death",
         "entity.abyssal_phantom.hurt",
         "entity.abyssal_phantom.shoot",
+        "music_disc.insomnia_box", "music_disc.manor",
         "entity.cloud_allay.ambient",
         "entity.cloud_allay.death",
         "entity.cloud_allay.hurt",

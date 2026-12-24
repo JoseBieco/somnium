@@ -6,6 +6,12 @@ import java.util.function.Function;
 
 import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.Somnium;
+import dev.somnium.block.BedsideTableBlock;
+import dev.somnium.block.FurnitureBlockEntity;
+import dev.somnium.block.PictureFrameBlock;
+import dev.somnium.block.SmallMusicBoxBlock;
+import dev.somnium.block.SmallMusicBoxBlockEntity;
+import dev.somnium.block.WardrobeBlock;
 import dev.somnium.block.LightStrandBlock;
 import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.block.DenseCloudBlock;
@@ -159,6 +165,11 @@ public final class SomniumBlocks {
     public static Block MUSIC_BOX;
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
 
+    /** Casarão dos Armários. */
+    public static Block TORN_WALLPAPER, CHECKERED_TILES, PORCELAIN_TILES, PICTURE_FRAME, WARDROBE, BEDSIDE_TABLE, SMALL_MUSIC_BOX;
+    public static BlockEntityType<FurnitureBlockEntity> FURNITURE_ENTITY;
+    public static BlockEntityType<SmallMusicBoxBlockEntity> SMALL_MUSIC_BOX_ENTITY;
+
     public static void register(Registrar registrar) {
         DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", p -> new DreamGrassBlock(p, ResourceKey.create(Registries.BLOCK, Somnium.id("dream_dirt"))),
             BlockBehaviour.Properties.of().randomTicks().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).sound(BlockSoundSets.GRASS));
@@ -276,6 +287,17 @@ public final class SomniumBlocks {
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
         MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
 
+        TORN_WALLPAPER = withItem(registrar, "torn_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
+        CHECKERED_TILES = withItem(registrar, "checkered_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
+        PORCELAIN_TILES = withItem(registrar, "porcelain_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
+        PICTURE_FRAME = withItem(registrar, "picture_frame", PictureFrameBlock::new, wood().mapColor(MapColor.WOOD).noCollision().noOcclusion().strength(0.5F).pushReaction(PushReaction.POPPED));
+        WARDROBE = withItem(registrar, "wardrobe", WardrobeBlock::new, deadWood().strength(2.5F).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        BEDSIDE_TABLE = withItem(registrar, "bedside_table", BedsideTableBlock::new, deadWood().strength(2.5F).noOcclusion());
+        SMALL_MUSIC_BOX = withItem(registrar, "small_music_box", SmallMusicBoxBlock::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(1).noOcclusion());
+        FURNITURE_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("furniture"), () -> new BlockEntityType<>(FurnitureBlockEntity::new, Set.of(WARDROBE, BEDSIDE_TABLE)));
+        SMALL_MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("small_music_box"), () -> new BlockEntityType<>(SmallMusicBoxBlockEntity::new, Set.of(SMALL_MUSIC_BOX)));
+
+        registrar.flammable(TORN_WALLPAPER, 5, 20);
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
