@@ -98,6 +98,28 @@
       "somnium:entity/abyssal_phantom/shoot2"
     ]
   },
+  "entity.patched_bear.hum": {
+    "subtitle": "subtitles.somnium.patched_bear.hum",
+    "sounds": [
+      "somnium:entity/patched_bear/hum1",
+      "somnium:entity/patched_bear/hum2",
+      "somnium:entity/patched_bear/hum3"
+    ]
+  },
+  "entity.patched_bear.mend": {
+    "subtitle": "subtitles.somnium.patched_bear.mend",
+    "sounds": [
+      "somnium:entity/patched_bear/mend1"
+    ]
+  },
+  "entity.patched_bear.squeak": {
+    "subtitle": "subtitles.somnium.patched_bear.squeak",
+    "sounds": [
+      "somnium:entity/patched_bear/squeak1",
+      "somnium:entity/patched_bear/squeak2",
+      "somnium:entity/patched_bear/squeak3"
+    ]
+  },
   "entity.cloud_allay.ambient": {
     "subtitle": "subtitles.somnium.cloud_allay.ambient",
     "sounds": [

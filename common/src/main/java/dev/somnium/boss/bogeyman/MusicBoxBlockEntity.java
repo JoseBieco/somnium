@@ -13,6 +13,7 @@ import com.mojang.serialization.Codec;
 import dev.somnium.Somnium;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.MusicBoxBlock;
+import dev.somnium.entity.PatchedBear;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
@@ -46,6 +47,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -102,6 +104,11 @@ public class MusicBoxBlockEntity extends BlockEntity {
 
     public List<BlockPos> lampsLit() {
         return RoomLayout.LAMPS.stream().map(this::at).filter(pos -> level.getBlockState(pos).is(SomniumBlocks.GIANT_LAMP) && level.getBlockState(pos).getValue(GiantLampBlock.LIT)).toList();
+    }
+
+    public List<BlockPos> lampsDark() {
+        var lit = lampsLit();
+        return RoomLayout.LAMPS.stream().map(this::at).filter(pos -> !lit.contains(pos)).toList();
     }
 
     public int litLamps() { return lampsLit().size(); }
@@ -203,6 +210,9 @@ public class MusicBoxBlockEntity extends BlockEntity {
         if (state != State.FIGHTING) return;
         for (ServerPlayer player : players()) if (!player.isCreative()) fighters.add(player.getUUID());
         encourage(level);
+        // Um só ajuda, por mais que tragam.
+        level.getEntitiesOfClass(PatchedBear.class, new AABB(center).inflate(RoomLayout.HALF, RoomLayout.HEIGHT, RoomLayout.HALF), bear -> bear.isMended() && RoomLayout.isInside(center, bear.position()))
+            .stream().min(java.util.Comparator.comparingInt(PatchedBear::getId)).ifPresent(bear -> bear.join(this));
         away = players().isEmpty() ? away + 1 : 0;
         if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL || boss == null || boss.isRemoved()) reset(level, State.READY);
     }

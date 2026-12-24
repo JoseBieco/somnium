@@ -23,6 +23,7 @@ public final class SomniumClient {
     public static void init(ClientRegistrar registrar) {
         registrar.renderer(SomniumEntities.MIST_RAM, MistRamRenderer::new);
         registrar.renderer(SomniumEntities.CLOUD_ALLAY, CloudAllayRenderer::new);
+        registrar.renderer(SomniumEntities.PATCHED_BEAR, dev.somnium.entity.client.PatchedBearRenderer::new);
         registrar.renderer(SomniumEntities.MEMORY_FIREFLY, MemoryFireflyRenderer::new);
         registrar.renderer(SomniumEntities.UPDRAFT, NoopRenderer::new);
         registrar.renderer(SomniumEntities.WINDMILL_SAILS, WindmillSailsRenderer::new);

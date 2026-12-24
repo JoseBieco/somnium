@@ -42,6 +42,15 @@ public class ManorClientTest implements FabricClientGameTest {
             shot("longe", 34, 24, 100, 25, 24, 30);
             shot("frente", 14, 9, 72, 27, 14, 30);
             shot("lado", 72, 14, 50, 30, 10, 22);
+            world.getServer().runOnServer(server -> { // ao lado do rasgado, um já consertado e com um item na mão
+                var bear = dev.somnium.registry.SomniumEntities.PATCHED_BEAR.create(server.getLevel(Somnium.INSOMNIA_PLANE), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                var item = new net.minecraft.world.item.ItemStack(dev.somnium.registry.SomniumItems.PATCHED_BEAR);
+                item.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CLOCK))));
+                bear.unpack(item);
+                bear.snapTo(Vec3.atBottomCenterOf(ManorStructure.at(house.center(), house.door(), 24, 1, 21)), house.door().rotate(net.minecraft.core.Direction.SOUTH).toYRot(), 0);
+                server.getLevel(Somnium.INSOMNIA_PLANE).addFreshEntity(bear);
+            });
+            shot("ursinhos", 25, 1, 24, 23, 0, 20);
             shot("hall", 31, 4, 35, 27, 4, 16);
             shot("hall_volta", 29, 9, 17, 27, 2, 34);
             shot("jantar", 17, 4, 34, 12, 1, 18);

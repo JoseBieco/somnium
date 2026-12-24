@@ -375,6 +375,18 @@ def allay_hurt(rng, i): return hum(rng, ((95, 91), (93, 88), (96, 92))[i], .07, 
 def allay_death(rng, i): return hum(rng, (93, 90, 86, 81, 74), .16, .4)
 
 
+@sound('entity/patched_bear/hum1', 'entity/patched_bear/hum2', 'entity/patched_bear/hum3')
+def bear_hum(rng, i): return hum(rng, ((74, 77, 81), (79, 77, 74), (74, 81, 79, 77))[i], (.2, .24, .18)[i])
+
+
+@sound('entity/patched_bear/mend')
+def bear_mend(rng, i): return hum(rng, (69, 74, 78, 81, 86), .13, .5)
+
+
+@sound('entity/patched_bear/squeak1', 'entity/patched_bear/squeak2', 'entity/patched_bear/squeak3')
+def bear_squeak(rng, i): return hum(rng, ((88, 93), (91, 86), (86, 90))[i], .06, .16)
+
+
 @sound('entity/memory_firefly/ambient1', 'entity/memory_firefly/ambient2', 'entity/memory_firefly/ambient3')
 def firefly_ambient(rng, i):
     """Um bando: vários pontinhos de vidro, quase ao mesmo tempo."""

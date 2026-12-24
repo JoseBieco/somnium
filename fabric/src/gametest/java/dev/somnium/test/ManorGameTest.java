@@ -80,7 +80,7 @@ public class ManorGameTest {
         StructureSite.release(plane, start);
         helper.assertTrue(restless == 12 && guests == 2 && dark == 12, "inquietos " + restless + ", com visita " + guests + ", fechados " + dark);
         helper.assertTrue(chests.containsAll(List.of("chests/manor_attic", "chests/manor_common", "chests/manor_library", "chests/manor_wardrobe")), "baús " + chests);
-        helper.assertTrue(mobs.equals(List.of("crawling_phantom", "paralysis_sentinel")), "criaturas " + mobs);
+        helper.assertTrue(mobs.equals(List.of("crawling_phantom", "paralysis_sentinel", "patched_bear")), "criaturas " + mobs);
         helper.succeed();
     }
 

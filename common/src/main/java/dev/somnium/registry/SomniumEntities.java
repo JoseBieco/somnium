@@ -51,6 +51,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class SomniumEntities {
     public static EntityType<MistRam> MIST_RAM;
     public static EntityType<CloudAllay> CLOUD_ALLAY;
+    public static EntityType<dev.somnium.entity.PatchedBear> PATCHED_BEAR;
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
     public static EntityType<WindmillSails> WINDMILL_SAILS;
@@ -123,6 +124,10 @@ public final class SomniumEntities {
         registrar.attributes(CLOUD_ALLAY, CloudAllay.createAttributes());
         registrar.spawnPlacement(CLOUD_ALLAY, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Mob::checkMobSpawnRules);
         spawnEgg(registrar, "cloud_allay", CLOUD_ALLAY);
+
+        PATCHED_BEAR = entity(registrar, "patched_bear", EntityType.Builder.of(dev.somnium.entity.PatchedBear::new, MobCategory.MISC).noLootTable().sized(0.5F, 0.9F).eyeHeight(0.7F).fireImmune().clientTrackingRange(8));
+        registrar.attributes(PATCHED_BEAR, dev.somnium.entity.PatchedBear.createAttributes());
+        spawnEgg(registrar, "patched_bear", PATCHED_BEAR);
 
         MEMORY_FIREFLY = entity(registrar, "memory_firefly", EntityType.Builder.of(MemoryFirefly::new, MobCategory.AMBIENT).sized(1, 1).eyeHeight(0.5F).fireImmune().clientTrackingRange(6));
         registrar.attributes(MEMORY_FIREFLY, MemoryFirefly.createAttributes());

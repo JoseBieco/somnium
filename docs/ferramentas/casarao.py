@@ -248,6 +248,7 @@ def hall(m):
     m.set(36, 1, 28, 'paralysis_stairs[facing=west]'); m.set(36, 1, 27, 'bedside_table[facing=west,open=false]'); m.set(36, 2, 27, 'mc:potted_dead_bush')
     for x in (24, 34): m.set(x, FIRST + 2, 20, 'mc:candle[candles=3,lit=true]')
     for x in (27, 31): m.set(x, 5, 21, 'paralysis_fence'); m.set(x, 6, 21, 'mc:lantern[hanging=false]')
+    m.entity(23, 1, 20, 'patched_bear')
     m.set(21, 1, 17, 'letter_block'); m.set(22, 1, 17, 'letter_block'); m.set(21, 2, 17, 'letter_block'); m.set(37, 1, 17, 'mc:decorated_pot')
     m.set(36, 1, 18, 'spectral_cobweb')
 
