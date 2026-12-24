@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 
 public class MistRamRenderer extends GeoEntityRenderer<MistRam, LivingEntityRenderState> {
-    private static final DataTicket<Boolean> SHEARED = DataTicket.create("somnium_sheared", Boolean.class);
+    private static final DataTicket<Boolean> SHEARED = DataTicket.create("somnium_sheared", Boolean.class), BLINKING = DataTicket.create("somnium_blinking", Boolean.class);
 
     public MistRamRenderer(EntityRendererProvider.Context context) {
         super(context, SomniumEntities.MIST_RAM);
@@ -22,6 +22,7 @@ public class MistRamRenderer extends GeoEntityRenderer<MistRam, LivingEntityRend
     @Override
     public void addRenderData(MistRam ram, Void unused, LivingEntityRenderState state, float partialTick) {
         state.addGeckolibData(SHEARED, ram.isSheared());
+        state.addGeckolibData(BLINKING, ram.isBlinking());
     }
 
     /** O filhote usa o mesmo modelo, menor. */
@@ -35,6 +36,7 @@ public class MistRamRenderer extends GeoEntityRenderer<MistRam, LivingEntityRend
     public void adjustModelBonesForRender(RenderPassInfo<LivingEntityRenderState> pass, BoneSnapshots bones) {
         var state = pass.renderState();
         bones.ifPresent("wool", bone -> bone.skipRender(state.getOrDefaultGeckolibData(SHEARED, false)));
+        bones.ifPresent("lids", bone -> bone.skipRender(!state.getOrDefaultGeckolibData(BLINKING, false)));
         bones.ifPresent("head", bone -> bone.setRotX(bone.getRotX() - state.xRot * Mth.DEG_TO_RAD).setRotY(bone.getRotY() - state.yRot * Mth.DEG_TO_RAD));
     }
 }

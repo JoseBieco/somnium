@@ -97,6 +97,7 @@ GEAR = {
 
 WEAPON = ('fere mais os seres oníricos', 'hurts oneiric beings more')
 TOOL = ('trabalha mais rápido', 'works faster')
+TRUCE = {'lunarite': ('Acalma Sonâmbulos e Carneiros Insones', 'Calms Sleepwalkers and Sleepless Rams'), 'umbrite': ('Acalma Olhos da Casca e Cucos', 'Calms Bark Eyes and Cuckoos')}
 ARMOR = ('protege dos seres oníricos', 'protects from oneiric beings')
 
 
@@ -120,6 +121,7 @@ def gear(x, portuguese, english):
         where = ('No Pesadelo', 'In the Nightmare') if x == 'lunarite' else ('No Sonho', 'In the Dream')
         lines = [ARMOR] if family.endswith('armor') else [WEAPON] * (piece in ('sword', 'axe', 'spear')) + [TOOL] * (piece in ('pickaxe', 'axe', 'shovel', 'hoe'))
         for i, line in enumerate(lines, 1): text(f'item.somnium.{x}_{piece}.desc.{i}', f'{where[0]}, {line[0]}', f'{where[1]}, {line[1]}')
+        if family.endswith('armor'): text(f'item.somnium.{x}_{piece}.desc.2', *TRUCE[x])
     tag('minecraft/tags/item/cluster_max_harvestables.json', f'somnium:{x}_pickaxe')
     tag(f'somnium/tags/item/repairs_{x}.json', ingot)
     write(ASSETS + f'equipment/{x}.json', {'layers': {layer: [{'texture': f'somnium:{x}'}] for layer in ('humanoid', 'humanoid_leggings')}})

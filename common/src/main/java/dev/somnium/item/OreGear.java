@@ -60,10 +60,10 @@ public final class OreGear {
         shovel = SomniumItems.item(registrar, name + "_shovel", Item::new, described("shovel", 1).shovel(tool, 1.5F, -3));
         hoe = SomniumItems.item(registrar, name + "_hoe", Item::new, described("hoe", 1).hoe(tool, -2.5F, -0.5F));
         spear = SomniumItems.item(registrar, name + "_spear", Weapon::new, described("spear", 1).spear(tool, 1, 1.0125F, 0.55F, 2.75F, 10.5F, 6.625F, 5.1F, 10.625F, 4.6F));
-        helmet = SomniumItems.item(registrar, name + "_helmet", Item::new, described("helmet", 1).humanoidArmor(armor, ArmorType.HELMET));
-        chestplate = SomniumItems.item(registrar, name + "_chestplate", Item::new, described("chestplate", 1).humanoidArmor(armor, ArmorType.CHESTPLATE));
-        leggings = SomniumItems.item(registrar, name + "_leggings", Item::new, described("leggings", 1).humanoidArmor(armor, ArmorType.LEGGINGS));
-        boots = SomniumItems.item(registrar, name + "_boots", Item::new, described("boots", 1).humanoidArmor(armor, ArmorType.BOOTS));
+        helmet = SomniumItems.item(registrar, name + "_helmet", Item::new, described("helmet", 2).humanoidArmor(armor, ArmorType.HELMET));
+        chestplate = SomniumItems.item(registrar, name + "_chestplate", Item::new, described("chestplate", 2).humanoidArmor(armor, ArmorType.CHESTPLATE));
+        leggings = SomniumItems.item(registrar, name + "_leggings", Item::new, described("leggings", 2).humanoidArmor(armor, ArmorType.LEGGINGS));
+        boots = SomniumItems.item(registrar, name + "_boots", Item::new, described("boots", 2).humanoidArmor(armor, ArmorType.BOOTS));
     }
 
     private Item.Properties described(String piece, int lines) { return SomniumItems.described(new Item.Properties(), "item.somnium." + name + "_" + piece, lines); }

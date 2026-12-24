@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.1.0-alpha.2
+- Quatro criaturas: o Sonâmbulo, que anda dormindo e acorda com barulho; o Carneiro Insone, escondido nos rebanhos; o Olho da Casca, nos troncos da Floresta; e o Cuco, uma casinha no Abismo que solta um pássaro
+- Trégua: uma peça de armadura de Lunarita acalma o Sonâmbulo e o Carneiro Insone; uma de Umbrita, o Olho e o Cuco. Bater em um deles quebra a trégua com a dupla por 30 segundos
+- Conquistas novas: "Um dos Nossos" e "Ovelha Negra"
+- **O Sonho não é mais todo pacífico.** Nenhum hostil nasce a menos de 200 blocos do centro
+- **Mundos já começados:** o Carneiro Insone e o Olho da Casca só aparecem em áreas novas. No Pacífico eles somem e não voltam naquela área
+
 ## 1.1.0-alpha.1
 - Dois minérios: Lunarita, na Pedra Onírica do Sonho, e Umbrita, na Pedra de Insônia do Pesadelo. Cada um dá seis ferramentas, com lança, e armadura, entre o Ferro e o Diamante
 - Cada metal é forte no bioma do outro: fere mais os seres oníricos, protege deles e trabalha mais rápido

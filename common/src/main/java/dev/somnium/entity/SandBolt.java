@@ -27,8 +27,12 @@ public class SandBolt extends ThrowableItemProjectile {
     public static void shoot(ServerLevel level, LivingEntity owner, LivingEntity target) {
         var bolt = new SandBolt(SomniumEntities.SAND_BOLT, level);
         bolt.setItem(new ItemStack(SomniumBlocks.TIME_SAND));
+        launch(level, bolt, owner, new Vec3(owner.getX(), owner.getEyeY() - 0.2, owner.getZ()), target);
+    }
+
+    static void launch(ServerLevel level, ThrowableItemProjectile bolt, LivingEntity owner, Vec3 from, LivingEntity target) {
         bolt.setOwner(owner);
-        bolt.setPos(owner.getX(), owner.getEyeY() - 0.2, owner.getZ());
+        bolt.setPos(from);
         Vec3 way = target.getBoundingBox().getCenter().subtract(bolt.position());
         double ticks = way.length() / SPEED;
         way = way.add(0, bolt.getGravity() * ticks * ticks / 2, 0); // compensa a queda no caminho

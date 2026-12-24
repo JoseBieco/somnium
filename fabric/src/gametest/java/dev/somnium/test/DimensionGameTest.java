@@ -76,8 +76,10 @@ public class DimensionGameTest {
         int withLand = 0, raw = 0;
         for (int i = 0; i < 64; i++) {
             double angle = random.nextDouble() * Math.PI * 2, r = 2000 * Math.sqrt(random.nextDouble());
-            var chunk = level.getChunk((int) (Math.cos(angle) * r) >> 4, (int) (Math.sin(angle) * r) >> 4, ChunkStatus.TERRAIN);
-            boolean land = false, decorated = chunk.getPersistedStatus() != ChunkStatus.TERRAIN; // outro teste já pode ter posto árvores e minérios nele
+            int cx = (int) (Math.cos(angle) * r) >> 4, cz = (int) (Math.sin(angle) * r) >> 4;
+            var chunk = level.getChunk(cx, cz, ChunkStatus.TERRAIN);
+            boolean land = false, decorated = false; // outro teste já pode ter posto árvores e minérios nele, ou num vizinho, e a decoração passa da borda
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) decorated |= level.getChunk(cx + x, cz + z, ChunkStatus.EMPTY).getPersistedStatus().isAfter(ChunkStatus.TERRAIN);
             for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 15, 255, 15)) {
                 var state = chunk.getBlockState(pos);
                 if (state.isAir()) continue;

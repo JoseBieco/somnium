@@ -41,7 +41,15 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
         arena.force(true);
         for (BlockPos pos : BlockPos.betweenClosed(arena.floor.offset(-HALF, 0, -HALF), arena.floor.offset(HALF, 0, HALF)))
             plane.setBlock(pos, SomniumBlocks.INSOMNIA_BRICKS.defaultBlockState(), 2 | 16);
+        await(plane, floor.offset(-HALF, 0, -HALF), floor.offset(HALF, 0, -HALF), floor.offset(-HALF, 0, HALF), floor.offset(HALF, 0, HALF));
         return arena;
+    }
+
+    /** Espera carregarem áreas já forçadas: antes disso, as buscas do jogo não enxergam quem está nelas. */
+    static void await(ServerLevel level, BlockPos... places) {
+        long limit = System.nanoTime() + 20_000_000_000L;
+        while (System.nanoTime() < limit && !java.util.Arrays.stream(places).allMatch(level::isPositionEntityTicking))
+            if (!level.getChunkSource().pollTask()) Thread.onSpinWait();
     }
 
     private void force(boolean on) {

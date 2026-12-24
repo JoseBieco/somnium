@@ -2,8 +2,20 @@
   "attributes": {
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
-        "spawn_costs": {},
+        "spawn_costs": {
+          "somnium:sleepwalker": {
+            "charge": 1.0,
+            "energy_budget": 0.1
+          }
+        },
         "spawns_by_category": {
+          "monster": [
+            {
+              "type": "somnium:sleepwalker",
+              "weight": 10,
+              "count": 1
+            }
+          ],
           "ambient": [
             {
               "type": "somnium:cloud_allay",

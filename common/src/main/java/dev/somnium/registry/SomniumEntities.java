@@ -6,15 +6,21 @@ import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.TemporalWeb;
 import dev.somnium.boss.WeaverClone;
 import dev.somnium.entity.AbyssalPhantom;
+import dev.somnium.entity.BarkEye;
 import dev.somnium.entity.CloudAllay;
 import dev.somnium.entity.CrawlingPhantom;
+import dev.somnium.entity.Cuckoo;
+import dev.somnium.entity.CuckooBird;
 import dev.somnium.entity.DistortedVex;
+import dev.somnium.entity.EyeTear;
 import dev.somnium.entity.MemoryFirefly;
 import dev.somnium.entity.MistRam;
 import dev.somnium.entity.ParalysisSentinel;
 import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
+import dev.somnium.entity.SleeplessRam;
+import dev.somnium.entity.Sleepwalker;
 import dev.somnium.entity.Updraft;
 import dev.somnium.entity.WindmillSails;
 import dev.somnium.platform.Registrar;
@@ -28,6 +34,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Monster;
@@ -48,11 +55,19 @@ public final class SomniumEntities {
     public static EntityType<DistortedVex> DISTORTED_VEX;
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
     public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
+    public static EntityType<Sleepwalker> SLEEPWALKER;
+    public static EntityType<SleeplessRam> SLEEPLESS_RAM;
+    public static EntityType<BarkEye> BARK_EYE;
+    public static EntityType<EyeTear> EYE_TEAR;
+    public static EntityType<Cuckoo> CUCKOO;
+    public static EntityType<CuckooBird> CUCKOO_BIRD;
     public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
     public static EntityType<WeaverClone> WEAVER_CLONE;
     public static EntityType<InsomniaNeedle> INSOMNIA_NEEDLE;
     public static EntityType<TemporalWeb> TEMPORAL_WEB;
     public static SoundEvent SENTINEL_STEP;
+    /** Perto da chegada, o Sonho não traz hostis. */
+    public static final int DREAM_SAFE_RADIUS = 200;
 
     private SomniumEntities() {}
 
@@ -65,6 +80,12 @@ public final class SomniumEntities {
         DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
         PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
+        SLEEPWALKER = monster(registrar, "sleepwalker", EntityType.Builder.of(Sleepwalker::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8), Sleepwalker.createAttributes(), Sleepwalker::canSpawn);
+        SLEEPLESS_RAM = monster(registrar, "sleepless_ram", EntityType.Builder.of(SleeplessRam::new, MobCategory.MONSTER).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10), SleeplessRam.createAttributes());
+        BARK_EYE = monster(registrar, "bark_eye", EntityType.Builder.of(BarkEye::new, MobCategory.MONSTER).sized(0.8F, 0.8F).eyeHeight(0.4F).clientTrackingRange(8), BarkEye.createAttributes());
+        EYE_TEAR = entity(registrar, "eye_tear", EntityType.Builder.<EyeTear>of(EyeTear::new, MobCategory.MISC).noLootTable().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
+        CUCKOO = monster(registrar, "cuckoo", EntityType.Builder.of(Cuckoo::new, MobCategory.MONSTER).sized(0.9F, 1.4F).eyeHeight(0.95F).clientTrackingRange(8), Cuckoo.createAttributes());
+        CUCKOO_BIRD = entity(registrar, "cuckoo_bird", EntityType.Builder.<CuckooBird>of(CuckooBird::new, MobCategory.MONSTER).sized(0.6F, 0.6F).fireImmune().notInPeaceful().noSave().noSummon().noLootTable().clientTrackingRange(8).updateInterval(1));
         NIGHTMARE_WEAVER = entity(registrar, "nightmare_weaver", EntityType.Builder.of(NightmareWeaver::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(NIGHTMARE_WEAVER, NightmareWeaver.createAttributes());
         WEAVER_CLONE = entity(registrar, "weaver_clone", EntityType.Builder.of(WeaverClone::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
@@ -98,11 +119,15 @@ public final class SomniumEntities {
         return registrar.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 
-    /** Hostil do Pesadelo: some no Pacífico e só nasce no escuro. */
+    /** Hostil do mod: some no Pacífico e só nasce no escuro. */
     private static <T extends Monster> EntityType<T> monster(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes) {
+        return monster(registrar, name, builder, attributes, Monster::checkMonsterSpawnRules);
+    }
+
+    private static <T extends Monster> EntityType<T> monster(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes, SpawnPlacements.SpawnPredicate<T> rules) {
         EntityType<T> type = entity(registrar, name, builder.notInPeaceful());
         registrar.attributes(type, attributes);
-        registrar.spawnPlacement(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        registrar.spawnPlacement(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, rules);
         spawnEgg(registrar, name, type);
         return type;
     }

@@ -38,6 +38,14 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/pendulum_specter:** `entity/pendulum_specter/ambient1`, `entity/pendulum_specter/ambient2`, `entity/pendulum_specter/ambient3`, `entity/pendulum_specter/death`, `entity/pendulum_specter/hurt1`, `entity/pendulum_specter/hurt2`, `entity/pendulum_specter/hurt3`, `entity/pendulum_specter/pulse`
 
+**entity/sleepwalker:** `entity/sleepwalker/ambient1`, `entity/sleepwalker/ambient2`, `entity/sleepwalker/ambient3`, `entity/sleepwalker/death`, `entity/sleepwalker/hurt1`, `entity/sleepwalker/hurt2`, `entity/sleepwalker/hurt3`, `entity/sleepwalker/truce`, `entity/sleepwalker/wake`
+
+**entity/sleepless_ram:** `entity/sleepless_ram/charge`, `entity/sleepless_ram/death`, `entity/sleepless_ram/hurt1`, `entity/sleepless_ram/hurt2`, `entity/sleepless_ram/hurt3`, `entity/sleepless_ram/reveal`, `entity/sleepless_ram/truce`
+
+**entity/bark_eye:** `entity/bark_eye/death`, `entity/bark_eye/hurt1`, `entity/bark_eye/hurt2`, `entity/bark_eye/hurt3`, `entity/bark_eye/open`, `entity/bark_eye/shoot`, `entity/bark_eye/truce`
+
+**entity/cuckoo:** `entity/cuckoo/ambient1`, `entity/cuckoo/ambient2`, `entity/cuckoo/death`, `entity/cuckoo/hurt1`, `entity/cuckoo/hurt2`, `entity/cuckoo/hurt3`, `entity/cuckoo/pop`, `entity/cuckoo/truce`, `entity/cuckoo/warning`
+
 **entity/updraft:** `entity/updraft/start`
 
 **item/astral_clock:** `item/astral_clock/use`

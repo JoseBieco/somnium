@@ -4,15 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mojang.serialization.MapCodec;
+import dev.somnium.entity.BarkEye;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
 /** Árvore com forma de gente que travou no meio de um gesto: duas pernas, tronco, cabeça, braços e dedos, com teias penduradas. */
@@ -20,6 +24,8 @@ public record ParalysisTreeFeature() implements Feature {
     public static final MapCodec<ParalysisTreeFeature> CODEC = MapCodec.unit(new ParalysisTreeFeature());
     /** Quanto cada perna pode descer para achar chão num declive. */
     private static final int STEP = 3;
+    /** Uma em cada quantas árvores tem um Olho da Casca. */
+    private static final int EYE_CHANCE = 10;
 
     @Override
     public MapCodec<ParalysisTreeFeature> codec() { return CODEC; }
@@ -63,6 +69,7 @@ public record ParalysisTreeFeature() implements Feature {
             }
         }
         body.webs();
+        if (random.nextInt(EYE_CHANCE) == 0) body.eye(shoulders, lean); // por último, para não mudar a forma da árvore
         return true;
     }
 
@@ -113,6 +120,24 @@ public record ParalysisTreeFeature() implements Feature {
                 int length = 1 + random.nextInt(2);
                 for (int i = 1; i <= length && level.getBlockState(pos.below(i)).isAir(); i++) put(pos.below(i), SomniumBlocks.SPECTRAL_COBWEB.defaultBlockState());
             }
+        }
+
+        /** Num lado livre do tronco, de 2 a 5 blocos do chão. */
+        void eye(int shoulders, int lean) {
+            if (!level.getLevel().getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
+            record Spot(BlockPos log, Direction face) {}
+            var spots = new ArrayList<Spot>();
+            for (int u = 2; u <= Math.min(5, shoulders); u++) for (int f = 0; f <= lean; f++) {
+                BlockPos log = at(0, u, f);
+                if (level.getBlockState(log).is(SomniumBlocks.PARALYSIS_LOG)) for (Direction face : Direction.Plane.HORIZONTAL) if (level.getBlockState(log.relative(face)).isAir()) spots.add(new Spot(log, face));
+            }
+            if (spots.isEmpty()) return;
+            Spot spot = spots.get(random.nextInt(spots.size()));
+            BarkEye eye = SomniumEntities.BARK_EYE.create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+            if (eye == null) return;
+            eye.attach(spot.log, spot.face);
+            eye.setPersistenceRequired();
+            level.addFreshEntity(eye);
         }
 
         private void put(BlockPos pos, BlockState state) {

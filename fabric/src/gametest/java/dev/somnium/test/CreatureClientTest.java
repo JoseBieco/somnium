@@ -64,6 +64,11 @@ public class CreatureClientTest implements FabricClientGameTest {
         assets("distorted_vex");
         assets("paralysis_sentinel");
         assets("pendulum_specter");
+        assets("sleepwalker");
+        assets("sleepless_ram");
+        assets("bark_eye");
+        assets("cuckoo");
+        assets("cuckoo_bird");
         context.runOnClient(CreatureClientTest::flatPartsDrawOneSide);
         world = context.worldBuilder().create();
         try {
@@ -79,6 +84,7 @@ public class CreatureClientTest implements FabricClientGameTest {
                 cloudAllay();
                 areiaVisivel();
                 pesadelo();
+                tregua();
                 updraft();
             }
             scenery("cloudgrove", "bosque");
@@ -231,6 +237,87 @@ public class CreatureClientTest implements FabricClientGameTest {
         server(p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
         world.getServer().runCommand("difficulty peaceful");
     }
+
+    /** As quatro criaturas da trégua, com a IA ligada: o Olho e o Cuco reagem ao jogador de verdade. */
+    private void tregua() {
+        world.getServer().runCommand("difficulty normal");
+        server(p -> {
+            clear(stage(p));
+            spawn(p.level(), SomniumEntities.MIST_RAM, -1.4, 4, 205);
+            spawn(p.level(), SomniumEntities.SLEEPLESS_RAM, 1.4, 4, 155);
+        });
+        client.waitTicks(30);
+        shot("carneiro_e_insone");
+        server(p -> {
+            clear(p.level());
+            spawn(p.level(), SomniumEntities.SLEEPWALKER, -1.5, 4, 200);
+            var awake = spawn(p.level(), SomniumEntities.SLEEPWALKER, 1.5, 4, 160);
+            awake.hear(p.position());
+            var ram = spawn(p.level(), SomniumEntities.SLEEPLESS_RAM, 0, 3, 180);
+            ram.setNoAi(false);
+            p.setGameMode(GameType.SURVIVAL);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 2000, 4, false, false));
+        });
+        client.waitTicks(16); // dentro do aviso de 20 ticks do Insone
+        shot("sonambulo_e_insone_revelado");
+        server(p -> {
+            clear(p.level());
+            var ram = spawn(p.level(), SomniumEntities.SLEEPLESS_RAM, 0, 4, 160);
+            ram.hurtServer(p.level(), p.level().damageSources().playerAttack(p), 1);
+        });
+        client.waitTicks(60); // o aviso já acabou
+        client.runOnClient(mc -> {
+            boolean revealed = false;
+            for (var entity : mc.level.entitiesForRendering()) if (entity instanceof dev.somnium.entity.SleeplessRam ram && ram.isRevealed()) revealed = true;
+            check(revealed, "o cliente não vê o Insone revelado");
+        });
+        shot("insone_revelado_parado");
+        server(p -> {
+            clear(p.level());
+            for (int y = 1; y <= 5; y++) p.level().setBlock(STAGE.offset(3, y, 7), SomniumBlocks.PARALYSIS_LOG.defaultBlockState(), 2);
+            spawn(p.level(), SomniumEntities.BARK_EYE, 3, 6, 180).setNoAi(false);
+            p.level().getEntitiesOfClass(dev.somnium.entity.BarkEye.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).getFirst().attach(STAGE.offset(3, 2, 7), net.minecraft.core.Direction.NORTH);
+            spawn(p.level(), SomniumEntities.CUCKOO, -2, 6, 180).setNoAi(false);
+        });
+        client.waitTicks(12);
+        shot("olho_fechado_ou_abrindo_e_cuco");
+        boolean leapt = false;
+        for (int tick = 0; tick < 200 && !leapt; tick++) {
+            client.waitTicks(1);
+            leapt = client.computeOnClient(mc -> {
+                for (var entity : mc.level.entitiesForRendering()) if (entity instanceof dev.somnium.entity.CuckooBird bird && bird.tickCount > 5) return true;
+                return false;
+            });
+        }
+        check(leapt, "o cliente não viu o pássaro");
+        shot("olho_aberto_e_passaro");
+        client.runOnClient(mc -> {
+            int seen = 0;
+            for (var entity : mc.level.entitiesForRendering()) {
+                if (entity instanceof dev.somnium.entity.BarkEye eye) {
+                    check(eye.isOpen(), "o cliente não vê o Olho aberto");
+                    check(Math.abs(net.minecraft.util.Mth.wrapDegrees(eye.yBodyRot - 180)) < 1, "o corpo do Olho saiu da casca: " + eye.yBodyRot);
+                    check(Math.abs(net.minecraft.util.Mth.wrapDegrees(eye.getYHeadRot() - eye.yBodyRot)) > 10, "a pupila não segue o jogador: " + eye.getYHeadRot());
+                    seen++;
+                }
+                if (entity instanceof dev.somnium.entity.Cuckoo house) {
+                    check(house.isOut() && Math.abs(net.minecraft.util.Mth.wrapDegrees(house.yBodyRot - house.getYRot())) < 1, "a casa: aberta " + house.isOut() + ", corpo " + house.yBodyRot + ", giro " + house.getYRot());
+                    seen++;
+                }
+            }
+            check(seen == 2, "o cliente vê " + seen + " de 2");
+        });
+        server(p -> {
+            clear(p.level());
+            for (int y = 1; y <= 5; y++) p.level().setBlock(STAGE.offset(3, y, 7), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            p.removeAllEffects();
+            p.setHealth(20);
+            p.setGameMode(GameType.CREATIVE);
+        });
+        world.getServer().runCommand("difficulty peaceful");
+    }
+
+    private static void clear(ServerLevel level) { level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(STAGE).inflate(24), e -> !(e instanceof net.minecraft.server.level.ServerPlayer)).forEach(e -> e.discard()); }
 
     private static dev.somnium.entity.CrawlingPhantom crawler(ServerPlayer player) {
         return player.level().getEntitiesOfClass(dev.somnium.entity.CrawlingPhantom.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).getFirst();

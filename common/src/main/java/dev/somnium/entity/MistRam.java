@@ -23,6 +23,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -46,6 +49,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
@@ -94,6 +99,24 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
         return SomniumEntities.MIST_RAM.create(level, EntitySpawnReason.BREEDING);
+    }
+
+    /** Fecha os olhos por 4 ticks a cada 4 a 7 segundos. É o que falta ao Insone. */
+    public boolean isBlinking() { return (tickCount + getId() * 31) % (80 + getId() % 61) < 4; }
+
+    /** Um terço dos rebanhos que nascem com o mundo traz um Insone no meio. O primeiro do grupo chega sem {@code groupData}. */
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData groupData) {
+        boolean herd = groupData == null && reason == EntitySpawnReason.CHUNK_GENERATION && level.getLevel().getGameRules().get(GameRules.SPAWN_MONSTERS);
+        if (herd && difficulty.getDifficulty() != Difficulty.PEACEFUL && Math.hypot(getX(), getZ()) >= SomniumEntities.DREAM_SAFE_RADIUS && random.nextInt(3) == 0) {
+            SleeplessRam impostor = SomniumEntities.SLEEPLESS_RAM.create(level.getLevel(), reason);
+            if (impostor != null) {
+                impostor.snapTo(getX(), getY(), getZ(), getYRot(), 0);
+                impostor.setPersistenceRequired();
+                level.addFreshEntity(impostor);
+            }
+        }
+        return super.finalizeSpawn(level, difficulty, reason, groupData);
     }
 
     // Lã
