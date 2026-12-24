@@ -209,6 +209,46 @@ public class BogeymanAttackGameTest {
     }
 
     /** No alto de uma torre: ele não trava embaixo dela, e volta ao armário. */
+    /** Diante da porta, ele termina de entrar: o ataque seguinte não o segura do lado de fora. */
+    @GameTest(maxTicks = 700)
+    public void entraSemSeInterromper(GameTestHelper helper) {
+        var arena = BogeymanGameTest.room(helper, 359);
+        var player = arena.player(helper, 0, 9);
+        int[] out = {0, 0, 0};
+        boolean[] peeking = {false}, lunging = {false};
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(player.getMaxHealth());
+            if (now < 5) return;
+            var box = BogeymanGameTest.box(arena);
+            if (box == null) return; // já falhou e fechou
+            if (now == 5) {
+                for (int y = 1; y <= 6; y++) arena.level().setBlock(arena.floor().offset(0, y, 9), Blocks.STONE.defaultBlockState(), 2);
+                BogeymanGameTest.wind(arena, player);
+            }
+            player.setPos(arena.at(0, 7, 9));
+            var boss = box.boss();
+            if (now == 6) {
+                boss.setHealth(boss.getMaxHealth() / 3); // na metade final os ataques quase se emendam
+                boss.leave(box.hideouts().getFirst());
+                boss.begin(Attack.BREATH);
+            }
+            if (now < 7) return;
+            out[0] = boss.isHidden() ? 0 : out[0] + 1;
+            out[1] = Math.max(out[1], out[0]);
+            boolean lunge = boss.isHidden() && boss.attack() == Attack.LUNGE;
+            if (lunge && !lunging[0]) {
+                if (!peeking[0]) out[2] = -1000; // a fresta tem de vir antes do bote
+                out[2]++;
+            }
+            lunging[0] = lunge;
+            peeking[0] = boss.inside() != null && boss.inside().isPeeking();
+            if (now < 600) return;
+            BogeymanGameTest.close(arena, player);
+            helper.assertTrue(out[1] < 260 && out[2] > 0, "fora por " + out[1] + " ticks seguidos, botes de dentro " + out[2]);
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 500)
     public void alvoNaTorre(GameTestHelper helper) {
         var arena = BogeymanGameTest.room(helper, 357);

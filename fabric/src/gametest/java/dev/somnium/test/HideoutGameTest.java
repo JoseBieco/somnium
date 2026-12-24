@@ -84,7 +84,7 @@ public class HideoutGameTest {
             }
             if (now == 60) {
                 boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 10);
-                helper.assertTrue(boss.getHealth() == 170 && boss.position().distanceTo(west.mouth()) < 0.5, "atordoado, ficou com " + boss.getHealth());
+                helper.assertTrue(boss.getHealth() == boss.getMaxHealth() - 10 && boss.position().distanceTo(west.mouth()) < 0.5, "atordoado, ficou com " + boss.getHealth());
             }
             if (now == 84) helper.assertTrue(boss.isStunned(), "acordou cedo");
             if (now != 88) return;

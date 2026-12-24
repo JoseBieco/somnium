@@ -167,8 +167,8 @@ No Quarto Gigante, os 6 abajures, 4 armários e a cama são indestrutíveis. O r
 
 | Atributo | Valor |
 |---|---|
-| Vida | 180, +50% por jogador extra, até 1.024 |
-| Armadura | 4 |
+| Vida | 400, +50% por jogador extra, até 1.024 (medido na Entrega 11: com 180, a luta durava 48 s) |
+| Armadura | 10 |
 | Tags | `oneiric`, `no_flat_bonus`, `c:bosses` |
 | Fim da luta | Ninguém vivo no quarto por 200 ticks: ele volta ao armário e recupera tudo |
 | Meta de duração | 2 a 3,5 minutos com Diamante sem encantamento |

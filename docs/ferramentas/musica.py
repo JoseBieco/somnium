@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 from sintese import *
-from sons import bowed, clockwork
+from sons import LULLABY, bowed, clockwork, whoosh
 
 BEAT = 60 / 88
 
@@ -224,6 +224,57 @@ def boss():
     return master(mix.finish(1.7, 4500), -22.5)
 
 
+def bogeyman():
+    """A cantiga da caixa, em lá menor e a três tempos, tocada por quem está dentro do armário. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(13), 60 / 168, 80
+    mix = Mix(bars * 3 * beat, circular=True)
+    chords = [(33, 57, 60, 64), (29, 57, 60, 65), (28, 56, 59, 64), (33, 57, 60, 64), (26, 57, 62, 65), (28, 56, 59, 62), (28, 56, 59, 64), (33, 57, 60, 64)]
+
+    def pluck(note, length=.3):
+        t = times(length)
+        tone = osc(np.full(len(t), freq(note)), SAW) + osc(np.full(len(t), freq(note) * 1.004), HOLLOW)
+        return band(tone, 60, 2600) * np.minimum(1, t / .004) * np.exp(-t * 13)
+
+    def low_string(note, beats):
+        n, hz = beats * beat, freq(note)
+        wave = bowed(rng, [(0, hz * .95), (.12, hz), (1, hz)], n, 5, .012, 1900)
+        t = times(n)[:len(wave)]
+        return wave * np.minimum(1, t / .07) * np.minimum(1, (n - t) / .1)
+
+    toy = struck(150, ((1, 1, 15), (1.6, .5, 22), (2.3, .3, 30)), .35)
+    big = struck(52, ((1, 1, 7), (1.6, .4, 12)), .7)
+    hanger = struck(1150, METAL, .22, rng)
+    clack = struck(640, WOOD, .12, rng)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, chords[bar % 8], LULLABY[bar % 8]
+        still, full, last = 40 <= bar < 48, 8 <= bar < 40 or bar >= 48, bar >= 64
+        if still:  # a corda acaba: a caixinha sozinha, arrastada, sobre a respiração dele
+            for start, note, _ in phrase: mix.add(at + start * beat + .04 * (bar - 40), worn_bell(note * 1.0 - .06 * (bar - 40), 2.6), .3, .1, .65)
+            if bar % 2 == 0: mix.add(at, pad((root + 12, a, b + (1 if bar == 46 else 0)), 7 * beat, rng, 900), .24, -.2, .6)
+            if bar % 4 == 3:
+                for f in range(6): mix.add(at + 1.4 * beat + f * .034, clack, .1 + .02 * f, -.6 + .2 * f, .5)
+            continue
+        mix.add(at, pluck(root, .5), .5, 0, .12)
+        if full: mix.add(at, pluck(root + 12, .4), .24, .1, .15)
+        for k in (1, 2):
+            for i, note in enumerate((a, b, c)): mix.add(at + k * beat + i * .006, pluck(note), .12, -.4 + .15 * i, .25)
+        if full:
+            mix.add(at, big, .55, 0, .15)
+            for k in (1, 2): mix.add(at + k * beat, toy, .26, .25, .25)
+            if bar % 4 == 3:
+                for k in range(4): mix.add(at + (2 + k / 4) * beat, toy, .14 + .05 * k, .25, .3)
+            if bar % 2: mix.add(at + 2.5 * beat, hanger, .07, .55, .4)
+        for start, note, length in phrase:
+            if bar < 40: mix.add(at + start * beat, box(note + 12, 1.4), .2, .3, .4)
+            if 16 <= bar < 40 or last: mix.add(at + start * beat, low_string(note - 24, length), .13, -.25, .3)
+            if bar >= 48: mix.add(at + start * beat, worn_bell(note + 12, 1.3), .17, .3, .4)
+            if last: mix.add(at + start * beat, low_string(note - 12, length), .07, .1, .35)
+        if 24 <= bar < 40 or bar >= 56:  # colcheias inquietas
+            for k in range(6): mix.add(at + k * beat / 2, pluck((a, c, b, c, a + 12, c)[k] + 12, .16), .06, .5, .35)
+        if bar in (15, 39, 63): mix.add(at + beat, whoosh(rng, 2 * beat, 200, 2200, .9), .16, 0, .4)
+    return master(mix.finish(1.8, 3800), -22.5)
+
+
 def worn_bell(note, length=2.4):
     t = np.arange(int(length * RATE)) / RATE
     f = freq(note) * (1 + 0.0015 * np.sin(2 * np.pi * 0.7 * t))  # corda gasta
@@ -271,7 +322,7 @@ def insomnia():
     return mix
 
 
-TRACKS = {'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'insomnia': ('records/insomnia', insomnia)}
+TRACKS = {'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

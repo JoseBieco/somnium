@@ -152,7 +152,7 @@ Abajures: x ±7 e z −8, 0 e 8. Armários: meio de cada parede. Cama: 5×7, enc
 
 - [ ] Dez lutas ao mesmo tempo, Diamante sem encantamento, com reação de 10 ticks e um erro em cinco. O lutador acende o abajur apagado mais próximo e, com o chefe escondido, segura o armário certo metade das vezes.
 - [ ] Imprimir duração, mortes, dano por ataque e parte do dano dada na luz. Alvo: mediana de 2.400 a 4.200 ticks.
-- [ ] Se faltar, ajustar só vida e armadura, e registrar o que mudou no desenho. Commit `test: medida da luta com o Bicho-Papao`.
+- [ ] Se faltar, ajustar só vida e armadura, e registrar o que mudou no desenho. Feito: vida 180 → 400 e armadura 4 → 10; mediana de 958 para 2.471 ticks (menor 1.879, maior 3.423). As vidas citadas nas tarefas 2 e 4 são as anteriores. Commit `test: medida da luta com o Bicho-Papao`.
 - [ ] **Etapa B cumprida:** avisar o dono, com o comando para jogar em volume.
 
 ### Task 8: o Bicho-Papão no Blockbench

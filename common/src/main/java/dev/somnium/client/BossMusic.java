@@ -1,26 +1,33 @@
 package dev.somnium.client;
 
 import dev.somnium.Somnium;
+import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.Music;
 import org.jspecify.annotations.Nullable;
 
-/** A luta com o Tecelão tem faixa própria. O jogo só faz isso para o Dragão, no End. */
+/** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
 public final class BossMusic {
+    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman");
+
     private BossMusic() {}
 
-    public static Music track() { return new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.boss")), 0, 0, true); }
+    private static Music track(String sound) { return new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of(sound)), 0, 0, true); }
 
-    public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) {
-        boolean fighting = mc.level != null && mc.level.dimension() == Somnium.INSOMNIA_PLANE && mc.gui.hud.getBossOverlay().shouldPlayMusic();
-        return choose(normal, fighting, mc.getMusicManager().isPlayingMusic(track()));
+    public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) { return choose(normal, fight(mc), mc.getMusicManager().isPlayingMusic(WEAVER) || mc.getMusicManager().isPlayingMusic(BOGEYMAN)); }
+
+    /** A barra diz que há luta; quem está à vista diz com quem. */
+    private static @Nullable Music fight(Minecraft mc) {
+        if (mc.level == null || !mc.gui.hud.getBossOverlay().shouldPlayMusic()) return null;
+        for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Bogeyman) return BOGEYMAN;
+        return mc.level.dimension() == Somnium.INSOMNIA_PLANE ? WEAVER : null;
     }
 
     /** Terminada a luta, a música do lugar entra cortando a do chefe, que senão tocaria até o fim. */
-    public static @Nullable Music choose(@Nullable Music normal, boolean fighting, boolean bossTrackPlaying) {
-        if (fighting) return track();
+    public static @Nullable Music choose(@Nullable Music normal, @Nullable Music fight, boolean bossTrackPlaying) {
+        if (fight != null) return fight;
         return normal != null && bossTrackPlaying ? new Music(normal.sound(), normal.minDelay(), normal.maxDelay(), true) : normal;
     }
 }

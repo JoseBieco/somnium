@@ -42,9 +42,9 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.WEAVER_CLONE, WeaverRenderer::new);
         registrar.renderer(SomniumEntities.INSOMNIA_NEEDLE, NeedleRenderer::new);
         registrar.renderer(SomniumEntities.TEMPORAL_WEB, WebRenderer::new);
-        registrar.renderer(SomniumEntities.BOGEYMAN, NoopRenderer::new);
-        registrar.renderer(SomniumEntities.HIDEOUT, NoopRenderer::new);
-        registrar.renderer(SomniumEntities.SHADOW_HAND, NoopRenderer::new);
+        registrar.renderer(SomniumEntities.BOGEYMAN, dev.somnium.boss.client.BogeymanRenderer::new);
+        registrar.renderer(SomniumEntities.HIDEOUT, dev.somnium.boss.client.HideoutRenderer::new);
+        registrar.renderer(SomniumEntities.SHADOW_HAND, dev.somnium.boss.client.ShadowHandRenderer::new);
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);
     }
 }

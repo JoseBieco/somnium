@@ -67,3 +67,7 @@ Números, ataques e ritmo da seção 3.3, sem outra mudança. A caixa de música
 ## Livre para quem implementa
 
 A forma dos móveis, os detalhes do modelo escolhido, os sons, a melodia da caixinha e a ordem dos ataques.
+
+## Ajuste medido
+
+Com 180 de vida e armadura 4, dez lutas automáticas deram mediana de 958 ticks (48 s). Com **400 de vida e armadura 10**, 2.471 ticks (cerca de 2 min), dentro da meta de 2.400 a 4.200. Nenhum outro número mudou.

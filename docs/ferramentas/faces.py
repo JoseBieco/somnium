@@ -45,11 +45,16 @@ def quads(geometry, image, pose):
             if 'rotation' in cube: m = m @ turn(cube['rotation'], cube['pivot'])
             grow = cube.get('inflate', 0)
             low, high = np.array(cube['origin'], float) - grow, np.add(cube['origin'], cube['size']) + grow
-            w, h, d = (int(s) for s in cube['size']); u, v = cube['uv']
+            w, h, d = (int(s) for s in cube['size']); u, v = (0, 0) if isinstance(cube['uv'], dict) else cube['uv']
             # Eixo da face, textura (x, y, largura, altura) e para que lado do modelo correm u e v.
             faces = {'top': (1, 1, (u + d, v, w, d), (0, 1), (2, 1)), 'bottom': (1, 0, (u + d + w, v, w, d), (0, 1), (2, 1)), 'right': (0, 0, (u, v + d, d, h), (2, 1), (1, -1)),
                      'front': (2, 0, (u + d, v + d, w, h), (0, 1), (1, -1)), 'left': (0, 1, (u + d + w, v + d, d, h), (2, -1), (1, -1)), 'back': (2, 1, (u + 2 * d + w, v + d, w, h), (0, -1), (1, -1))}
             for face, (axis, side, (fx, fy, fw, fh), (au, su), (av, sv)) in faces.items():
+                if isinstance(cube['uv'], dict):  # cada face com a sua textura
+                    own = cube['uv'].get({'top': 'up', 'bottom': 'down', 'right': 'east', 'front': 'north', 'left': 'west', 'back': 'south'}[face])
+                    if not own: continue
+                    (x0, y0), (dx, dy) = own['uv'], own['uv_size']
+                    fx, fy, fw, fh = (round(n) for n in (min(x0, x0 + dx), min(y0, y0 + dy), abs(dx), abs(dy)))
                 if not fw or not fh: continue
                 seen = np.array(image.crop((fx, fy, fx + fw, fy + fh)))[..., 3] > 0
                 if not seen.any(): continue

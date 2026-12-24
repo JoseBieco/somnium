@@ -23,6 +23,7 @@ public final class Sweep implements BogeymanAttack {
     @Override
     public boolean run(Bogeyman boss, int tick) {
         if (tick == 0 && boss.level() instanceof ServerLevel level) {
+            boss.playSound(Bogeyman.sound("swipe"), 1.5F, 1);
             Vec3 front = Vec3.directionFromRotation(0, boss.getYRot());
             for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(BogeymanRules.SWEEP_REACH, 0, BogeymanRules.SWEEP_REACH), player -> player.isAlive() && !player.isSpectator())) {
                 Vec3 to = player.position().subtract(boss.position());

@@ -8,6 +8,8 @@ import com.mojang.serialization.Codec;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.MusicBoxBlock;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumSounds;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -90,6 +92,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
         List<Vec3i> dark = new ArrayList<>(RoomLayout.LAMPS);
         Collections.shuffle(dark, new java.util.Random(level.getRandom().nextLong()));
         for (int i = 0; i < dark.size(); i++) GiantLampBlock.set(level, at(dark.get(i)), i < LAMPS_LEFT);
+        level.playSound(null, worldPosition, SomniumSounds.of("block.music_box.wind"), SoundSource.BLOCKS, 2, 1);
         state = State.FIGHTING;
         away = 0;
         furnish(level);

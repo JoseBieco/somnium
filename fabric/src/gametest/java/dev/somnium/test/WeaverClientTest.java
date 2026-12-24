@@ -160,9 +160,9 @@ public class WeaverClientTest implements FabricClientGameTest {
     private void musica() {
         client.runOnClient(mc -> {
             var place = new Music(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.nightmare")), 6000, 12000, false);
-            check(BossMusic.choose(place, true, false).equals(BossMusic.track()) && BossMusic.choose(null, true, false).equals(BossMusic.track()), "lutando, não é a do chefe");
-            check(BossMusic.choose(place, false, true).equals(new Music(place.sound(), 6000, 12000, true)), "a do lugar não corta a do chefe");
-            check(BossMusic.choose(place, false, false) == place && BossMusic.choose(null, false, true) == null && BossMusic.choose(null, false, false) == null, "fora da luta mudou a música do lugar");
+            check(BossMusic.choose(place, BossMusic.WEAVER, false) == BossMusic.WEAVER && BossMusic.choose(null, BossMusic.WEAVER, false) == BossMusic.WEAVER, "lutando, não é a do chefe");
+            check(BossMusic.choose(place, null, true).equals(new Music(place.sound(), 6000, 12000, true)), "a do lugar não corta a do chefe");
+            check(BossMusic.choose(place, null, false) == place && BossMusic.choose(null, null, true) == null && BossMusic.choose(null, null, false) == null, "fora da luta mudou a música do lugar");
         });
         server(p -> {
             bosses(p, NightmareWeaver::discard);
@@ -183,7 +183,7 @@ public class WeaverClientTest implements FabricClientGameTest {
         check(!bossMusic(), "a música da luta continua depois do fim");
     }
 
-    private boolean bossMusic() { return client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(BossMusic.track())); }
+    private boolean bossMusic() { return client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(BossMusic.WEAVER)); }
 
     private void attack(String name, WeaverAttack attack) {
         check(particles(p -> bosses(p, boss -> { for (int tick = 0; tick < 3; tick++) attack.warn(boss, tick); })) > 0, name + " sem aviso visível");

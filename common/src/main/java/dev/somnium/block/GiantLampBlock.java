@@ -1,5 +1,7 @@
 package dev.somnium.block;
 
+import dev.somnium.registry.SomniumSounds;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -36,9 +38,14 @@ public class GiantLampBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server) set(server, pos.below(state.getValue(PART)), !state.getValue(LIT));
+        if (level instanceof ServerLevel server) {
+            set(server, pos.below(state.getValue(PART)), !state.getValue(LIT));
+            sound(server, pos, !state.getValue(LIT));
+        }
         return InteractionResult.SUCCESS;
     }
+
+    public static void sound(ServerLevel level, BlockPos pos, boolean lit) { level.playSound(null, pos, SomniumSounds.of(lit ? "block.giant_lamp.light" : "block.giant_lamp.snuff"), SoundSource.BLOCKS, 1, 1); }
 
     public static void set(ServerLevel level, BlockPos base, boolean lit) {
         for (int part = 0; part < 3; part++) {

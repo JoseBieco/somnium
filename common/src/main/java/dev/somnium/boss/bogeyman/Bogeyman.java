@@ -14,6 +14,7 @@ import dev.somnium.boss.bogeyman.attack.Lunge;
 import dev.somnium.boss.bogeyman.attack.Sweep;
 import dev.somnium.entity.NightmareMonster;
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -22,7 +23,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -35,6 +36,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -60,7 +62,7 @@ public class Bogeyman extends NightmareMonster {
     public static final int STUN_TICKS = 80;
     private static final int DEATH_TICKS = 60;
     /** Quanto espera, escondido, antes de escolher por onde sair; e, parado sem querer, antes de desmanchar. */
-    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20;
+    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20, ENTER_TICKS = 20;
     private static final int LAMPS_BLOWN = 2, BREATH_REACH = 6;
     private static final double CLOSE = 3, ARM_HEIGHT = 4.5, WANDER = 5, DOORSTEP = 2; // o jogo dá o caminho por terminado até a 1,4 do fim
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Bogeyman.class, EntityDataSerializers.INT);
@@ -73,15 +75,18 @@ public class Bogeyman extends NightmareMonster {
     private @Nullable Hideout inside;
     private @Nullable Attack kind;
     private @Nullable BogeymanAttack attack;
-    private int attackTick, sinceAttack, hiddenTicks, outTicks, unreachableTicks, stillTicks;
+    private int attackTick, sinceAttack, hiddenTicks, outTicks, unreachableTicks, stillTicks, enterTicks;
     private float healthOut;
     private Vec3 stillAt = Vec3.ZERO;
     private @Nullable Vec3 dash;
 
-    public Bogeyman(EntityType<? extends Bogeyman> type, Level level) { super(type, level); }
+    public Bogeyman(EntityType<? extends Bogeyman> type, Level level) {
+        super(type, level);
+        bar.setPlayBossMusic(true);
+    }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, BogeymanRules.maxHealth(1)).add(Attributes.ARMOR, 4).add(Attributes.KNOCKBACK_RESISTANCE, 1)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, BogeymanRules.maxHealth(1)).add(Attributes.ARMOR, 10).add(Attributes.KNOCKBACK_RESISTANCE, 1)
             .add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.FOLLOW_RANGE, 48).add(Attributes.STEP_HEIGHT, 1.1);
     }
 
@@ -118,6 +123,18 @@ public class Bogeyman extends NightmareMonster {
     public boolean isStunned() { return stunTicks > 0; }
 
     public void stun(int ticks) { stunTicks = ticks; }
+
+    /** Um dos sons dele, pelo fim do nome. */
+    public static SoundEvent sound(String name) { return SomniumSounds.of("entity.bogeyman." + name); }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) { return sound(isStunned() || level().getBrightness(LightLayer.BLOCK, blockPosition()) >= BogeymanRules.LIT ? "hurt" : "dull"); }
+
+    @Override
+    protected SoundEvent getDeathSound() { return sound("death"); }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) { playSound(sound("step"), 0.6F, 1); }
 
     /** O esconderijo em que ele está, ou por onde vai sair. */
     public @Nullable Hideout inside() { return inside; }
@@ -158,7 +175,7 @@ public class Bogeyman extends NightmareMonster {
         endAttack();
         getNavigation().stop();
         inside = hideout;
-        hiddenTicks = sinceAttack = stillTicks = 0;
+        hiddenTicks = sinceAttack = stillTicks = enterTicks = 0;
         hide(true);
         setDeltaMovement(Vec3.ZERO);
         setPos(hideout.position());
@@ -182,7 +199,7 @@ public class Bogeyman extends NightmareMonster {
         endAttack();
         leave(hideout);
         stun(STUN_TICKS);
-        playSound(SoundEvents.RAVAGER_STUNNED, 2, 0.6F);
+        playSound(sound("trapped"), 2, 1);
     }
 
     private List<Hideout> open() { return box.hideouts().stream().filter(hideout -> !hideout.isShut()).toList(); }
@@ -200,7 +217,7 @@ public class Bogeyman extends NightmareMonster {
     /** Desmancha em pano e reaparece onde puder: ninguém o prende. */
     private void slip(ServerLevel level) {
         level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 2, getZ(), 40, 0.6, 1.4, 0.6, 0.02);
-        playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 2, 0.6F);
+        playSound(sound("slip"), 1.5F, 1);
         var near = open().stream().min(Comparator.comparingDouble(this::distanceToSqr));
         if (near.isPresent()) enter(near.get());
         else {
@@ -243,7 +260,7 @@ public class Bogeyman extends NightmareMonster {
                 inside = exit;
                 exit.peek(true);
                 setPos(exit.position());
-                exit.playSound(SoundEvents.WOODEN_TRAPDOOR_OPEN, 1.5F, 0.5F);
+                exit.playSound(sound("peek"), 2, 1);
             }
         }
         if (hiddenTicks > LURK_TICKS && target != null && sinceAttack >= interval()) begin(Attack.LUNGE);
@@ -276,7 +293,10 @@ public class Bogeyman extends NightmareMonster {
         boolean tooHigh = target.getY() > getY() + ARM_HEIGHT;
         unreachableTicks = distance <= CLOSE && !reached ? unreachableTicks + 1 : 0;
         boolean unreachable = tooHigh || unreachableTicks >= UNREACHABLE_TICKS;
-        if (sinceAttack >= interval()) {
+        var refuge = open().stream().filter(this::isFree).min(Comparator.comparingDouble(hideout -> distanceToSqr(hideout.mouth())));
+        boolean retreat = refuge.isPresent() && (BogeymanRules.mustHide(outTicks, healthOut - getHealth(), getMaxHealth()) || unreachable && sinceAttack < outTicks);
+        boolean atDoor = retreat && position().distanceTo(refuge.get().mouth()) < DOORSTEP; // o ataque espera: senão ele nunca acaba de entrar
+        if (!atDoor && sinceAttack >= interval()) {
             Attack next = sequence.next(false, reached ? distance : Double.MAX_VALUE, bed() != null && !bed().isShut(), box.litLamps() + playerLights(level).size());
             if (next == null && !unreachable) next = Attack.LUNGE; // longe e sem luz para apagar: corre até lá
             if (next != null) {
@@ -284,14 +304,13 @@ public class Bogeyman extends NightmareMonster {
                 return;
             }
         }
-        var refuge = open().stream().filter(this::isFree).min(Comparator.comparingDouble(hideout -> distanceToSqr(hideout.mouth())));
-        boolean retreat = refuge.isPresent() && (BogeymanRules.mustHide(outTicks, healthOut - getHealth(), getMaxHealth()) || unreachable && sinceAttack < outTicks);
         if (retreat) {
             Vec3 mouth = refuge.get().mouth();
-            if (position().distanceTo(mouth) < DOORSTEP) {
-                enter(refuge.get());
+            if (atDoor) {
+                goIn(refuge.get());
                 return;
             }
+            enterTicks = 0;
             walk(mouth);
         } else if (unreachable) {
             if (getNavigation().isDone()) prowl(target);
@@ -317,6 +336,14 @@ public class Bogeyman extends NightmareMonster {
         }
     }
 
+    /** Leva um instante para se espremer lá para dentro; ainda dá para feri-lo, ou para fechar a porta antes. */
+    private void goIn(Hideout refuge) {
+        getNavigation().stop();
+        face(refuge.position());
+        show(Act.ENTER);
+        if (++enterTicks >= ENTER_TICKS) enter(refuge);
+    }
+
     private void walk(Vec3 spot) {
         if (getNavigation().isDone() || tickCount % 10 == 0) getNavigation().moveTo(spot.x, spot.y, spot.z, 1);
     }
@@ -330,9 +357,10 @@ public class Bogeyman extends NightmareMonster {
             case HANDS -> new Hands();
             case BREATH -> new Breath();
         };
-        attackTick = sinceAttack = 0;
+        attackTick = sinceAttack = enterTicks = 0;
         getNavigation().stop();
-        playSound(SoundEvents.WARDEN_NEARBY_CLOSE, 2, 0.8F);
+        Hideout bed = bed();
+        (next == Attack.HANDS && bed != null ? bed : this).playSound(sound(next.name().toLowerCase(java.util.Locale.ROOT)), 2, 1);
     }
 
     private void continueAttack() {
@@ -356,7 +384,10 @@ public class Bogeyman extends NightmareMonster {
 
     /** O Sopro: os abajures acesos mais próximos e as luzes de jogador em volta. */
     public void blowOut(ServerLevel level) {
-        box.lampsLit().stream().sorted(Comparator.comparingDouble(pos -> pos.distSqr(blockPosition()))).limit(LAMPS_BLOWN).forEach(pos -> GiantLampBlock.set(level, pos, false));
+        box.lampsLit().stream().sorted(Comparator.comparingDouble(pos -> pos.distSqr(blockPosition()))).limit(LAMPS_BLOWN).forEach(pos -> {
+            GiantLampBlock.set(level, pos, false);
+            GiantLampBlock.sound(level, pos, false);
+        });
         playerLights(level).forEach(pos -> MusicBoxBlockEntity.putOut(level, pos));
     }
 
@@ -389,7 +420,7 @@ public class Bogeyman extends NightmareMonster {
     }
 
     @Override
-    public boolean isInvisible() { return isHidden() || super.isInvisible(); }
+    public boolean isInvisible() { return isHidden() && act() != Act.EMERGE || super.isInvisible(); }
 
     @Override
     public boolean isPickable() { return !isHidden() && super.isPickable(); }

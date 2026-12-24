@@ -7,6 +7,7 @@ import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.BogeymanAttack;
 import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +25,12 @@ public final class Lunge implements BogeymanAttack {
 
     @Override
     public void warn(Bogeyman boss, int tick) {
+        // As portas se escancaram e ele se ergue lá dentro. Embaixo da cama não cabe em pé: só os botões aparecem.
+        if (boss.inside() != null && !boss.inside().isBed()) {
+            if (tick == 0) boss.inside().playSound(SomniumSounds.of("entity.hideout.creak"), 1.5F, 1);
+            boss.inside().peek(false);
+            boss.show(Bogeyman.Act.EMERGE);
+        }
         Vec3 from = boss.inside() == null ? boss.position() : boss.inside().mouth();
         if (tick == 0) {
             var target = boss.target();
@@ -44,6 +51,7 @@ public final class Lunge implements BogeymanAttack {
         if (tick == 0) {
             if (boss.inside() != null) boss.leave(boss.inside());
             boss.show(Bogeyman.Act.LUNGE);
+            boss.playSound(Bogeyman.sound("leap"), 2, 1);
             boss.dash(way.scale(SPEED));
         }
         if (landed < 0) {

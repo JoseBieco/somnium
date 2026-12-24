@@ -21,6 +21,7 @@ public final class Breath implements BogeymanAttack {
     @Override
     public boolean run(Bogeyman boss, int tick) {
         if (tick == 0 && boss.level() instanceof ServerLevel level) {
+            boss.playSound(Bogeyman.sound("blow"), 2, 1);
             boss.blowOut(level);
             Vec3 at = boss.position();
             level.sendParticles(ParticleTypes.CLOUD, true, true, at.x, at.y + 1.5, at.z, 60, 2.5, 0.8, 2.5, 0.15);

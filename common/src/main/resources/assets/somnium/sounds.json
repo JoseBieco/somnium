@@ -561,5 +561,147 @@
     "sounds": [
       "somnium:entity/cuckoo/truce"
     ]
+  },
+  "block.giant_lamp.light": {
+    "subtitle": "subtitles.somnium.giant_lamp.light",
+    "sounds": [
+      "somnium:block/giant_lamp/light"
+    ]
+  },
+  "block.giant_lamp.snuff": {
+    "subtitle": "subtitles.somnium.giant_lamp.snuff",
+    "sounds": [
+      "somnium:block/giant_lamp/snuff"
+    ]
+  },
+  "block.music_box.wind": {
+    "subtitle": "subtitles.somnium.music_box.wind",
+    "sounds": [
+      "somnium:block/music_box/wind"
+    ]
+  },
+  "entity.hideout.hold": {
+    "subtitle": "subtitles.somnium.hideout.hold",
+    "sounds": [
+      "somnium:entity/hideout/hold1",
+      "somnium:entity/hideout/hold2"
+    ]
+  },
+  "entity.hideout.shut": {
+    "subtitle": "subtitles.somnium.hideout.shut",
+    "sounds": [
+      "somnium:entity/hideout/shut"
+    ]
+  },
+  "entity.hideout.open": {
+    "subtitle": "subtitles.somnium.hideout.open",
+    "sounds": [
+      "somnium:entity/hideout/open"
+    ]
+  },
+  "entity.bogeyman.peek": {
+    "subtitle": "subtitles.somnium.bogeyman.peek",
+    "sounds": [
+      "somnium:entity/bogeyman/peek"
+    ]
+  },
+  "entity.bogeyman.step": {
+    "subtitle": "subtitles.somnium.bogeyman.step",
+    "sounds": [
+      "somnium:entity/bogeyman/step1",
+      "somnium:entity/bogeyman/step2",
+      "somnium:entity/bogeyman/step3"
+    ]
+  },
+  "entity.bogeyman.lunge": {
+    "subtitle": "subtitles.somnium.bogeyman.lunge",
+    "sounds": [
+      "somnium:entity/bogeyman/lunge"
+    ]
+  },
+  "entity.bogeyman.leap": {
+    "subtitle": "subtitles.somnium.bogeyman.leap",
+    "sounds": [
+      "somnium:entity/bogeyman/leap"
+    ]
+  },
+  "entity.bogeyman.sweep": {
+    "subtitle": "subtitles.somnium.bogeyman.sweep",
+    "sounds": [
+      "somnium:entity/bogeyman/sweep"
+    ]
+  },
+  "entity.bogeyman.swipe": {
+    "subtitle": "subtitles.somnium.bogeyman.swipe",
+    "sounds": [
+      "somnium:entity/bogeyman/swipe"
+    ]
+  },
+  "entity.bogeyman.hands": {
+    "subtitle": "subtitles.somnium.bogeyman.hands",
+    "sounds": [
+      "somnium:entity/bogeyman/hands"
+    ]
+  },
+  "entity.bogeyman.breath": {
+    "subtitle": "subtitles.somnium.bogeyman.breath",
+    "sounds": [
+      "somnium:entity/bogeyman/breath"
+    ]
+  },
+  "entity.bogeyman.blow": {
+    "subtitle": "subtitles.somnium.bogeyman.blow",
+    "sounds": [
+      "somnium:entity/bogeyman/blow"
+    ]
+  },
+  "entity.bogeyman.hurt": {
+    "subtitle": "subtitles.somnium.bogeyman.hurt",
+    "sounds": [
+      "somnium:entity/bogeyman/hurt1",
+      "somnium:entity/bogeyman/hurt2",
+      "somnium:entity/bogeyman/hurt3"
+    ]
+  },
+  "entity.bogeyman.dull": {
+    "subtitle": "subtitles.somnium.bogeyman.dull",
+    "sounds": [
+      "somnium:entity/bogeyman/step1",
+      "somnium:entity/bogeyman/step2",
+      "somnium:entity/bogeyman/step3"
+    ]
+  },
+  "entity.bogeyman.trapped": {
+    "subtitle": "subtitles.somnium.bogeyman.trapped",
+    "sounds": [
+      "somnium:entity/bogeyman/trapped"
+    ]
+  },
+  "entity.bogeyman.slip": {
+    "subtitle": "subtitles.somnium.bogeyman.slip",
+    "sounds": [
+      "somnium:entity/bogeyman/slip"
+    ]
+  },
+  "entity.bogeyman.death": {
+    "subtitle": "subtitles.somnium.bogeyman.death",
+    "sounds": [
+      "somnium:entity/bogeyman/death"
+    ]
+  },
+  "entity.hideout.creak": {
+    "subtitle": "subtitles.somnium.hideout.creak",
+    "sounds": [
+      "somnium:entity/hideout/creak1",
+      "somnium:entity/hideout/creak2"
+    ]
+  },
+  "music.bogeyman": {
+    "sounds": [
+      {
+        "name": "somnium:music/bogeyman",
+        "stream": true
+      }
+    ]
   }
 }

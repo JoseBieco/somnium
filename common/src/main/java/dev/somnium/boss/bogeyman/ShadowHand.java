@@ -3,6 +3,12 @@ package dev.somnium.boss.bogeyman;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.core.BlockPos;
@@ -23,11 +29,13 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Uma mão de sombra que corre pelo chão e vira devagar atrás do jogador. Morre no primeiro chão iluminado. */
-public class ShadowHand extends Entity {
+public class ShadowHand extends Entity implements GeoEntity {
     private static final int LIFE_TICKS = 60;
     private static final double SPEED = 0.3;
     private static final float TURN = 2;
+    private static final RawAnimation CRAWL = RawAnimation.begin().thenLoop("crawl");
 
+    private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private final Set<ServerPlayer> hurt = new HashSet<>();
     private @Nullable Bogeyman boss;
 
@@ -46,6 +54,12 @@ public class ShadowHand extends Entity {
     }
 
     private static float toward(double x, double z) { return (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90; }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<ShadowHand>("move", 0, test -> test.setAndContinue(CRAWL))); }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder data) {}

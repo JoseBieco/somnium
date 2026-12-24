@@ -16,9 +16,9 @@ import org.junit.jupiter.api.Test;
 class BogeymanRulesTest {
     @Test
     void vida() {
-        assertEquals(180, BogeymanRules.maxHealth(0));
-        assertEquals(180, BogeymanRules.maxHealth(1));
-        assertEquals(270, BogeymanRules.maxHealth(2));
+        assertEquals(400, BogeymanRules.maxHealth(0));
+        assertEquals(400, BogeymanRules.maxHealth(1));
+        assertEquals(600, BogeymanRules.maxHealth(2));
         assertEquals(1024, BogeymanRules.maxHealth(40));
     }
 

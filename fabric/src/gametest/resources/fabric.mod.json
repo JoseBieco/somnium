@@ -9,6 +9,7 @@
             "dev.somnium.test.MovementClientTest",
             "dev.somnium.test.CreatureClientTest",
             "dev.somnium.test.WeaverClientTest",
+            "dev.somnium.test.BogeymanClientTest",
             "dev.somnium.test.ForestClientTest",
             "dev.somnium.test.StructureClientTest",
             "dev.somnium.test.TravelClientTest"

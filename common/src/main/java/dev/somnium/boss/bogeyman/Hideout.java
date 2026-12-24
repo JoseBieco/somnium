@@ -5,7 +5,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
 import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -14,7 +21,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -29,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** As portas de um armário, ou a colcha da cama. A caixa de música os cria; a madeira em volta é do quarto. */
-public class Hideout extends Entity {
+public class Hideout extends Entity implements GeoEntity {
     public static final int HOLD_TICKS = 20, SHUT_TICKS = 300;
     /** O jogo repete o uso a cada 4 ticks; com atraso de rede, menos regular. */
     private static final int GAP_TICKS = 10;
@@ -37,8 +43,12 @@ public class Hideout extends Entity {
     private static final EntityDataAccessor<Boolean> BED = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN), SHUT = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN),
         PEEK = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN);
 
+    private static final RawAnimation OPEN = RawAnimation.begin().thenLoop("open"), PEEKING = RawAnimation.begin().thenLoop("peek"), CLOSED = RawAnimation.begin().thenLoop("shut");
+    private static final int SWING_TICKS = 5;
+
     private record Hold(long first, long last) {}
 
+    private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private final Map<UUID, Hold> holds = new HashMap<>();
     private @Nullable MusicBoxBlockEntity box;
     private int shutTicks;
@@ -62,6 +72,12 @@ public class Hideout extends Entity {
     }
 
     @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<Hideout>("doors", SWING_TICKS, test -> test.setAndContinue(isShut() ? CLOSED : isPeeking() ? PEEKING : OPEN))); }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder data) {
         data.define(BED, false);
         data.define(SHUT, false);
@@ -75,7 +91,7 @@ public class Hideout extends Entity {
     /** Os botões dele brilham aqui: é por aqui que vai sair. */
     public boolean isPeeking() { return entityData.get(PEEK); }
 
-    void peek(boolean peeking) { entityData.set(PEEK, peeking); }
+    public void peek(boolean peeking) { entityData.set(PEEK, peeking); }
 
     /** Para onde ele se abre. */
     public Direction front() { return Direction.fromYRot(getYRot()); }
@@ -121,7 +137,7 @@ public class Hideout extends Entity {
         Hold before = holds.get(player.getUUID());
         Hold hold = new Hold(before == null || now - before.last > GAP_TICKS ? now : before.first, now);
         holds.put(player.getUUID(), hold);
-        if (before == null || hold.first == now) playSound(SoundEvents.WOODEN_DOOR_CLOSE, 1, 0.5F);
+        if (before == null || hold.first == now) playSound(SomniumSounds.of("entity.hideout.hold"), 1, 1);
         if (now - hold.first >= HOLD_TICKS) shut();
     }
 
@@ -135,7 +151,7 @@ public class Hideout extends Entity {
             player.teleportTo(free.x, free.y, free.z);
         }
         shutTicks = SHUT_TICKS;
-        if (!isShut()) playSound(SoundEvents.IRON_TRAPDOOR_CLOSE, 1.5F, 0.6F);
+        if (!isShut()) playSound(SomniumSounds.of("entity.hideout.shut"), 1.5F, 1);
         entityData.set(SHUT, true);
         if (box != null && box.boss() != null) box.boss().shutIn(this);
     }
@@ -162,7 +178,7 @@ public class Hideout extends Entity {
         if (box == null || box.isRemoved()) discard();
         else if (shutTicks > 0 && --shutTicks == 0) {
             open();
-            playSound(SoundEvents.WOODEN_DOOR_OPEN, 1, 0.5F);
+            playSound(SomniumSounds.of("entity.hideout.open"), 1, 1);
         }
     }
 
