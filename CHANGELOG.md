@@ -1,5 +1,16 @@
 # Histórico
 
+## 1.1.0-rc.1
+
+Candidata à 1.1. O jogo é o mesmo da `1.1.0-alpha.4`; falta gente jogar do zero antes da versão final. Para quem vem da 1.0, a 1.1 traz:
+
+- **Dois minérios**, Lunarita e Umbrita, com ferramentas, lança e armadura mais fortes no território do outro
+- **Quatro criaturas** e a **trégua**: uma peça da armadura certa acalma parte delas
+- **Oito lugares novos**, bem mais frequentes que as estruturas antigas
+- **Vigília** forjada sobre Lunarita ou Umbrita, com machado, pá, enxada e lança. Peças de Diamante não servem mais de base
+- **O Sonho não é mais todo pacífico**, mas nenhum hostil nasce a menos de 200 blocos do centro
+- **Mundos já começados:** nada do que você tem muda. Minérios, lugares, o Carneiro Insone e o Olho da Casca só aparecem em áreas novas
+
 ## 1.1.0-alpha.4
 - Oito lugares novos. No Sonho: Cama Esquecida, Cercado Vazio, Berçário de Nuvens e Labirinto de Lavanda, diferente a cada vez. No Pesadelo: Círculo de Estátuas, Ponteiro Caído, Quarto Trancado e Oficina do Relojoeiro
 - São bem mais frequentes que os antigos: há um lugar pequeno a cerca de 160 blocos e um médio a cerca de 350

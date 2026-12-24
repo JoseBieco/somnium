@@ -1,6 +1,6 @@
 # Compatibilidade e desempenho
 
-Medido em 2026-12-23, na branch da Entrega 6, com o jar de produção.
+Medido em 2026-12-23, na branch da Entrega 6 (1.0), com o jar de produção. A medição de cinco jogadores da 1.1 está em `aceite-entrega-10.md`; os outros mods não foram testados de novo na 1.1.
 
 ## Cinco jogadores
 
