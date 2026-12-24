@@ -155,7 +155,7 @@ public class FurnitureGameTest {
         int[] frozen = {0};
         helper.runAfterDelay(FurnitureBlockEntity.CREAK_TICKS + 5, () -> {
             frozen[0] = open(helper);
-            helper.setBlock(AT.south(), Blocks.TORCH);
+            helper.setBlock(AT.south(), Blocks.GLOWSTONE);
         });
         helper.runAfterDelay(FurnitureBlockEntity.CREAK_TICKS + 155, () -> {
             helper.assertTrue(frozen[0] == 1 && open(helper) == 1 && crawlers(helper) == 0, "com luz: de " + frozen[0] + " foi a " + open(helper));
