@@ -141,7 +141,7 @@ public class DistortedVex extends Vex implements GeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
     @Override
-    public void move(MoverType type, Vec3 step) { super.move(type, NightLightWard.steer(this, type, step)); }
+    public void move(MoverType type, Vec3 step) { super.move(type, boss != null ? step : NightLightWard.steer(this, type, step)); } // o Abajur não vale na luta do Tecelão
 
     @Override
     public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) { return super.checkSpawnRules(level, reason) && (reason != EntitySpawnReason.NATURAL || NightLightWard.allowsSpawn(this, level)); }

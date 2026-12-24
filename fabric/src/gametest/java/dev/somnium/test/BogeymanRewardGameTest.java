@@ -98,19 +98,104 @@ public class BogeymanRewardGameTest {
         });
     }
 
-    /** Dono que morre, sai do jogo ou troca de dimensão: o cabide cai no chão. */
-    @GameTest(maxTicks = 200)
-    public void cabideNuncaSePerde(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 424);
+    /** O dono foi embora com o cabide no ar: volta para ele em qualquer dimensão; se saiu do jogo, cai no chão. */
+    private static void away(GameTestHelper helper, int slot, boolean leaves) {
+        var arena = NightmareArena.open(helper, slot);
         var player = thrower(helper, arena);
         WeaverGameTest.ticks(helper, now -> {
             if (now == 5) fling(player);
-            if (now == 10) player.teleportTo(helper.getLevel(), 1, 100, 1, Set.of(), 0, 0, true);
+            if (now == 10 && leaves) TestPlayers.leave(player);
+            if (now == 10 && !leaves) player.teleportTo(helper.getLevel(), 1, 100, 1, Set.of(), 0, 0, true);
             if (now != 20) return;
             int items = dropped(arena).size(), flying = arena.level().getEntitiesOfClass(ThrownHanger.class, new AABB(arena.floor()).inflate(40)).size();
+            boolean back = !leaves && player.getInventory().getItem(2).is(SomniumItems.BOGEYMAN_HANGER);
+            if (!leaves) TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(items == (leaves ? 1 : 0) && flying == 0 && back != leaves, items + " no chão, " + flying + " no ar, com o dono " + back);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 200)
+    public void cabideSegueODono(GameTestHelper helper) { away(helper, 424, false); }
+
+    @GameTest(maxTicks = 200)
+    public void cabideDeQuemSaiuCai(GameTestHelper helper) { away(helper, 426, true); }
+
+    /** No vazio, onde uma entidade comum some. */
+    @GameTest(maxTicks = 200)
+    public void cabideVoltaDoVazio(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 427);
+        var player = thrower(helper, arena);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) fling(player);
+            if (now == 7) arena.level().getEntitiesOfClass(ThrownHanger.class, new AABB(arena.floor()).inflate(40)).forEach(hanger -> hanger.setPos(hanger.getX(), arena.level().getMinY() - 70, hanger.getZ()));
+            if (now != 12) return;
+            boolean back = player.getInventory().getItem(2).is(SomniumItems.BOGEYMAN_HANGER);
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(items == 1 && flying == 0, items + " no chão, " + flying + " no ar");
+            helper.assertTrue(back, "sumiu no vazio");
+            helper.succeed();
+        });
+    }
+
+    /** Na volta não fere a montaria, nem quem o dono não vê. */
+    @GameTest(maxTicks = 200)
+    public void cabideVoltaSemFerirQuemNaoDeve(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 428);
+        var player = thrower(helper, arena);
+        LivingEntity[] mobs = {null, null};
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                mobs[0] = arena.spawn(net.minecraft.world.entity.EntityTypes.HORSE, 0, 1, 0);
+                mobs[1] = arena.spawn(net.minecraft.world.entity.EntityTypes.IRON_GOLEM, 0, 1, -3);
+                for (var mob : mobs) ((net.minecraft.world.entity.Mob) mob).setNoAi(true);
+                player.startRiding(mobs[0], true, false);
+                fling(player);
+            }
+            if (now == 40) {
+                boolean safe = mobs[0].getHealth() == mobs[0].getMaxHealth() && player.getInventory().getItem(2).is(SomniumItems.BOGEYMAN_HANGER);
+                helper.assertTrue(safe, "o cavalo levou " + (mobs[0].getMaxHealth() - mobs[0].getHealth()));
+                player.stopRiding();
+                mobs[0].discard();
+                player.setPos(arena.at(0, 1, 0));
+                fling(player);
+            }
+            if (now == 45) {
+                for (int x = -4; x <= 4; x++) for (int y = 1; y <= 6; y++) arena.level().setBlockAndUpdate(arena.floor().offset(x, y, -6), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                player.setPos(arena.at(0, 1, -9));
+            }
+            if (now != 90) return;
+            float hurt = mobs[1].getMaxHealth() - mobs[1].getHealth();
+            boolean back = player.getInventory().getItem(2).is(SomniumItems.BOGEYMAN_HANGER);
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(hurt == 0 && back, "atrás da parede levou " + hurt + ", voltou " + back);
+            helper.succeed();
+        });
+    }
+
+    /** O Abajur não protege da luta: os Vexes que servem ao Tecelão passam por ele. */
+    @GameTest(maxTicks = 100)
+    public void vexDoTecelaoIgnoraOAbajur(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 430);
+        double[] walked = new double[2];
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) arena.level().setBlockAndUpdate(arena.floor().above(), SomniumBlocks.NIGHT_LIGHT.defaultBlockState());
+            if (now != 10) return;
+            var boss = WeaverGameTest.boss(arena, 350, 350);
+            for (int i = 0; i < 2; i++) {
+                var vex = SomniumEntities.DISTORTED_VEX.create(arena.level(), EntitySpawnReason.NATURAL);
+                vex.setPos(arena.at(8, 2, 0));
+                vex.setNoAi(true);
+                if (i == 1) vex.serve(boss);
+                double before = vex.getX();
+                vex.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(-2, 0, 0));
+                walked[i] = before - vex.getX();
+            }
+            boss.discard();
+            arena.close();
+            helper.assertTrue(walked[0] < 1 && walked[1] == 2, "solto andou " + walked[0] + ", do Tecelão " + walked[1]);
             helper.succeed();
         });
     }

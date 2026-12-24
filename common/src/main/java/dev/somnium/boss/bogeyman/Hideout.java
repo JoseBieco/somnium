@@ -171,7 +171,7 @@ public class Hideout extends Entity implements GeoEntity {
     public void shut() {
         holds.clear();
         if (!(level() instanceof ServerLevel level)) return;
-        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox(), player -> player.isAlive() && !player.isSpectator())) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().deflate(CHEST_SKIN), player -> player.isAlive() && !player.isSpectator())) {
             Vec3 free = freeSpot(level, player);
             if (free == null) return;
             player.teleportTo(free.x, free.y, free.z);

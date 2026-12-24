@@ -104,10 +104,15 @@ public class BogeymanClientTest implements FabricClientGameTest {
             photo("bau_salto");
             until(boss -> boss.attack() != Attack.JACK);
             from(4, Attack.GRAB, 14, "colcha_mexe", 4, 1, 3, 0, 1, -4);
+            server(player -> {
+                for (Vec3i lamp : RoomLayout.LAMPS) GiantLampBlock.set(player.level(), box(player).at(lamp), lamp.getZ() == 8); // a luz desmancha o braço
+            });
             until(boss -> boss.attackTick() >= 37);
+            client.waitTicks(3);
             photo("braco");
-            client.waitTicks(8);
-            photo("braco_longe");
+            server(player -> look(player, 6, 2, -1, 0, 0.6, -2)); // de lado, para ver a manga
+            client.waitTicks(2);
+            photo("manga");
             until(boss -> boss.attack() != Attack.GRAB);
             from(1, Attack.SEEK, 30, "esconde_esconde", -5, 1, 5, 5, 2, -8);
             until(boss -> boss.attack() != Attack.SEEK);

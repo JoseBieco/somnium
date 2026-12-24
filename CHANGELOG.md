@@ -2,7 +2,7 @@
 
 ## 2.0.0-alpha.2
 
-O Bicho-Papão depois da primeira partida. Para jogar, `/place template somnium:giant_room` numa área livre; um quarto da alpha.1 continua com os móveis antigos.
+O Bicho-Papão depois da primeira partida. Para jogar, `/place template somnium:giant_room` numa área livre; os quartos da alpha.1 não servem mais para a luta: coloque um novo.
 
 - **Cinco ataques novos:** Puxão, um braço que sai da cama; Caixa-surpresa, do baú; Cabides, que vão e voltam; Do Teto; e Esconde-esconde, em que só um dos cinco esconderijos é o verdadeiro. Nenhum ataque sai duas vezes seguidas.
 - **Coragem:** com os seis abajures acesos, todos no quarto causam 30% mais dano e recebem 20% menos.

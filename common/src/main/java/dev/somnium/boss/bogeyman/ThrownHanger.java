@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -75,7 +76,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         }
         Entity owner = getOwner();
         if (tickCount > LIFE_TICKS || owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != level) {
-            finish(level, null);
+            finish(level);
             return;
         }
         if (!returning) {
@@ -88,7 +89,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         Vec3 way = owner.getBoundingBox().getCenter().subtract(position());
         double speed = owned ? PLAYER_SPEED : BOSS_SPEED;
         if (way.length() <= Math.max(CAUGHT, speed)) {
-            finish(level, owner);
+            finish(level);
             return;
         }
         setDeltaMovement(way.normalize().scale(speed));
@@ -101,13 +102,14 @@ public class ThrownHanger extends ThrowableItemProjectile {
         hit.clear();
     }
 
-    /** @param catcher quem o pega, ou nulo se ninguém pode: aí o do jogador cai no chão */
-    private void finish(ServerLevel level, @org.jspecify.annotations.Nullable Entity catcher) {
+    /** O do jogador volta para o dono, onde ele estiver; se ele morreu ou saiu do jogo, cai no chão. */
+    private void finish(ServerLevel level) {
         if (isRemoved()) return;
         discard();
         if (!owned) return;
         ItemStack stack = getItem().copy();
-        if (!(catcher instanceof ServerPlayer player)) {
+        ServerPlayer player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner.getUUID());
+        if (player == null || !player.isAlive()) {
             var item = spawnAtLocation(level, stack);
             if (item != null) item.setExtendedLifetime();
             return;
@@ -122,7 +124,10 @@ public class ThrownHanger extends ThrowableItemProjectile {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        if (entity == getOwner() || hit.contains(entity) || entity instanceof ThrownHanger || !super.canHitEntity(entity)) return false;
+        Entity owner = getOwner();
+        if (entity == owner || hit.contains(entity) || entity instanceof ThrownHanger || !super.canHitEntity(entity)) return false;
+        if (owner != null && owner.isPassengerOfSameVehicle(entity)) return false;
+        if (returning && owner instanceof LivingEntity thrower && !thrower.hasLineOfSight(entity)) return false; // na volta ele atravessa paredes
         return owned || entity instanceof ServerPlayer player && !player.isCreative();
     }
 
@@ -144,7 +149,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
 
     /** Um golpe derruba o do Bicho-Papão. */
     @Override
-    public boolean isPickable() { return !owned; }
+    public boolean isPickable() { return !(getOwner() instanceof Player); } // vale também no cliente, que não conhece owned
 
     @Override
     public float getPickRadius() { return 0.4F; }
@@ -156,6 +161,11 @@ public class ThrownHanger extends ThrowableItemProjectile {
         playSound(SomniumSounds.of("item.bogeyman_hanger.hit"), 1, 0.7F);
         discard();
         return true;
+    }
+
+    @Override
+    protected void onBelowWorld() {
+        if (level() instanceof ServerLevel level) finish(level);
     }
 
     @Override
