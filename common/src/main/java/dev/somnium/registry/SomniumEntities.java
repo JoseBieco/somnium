@@ -15,6 +15,7 @@ import dev.somnium.entity.ParalysisSentinel;
 import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
+import dev.somnium.entity.Sleepwalker;
 import dev.somnium.entity.Updraft;
 import dev.somnium.entity.WindmillSails;
 import dev.somnium.platform.Registrar;
@@ -48,6 +49,7 @@ public final class SomniumEntities {
     public static EntityType<DistortedVex> DISTORTED_VEX;
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
     public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
+    public static EntityType<Sleepwalker> SLEEPWALKER;
     public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
     public static EntityType<WeaverClone> WEAVER_CLONE;
     public static EntityType<InsomniaNeedle> INSOMNIA_NEEDLE;
@@ -65,6 +67,7 @@ public final class SomniumEntities {
         DISTORTED_VEX = monster(registrar, "distorted_vex", EntityType.Builder.of(DistortedVex::new, MobCategory.MONSTER).sized(0.5F, 0.9F).eyeHeight(0.65F).clientTrackingRange(8), DistortedVex.createAttributes());
         PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
+        SLEEPWALKER = monster(registrar, "sleepwalker", EntityType.Builder.of(Sleepwalker::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8), Sleepwalker.createAttributes());
         NIGHTMARE_WEAVER = entity(registrar, "nightmare_weaver", EntityType.Builder.of(NightmareWeaver::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(NIGHTMARE_WEAVER, NightmareWeaver.createAttributes());
         WEAVER_CLONE = entity(registrar, "weaver_clone", EntityType.Builder.of(WeaverClone::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
@@ -98,7 +101,7 @@ public final class SomniumEntities {
         return registrar.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 
-    /** Hostil do Pesadelo: some no Pacífico e só nasce no escuro. */
+    /** Hostil do mod: some no Pacífico e só nasce no escuro. */
     private static <T extends Monster> EntityType<T> monster(Registrar registrar, String name, EntityType.Builder<T> builder, AttributeSupplier.Builder attributes) {
         EntityType<T> type = entity(registrar, name, builder.notInPeaceful());
         registrar.attributes(type, attributes);

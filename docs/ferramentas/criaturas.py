@@ -708,6 +708,18 @@ def mist_ram():
         '.....gFKKFg.....', '......gggg......', '................', '................'], {'H': HORN[0], 'h': HORN[0], 'i': HORN[2], 'j': HORN[3], 'w': PUFF[4], 'f': FACE[2], 'F': FACE[3], 'g': FACE[0], 'K': (40, 34, 60), 'c': (120, 226, 236)})
 
 
+def sleepwalker():
+    """Só o ovo: o modelo é feito no Blockbench (docs/modelos/sleepwalker.bbmodel)."""
+    PJ = [(58, 66, 112), (78, 90, 142), (104, 120, 172), (138, 154, 200), (176, 190, 224)]
+    SHEET = [(150, 148, 184), (186, 184, 214), (214, 212, 234), (236, 235, 248)]
+    FLESH = [(128, 120, 158), (156, 148, 184), (184, 177, 208), (208, 202, 226)]
+    egg('sleepwalker', PJ, [
+        '................', '................', '................', '.........ss.....',
+        '.......pps......', '......ppp.......', '.....ppppp......', '....wwwwwwww....',
+        '....ffffffff....', '....fKKffKKf....', '....ffffffff....', '..wPwPwPwPwPw...',
+        '..wPwPwPwPwPw...', '...wPwPwPwPw....', '................', '................'], {'s': STAR[3], 'p': PJ[1], 'w': SHEET[2], 'P': PJ[2], 'f': FLESH[2], 'K': FACE[0]})
+
+
 def cloud_allay():
     """Allay feito de nuvem: topete fofo, bochechas rosadas, cachecol ao vento e asas de três penas."""
     allay = Creature('cloud_allay', 64, 64)
@@ -1083,5 +1095,6 @@ if __name__ == '__main__':
     paralysis_sentinel()
     pendulum_specter()
     mist_ram()
+    sleepwalker()
     cloud_allay()
     memory_firefly()

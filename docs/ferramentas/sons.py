@@ -529,6 +529,43 @@ def specter_pulse(rng, i):
     return room(out, 1.8, .3, 3000)
 
 
+# ---- Criaturas da trégua: sono, madeira e relógio.
+
+@sound('entity/sleepwalker/ambient1', 'entity/sleepwalker/ambient2', 'entity/sleepwalker/ambient3')
+def sleepwalker_ambient(rng, i):
+    """Ressona: o ar entra raspando e sai num murmúrio."""
+    a = (110, 98, 123)[i]
+    out = silence(2.6)
+    put(out, 0, swell(noise(rng, 1.0, 250, 1100) * (.6 + .4 * np.sin(2 * np.pi * 24 * times(1.0))), 1.4), .8)
+    put(out, 1.2, swell(throat(rng, [(0, a), (.3, a * 1.06), (1, a * .8)], 1.1, ((360, 1), (780, .4)), .003, .8), 1.2), .7)
+    return room(out, 1.8, .4, 2200)
+
+
+@sound('entity/sleepwalker/wake')
+def sleepwalker_wake(rng, i):
+    """Prende o fôlego e solta uma nota que sobe: o aviso de que ouviu."""
+    out = silence(1.6)
+    put(out, 0, swell(whoosh(rng, .5, 300, 3000, .7)), .7)
+    put(out, .3, shaped(throat(rng, [(0, 196), (.35, 330), (1, 294)], .9, ((650, 1), (1250, .7), (2600, .2)), .006, .5), .08, .8), 1)
+    put(out, .3, struck(freq(76), BOX, .9, soft=.003), .35)
+    return room(out, 1.4, .35, 3600)
+
+
+@sound('entity/sleepwalker/hurt1', 'entity/sleepwalker/hurt2', 'entity/sleepwalker/hurt3')
+def sleepwalker_hurt(rng, i):
+    hz = (208, 233, 185)[i]
+    return room(shaped(throat(rng, [(0, hz), (.2, hz * 1.3), (1, hz * .8)], .42, ((620, 1), (1200, .6)), .006, .5), .05, .8), .9, .3, 3000)
+
+
+@sound('entity/sleepwalker/death')
+def sleepwalker_death(rng, i):
+    """Um bocejo que não acaba, e uma nota de caixinha de música."""
+    out = silence(2.6)
+    put(out, 0, swell(throat(rng, [(0, 185), (.3, 247), (1, 82)], 1.8, ((560, 1), (1000, .5)), .003, .6), .8), 1)
+    put(out, 1.3, struck(freq(69), BOX, 1.2, soft=.003), .35)
+    return room(out, 2.0, .45, 2400)
+
+
 # ---- Itens e blocos
 
 @sound('item/spectral_hand_bell/ring1', 'item/spectral_hand_bell/ring2')

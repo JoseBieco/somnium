@@ -24,7 +24,8 @@
   "ambient.cloudgrove.loop": {
     "sounds": [
       {
-        "name": "somnium:ambient/cloudgrove/loop", "volume": 0.6,
+        "name": "somnium:ambient/cloudgrove/loop",
+        "volume": 0.6,
         "stream": true
       }
     ]
@@ -54,7 +55,8 @@
   "ambient.spectral_lavender_fields.loop": {
     "sounds": [
       {
-        "name": "somnium:ambient/spectral_lavender_fields/loop", "volume": 0.6,
+        "name": "somnium:ambient/spectral_lavender_fields/loop",
+        "volume": 0.6,
         "stream": true
       }
     ]
@@ -421,6 +423,34 @@
         "name": "somnium:music/boss",
         "stream": true
       }
+    ]
+  },
+  "entity.sleepwalker.ambient": {
+    "subtitle": "subtitles.somnium.sleepwalker.ambient",
+    "sounds": [
+      "somnium:entity/sleepwalker/ambient1",
+      "somnium:entity/sleepwalker/ambient2",
+      "somnium:entity/sleepwalker/ambient3"
+    ]
+  },
+  "entity.sleepwalker.wake": {
+    "subtitle": "subtitles.somnium.sleepwalker.wake",
+    "sounds": [
+      "somnium:entity/sleepwalker/wake"
+    ]
+  },
+  "entity.sleepwalker.hurt": {
+    "subtitle": "subtitles.somnium.sleepwalker.hurt",
+    "sounds": [
+      "somnium:entity/sleepwalker/hurt1",
+      "somnium:entity/sleepwalker/hurt2",
+      "somnium:entity/sleepwalker/hurt3"
+    ]
+  },
+  "entity.sleepwalker.death": {
+    "subtitle": "subtitles.somnium.sleepwalker.death",
+    "sounds": [
+      "somnium:entity/sleepwalker/death"
     ]
   }
 }

@@ -282,5 +282,11 @@
   "advancements.somnium.first_lunarite.title": "Silver of Dreams",
   "advancements.somnium.first_lunarite.description": "Mine Lunarite from the stone of the Dream",
   "advancements.somnium.against_the_current.title": "Against the Current",
-  "advancements.somnium.against_the_current.description": "Enter the Nightmare in full Lunarite armor"
+  "advancements.somnium.against_the_current.description": "Enter the Nightmare in full Lunarite armor",
+  "entity.somnium.sleepwalker": "Sleepwalker",
+  "item.somnium.sleepwalker_spawn_egg": "Sleepwalker Spawn Egg",
+  "subtitles.somnium.sleepwalker.ambient": "Sleepwalker snores",
+  "subtitles.somnium.sleepwalker.wake": "Sleepwalker wakes",
+  "subtitles.somnium.sleepwalker.hurt": "Sleepwalker hurts",
+  "subtitles.somnium.sleepwalker.death": "Sleepwalker falls asleep for good"
 }
