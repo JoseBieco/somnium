@@ -92,7 +92,7 @@ Shattered gears and giant clock hands in amber air, with sand that falls upward.
 |---|---|
 | ![Cloud Allay](docs/readme/mob-cloud-allay.png) | **Cloud Allay**<br>20 HP, peaceful<br><br>Ring a Spectral Hand Bell nearby and it opens a rising draft that lifts you through the air. |
 | ![Mist Ram](docs/readme/mob-mist-ram.png) | **Mist Ram**<br>8 HP, peaceful<br><br>Shear it for 1 to 3 Dream Wool and breed it with Spectral Lavender. When hit, it dissolves into mist and reappears a few blocks away. |
-| ![Memory Firefly](docs/readme/mob-memory-firefly.png) | **Memory Firefly**<br>Cannot be hurt<br><br>Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo or a Windmill. |
+| ![Memory Firefly](docs/readme/mob-memory-firefly.png) | **Memory Firefly**<br>Cannot be hurt<br><br>Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo, a Windmill, a Cloud Nursery or a Lavender Maze. |
 | ![Sleepwalker](docs/readme/mob-sleepwalker.png) | **Sleepwalker**<br>26 HP, 5 damage<br><br>Walks in its sleep and wakes to noise: walking nearby, running, jumping, breaking or placing blocks. It goes to where it *heard* you, so stop, sneak and step aside.<br><br>**Drops:** 0 to 1 Raw Lunarite, rarely a Cloud Step book |
 | ![Sleepless Ram](docs/readme/mob-sleepless-ram.png) | **Sleepless Ram**<br>16 HP, 6 damage<br><br>Hides among Mist Rams, but never blinks or grazes. Come within 3 blocks, or try to shear it, and it opens its mouth and charges in a straight line.<br><br>**Drops:** 1 to 3 Dream Wool |
 
@@ -358,13 +358,13 @@ The 18 advancements form a trail from your first sleepless night to the last cra
 2. Put **Somnium**, **Fabric API** and **GeckoLib** in your `mods` folder.
 3. On a server, install all three there as well.
 
-It works in existing worlds, because the dimension is new.
+It works in existing worlds, because the dimension is new. Coming from 1.0? The ores, the smaller places, the Sleepless Ram and the Bark Eye only appear in land you have not explored yet.
 
 **Before removing the mod, back up your world.** Somnium blocks and items are lost for good, even inside chests. Return to the Overworld first: anyone who logged out in the Plane reappears at the same coordinates, which may be mid-air or inside stone.
 
 ### Tested with
 
-Sodium, Iris, Just Enough Items (JEI), Xaero's Minimap and Mod Menu, one at a time and all together.
+During 1.0: Sodium, Iris, Just Enough Items (JEI), Xaero's Minimap and Mod Menu, one at a time and all together.
 
 ### Known limits
 
@@ -372,7 +372,7 @@ Sodium, Iris, Just Enough Items (JEI), Xaero's Minimap and Mod Menu, one at a ti
 - The Cloud Allay's cooldown resets when the server restarts
 - You cannot strip the mod's logs while sneaking
 - A pond at the edge of the central Clearing may spill
-- A tree may grow on top of a Crypt. You can break it
+- At the edge of land you explored in an older version, a new structure may be cut off
 - If your last Nightmare Bed is walled in against the portal, you may arrive inside the portal
 - Dispenser arrows and poison hurt the Weaver even with no player around
 
