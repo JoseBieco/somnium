@@ -87,9 +87,21 @@ public class PlacesGameTest {
 
     @GameTest(maxTicks = 400)
     public void cercadoVazio(GameTestHelper helper) {
-        var all = build(helper, "empty_pen", 0, 4);
-        reachable(helper, all, "empty_pen", Blocks.BARREL);
-        helper.runAfterDelay(5, () -> {
+        var plane = StructureSite.plane(helper);
+        var all = StructureSite.starts(plane, "empty_pen", plane.getChunkSource().randomState(), plane.getSeed(), 4, StructureSite.region("empty_pen"), 7);
+        for (var start : all) for (var chunk : StructureSite.chunks(start)) {
+            plane.getChunk(chunk.x(), chunk.z());
+            plane.setChunkForced(chunk.x(), chunk.z(), true);
+        }
+        // Na geração de verdade o rebanho selvagem nasce depois do cercado; aqui ele já está lá e atrapalharia a conta.
+        helper.runAfterDelay(20, () -> {
+            for (var start : all) {
+                StructureSite.entities(plane, start, Mob.class).forEach(Mob::discard);
+                for (var chunk : StructureSite.chunks(start)) StructureSite.place(plane, start, chunk);
+            }
+            reachable(helper, all, "empty_pen", Blocks.BARREL);
+        });
+        helper.runAfterDelay(25, () -> {
             for (var start : all) {
                 mobs(helper, start, MistRam.class, 3);
                 mobs(helper, start, SleeplessRam.class, 1);
