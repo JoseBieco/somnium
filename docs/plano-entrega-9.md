@@ -106,7 +106,7 @@ Regras: com disfarce, `isImmobile()` é verdadeiro, `FROZEN` fica ligado (pose d
 | `statue_circle_N` | Seis posições em círculo de raio 4, viradas para o baú do centro; a N-ésima é a verdadeira | 5 `paralysis_sentinel` `statue`, 1 `waiting` |
 | `fallen_hand` | Ponteiro inclinado, de 14 a 16 blocos de altura, ponta cravada, engrenagem no eixo; barril na base | nenhuma |
 
-Baús, exatamente como na 6.1 da especificação: `forgotten_bed` (Lunarita Bruta 1–3, Teia Espectral 1–2, Relógio 20%, bilhete sempre), `empty_pen` (Lã Onírica 2–5, tesoura com 20% a 60% da durabilidade, Lunarita Bruta 1–2), `statue_circle` (Umbrita Bruta 1–3, 1 Essência, Despertar I–II 25%), `fallen_hand` (Umbrita Bruta 1–3, Areia do Tempo 1–3).
+Baús, exatamente como na 6.1 da especificação: `forgotten_bed` (Lunarita Bruta 1–3, Teia do jogo (`minecraft:cobweb`) 1–2, Relógio 20%, bilhete sempre), `empty_pen` (Lã Onírica 2–5, tesoura com 20% a 60% da durabilidade, Lunarita Bruta 1–2), `statue_circle` (Umbrita Bruta 1–3, 1 Essência, Despertar I–II 25%), `fallen_hand` (Umbrita Bruta 1–3, Areia do Tempo 1–3).
 
 Bilhete: `minecraft:paper` com nome `item.somnium.crumpled_note` e linhas `item.somnium.crumpled_note.1` e `.2`. Em português: "Bilhete amassado", "Eles andam dormindo. Não os acorde.", "Vista a prata daqui e será um deles."
 
