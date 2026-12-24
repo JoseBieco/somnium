@@ -1,14 +1,14 @@
-# Aceite da Entrega 10 (1.1.0)
+# Aceite da Entrega 10 (1.1.0-rc.1)
 
-24/12/2026, Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.0, GeckoLib 5.6. Em andamento. Medido com o jar da `1.1.0-alpha.4`.
+24/12/2026, Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.0, GeckoLib 5.6. Medido com o jar da `1.1.0-alpha.4`; a `1.1.0-rc.1` só muda o número da versão e os textos.
 
 | # | Critério | Situação |
 |---|---|---|
 | 10.1 | Mundo da 1.0 abre na 1.1 sem perder nada | Provado |
 | 10.2 | 5 jogadores acima de 18 TPS | Provado: 20,0 |
 | 10.3 | Partida do zero ao Fuso | Falta: depende de uma pessoa, com `guia-de-partida.md` |
-| 10.4 | README, página, imagens e histórico em dia | Textos revistos; falta o histórico da versão candidata |
-| – | Servidor com dois clientes nos lugares da Entrega 9 | Falta: não foi feito na Entrega 9 |
+| 10.4 | README, página, imagens e histórico em dia | Provado: textos revistos frase a frase |
+| – | Servidor com dois clientes nos lugares da Entrega 9 | Provado; não tinha sido feito na Entrega 9 |
 
 ## Mundo da 1.0
 
@@ -29,6 +29,23 @@ Servidor dedicado com 1,5 GB, distância de visão 8, cinco jogadores simulados 
 | 1.0.0-rc.4, mundo 11 | 20,0 | 19,8 | 26,5 | 37,0 ms |
 
 O limite para manter 20 TPS é 50 ms. Os simulados não gastam rede.
+
+## Servidor com dois clientes
+
+Servidor dedicado e dois clientes reais.
+
+| Verificação | Resultado |
+|---|---|
+| Os oito lugares novos | os dois clientes recebem os mesmos blocos que o servidor, um por um |
+| Círculo, com um jogador olhando e o outro de costas | a Sentinela verdadeira não se move; os dois veem seis figuras paradas |
+| Círculo, com os dois de costas | ela acorda e ataca, e os dois clientes a veem acordar |
+| Conexão | ninguém foi desconectado |
+
+Na primeira rodada ela acordou antes da hora: o teste punha os jogadores no ar, perto dela, sem ninguém olhando. Com a ordem certa e um mundo novo, passou.
+
+## Testes automáticos
+
+`./gradlew build`, `:fabric:runGameTest` e `:fabric:runClientGameTest` na `1.1.0-rc.1`: testes de regras, 414 GameTests e todos os testes de tela aprovados.
 
 ## O que falta
 
