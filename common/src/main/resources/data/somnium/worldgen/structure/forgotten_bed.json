@@ -2,7 +2,7 @@
   "type": "somnium:island_template",
   "biomes": "somnium:cloudgrove",
   "spawn_overrides": {},
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "layers": [
     [
       "somnium:forgotten_bed"

@@ -388,7 +388,7 @@ def tower_tip():
 
 def forgotten_bed():
     """Uma cama de casal que alguém largou no meio do Bosque."""
-    m = Model(5, 5, 5)
+    m = Model(5, 8, 5)
     clear(m)
     m.fill(0, 0, 0, 4, 0, 4, lambda x, y, z: 'dream_planks' if 0 < x < 4 and z < 3 else 'dream_grass_block')
     for x in (1, 2):
@@ -406,7 +406,7 @@ def forgotten_bed():
 
 def empty_pen():
     """Um cercado de porteira aberta, com quatro carneiros. Um deles não pisca."""
-    m = Model(9, 5, 9)
+    m = Model(9, 8, 9)
     clear(m)
     m.fill(0, 0, 0, 8, 0, 8, lambda x, y, z: 'dream_dirt' if (x * 7 + z * 5) % 11 < 3 and 0 < x < 8 and 0 < z < 8 else 'dream_grass_block')
     for i in range(9):
@@ -427,7 +427,7 @@ def empty_pen():
 
 def statue_circle(real):
     """Seis Sentinelas de rosto coberto em volta do baú. A de número `real` só espera."""
-    m = Model(11, 5, 11)
+    m = Model(11, 8, 11)
     clear(m)
     c = 5
     disc(m, 0, c, c, 5.4, lambda x, y, z: 'polished_insomnia_stone' if 2.6 < math.hypot(x - c, z - c) < 3.4 else 'insomnia_stone' if (x * 3 + z * 5) % 7 == 0 else 'insomnia_bricks')
@@ -447,7 +447,7 @@ def statue_circle(real):
 def fallen_hand():
     """Um ponteiro do tamanho de uma árvore, cravado torto no Abismo."""
     m = Model(7, 17, 7)
-    m.fill(0, 1, 0, 6, 4, 6, 'air')
+    clear(m)
     disc(m, 0, 3, 3, 3.6, lambda x, y, z: 'insomnia_stone' if (x + z * 2) % 5 else 'insomnia_bricks')
     def at(y): return 1 + y * 4 / 15  # inclina para leste
     for y in range(0, 16):

@@ -2,7 +2,7 @@
   "type": "somnium:island_template",
   "biomes": "somnium:spectral_lavender_fields",
   "spawn_overrides": {},
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "layers": [
     [
       "somnium:empty_pen"

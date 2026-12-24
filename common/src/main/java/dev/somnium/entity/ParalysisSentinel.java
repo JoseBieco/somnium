@@ -146,7 +146,7 @@ public class ParalysisSentinel extends NightmareMonster {
             if (seenBy != null) watcher = seenBy;
             unseen = seenBy != null ? 0 : Math.min(unseen + 1, GRACE + 1);
             boolean released = isFrozen() && unseen > GRACE;
-            if (guise == Guise.WAITING && unseen > GRACE) wake(level.getNearestPlayer(this, WAKE_RADIUS));
+            if (guise == Guise.WAITING && unseen > GRACE) wake(level.getNearestPlayer(getX(), getY(), getZ(), WAKE_RADIUS, player -> player instanceof Player prey && !prey.isCreative() && canAttack(prey)));
             entityData.set(FROZEN, guise != Guise.NONE || unseen <= GRACE);
             // O jogo conta o tempo congelada como tempo presa no caminho, e desistiria dele.
             if (released) getNavigation().recomputePath();
@@ -163,7 +163,7 @@ public class ParalysisSentinel extends NightmareMonster {
     }
 
     private void wake(@Nullable Player prey) {
-        if (prey == null || !canAttack(prey) || prey.isCreative()) return;
+        if (prey == null) return;
         setGuise(Guise.NONE);
         setTarget(prey);
     }

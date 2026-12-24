@@ -243,8 +243,9 @@ public class StructureClientTest implements FabricClientGameTest {
                 var structure = StructureSite.structure(plane, name);
                 var seen = new java.util.HashSet<BlockPos>();
                 int worst = 0, touched = 0;
-                for (int i = 0; i < 8; i++) {
-                    var near = plane.getChunkSource().getGenerator().findNearestMapStructure(plane, HolderSet.direct(structure), BlockPos.containing(Math.cos(i * 0.785) * 1400, 100, Math.sin(i * 0.785) * 1400), 40, false);
+                for (int i = 0; i < 24; i++) {
+                    double far = 1400 + i % 3 * 500;
+                    var near = plane.getChunkSource().getGenerator().findNearestMapStructure(plane, HolderSet.direct(structure), BlockPos.containing(Math.cos(i * 0.262) * far, 100, Math.sin(i * 0.262) * far), 40, false);
                     if (near == null || !seen.add(near.getFirst())) continue;
                     var start = plane.getChunk(near.getFirst().getX() >> 4, near.getFirst().getZ() >> 4).getStartForStructure(structure.value());
                     // A copa de fora entra pela borda: os vizinhos também têm de estar prontos.

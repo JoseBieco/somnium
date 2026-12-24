@@ -2,7 +2,7 @@
   "type": "somnium:island_template",
   "biomes": "somnium:paralysis_forest",
   "spawn_overrides": {},
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "layers": [
     [
       "somnium:statue_circle_1",

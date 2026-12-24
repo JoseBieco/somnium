@@ -137,6 +137,37 @@ public class StatueGameTest {
         });
     }
 
+    /** Quem não pode ser presa não protege quem pode. */
+    @GameTest(maxTicks = 120)
+    public void criativoNaoSegura(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 308);
+        var waiting = sentinel(arena, Guise.WAITING);
+        var creative = player(arena, helper, 2, 0, AWAY);
+        creative.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        var prey = player(arena, helper, 4, 0, AWAY);
+        helper.startSequence().thenIdle(60).thenExecute(() -> {
+            var guise = waiting.guise();
+            close(arena, creative, prey);
+            helper.assertTrue(guise == Guise.NONE, "o jogador no Criativo a segurou");
+        }).thenSucceed();
+    }
+
+    /** No Pacífico ela não pode nem nascer: nasceria e sumiria a cada tick. */
+    @GameTest
+    public void naoNasceNoPacifico(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 309);
+        var dark = arena.floor().offset(-15, 1, 0);
+        var server = arena.level().getServer();
+        Difficulty before = arena.level().getDifficulty();
+        server.setDifficulty(Difficulty.PEACEFUL, true);
+        int born = 0;
+        for (int i = 0; i < 200; i++) if (net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(SomniumEntities.PARALYSIS_SENTINEL, arena.level(), EntitySpawnReason.NATURAL, dark, arena.level().getRandom())) born++;
+        server.setDifficulty(before, true);
+        arena.close();
+        helper.assertTrue(born == 0, born + " de 200 nasceriam no Pacífico");
+        helper.succeed();
+    }
+
     /** Um olhando segura a que está às costas do outro. */
     @GameTest(maxTicks = 120)
     public void vistaNaoAcorda(GameTestHelper helper) {

@@ -190,7 +190,7 @@ public class PlacesGameTest {
     @GameTest(maxTicks = 400)
     public void interiorLivre(GameTestHelper helper) {
         var plane = StructureSite.plane(helper);
-        for (String id : List.of("cloud_nursery", "locked_room", "watchmaker_workshop")) {
+        for (String id : List.of("forgotten_bed", "empty_pen", "statue_circle", "fallen_hand", "cloud_nursery", "locked_room", "watchmaker_workshop")) {
             var start = StructureSite.starts(plane, id, plane.getChunkSource().randomState(), plane.getSeed(), 11, StructureSite.region(id), 7).getLast();
             bury(plane, start);
             for (var chunk : StructureSite.chunks(start)) StructureSite.place(plane, start, chunk);
@@ -207,6 +207,14 @@ public class PlacesGameTest {
         for (var chunk : StructureSite.chunks(start)) plane.getChunk(chunk.x(), chunk.z());
         for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY() + 1, box.minZ(), box.maxX(), box.minY() + 6, box.maxZ())) plane.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2 | 16);
         for (int y = 1; y <= 8; y++) plane.setBlock(new BlockPos(box.getCenter().getX() + 1, box.minY() + y, box.getCenter().getZ() + 1), Blocks.OAK_LOG.defaultBlockState(), 2 | 16);
+    }
+
+    /** Por último: areia do tempo, névoa e teias vêm antes, e a estrutura limpa o seu espaço. */
+    @GameTest
+    public void ficamProntasDepoisDaNatureza(GameTestHelper helper) {
+        for (String id : List.of("forgotten_bed", "empty_pen", "statue_circle", "fallen_hand", "cloud_nursery", "lavender_maze", "locked_room", "watchmaker_workshop"))
+            helper.assertTrue(StructureSite.structure(StructureSite.plane(helper), id).value().step() == net.minecraft.world.level.levelgen.GenerationStep.Decoration.TOP_LAYER_MODIFICATION, id + " nasce cedo demais");
+        helper.succeed();
     }
 
     @GameTest
