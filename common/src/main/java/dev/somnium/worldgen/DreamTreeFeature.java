@@ -33,6 +33,7 @@ public record DreamTreeFeature() implements Feature {
 
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        if (BuiltGround.near(level, origin, 9)) return false;
         int roll = random.nextInt(10), size = roll < 4 ? 0 : roll < 8 ? 1 : 2;
         int height = new int[] {6, 10, 15}[size] + random.nextInt(3 + size);
         double bend = 1.2 + size, heading = random.nextDouble() * Math.TAU;

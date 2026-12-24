@@ -453,17 +453,17 @@ def fallen_hand():
     for y in range(0, 16):
         x = at(y)
         # A lâmina: fina na ponta cravada, larga no meio, fina de novo até o eixo.
-        half = 0 if y < 2 or y > 9 else 2 if 5 <= y <= 6 else 1
+        half = 0 if y < 2 or y > 10 else 1 if y < 4 or y > 8 else 2 if y != 6 else 3
         for z in range(3 - half, 4 + half):
-            edge = half and abs(z - 3) == half
-            m.set(int(x), y, z, 'polished_insomnia_stone' if edge else 'mc:gold_block' if 3 <= y <= 8 else 'polished_insomnia_stone')
-            if not edge: m.set(int(x) + 1, y, z, 'polished_insomnia_stone')
+            edge = abs(z - 3) == half
+            m.set(int(x), y, z, 'polished_insomnia_stone' if edge and half else 'stone_gear[axis=y]')
+            if not edge or not half: m.set(int(x) + 1, y, z, 'stone_gear[axis=y]')
     # O anel do eixo, na ponta de cima.
     for y, z in ((12, 2), (12, 4), (13, 1), (13, 5), (14, 1), (14, 5), (15, 2), (15, 4), (16, 3)): m.set(4, y, z, 'polished_insomnia_stone')
     for y in (13, 14):
         for x in (4, 5): m.set(x, y, 3, 'stone_gear[axis=x]')
         for z in (2, 4): m.set(4, y, z, 'air')
-    m.set(4, 11, 3, 'mc:gold_block')
+    m.set(4, 11, 3, 'polished_insomnia_stone')
     # O chão rachado em volta.
     for x, z, h in ((0, 2, 1), (0, 4, 2), (4, 1, 1), (3, 5, 1), (5, 3, 1)): m.fill(x, 1, z, x, h, z, 'insomnia_stone')
     m.set(6, 0, 1, 'insomnia_stone'); m.set(6, 1, 1, 'clock_hand')
@@ -474,7 +474,7 @@ def fallen_hand():
 
 def cloud_nursery():
     """Oito berços de nuvem em espiral, pendurados numa armação de troncos. O baú está no mais alto."""
-    m = Model(15, 16, 15)
+    m = Model(15, 15, 15)
     clear(m)
     m.fill(0, 0, 0, 14, 0, 14, 'dream_grass_block')
     top = 12
@@ -487,7 +487,7 @@ def cloud_nursery():
     # Copas nos quatro cantos.
     for cx in (1, 13):
         for cz in (1, 13):
-            for y, r in ((top + 1, 2.3), (top + 2, 1.6), (top + 3, .8)):
+            for y, r in ((top + 1, 1.5), (top + 2, .8)):
                 for x in range(15):
                     for z in range(15):
                         if math.hypot(x - cx, z - cz) <= r: m.set(x, y, z, 'dream_leaves[persistent=true]')
@@ -578,7 +578,7 @@ def watchmaker_workshop():
         for y in range(5, 13):
             d = math.hypot(x - 8, y - 8.5)
             if d <= 4.2 and y > 4: m.set(x, y, 15, 'polished_insomnia_stone' if d > 3.2 else 'dream_wool')
-    for x, y in ((8, 8), (8, 9), (8, 10), (8, 11), (9, 8), (10, 8)): m.set(x, y, 15, 'mc:gold_block')
+    for x, y in ((8, 8), (8, 9), (8, 10), (8, 11), (9, 8), (10, 8)): m.set(x, y, 15, 'stone_gear[axis=y]')
     m.set(8, 8, 16, 'stone_gear[axis=z]')
     # Relógios de parede: moldura de madeira e uma engrenagem no meio.
     for x, z, axis in ((3, 1, 'z'), (13, 1, 'z'), (1, 3, 'x'), (1, 13, 'x'), (15, 3, 'x'), (15, 13, 'x'), (1, 8, 'x'), (15, 8, 'x')):
