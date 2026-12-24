@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.ExclusionZone;
 import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod;
@@ -72,6 +73,38 @@ public class SpacingGameTest {
             });
             helper.assertTrue(kept > 50, id + ": só " + kept);
             before.add(id);
+        }
+        helper.succeed();
+    }
+
+    /** Dois mundos inteiros, até 2.000 blocos: nenhuma caixa nova cruza outra, e nenhum Insone de cercado mora perto do centro. */
+    @GameTest(maxTicks = 400)
+    public void semSobrepor(GameTestHelper helper) {
+        ServerLevel plane = StructureSite.plane(helper);
+        var fresh = java.util.Set.of("dream_medium", "nightmare_medium", "dream_small", "nightmare_small");
+        for (long seed : new long[] {11, 22}) {
+            var state = state(plane, seed);
+            var random = StructureSite.randomState(plane, seed);
+            var boxes = new java.util.LinkedHashMap<BoundingBox, String>();
+            for (String id : List.of("forgotten_observatory", "broken_dial", "paralysis_crypt", "inverted_pendulum_tower", "allay_gazebo", "hanging_windmill", "dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
+                var set = set(plane, id).value();
+                int built = 0;
+                for (int x = -125; x <= 125; x++) for (int z = -125; z <= 125; z++) {
+                    if (!set.placement().isStructureChunk(state, x, z)) continue;
+                    for (var entry : set.structures()) {
+                        String name = entry.structure().unwrapKey().orElseThrow().identifier().toString();
+                        var start = StructureSite.start(plane, name, random, seed, new ChunkPos(x, z));
+                        if (start == null) continue;
+                        var box = start.getBoundingBox();
+                        built++;
+                        if (fresh.contains(id)) boxes.forEach((other, which) -> helper.assertTrue(box.maxX() < other.minX() || other.maxX() < box.minX() || box.maxZ() < other.minZ() || other.maxZ() < box.minZ(), name + " sobre " + which + " em " + box));
+                        helper.assertTrue(!name.endsWith("empty_pen") || Math.hypot(box.getCenter().getX(), box.getCenter().getZ()) >= 200, "cercado perto do centro: " + box);
+                        boxes.put(box, name);
+                        break;
+                    }
+                }
+                helper.assertTrue(built > 0, "nenhum " + id + " no mundo " + seed);
+            }
         }
         helper.succeed();
     }
