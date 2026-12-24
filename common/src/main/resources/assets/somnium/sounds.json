@@ -452,5 +452,11 @@
     "sounds": [
       "somnium:entity/sleepwalker/death"
     ]
+  },
+  "entity.sleepwalker.truce": {
+    "subtitle": "subtitles.somnium.sleepwalker.truce",
+    "sounds": [
+      "somnium:entity/sleepwalker/truce"
+    ]
   }
 }

@@ -13,6 +13,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -34,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Dorme andando. Acorda com barulho e vai até onde ouviu: não sabe onde o jogador está, só onde ele fez barulho. */
-public class Sleepwalker extends NightmareMonster {
+public class Sleepwalker extends TruceMob {
     private static final int AWAKE_TICKS = 200, HIT_INTERVAL = 20;
     /** Subida por tick acima da qual é um pulo, e não um degrau. */
     private static final double JUMP = 0.2;
@@ -47,8 +48,7 @@ public class Sleepwalker extends NightmareMonster {
     private int awakeFor, nextHit;
 
     public Sleepwalker(EntityType<? extends Sleepwalker> type, Level level) {
-        super(type, level);
-        xpReward = 5;
+        super(type, level, Truce.DREAM);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -99,7 +99,8 @@ public class Sleepwalker extends NightmareMonster {
         }
     }
 
-    private boolean isPrey(Player player) { return !player.isCreative() && canAttack(player); }
+    @Override
+    protected void provoked(ServerPlayer player) { hear(player.position()); }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {

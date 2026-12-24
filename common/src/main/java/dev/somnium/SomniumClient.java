@@ -8,6 +8,7 @@ import dev.somnium.entity.client.CrawlingPhantomRenderer;
 import dev.somnium.entity.client.MemoryFireflyRenderer;
 import dev.somnium.entity.client.MistRamRenderer;
 import dev.somnium.entity.client.NightmareRenderer;
+import dev.somnium.entity.client.TruceRenderer;
 import dev.somnium.entity.client.WindmillSailsRenderer;
 import dev.somnium.platform.ClientRegistrar;
 import dev.somnium.registry.SomniumEntities;
@@ -30,7 +31,7 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.DISTORTED_VEX, context -> new NightmareRenderer<>(context, SomniumEntities.DISTORTED_VEX, 0.3F));
         registrar.renderer(SomniumEntities.PARALYSIS_SENTINEL, context -> new NightmareRenderer<>(context, SomniumEntities.PARALYSIS_SENTINEL, 0.4F));
         registrar.renderer(SomniumEntities.PENDULUM_SPECTER, context -> new NightmareRenderer<>(context, SomniumEntities.PENDULUM_SPECTER, 0.4F));
-        registrar.renderer(SomniumEntities.SLEEPWALKER, context -> new NightmareRenderer<>(context, SomniumEntities.SLEEPWALKER, 0.4F));
+        registrar.renderer(SomniumEntities.SLEEPWALKER, context -> new TruceRenderer<>(context, SomniumEntities.SLEEPWALKER, 0.4F));
         registrar.renderer(SomniumEntities.NIGHTMARE_WEAVER, WeaverRenderer::new);
         registrar.renderer(SomniumEntities.WEAVER_CLONE, WeaverRenderer::new);
         registrar.renderer(SomniumEntities.INSOMNIA_NEEDLE, NeedleRenderer::new);

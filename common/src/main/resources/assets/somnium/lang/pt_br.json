@@ -288,5 +288,16 @@
   "subtitles.somnium.sleepwalker.ambient": "Sonâmbulo ressona",
   "subtitles.somnium.sleepwalker.wake": "Sonâmbulo acorda",
   "subtitles.somnium.sleepwalker.hurt": "Sonâmbulo se fere",
-  "subtitles.somnium.sleepwalker.death": "Sonâmbulo adormece de vez"
+  "subtitles.somnium.sleepwalker.death": "Sonâmbulo adormece de vez",
+  "advancements.somnium.truce.title": "Um dos Nossos",
+  "advancements.somnium.truce.description": "Com uma peça de Lunarita ou Umbrita, passe 5 segundos em paz ao lado de uma criatura que atacaria você",
+  "subtitles.somnium.sleepwalker.truce": "Sonâmbulo cumprimenta",
+  "item.somnium.lunarite_helmet.desc.2": "Acalma Sonâmbulos e Carneiros Insones",
+  "item.somnium.lunarite_chestplate.desc.2": "Acalma Sonâmbulos e Carneiros Insones",
+  "item.somnium.lunarite_leggings.desc.2": "Acalma Sonâmbulos e Carneiros Insones",
+  "item.somnium.lunarite_boots.desc.2": "Acalma Sonâmbulos e Carneiros Insones",
+  "item.somnium.umbrite_helmet.desc.2": "Acalma Olhos da Casca e Cucos",
+  "item.somnium.umbrite_chestplate.desc.2": "Acalma Olhos da Casca e Cucos",
+  "item.somnium.umbrite_leggings.desc.2": "Acalma Olhos da Casca e Cucos",
+  "item.somnium.umbrite_boots.desc.2": "Acalma Olhos da Casca e Cucos"
 }

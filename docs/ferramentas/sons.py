@@ -566,6 +566,15 @@ def sleepwalker_death(rng, i):
     return room(out, 2.0, .45, 2400)
 
 
+@sound('entity/sleepwalker/truce')
+def sleepwalker_truce(rng, i):
+    """Um "hm" contente, de quem reconhece alguém no meio do sono."""
+    out = silence(1.6)
+    put(out, 0, swell(throat(rng, [(0, 147), (.4, 175), (1, 156)], .8, ((380, 1), (820, .4)), .003, .5), .9), .8)
+    put(out, .25, struck(freq(81), BOX, .8, soft=.004), .25)
+    return room(out, 1.3, .35, 2400)
+
+
 # ---- Itens e blocos
 
 @sound('item/spectral_hand_bell/ring1', 'item/spectral_hand_bell/ring2')

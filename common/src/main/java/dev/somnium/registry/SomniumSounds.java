@@ -53,6 +53,7 @@ public final class SomniumSounds {
         "entity.sleepwalker.death",
         "entity.sleepwalker.hurt",
         "entity.sleepwalker.wake",
+        "entity.sleepwalker.truce",
         "entity.updraft.start",
         "item.astral_clock.use",
         "item.dream_hourglass.use",

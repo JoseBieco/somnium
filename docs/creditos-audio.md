@@ -38,7 +38,7 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/pendulum_specter:** `entity/pendulum_specter/ambient1`, `entity/pendulum_specter/ambient2`, `entity/pendulum_specter/ambient3`, `entity/pendulum_specter/death`, `entity/pendulum_specter/hurt1`, `entity/pendulum_specter/hurt2`, `entity/pendulum_specter/hurt3`, `entity/pendulum_specter/pulse`
 
-**entity/sleepwalker:** `entity/sleepwalker/ambient1`, `entity/sleepwalker/ambient2`, `entity/sleepwalker/ambient3`, `entity/sleepwalker/death`, `entity/sleepwalker/hurt1`, `entity/sleepwalker/hurt2`, `entity/sleepwalker/hurt3`, `entity/sleepwalker/wake`
+**entity/sleepwalker:** `entity/sleepwalker/ambient1`, `entity/sleepwalker/ambient2`, `entity/sleepwalker/ambient3`, `entity/sleepwalker/death`, `entity/sleepwalker/hurt1`, `entity/sleepwalker/hurt2`, `entity/sleepwalker/hurt3`, `entity/sleepwalker/truce`, `entity/sleepwalker/wake`
 
 **entity/updraft:** `entity/updraft/start`
 

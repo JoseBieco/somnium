@@ -288,5 +288,16 @@
   "subtitles.somnium.sleepwalker.ambient": "Sleepwalker snores",
   "subtitles.somnium.sleepwalker.wake": "Sleepwalker wakes",
   "subtitles.somnium.sleepwalker.hurt": "Sleepwalker hurts",
-  "subtitles.somnium.sleepwalker.death": "Sleepwalker falls asleep for good"
+  "subtitles.somnium.sleepwalker.death": "Sleepwalker falls asleep for good",
+  "advancements.somnium.truce.title": "One of Us",
+  "advancements.somnium.truce.description": "Wearing a Lunarite or Umbrite piece, spend 5 peaceful seconds beside a creature that would attack you",
+  "subtitles.somnium.sleepwalker.truce": "Sleepwalker greets",
+  "item.somnium.lunarite_helmet.desc.2": "Calms Sleepwalkers and Sleepless Rams",
+  "item.somnium.lunarite_chestplate.desc.2": "Calms Sleepwalkers and Sleepless Rams",
+  "item.somnium.lunarite_leggings.desc.2": "Calms Sleepwalkers and Sleepless Rams",
+  "item.somnium.lunarite_boots.desc.2": "Calms Sleepwalkers and Sleepless Rams",
+  "item.somnium.umbrite_helmet.desc.2": "Calms Bark Eyes and Cuckoos",
+  "item.somnium.umbrite_chestplate.desc.2": "Calms Bark Eyes and Cuckoos",
+  "item.somnium.umbrite_leggings.desc.2": "Calms Bark Eyes and Cuckoos",
+  "item.somnium.umbrite_boots.desc.2": "Calms Bark Eyes and Cuckoos"
 }

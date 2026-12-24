@@ -7,7 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Gatilhos de conquista para o que o jogo não percebe sozinho. */
 public final class SomniumTriggers {
-    public static PlayerTrigger NIGHTMARE_BED, CLOUD_LANDING, BELL_UPDRAFT, BELL_CLONES, VOID_RESCUE, ALTAR_WOKEN, WEAVER_DEFEATED;
+    public static PlayerTrigger NIGHTMARE_BED, CLOUD_LANDING, BELL_UPDRAFT, BELL_CLONES, VOID_RESCUE, ALTAR_WOKEN, WEAVER_DEFEATED, TRUCE;
 
     private SomniumTriggers() {}
 
@@ -19,6 +19,7 @@ public final class SomniumTriggers {
         VOID_RESCUE = trigger(registrar, "void_rescue");
         ALTAR_WOKEN = trigger(registrar, "altar_woken");
         WEAVER_DEFEATED = trigger(registrar, "weaver_defeated");
+        TRUCE = trigger(registrar, "truce");
     }
 
     private static PlayerTrigger trigger(Registrar registrar, String name) { return registrar.register(BuiltInRegistries.TRIGGER_TYPES, Somnium.id(name), PlayerTrigger::new); }
