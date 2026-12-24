@@ -37,6 +37,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -62,7 +63,7 @@ public class Bogeyman extends NightmareMonster {
     public static final int STUN_TICKS = 80;
     private static final int DEATH_TICKS = 60;
     /** Quanto espera, escondido, antes de escolher por onde sair; e, parado sem querer, antes de desmanchar. */
-    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20, ENTER_TICKS = 20;
+    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20, ENTER_TICKS = 20, CLEAR_TICKS = 20;
     private static final int LAMPS_BLOWN = 2, BREATH_REACH = 6;
     private static final double CLOSE = 3, ARM_HEIGHT = 4.5, WANDER = 5, DOORSTEP = 2; // o jogo dá o caminho por terminado até a 1,4 do fim
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Bogeyman.class, EntityDataSerializers.INT);
@@ -158,9 +159,11 @@ public class Bogeyman extends NightmareMonster {
         yBodyRot = yHeadRot = getYRot();
     }
 
+    private boolean isTooHigh(Entity other) { return other.getY() > getY() + ARM_HEIGHT; }
+
     /** Se o braço chega até ele: nem alto demais, nem atrás de parede. */
     public boolean reaches(ServerPlayer player) {
-        if (player.getY() > getY() + ARM_HEIGHT) return false;
+        if (isTooHigh(player)) return false;
         Vec3 chest = position().add(0, 1.2, 0), to = player.getBoundingBox().getCenter();
         return hasLineOfSight(player) || level().clip(new ClipContext(chest, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
     }
@@ -206,6 +209,13 @@ public class Bogeyman extends NightmareMonster {
 
     private boolean isFree(Hideout hideout) { return fits(hideout.mouth()); }
 
+    /** Arranca o que puserem na frente dos esconderijos: só segurar a porta os fecha. */
+    private void clearMouths(ServerLevel level) {
+        if (!level.getGameRules().get(GameRules.MOB_GRIEFING)) return;
+        for (Hideout hideout : open()) for (BlockPos pos : BlockPos.betweenClosed(getBoundingBox().move(hideout.mouth().subtract(position())).deflate(1.0E-3)))
+            if (level.getBlockState(pos).getDestroySpeed(level, pos) >= 0 && !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) MusicBoxBlockEntity.dropWhole(level, pos);
+    }
+
     private boolean fits(Vec3 spot) { return RoomLayout.isInside(box.center(), spot) && level().noCollision(this, getBoundingBox().move(spot.subtract(position())).deflate(1.0E-3)); }
 
     /** Um lugar vago no chão do quarto, do centro para fora. */
@@ -242,6 +252,7 @@ public class Bogeyman extends NightmareMonster {
             getNavigation().stop();
             return;
         }
+        if (tickCount % CLEAR_TICKS == 0) clearMouths(level);
         sinceAttack++;
         outTicks++;
         if (!RoomLayout.isInside(box.center(), position())) setPos(freeSpot());
@@ -290,9 +301,8 @@ public class Bogeyman extends NightmareMonster {
         }
         boolean reached = reaches(target);
         double distance = target.position().subtract(position()).horizontalDistance();
-        boolean tooHigh = target.getY() > getY() + ARM_HEIGHT;
         unreachableTicks = distance <= CLOSE && !reached ? unreachableTicks + 1 : 0;
-        boolean unreachable = tooHigh || unreachableTicks >= UNREACHABLE_TICKS;
+        boolean unreachable = isTooHigh(target) || unreachableTicks >= UNREACHABLE_TICKS;
         var refuge = open().stream().filter(this::isFree).min(Comparator.comparingDouble(hideout -> distanceToSqr(hideout.mouth())));
         boolean retreat = refuge.isPresent() && (BogeymanRules.mustHide(outTicks, healthOut - getHealth(), getMaxHealth()) || unreachable && sinceAttack < outTicks);
         boolean atDoor = retreat && position().distanceTo(refuge.get().mouth()) < DOORSTEP; // o ataque espera: senão ele nunca acaba de entrar
@@ -411,8 +421,9 @@ public class Bogeyman extends NightmareMonster {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            // Da porta para fora, ele não pode revidar.
-            if (box != null && source.getEntity() != null && !RoomLayout.isInside(box.center(), source.getEntity().position())) return false;
+            // Da porta para fora, ou do alto de uma torre, ele não pode revidar. Atordoado, vale tudo o que vier de dentro.
+            Entity attacker = source.getEntity();
+            if (box != null && attacker != null && (!RoomLayout.isInside(box.center(), attacker.position()) || !isStunned() && isTooHigh(attacker))) return false;
             damage *= BogeymanRules.damageFactor(level.getBrightness(LightLayer.BLOCK, blockPosition()), isHidden(), isStunned(), source.is(DamageTypeTags.IS_PROJECTILE));
             if (damage <= 0) return false;
         }

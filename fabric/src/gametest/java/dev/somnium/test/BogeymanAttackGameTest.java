@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -208,7 +209,6 @@ public class BogeymanAttackGameTest {
         });
     }
 
-    /** No alto de uma torre: ele não trava embaixo dela, e volta ao armário. */
     /** Diante da porta, ele termina de entrar: o ataque seguinte não o segura do lado de fora. */
     @GameTest(maxTicks = 700)
     public void entraSemSeInterromper(GameTestHelper helper) {
@@ -249,6 +249,7 @@ public class BogeymanAttackGameTest {
         });
     }
 
+    /** No alto de uma torre: ele não trava embaixo dela, e volta ao armário. */
     @GameTest(maxTicks = 500)
     public void alvoNaTorre(GameTestHelper helper) {
         var arena = BogeymanGameTest.room(helper, 357);
@@ -290,6 +291,81 @@ public class BogeymanAttackGameTest {
             if (!free && now < 90) return;
             BogeymanGameTest.close(arena, player);
             helper.assertTrue(free, "ainda preso em " + at);
+            helper.succeed();
+        });
+    }
+
+    /** Do alto, onde ele não alcança, nem na luz ele se fere. */
+    @GameTest(maxTicks = 100)
+    public void daTorreNaoFere(GameTestHelper helper) {
+        var arena = BogeymanGameTest.room(helper, 360);
+        var player = arena.player(helper, 0, 5);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                out(arena, player, -4, 9).setNoAi(true);
+                arena.level().setBlockAndUpdate(arena.floor().offset(-4, 1, 9), Blocks.LIGHT.defaultBlockState());
+            }
+            if (now != 15 || BogeymanGameTest.box(arena) == null) return;
+            var boss = BogeymanGameTest.box(arena).boss();
+            boss.getAttribute(Attributes.ARMOR).setBaseValue(0);
+            player.setPos(arena.at(-4, 6, 7));
+            boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 10);
+            float above = boss.getMaxHealth() - boss.getHealth();
+            player.setPos(arena.at(-4, 1, 7));
+            boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 10);
+            float both = boss.getMaxHealth() - boss.getHealth();
+            arena.level().removeBlock(arena.floor().offset(-4, 1, 9), false);
+            BogeymanGameTest.close(arena, player);
+            helper.assertTrue(above == 0 && both == 10, "de cima tirou " + above + ", com o golpe do chão " + both);
+            helper.succeed();
+        });
+    }
+
+    /** Um tapete ou uma parede na frente de cada esconderijo não o deixa do lado de fora. */
+    @GameTest(maxTicks = 500)
+    public void bocasTapadas(GameTestHelper helper) {
+        var arena = BogeymanGameTest.room(helper, 361);
+        var player = arena.player(helper, 0, 9);
+        int[] hidden = {0};
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(player.getMaxHealth());
+            if (now < 5 || hidden[0] > 0) return;
+            var box = BogeymanGameTest.box(arena);
+            if (box == null) return; // já falhou e fechou
+            if (now == 5) {
+                out(arena, player, 0, 6);
+                for (int i = 0; i < 5; i++) {
+                    BlockPos mouth = BlockPos.containing(box.hideouts().get(i).mouth());
+                    arena.level().setBlockAndUpdate(mouth, (i % 2 == 0 ? Blocks.MOSS_CARPET : Blocks.OBSIDIAN).defaultBlockState());
+                }
+            }
+            if (box.boss().isHidden()) hidden[0] = now;
+            if (hidden[0] == 0 && now < 450) return;
+            BogeymanGameTest.close(arena, player);
+            helper.assertTrue(hidden[0] > 0, "nunca se escondeu");
+            helper.succeed();
+        });
+    }
+
+    /** Virado para as mãos, e não para ele, o escudo segura cada uma com um golpe só. */
+    @GameTest(maxTicks = 200)
+    public void escudoContraMaos(GameTestHelper helper) {
+        var arena = BogeymanGameTest.room(helper, 362);
+        var player = arena.player(helper, 0, 5);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now < 5) return;
+            if (now == 5) {
+                var boss = out(arena, player, 0, 11);
+                player.setPos(arena.at(0, 1, 4));
+                boss.begin(Attack.HANDS);
+            }
+            WeaverPhaseOneGameTest.shield(player, arena.at(0, 1, -5));
+            if (now == 50) BogeymanGameTest.box(arena).boss().setNoAi(true);
+            if (now != 110) return;
+            float hurt = lost(player);
+            int worn = player.getOffhandItem().getDamageValue();
+            BogeymanGameTest.close(arena, player);
+            helper.assertTrue(hurt == 0 && worn >= 6 && worn <= 18, "tiraram " + hurt + ", o escudo gastou " + worn); // 6 por golpe, até três mãos
             helper.succeed();
         });
     }

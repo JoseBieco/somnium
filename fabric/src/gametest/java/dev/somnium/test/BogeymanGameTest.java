@@ -129,6 +129,27 @@ public class BogeymanGameTest {
         });
     }
 
+    /** As luzes que se desfazem ao quebrar voltam inteiras. */
+    @GameTest(maxTicks = 100)
+    public void luzesInteiras(GameTestHelper helper) {
+        var arena = room(helper, 363);
+        var level = arena.level();
+        var player = arena.player(helper, 5, 5);
+        var lights = List.of(Items.SEA_LANTERN, Items.GLOWSTONE, Items.ENDER_CHEST, Items.CAMPFIRE);
+        for (int i = 0; i < lights.size(); i++) level.setBlockAndUpdate(arena.floor().offset(-10 + 2 * i, 1, 6), net.minecraft.world.level.block.Block.byItem(lights.get(i)).defaultBlockState());
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                player.setPos(arena.at(0, 1, 3));
+                wind(arena, player);
+            }
+            if (now != 7) return;
+            var dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(arena.floor()).inflate(20)).stream().map(item -> item.getItem().toString()).sorted().toList();
+            close(arena, player);
+            helper.assertTrue(dropped.equals(lights.stream().map(light -> new ItemStack(light).toString()).sorted().toList()), "caíram " + dropped);
+            helper.succeed();
+        });
+    }
+
     /** Num tick só: a dificuldade é do servidor inteiro. */
     @GameTest(maxTicks = 100)
     public void pacifico(GameTestHelper helper) {

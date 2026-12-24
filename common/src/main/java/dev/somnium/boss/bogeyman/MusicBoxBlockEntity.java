@@ -9,6 +9,7 @@ import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.MusicBoxBlock;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumSounds;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +19,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -110,7 +114,15 @@ public class MusicBoxBlockEntity extends BlockEntity {
     static void putOut(ServerLevel level, BlockPos pos) {
         if (!isPlayerLight(level, pos)) return;
         if (level.getBlockState(pos).getBlock() instanceof LiquidBlock) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-        else level.destroyBlock(pos, true);
+        else dropWhole(level, pos);
+    }
+
+    /** Quebra como Toque Suave: o que é do jogador volta inteiro. */
+    static void dropWhole(ServerLevel level, BlockPos pos) {
+        var tool = new ItemStack(Items.NETHERITE_PICKAXE);
+        tool.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+        Block.dropResources(level.getBlockState(pos), level, pos, level.getBlockEntity(pos), null, tool);
+        level.destroyBlock(pos, false);
     }
 
     /** Repõe o que sumiu, por /kill por exemplo. */

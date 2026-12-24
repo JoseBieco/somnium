@@ -13,11 +13,13 @@ import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -82,8 +84,8 @@ public class ShadowHand extends Entity implements GeoEntity {
             return;
         }
         setPos(next);
-        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox(), player -> player.isAlive() && !player.isSpectator() && !hurt.contains(player)))
-            if (player.hurtServer(level, damageSources().mobAttack(boss), BogeymanRules.damage(Attack.HANDS))) hurt.add(player);
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox(), player -> player.isAlive() && !player.isSpectator()))
+            if (hurt.add(player)) player.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.MOB_ATTACK), this, boss), BogeymanRules.damage(Attack.HANDS));
     }
 
     @Override
