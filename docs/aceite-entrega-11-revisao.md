@@ -12,7 +12,7 @@
 | Avisos visíveis no escuro total | Conferido em foto |
 | Luz do piso | 6 abajures 79%, 4 56%, 2 30%, nenhum 0% |
 | Shaders; dois computadores no mesmo quarto | **Não provado** |
-| Luta e fachada aprovadas | **Espera o autor** |
+| Luta e fachada aprovadas | Aprovadas pelo autor em 24/12/2026 |
 
 ## Ataques em dez lutas
 
