@@ -36,7 +36,7 @@ public class GiantRoomGameTest {
     /** O quarto com o bloco do meio do piso em {@code arena.floor()}. Devolve para onde ele ficou virado. */
     static Direction place(NightmareArena arena, Rotation rotation) {
         var template = arena.level().getServer().getStructureTemplateManager().getOrEmpty(Somnium.id("giant_room"));
-        var pivot = new BlockPos(RoomLayout.HALF + 1, 0, RoomLayout.HALF + 1);
+        var pivot = new BlockPos(20, 4, 21);
         BlockPos corner = arena.floor().subtract(pivot);
         template.placeInWorld(arena.level(), corner, corner, new StructurePlaceSettings().setRotation(rotation).setRotationPivot(pivot).setKnownShape(true), RandomSource.create(1), Block.UPDATE_CLIENTS);
         return rotation.rotate(Direction.SOUTH);
@@ -135,7 +135,7 @@ public class GiantRoomGameTest {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_PICKAXE));
         before.forEach((pos, state) -> helper.assertTrue(state.getDestroyProgress(player, level, pos) == 0, "picareta quebra " + state));
         TestPlayers.leave(player);
-        for (Vec3i spot : List.of(new Vec3i(-7, 2, -7), new Vec3i(0, 2, -11), new Vec3i(-12, 6, 8), new Vec3i(12, 6, -8), new Vec3i(0, 4, -5), new Vec3i(5, 13, 12), new Vec3i(0, 1, 6))) {
+        for (Vec3i spot : List.of(new Vec3i(-7, 2, -7), new Vec3i(0, 2, -11), new Vec3i(-12, 6, 8), new Vec3i(12, 6, -8), new Vec3i(0, 4, -8), new Vec3i(5, 13, 12), new Vec3i(0, 1, 6))) {
             Vec3 at = Vec3.atCenterOf(arena.floor().offset(spot));
             level.explode(null, at.x, at.y, at.z, 6, true, Level.ExplosionInteraction.TNT);
         }
@@ -151,7 +151,7 @@ public class GiantRoomGameTest {
         List<EntityType<?>> types = new ArrayList<>(NightmareSpawnGameTest.hostiles());
         types.addAll(List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER, EntityTypes.CREEPER));
         List<BlockPos> spots = new ArrayList<>(floor(arena, facing));
-        for (int x = -3; x <= 3; x++) for (int z = -9; z <= -2; z++) for (int y = 4; y <= 6; y++) spots.add(arena.floor().offset(x, y, z)); // sobre a cama
+        for (int x = -3; x <= 3; x++) for (int z = -12; z <= -5; z++) for (int y = 4; y <= 6; y++) spots.add(arena.floor().offset(x, y, z)); // sobre a cama
         for (Vec3i wardrobe : RoomLayout.WARDROBES) spots.add(arena.floor().offset(wardrobe).above(RoomLayout.WARDROBE_HEIGHT));
         for (EntityType<?> type : types) if (type.canSerialize()) for (BlockPos pos : spots)
             helper.assertFalse(SpawnPlacements.isSpawnPositionOk(type, arena.level(), pos), type + " nasce em " + pos.subtract(arena.floor()));

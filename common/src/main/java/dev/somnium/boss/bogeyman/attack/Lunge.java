@@ -5,8 +5,8 @@ import java.util.Set;
 
 import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.BogeymanAttack;
-import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
+import dev.somnium.boss.bogeyman.Hideout;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -19,16 +19,20 @@ public final class Lunge implements BogeymanAttack {
     private static final double SPEED = 1, GRAB = 0.3;
     private static final int RECOVER_TICKS = 10;
 
+    private final Attack kind;
     private final Set<ServerPlayer> grabbed = new HashSet<>();
     private Vec3 way = Vec3.ZERO;
     private int landed = -1;
+
+    /** @param kind o Bote, ou o que encerra o Esconde-esconde */
+    public Lunge(Attack kind) { this.kind = kind; }
 
     @Override
     public void warn(Bogeyman boss, int tick) {
         // As portas se escancaram e ele se ergue lá dentro. Embaixo da cama não cabe em pé: só os botões aparecem.
         if (boss.inside() != null && !boss.inside().isBed()) {
             if (tick == 0) boss.inside().playSound(SomniumSounds.of("entity.hideout.creak"), 1.5F, 1);
-            boss.inside().peek(false);
+            boss.inside().show(Hideout.Mood.CALM);
             boss.show(Bogeyman.Act.EMERGE);
         }
         Vec3 from = boss.inside() == null ? boss.position() : boss.inside().mouth();
@@ -56,7 +60,7 @@ public final class Lunge implements BogeymanAttack {
         }
         if (landed < 0) {
             for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(GRAB, 0, GRAB), player -> player.isAlive() && !player.isSpectator()))
-                if (grabbed.add(player)) player.hurtServer(level, boss.damageSources().mobAttack(boss), BogeymanRules.damage(Attack.LUNGE));
+                if (grabbed.add(player)) boss.strike(level, player, kind);
             if (tick >= REACH / SPEED || tick > 0 && boss.horizontalCollision) {
                 boss.dash(null);
                 landed = tick;

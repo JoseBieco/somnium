@@ -6,8 +6,10 @@ import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.TemporalWeb;
 import dev.somnium.boss.WeaverClone;
 import dev.somnium.boss.bogeyman.Bogeyman;
+import dev.somnium.boss.bogeyman.GrabbingArm;
 import dev.somnium.boss.bogeyman.Hideout;
 import dev.somnium.boss.bogeyman.ShadowHand;
+import dev.somnium.boss.bogeyman.ThrownHanger;
 import dev.somnium.entity.AbyssalPhantom;
 import dev.somnium.entity.BarkEye;
 import dev.somnium.entity.CloudAllay;
@@ -68,6 +70,8 @@ public final class SomniumEntities {
     public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
     public static EntityType<WeaverClone> WEAVER_CLONE;
     public static EntityType<InsomniaNeedle> INSOMNIA_NEEDLE;
+    public static EntityType<GrabbingArm> GRABBING_ARM;
+    public static EntityType<ThrownHanger> THROWN_HANGER;
     public static EntityType<TemporalWeb> TEMPORAL_WEB;
     public static EntityType<Bogeyman> BOGEYMAN;
     public static EntityType<Hideout> HIDEOUT;
@@ -105,6 +109,8 @@ public final class SomniumEntities {
         registrar.attributes(BOGEYMAN, Bogeyman.createAttributes());
         HIDEOUT = entity(registrar, "hideout", EntityType.Builder.<Hideout>of(Hideout::new, MobCategory.MISC).sized(3, 6).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(20));
         SHADOW_HAND = entity(registrar, "shadow_hand", EntityType.Builder.<ShadowHand>of(ShadowHand::new, MobCategory.MISC).sized(1.2F, 0.8F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
+        GRABBING_ARM = entity(registrar, "grabbing_arm", EntityType.Builder.<GrabbingArm>of(GrabbingArm::new, MobCategory.MISC).sized(1.2F, 1).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
+        THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 

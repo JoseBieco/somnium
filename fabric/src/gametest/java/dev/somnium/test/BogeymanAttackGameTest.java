@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class BogeymanAttackGameTest {
     /** Dá corda e põe o chefe fora do armário, no escuro, neste ponto. */
-    private static Bogeyman out(NightmareArena arena, ServerPlayer player, double x, double z) {
+    static Bogeyman out(NightmareArena arena, ServerPlayer player, double x, double z) {
         BogeymanGameTest.wind(arena, player);
         MusicBoxBlockEntity box = BogeymanGameTest.box(arena);
         dark(arena);
@@ -31,9 +31,9 @@ public class BogeymanAttackGameTest {
         return box.boss();
     }
 
-    private static void dark(NightmareArena arena) { for (var lamp : RoomLayout.LAMPS) GiantLampBlock.set(arena.level(), arena.floor().offset(lamp), false); }
+    static void dark(NightmareArena arena) { for (var lamp : RoomLayout.LAMPS) GiantLampBlock.set(arena.level(), arena.floor().offset(lamp), false); }
 
-    private static float lost(ServerPlayer player) { return player.getMaxHealth() - player.getHealth(); }
+    static float lost(ServerPlayer player) { return player.getMaxHealth() - player.getHealth(); }
 
     /** Do armário oeste, para o leste. */
     @GameTest(maxTicks = 200)
@@ -115,7 +115,7 @@ public class BogeymanAttackGameTest {
         WeaverGameTest.ticks(helper, now -> {
             if (now == 5) {
                 var boss = out(arena, player, -10, 10);
-                player.setPos(arena.at(0, 1, 4));
+                player.setPos(arena.at(0, 1, 1));
                 boss.begin(Attack.HANDS);
             }
             if (now < 5) return;
@@ -203,8 +203,8 @@ public class BogeymanAttackGameTest {
             after.removeFirst(); // começou com mais de metade da vida
             BogeymanGameTest.close(arena, player);
             System.out.println("MEDE ritmo " + before + " e " + after + ", escondido por " + hidden[0] + ", " + kinds);
-            helper.assertTrue(before.stream().allMatch(gap -> gap >= 70 && gap <= 160) && before.contains(70) && after.stream().allMatch(gap -> gap >= 50 && gap <= 160) && after.contains(50), "intervalos " + before + " e " + after);
-            helper.assertTrue(java.util.EnumSet.copyOf(kinds).size() == 4 && hidden[0] > 200 && hidden[0] < 1500, "ataques " + kinds + ", escondido por " + hidden[0]);
+            helper.assertTrue(before.stream().allMatch(gap -> gap >= 70 && gap <= 200) && before.contains(70) && after.stream().allMatch(gap -> gap >= 50 && gap <= 200) && after.stream().anyMatch(gap -> gap <= 51), "intervalos " + before + " e " + after);
+            helper.assertTrue(java.util.EnumSet.copyOf(kinds).size() >= 7 && java.util.stream.IntStream.range(1, kinds.size()).noneMatch(i -> kinds.get(i) == kinds.get(i - 1)) && hidden[0] > 200 && hidden[0] < 1500, "ataques " + kinds + ", escondido por " + hidden[0]);
             helper.succeed();
         });
     }
@@ -235,16 +235,16 @@ public class BogeymanAttackGameTest {
             if (now < 7) return;
             out[0] = boss.isHidden() ? 0 : out[0] + 1;
             out[1] = Math.max(out[1], out[0]);
-            boolean lunge = boss.isHidden() && boss.attack() == Attack.LUNGE;
+            boolean lunge = boss.isHidden() && boss.attack() != null && boss.attack() != Attack.SEEK;
             if (lunge && !lunging[0]) {
-                if (!peeking[0]) out[2] = -1000; // a fresta tem de vir antes do bote
+                if (!peeking[0]) out[2] = -1000; // a fresta tem de vir antes
                 out[2]++;
             }
             lunging[0] = lunge;
             peeking[0] = boss.inside() != null && boss.inside().isPeeking();
             if (now < 600) return;
             BogeymanGameTest.close(arena, player);
-            helper.assertTrue(out[1] < 260 && out[2] > 0, "fora por " + out[1] + " ticks seguidos, botes de dentro " + out[2]);
+            helper.assertTrue(out[1] < 320 && out[2] > 0, "fora por " + out[1] + " ticks seguidos, ataques de dentro " + out[2]);
             helper.succeed();
         });
     }
@@ -270,7 +270,7 @@ public class BogeymanAttackGameTest {
             if (now < 405) return;
             float hurt = lost(player);
             BogeymanGameTest.close(arena, player);
-            helper.assertTrue(worst[0] <= 60 && hidden[0] > 100, "parado por " + worst[0] + ", escondido por " + hidden[0] + ", feriu " + hurt);
+            helper.assertTrue(worst[0] <= 90 && hidden[0] > 100, "parado por " + worst[0] + ", escondido por " + hidden[0] + ", feriu " + hurt);
             helper.succeed();
         });
     }
@@ -356,7 +356,7 @@ public class BogeymanAttackGameTest {
             if (now < 5) return;
             if (now == 5) {
                 var boss = out(arena, player, 0, 11);
-                player.setPos(arena.at(0, 1, 4));
+                player.setPos(arena.at(0, 1, 1));
                 boss.begin(Attack.HANDS);
             }
             WeaverPhaseOneGameTest.shield(player, arena.at(0, 1, -5));

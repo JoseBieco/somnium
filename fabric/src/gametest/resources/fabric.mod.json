@@ -81,7 +81,9 @@
             "dev.somnium.test.GiantRoomGameTest",
             "dev.somnium.test.BogeymanGameTest",
             "dev.somnium.test.HideoutGameTest",
-            "dev.somnium.test.BogeymanAttackGameTest"
+            "dev.somnium.test.BogeymanAttackGameTest",
+            "dev.somnium.test.BogeymanTricksGameTest",
+            "dev.somnium.test.BogeymanRewardGameTest"
         ]
     },
     "depends": {

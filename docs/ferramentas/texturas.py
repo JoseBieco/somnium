@@ -1351,9 +1351,9 @@ def lamp_brass():
     return im
 
 
-def lamp_shade(lit):
-    """Pano plissado com barra. Aceso, a claridade vem de baixo."""
-    im = new(); pal = [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
+def lamp_shade(lit, golden=False):
+    """Pano plissado com barra. Aceso, a claridade vem de baixo; dourado, vem do pano todo."""
+    im = new(); pal = ['#ffd75e', '#ffe98f', '#fffbd6'] if golden else [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
     for y in range(16):
         for x in range(16): im.putpixel((x, y), rgba(MUSTARD[1] if y in (0, 1) else pal[0] if x % 4 == 0 else pal[2] if x % 4 == 2 and (y > 7 or not lit) else pal[1]))
     return im
@@ -1374,7 +1374,7 @@ def main():
     save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
     for kind in GLYPHS: save(letter_block(kind), f'block/letter_block_{kind}')
     save(giant_books(), 'block/giant_books')
-    save(lamp_brass(), 'block/giant_lamp_brass'); save(lamp_shade(False), 'block/giant_lamp_shade'); save(lamp_shade(True), 'block/giant_lamp_shade_lit'); save(music_box(), 'block/music_box')
+    save(lamp_brass(), 'block/giant_lamp_brass'); save(lamp_shade(False), 'block/giant_lamp_shade'); save(lamp_shade(True), 'block/giant_lamp_shade_lit'); save(lamp_shade(True, True), 'block/giant_lamp_shade_golden'); save(music_box(), 'block/music_box')
     minerals()
     save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')
     save(wings_worn(), 'entity/equipment/wings/twilight_wings'); save(head_bone(), 'block/weaver_head'); save(head_eye(), 'block/weaver_head_eye'); save(facets(DEAD, 62), 'block/weaver_head_hollow')

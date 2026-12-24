@@ -1,0 +1,20 @@
+package dev.somnium.registry;
+
+import dev.somnium.Somnium;
+import dev.somnium.platform.Registrar;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+
+public final class SomniumEffects {
+    /** Só age contra o Bicho-Papão; a conta está em {@link dev.somnium.boss.bogeyman.BogeymanRules}. */
+    public static Holder<MobEffect> COURAGE;
+
+    private SomniumEffects() {}
+
+    public static void register(Registrar registrar) {
+        var courage = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("courage"), () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFFC24D) {});
+        COURAGE = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(courage);
+    }
+}

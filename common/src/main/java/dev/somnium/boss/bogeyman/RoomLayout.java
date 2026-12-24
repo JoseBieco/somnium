@@ -17,8 +17,8 @@ public final class RoomLayout {
     /** Longe das paredes: cada abajur alcança 7 blocos com luz 8, e o que cai na parede se perde. */
     public static final List<Vec3i> LAMPS = List.of(new Vec3i(-7, 1, -8), new Vec3i(7, 1, -8), new Vec3i(-7, 1, 0), new Vec3i(7, 1, 0), new Vec3i(-7, 1, 8), new Vec3i(7, 1, 8));
     /** O bloco do meio de cada armário, encostado na parede. */
-    public static final List<Vec3i> WARDROBES = List.of(new Vec3i(0, 1, -HALF), new Vec3i(HALF, 1, 0), new Vec3i(0, 1, HALF), new Vec3i(-HALF, 1, 0));
-    private static final int BED_HALF = 2, BED_HEAD = -8, BED_FOOT = -2, DOOR_X = 7, DOOR_WIDTH = 3, DOOR_HEIGHT = 5;
+    public static final List<Vec3i> WARDROBES = List.of(new Vec3i(HALF, 1, 0), new Vec3i(0, 1, HALF), new Vec3i(-HALF, 1, 0));
+    private static final int BED_HALF = 2, BED_HEAD = -11, BED_FOOT = -5, DOOR_X = 7, DOOR_WIDTH = 3, DOOR_HEIGHT = 5;
 
     private RoomLayout() {}
 
@@ -53,6 +53,13 @@ public final class RoomLayout {
         List<Vec3i> cells = new ArrayList<>();
         for (int across = -WARDROBE_HALF; across <= WARDROBE_HALF; across++) for (int out = 0; out < WARDROBE_DEPTH; out++) for (int up = 0; up < WARDROBE_HEIGHT; up++)
             cells.add(wardrobe.relative(side, across).relative(front, out).above(up));
+        return cells;
+    }
+
+    /** O baú de brinquedos, com a tampa. */
+    public static List<Vec3i> chestCells() {
+        List<Vec3i> cells = new ArrayList<>();
+        for (int x = 8; x <= 12; x++) for (int z = -12; z <= -10; z++) for (int y = 1; y <= 3; y++) cells.add(new Vec3i(x, y, z));
         return cells;
     }
 

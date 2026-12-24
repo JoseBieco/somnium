@@ -70,7 +70,7 @@ public class WeaverRewardGameTest {
             close(arena, players);
             helper.assertTrue(got.equals("1/1/1 1/1/1 1/1/1 0/0/0"), got);
             helper.assertTrue(membranes >= 4 && membranes <= 8 && crystals >= 2 && crystals <= 4 && loose == 0, membranes + " membranas, " + crystals + " cristais, " + loose + " fusos no chão");
-            helper.assertTrue(experience > 0 && experience <= 500, "experiência no chão " + experience);
+            helper.assertTrue(experience > 0 && experience <= 1500, "experiência no chão " + experience);
             helper.succeed();
         });
     }
@@ -199,7 +199,7 @@ public class WeaverRewardGameTest {
             SomniumSavedData.get(level.getServer()).markVictory(player.getUUID());
             int next = boss.getExperienceReward(level, null);
             close(arena, player);
-            helper.assertTrue(first == 500 && next == 150, first + " e " + next);
+            helper.assertTrue(first == 1500 && next == 450, first + " e " + next);
             helper.succeed();
         });
     }

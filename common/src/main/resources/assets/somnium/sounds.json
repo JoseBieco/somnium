@@ -703,5 +703,113 @@
         "stream": true
       }
     ]
+  },
+  "entity.hideout.lid": {
+    "subtitle": "subtitles.somnium.hideout.lid",
+    "sounds": [
+      "somnium:entity/hideout/lid"
+    ]
+  },
+  "entity.bogeyman.grab": {
+    "subtitle": "subtitles.somnium.bogeyman.grab",
+    "sounds": [
+      "somnium:entity/bogeyman/grab_warn"
+    ]
+  },
+  "entity.bogeyman.reach": {
+    "subtitle": "subtitles.somnium.bogeyman.reach",
+    "sounds": [
+      "somnium:entity/bogeyman/reach"
+    ]
+  },
+  "entity.bogeyman.jack": {
+    "subtitle": "subtitles.somnium.bogeyman.jack",
+    "sounds": [
+      "somnium:entity/hideout/hold1"
+    ]
+  },
+  "entity.bogeyman.jingle": {
+    "subtitle": "subtitles.somnium.bogeyman.jingle",
+    "sounds": [
+      "somnium:entity/bogeyman/jingle"
+    ]
+  },
+  "entity.bogeyman.hangers": {
+    "subtitle": "subtitles.somnium.bogeyman.hangers",
+    "sounds": [
+      "somnium:entity/bogeyman/hangers"
+    ]
+  },
+  "entity.bogeyman.throw": {
+    "subtitle": "subtitles.somnium.bogeyman.throw",
+    "sounds": [
+      "somnium:entity/bogeyman/throw"
+    ]
+  },
+  "entity.bogeyman.ceiling": {
+    "subtitle": "subtitles.somnium.bogeyman.ceiling",
+    "sounds": [
+      "somnium:entity/bogeyman/climb"
+    ]
+  },
+  "entity.bogeyman.fall": {
+    "subtitle": "subtitles.somnium.bogeyman.fall",
+    "sounds": [
+      "somnium:entity/bogeyman/fall"
+    ]
+  },
+  "entity.bogeyman.seek": {
+    "subtitle": "subtitles.somnium.bogeyman.seek",
+    "sounds": [
+      "somnium:entity/bogeyman/seek"
+    ]
+  },
+  "entity.bogeyman.giggle": {
+    "subtitle": "subtitles.somnium.bogeyman.giggle",
+    "sounds": [
+      "somnium:entity/bogeyman/giggle"
+    ]
+  },
+  "block.giant_lamp.chorus": {
+    "subtitle": "subtitles.somnium.giant_lamp.chorus",
+    "sounds": [
+      "somnium:block/giant_lamp/chorus"
+    ]
+  },
+  "item.bogeyman_hanger.throw": {
+    "subtitle": "subtitles.somnium.bogeyman_hanger.throw",
+    "sounds": [
+      "somnium:item/bogeyman_hanger/throw"
+    ]
+  },
+  "item.bogeyman_hanger.hit": {
+    "subtitle": "subtitles.somnium.bogeyman_hanger.hit",
+    "sounds": [
+      "somnium:item/bogeyman_hanger/hit"
+    ]
+  },
+  "item.bogeyman_hanger.catch": {
+    "subtitle": "subtitles.somnium.bogeyman_hanger.catch",
+    "sounds": [
+      "somnium:item/bogeyman_hanger/catch"
+    ]
+  },
+  "entity.bogeyman.hover": {
+    "subtitle": "subtitles.somnium.bogeyman.hover",
+    "sounds": [
+      "somnium:entity/bogeyman/ceiling"
+    ]
+  },
+  "entity.bogeyman.spring": {
+    "subtitle": "subtitles.somnium.bogeyman.spring",
+    "sounds": [
+      "somnium:entity/bogeyman/jack"
+    ]
+  },
+  "entity.bogeyman.seize": {
+    "subtitle": "subtitles.somnium.bogeyman.seize",
+    "sounds": [
+      "somnium:entity/bogeyman/grab"
+    ]
   }
 }

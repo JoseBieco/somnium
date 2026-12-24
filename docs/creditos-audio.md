@@ -46,17 +46,19 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/cuckoo:** `entity/cuckoo/ambient1`, `entity/cuckoo/ambient2`, `entity/cuckoo/death`, `entity/cuckoo/hurt1`, `entity/cuckoo/hurt2`, `entity/cuckoo/hurt3`, `entity/cuckoo/pop`, `entity/cuckoo/truce`, `entity/cuckoo/warning`
 
-**block/giant_lamp:** `block/giant_lamp/light`, `block/giant_lamp/snuff`
+**block/giant_lamp:** `block/giant_lamp/chorus`, `block/giant_lamp/light`, `block/giant_lamp/snuff`
 
 **block/music_box:** `block/music_box/wind`
 
-**entity/bogeyman:** `entity/bogeyman/blow`, `entity/bogeyman/breath`, `entity/bogeyman/death`, `entity/bogeyman/hands`, `entity/bogeyman/hurt1`, `entity/bogeyman/hurt2`, `entity/bogeyman/hurt3`, `entity/bogeyman/leap`, `entity/bogeyman/lunge`, `entity/bogeyman/peek`, `entity/bogeyman/slip`, `entity/bogeyman/step1`, `entity/bogeyman/step2`, `entity/bogeyman/step3`, `entity/bogeyman/sweep`, `entity/bogeyman/swipe`, `entity/bogeyman/trapped`
+**entity/bogeyman:** `entity/bogeyman/blow`, `entity/bogeyman/breath`, `entity/bogeyman/ceiling`, `entity/bogeyman/climb`, `entity/bogeyman/death`, `entity/bogeyman/fall`, `entity/bogeyman/giggle`, `entity/bogeyman/grab`, `entity/bogeyman/grab_warn`, `entity/bogeyman/hands`, `entity/bogeyman/hangers`, `entity/bogeyman/hurt1`, `entity/bogeyman/hurt2`, `entity/bogeyman/hurt3`, `entity/bogeyman/jack`, `entity/bogeyman/jingle`, `entity/bogeyman/leap`, `entity/bogeyman/lunge`, `entity/bogeyman/peek`, `entity/bogeyman/reach`, `entity/bogeyman/seek`, `entity/bogeyman/slip`, `entity/bogeyman/step1`, `entity/bogeyman/step2`, `entity/bogeyman/step3`, `entity/bogeyman/sweep`, `entity/bogeyman/swipe`, `entity/bogeyman/throw`, `entity/bogeyman/trapped`
 
-**entity/hideout:** `entity/hideout/creak1`, `entity/hideout/creak2`, `entity/hideout/hold1`, `entity/hideout/hold2`, `entity/hideout/open`, `entity/hideout/shut`
+**entity/hideout:** `entity/hideout/creak1`, `entity/hideout/creak2`, `entity/hideout/hold1`, `entity/hideout/hold2`, `entity/hideout/lid`, `entity/hideout/open`, `entity/hideout/shut`
 
 **entity/updraft:** `entity/updraft/start`
 
 **item/astral_clock:** `item/astral_clock/use`
+
+**item/bogeyman_hanger:** `item/bogeyman_hanger/catch`, `item/bogeyman_hanger/hit`, `item/bogeyman_hanger/throw`
 
 **item/dream_hourglass:** `item/dream_hourglass/use`
 

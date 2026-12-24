@@ -1089,6 +1089,151 @@ def bogeyman_death(rng, i):
     return room(out, 2.2, .35, 3600)
 
 
+@sound('entity/hideout/lid')
+def hideout_lid(rng, i):
+    """A tampa do baú que se escancara."""
+    out = silence(1.2)
+    put(out, 0, hinge(rng, [(0, 210), (.3, 340), (1, 420)], .35), .8)
+    put(out, .3, struck(96, WOOD, .4, rng), 1.1)
+    put(out, .34, struck(700, METAL, .3, rng), .35)
+    return room(out, 1.1, .3, 3400)
+
+
+@sound('entity/bogeyman/reach')
+def bogeyman_reach(rng, i):
+    """O braço sai de baixo da colcha."""
+    out = silence(1.2)
+    put(out, 0, cloth(rng, .8, 400, 5000, 70), 1)
+    put(out, 0, whoosh(rng, .7, 160, 1500, .3), .9)
+    for k in range(5): put(out, .15 + .11 * k, struck(240 + 25 * k, WOOD, .1, rng), .4)
+    return room(out, 1, .25, 3200)
+
+
+@sound('entity/bogeyman/grab_warn')
+def bogeyman_grab_warn(rng, i):
+    """O aviso do puxão: algo se arrasta por baixo do estrado."""
+    out = silence(1.7)
+    for k in range(4): put(out, .36 * k, cloth(rng, .34, 200, 1800 + 500 * k, 30), .5 + .15 * k)
+    put(out, .1, hinge(rng, [(0, 95), (.5, 130), (1, 110)], 1.4), .6)
+    return room(out, 1.2, .35, 2200)
+
+
+@sound('entity/bogeyman/grab')
+def bogeyman_grab(rng, i):
+    out = silence(.8)
+    put(out, 0, struck(120, WOOD, .2, rng), .9)
+    for k in range(5): put(out, .015 * k, struck(900 + 160 * k, WOOD, .06, rng), .5)
+    put(out, .03, cloth(rng, .4, 500, 4500, 60), .8)
+    return out
+
+
+@sound('entity/bogeyman/jingle')
+def bogeyman_jingle(rng, i):
+    """Uma nota da caixa-surpresa; o jogo muda a altura."""
+    out = silence(1.1)
+    put(out, 0, struck(freq(72), BOX, 1, soft=.002), 1)
+    put(out, 0, struck(2100, METAL, .04, rng), .2)
+    return room(out, .8, .2, 5000)
+
+
+@sound('entity/bogeyman/jack')
+def bogeyman_jack(rng, i):
+    """A mola se solta."""
+    out = silence(1.5)
+    put(out, 0, struck(88, WOOD, .5, rng), 1)
+    for k in range(9): put(out, .05 * k + .004 * k * k, struck(330 + 70 * (k % 2) + 24 * k, METAL, .16, rng), .6 * .86 ** k)
+    put(out, .02, whoosh(rng, .8, 240, 3200, .3), .9)
+    return room(out, 1, .25, 4200)
+
+
+@sound('entity/bogeyman/hangers')
+def bogeyman_hangers(rng, i):
+    """O aviso dos cabides: três são arrancados das costelas."""
+    out = silence(1.4)
+    for k in range(3):
+        put(out, .34 * k, struck(150 - 12 * k, WOOD, .12, rng), .8)
+        put(out, .34 * k + .02, struck(980 + 170 * k, METAL, .4, rng), .55)
+        put(out, .34 * k, cloth(rng, .18, 900, 6000, 90), .5)
+    return room(out, .9, .2, 5000)
+
+
+@sound('entity/bogeyman/throw', 'item/bogeyman_hanger/throw')
+def hanger_throw(rng, i):
+    out = silence(.9)
+    for k in range(4): put(out, .13 * k, whoosh(rng, .2, 400, 3600 - 400 * k, .5), 1 - .18 * k)
+    put(out, 0, struck(1150, METAL, .3, rng), .3)
+    return out
+
+
+@sound('item/bogeyman_hanger/hit')
+def hanger_hit(rng, i):
+    out = silence(.5)
+    put(out, 0, struck(260, WOOD, .12, rng), .9)
+    put(out, 0, struck(1300, METAL, .3, rng), .6)
+    return out
+
+
+@sound('item/bogeyman_hanger/catch')
+def hanger_catch(rng, i):
+    out = silence(.4)
+    put(out, 0, struck(340, WOOD, .1, rng), .8)
+    put(out, .02, struck(1750, METAL, .2, rng), .3)
+    return out
+
+
+@sound('entity/bogeyman/climb')
+def bogeyman_climb(rng, i):
+    """O aviso do teto: unhas sobem pelo papel de parede."""
+    out, at = silence(1.6), 0
+    for k in range(11):
+        put(out, at, struck(420 + 60 * k + rng.uniform(-20, 20), WOOD, .08, rng), .9 - .06 * k)
+        put(out, at, cloth(rng, .08, 1200, 7000, 90), .3)
+        at += .1
+    return room(out, 1.6, .4, 3000)
+
+
+@sound('entity/bogeyman/ceiling')
+def bogeyman_ceiling(rng, i):
+    """Lá em cima: a viga range e ele respira."""
+    out = silence(2)
+    put(out, 0, hinge(rng, [(0, 120), (.5, 165), (1, 105)], 1.5), .7)
+    put(out, .2, swell(throat(rng, [(0, 88), (1, 70)], 1.5, ((330, 1), (820, .5)), .6, .9), .6), .7)
+    return room(out, 2, .5, 2200)
+
+
+@sound('entity/bogeyman/fall')
+def bogeyman_fall(rng, i):
+    out = silence(1)
+    air = whoosh(rng, .7, 200, 3000, .8)
+    put(out, 0, air * np.linspace(.3, 1, len(air)), 1.2)
+    put(out, 0, cloth(rng, .6, 500, 6000, 80), .7)
+    return out
+
+
+@sound('entity/bogeyman/seek')
+def bogeyman_seek(rng, i):
+    """As luzes piscam e cinco portas rangem ao mesmo tempo."""
+    out = silence(2.2)
+    for k in range(5): put(out, .12 * k, hinge(rng, [(0, 150 + 30 * k), (.6, 230 + 25 * k), (1, 190)], 1.2), .35)
+    return room(out, 1.8, .45, 2600)
+
+
+@sound('entity/bogeyman/giggle')
+def bogeyman_giggle(rng, i):
+    """Uma risada abafada, de dentro de cinco lugares."""
+    out = silence(1.9)
+    for k in range(5): put(out, .19 * k, swell(throat(rng, [(0, 230 - 14 * k), (1, 165 - 12 * k)], .15, ((560, 1), (1250, .6), (2300, .2)), .4, .6), .3), .9 - .1 * k)
+    return room(out, 1.8, .5, 2400)
+
+
+@sound('block/giant_lamp/chorus')
+def lamp_chorus(rng, i):
+    """Os seis acesos: um acorde que se abre."""
+    out = silence(3)
+    for k, n in enumerate((60, 64, 67, 72, 76, 79)): put(out, .09 * k, struck(freq(n), BOX, 2.4, soft=.012), .7)
+    return room(out, 2.2, .35, 5200)
+
+
 @sound('block/giant_lamp/light')
 def lamp_light(rng, i):
     out = silence(.8)

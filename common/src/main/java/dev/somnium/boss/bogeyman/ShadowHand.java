@@ -85,7 +85,7 @@ public class ShadowHand extends Entity implements GeoEntity {
         }
         setPos(next);
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox(), player -> player.isAlive() && !player.isSpectator()))
-            if (hurt.add(player)) player.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.MOB_ATTACK), this, boss), BogeymanRules.damage(Attack.HANDS));
+            if (hurt.add(player)) boss.strike(level, player, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.MOB_ATTACK), this, boss), Attack.HANDS);
     }
 
     @Override

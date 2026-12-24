@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "somnium:block/night_light_on"
+    },
+    "lit=false": {
+      "model": "somnium:block/night_light"
+    }
+  }
+}

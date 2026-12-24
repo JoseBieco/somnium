@@ -34,6 +34,7 @@ class RoomLayoutTest {
     void nadaNoMesmoLugar() {
         Set<Vec3i> taken = new HashSet<>(RoomLayout.bedCells());
         for (Vec3i wardrobe : RoomLayout.WARDROBES) for (Vec3i cell : RoomLayout.wardrobeCells(wardrobe)) assertTrue(taken.add(cell), "armário em " + cell);
+        for (Vec3i cell : RoomLayout.chestCells()) assertTrue(taken.add(cell), "baú em " + cell);
         for (Vec3i lamp : RoomLayout.LAMPS) assertTrue(taken.add(lamp), "abajur em " + lamp);
         assertTrue(taken.add(RoomLayout.MUSIC_BOX));
         for (Vec3i door : RoomLayout.doorCells()) assertFalse(taken.contains(door.north()), "porta tapada em " + door);

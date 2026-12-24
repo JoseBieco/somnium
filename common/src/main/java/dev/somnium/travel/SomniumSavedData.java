@@ -35,7 +35,8 @@ public class SomniumSavedData extends SavedData {
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, ReturnPoint.CODEC).optionalFieldOf("return_points", Map.of()).forGetter(d -> d.returnPoints),
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("last_beds", Map.of()).forGetter(d -> d.lastBeds),
         Codec.BOOL.optionalFieldOf("clearing_placed", false).forGetter(d -> d.clearingPlaced),
-        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors)
+        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors),
+        UUIDUtil.CODEC_SET.optionalFieldOf("bogeyman_victors", Set.of()).forGetter(d -> d.bogeymanVictors)
     ).apply(i, SomniumSavedData::new));
 
     // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
@@ -45,16 +46,17 @@ public class SomniumSavedData extends SavedData {
     private final Map<UUID, ReturnPoint> returnPoints;
     private final Map<UUID, BlockPos> lastBeds;
     private boolean clearingPlaced;
-    /** Quem já venceu o Tecelão. */
-    private final Set<UUID> weaverVictors;
+    /** Quem já venceu cada chefe. */
+    private final Set<UUID> weaverVictors, bogeymanVictors;
 
-    public SomniumSavedData() { this(Map.of(), Map.of(), false, Set.of()); }
+    public SomniumSavedData() { this(Map.of(), Map.of(), false, Set.of(), Set.of()); }
 
-    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, boolean clearingPlaced, Set<UUID> weaverVictors) {
+    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors) {
         this.returnPoints = new HashMap<>(returnPoints);
         this.lastBeds = new HashMap<>(lastBeds);
         this.clearingPlaced = clearingPlaced;
         this.weaverVictors = new HashSet<>(weaverVictors);
+        this.bogeymanVictors = new HashSet<>(bogeymanVictors);
     }
 
     public static SomniumSavedData get(MinecraftServer server) {
@@ -81,6 +83,14 @@ public class SomniumSavedData extends SavedData {
     public boolean markVictory(UUID player) {
         setDirty();
         return weaverVictors.add(player);
+    }
+
+    public boolean hasBeatenBogeyman(UUID player) { return bogeymanVictors.contains(player); }
+
+    /** @return se é a primeira vitória dele */
+    public boolean markBogeymanVictory(UUID player) {
+        setDirty();
+        return bogeymanVictors.add(player);
     }
 
     public boolean isClearingPlaced() { return clearingPlaced; }

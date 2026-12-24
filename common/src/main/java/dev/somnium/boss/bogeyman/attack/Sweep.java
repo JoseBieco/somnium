@@ -28,7 +28,7 @@ public final class Sweep implements BogeymanAttack {
             for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(BogeymanRules.SWEEP_REACH, 0, BogeymanRules.SWEEP_REACH), player -> player.isAlive() && !player.isSpectator())) {
                 Vec3 to = player.position().subtract(boss.position());
                 if (to.horizontalDistance() <= BogeymanRules.SWEEP_REACH && to.x * front.x + to.z * front.z > 0 && boss.reaches(player))
-                    player.hurtServer(level, boss.damageSources().mobAttack(boss), BogeymanRules.damage(Attack.SWEEP));
+                    boss.strike(level, player, Attack.SWEEP);
             }
             for (int i = -3; i <= 3; i++) {
                 Vec3 at = boss.position().add(front.yRot(i * 0.4F).scale(3.5));

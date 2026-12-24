@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import dev.somnium.item.AstralClock;
+import dev.somnium.item.BogeymanHanger;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -53,6 +54,7 @@ public final class SomniumItems {
     public static Item MUSIC_DISC_INSOMNIA;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
+    public static Item BOGEYMAN_HANGER;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -82,6 +84,7 @@ public final class SomniumItems {
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
+        BOGEYMAN_HANGER = item(registrar, "bogeyman_hanger", BogeymanHanger::new, described("item.somnium.bogeyman_hanger", 2).durability(BogeymanHanger.USES).rarity(Rarity.EPIC));
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
     }
 

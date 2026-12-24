@@ -6,6 +6,10 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
@@ -27,6 +31,12 @@ public abstract class NightmareMonster extends Monster implements GeoEntity {
             return test.setAndContinue(isDeadOrDying() ? DEATH : alive.apply(test.animatable()));
         });
     }
+
+    @Override
+    public void move(MoverType type, Vec3 step) { super.move(type, NightLightWard.steer(this, type, step)); }
+
+    @Override
+    public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) { return super.checkSpawnRules(level, reason) && (reason != EntitySpawnReason.NATURAL || NightLightWard.allowsSpawn(this, level)); }
 
     protected int transitionTicks() { return TRANSITION; }
 

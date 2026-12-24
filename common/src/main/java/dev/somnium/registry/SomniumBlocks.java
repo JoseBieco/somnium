@@ -17,6 +17,8 @@ import dev.somnium.block.FurnitureBlock;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.MusicBoxBlock;
+import dev.somnium.block.NightLightBlock;
+import dev.somnium.block.PlushBlock;
 import dev.somnium.block.NightmareBedBlock;
 import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
@@ -132,6 +134,8 @@ public final class SomniumBlocks {
     private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
         WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
 
+    public static Block BOGEYMAN_HOOD, BOGEYMAN_PLUSH, NIGHT_LIGHT;
+
     private SomniumBlocks() {}
 
     public static Block WEAVER_HEAD;
@@ -146,7 +150,6 @@ public final class SomniumBlocks {
     public static Block SEALED_BOOKS;
     public static Block SEALED_PILLOW;
     public static Block GIANT_ROCKING_HORSE;
-    public static Block GIANT_TOY_CHEST;
     public static Block STRIPED_WALLPAPER;
     public static Block FADED_WALLPAPER;
     public static Block LIT_WINDOW;
@@ -252,17 +255,21 @@ public final class SomniumBlocks {
         SEALED_PLANKS = block(registrar, "sealed_planks", Block::new, arena().mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.WOOD));
         SEALED_STRIPED_WALLPAPER = block(registrar, "sealed_striped_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD));
         SEALED_FADED_WALLPAPER = block(registrar, "sealed_faded_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.WOOD));
-        SEALED_WINDOW = block(registrar, "sealed_window", Block::new, arena().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
+        SEALED_WINDOW = block(registrar, "sealed_window", Block::new, arena().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.GLASS).lightLevel(state -> 3));
         SEALED_PATCHWORK = block(registrar, "sealed_patchwork", Block::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOL));
         SEALED_LETTER_BLOCK = block(registrar, "sealed_letter_block", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
         SEALED_BOOKS = block(registrar, "sealed_books", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
         SEALED_PILLOW = block(registrar, "sealed_pillow", Block::new, arena().mapColor(MapColor.WOOL).sound(BlockSoundSets.WOOL));
         GIANT_ROCKING_HORSE = block(registrar, "giant_rocking_horse", FurnitureBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
-        GIANT_TOY_CHEST = block(registrar, "giant_toy_chest", FurnitureBlock::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOD).noOcclusion());
         STRIPED_WALLPAPER = withItem(registrar, "striped_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
         FADED_WALLPAPER = withItem(registrar, "faded_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(2.0F, 3.0F));
         LETTER_BLOCK = withItem(registrar, "letter_block", Block::new, wood().mapColor(MapColor.WOOD).strength(2.0F, 3.0F));
         LIT_WINDOW = withItem(registrar, "lit_window", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
+        BOGEYMAN_HOOD = withItem(registrar, "bogeyman_hood", PlushBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+        BOGEYMAN_PLUSH = withItem(registrar, "bogeyman_plush", PlushBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        NIGHT_LIGHT = withItem(registrar, "night_light", NightLightBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(NightLightBlock.LIT) ? 12 : 0),
+            SomniumItems.described("block.somnium.night_light", 2).rarity(net.minecraft.world.item.Rarity.RARE));
+        registrar.pointOfInterest(NightLightBlock.POI, NIGHT_LIGHT);
         PATCHWORK = withItem(registrar, "patchwork", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
         GIANT_LAMP = block(registrar, "giant_lamp", GiantLampBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.LANTERN).noOcclusion()
             .lightLevel(state -> state.getValue(GiantLampBlock.LIT) && state.getValue(GiantLampBlock.PART) == 0 ? 15 : 0));

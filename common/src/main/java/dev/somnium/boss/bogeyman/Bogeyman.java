@@ -9,10 +9,16 @@ import com.geckolib.animation.RawAnimation;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
 import dev.somnium.boss.bogeyman.attack.Breath;
+import dev.somnium.boss.bogeyman.attack.Ceiling;
+import dev.somnium.boss.bogeyman.attack.Grab;
 import dev.somnium.boss.bogeyman.attack.Hands;
+import dev.somnium.boss.bogeyman.attack.Hangers;
+import dev.somnium.boss.bogeyman.attack.Jack;
 import dev.somnium.boss.bogeyman.attack.Lunge;
+import dev.somnium.boss.bogeyman.attack.Seek;
 import dev.somnium.boss.bogeyman.attack.Sweep;
 import dev.somnium.entity.NightmareMonster;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
@@ -30,6 +36,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -47,14 +54,14 @@ import org.jspecify.annotations.Nullable;
 public class Bogeyman extends NightmareMonster {
     /** O que o corpo mostra agora. A ordem vai pela rede. */
     public enum Act {
-        IDLE, WALK, EMERGE, ENTER, LUNGE, SWEEP, BREATH, BURN, TRAPPED;
+        IDLE, WALK, EMERGE, ENTER, LUNGE, SWEEP, BREATH, BURN, TRAPPED, THROW, CLIMB, CEILING, FALL, JACK;
 
         private final RawAnimation animation = RawAnimation.begin().thenPlayAndHold(name().toLowerCase(java.util.Locale.ROOT));
         private final RawAnimation loop = RawAnimation.begin().thenLoop(name().toLowerCase(java.util.Locale.ROOT));
 
         RawAnimation animation() {
             return switch (this) {
-                case IDLE, WALK, BURN, TRAPPED -> loop;
+                case IDLE, WALK, BURN, TRAPPED, CEILING -> loop;
                 default -> animation;
             };
         }
@@ -63,7 +70,8 @@ public class Bogeyman extends NightmareMonster {
     public static final int STUN_TICKS = 80;
     private static final int DEATH_TICKS = 60;
     /** Quanto espera, escondido, antes de escolher por onde sair; e, parado sem querer, antes de desmanchar. */
-    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20, ENTER_TICKS = 20, CLEAR_TICKS = 20;
+    private static final int LURK_TICKS = 20, STUCK_TICKS = 28, UNREACHABLE_TICKS = 20, ENTER_TICKS = 20, CLEAR_TICKS = 20, REST_TICKS = 20;
+    private static final int FIRST_EXPERIENCE = 1000, NEXT_EXPERIENCE = 300;
     private static final int LAMPS_BLOWN = 2, BREATH_REACH = 6;
     private static final double CLOSE = 3, ARM_HEIGHT = 4.5, WANDER = 5, DOORSTEP = 2; // o jogo dá o caminho por terminado até a 1,4 do fim
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Bogeyman.class, EntityDataSerializers.INT);
@@ -76,7 +84,7 @@ public class Bogeyman extends NightmareMonster {
     private @Nullable Hideout inside;
     private @Nullable Attack kind;
     private @Nullable BogeymanAttack attack;
-    private int attackTick, sinceAttack, hiddenTicks, outTicks, unreachableTicks, stillTicks, enterTicks;
+    private int attackTick, sinceAttack, hiddenTicks, outTicks, unreachableTicks, stillTicks, enterTicks, seeks;
     private float healthOut;
     private Vec3 stillAt = Vec3.ZERO;
     private @Nullable Vec3 dash;
@@ -96,7 +104,7 @@ public class Bogeyman extends NightmareMonster {
         boss.box = box;
         boss.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
         boss.setHealth(maxHealth);
-        boss.enter(box.hideouts().get(level.getRandom().nextInt(RoomLayout.WARDROBES.size())));
+        boss.enter(box.hideouts().get(1 + level.getRandom().nextInt(RoomLayout.WARDROBES.size())));
         level.addFreshEntity(boss);
         return boss;
     }
@@ -168,6 +176,15 @@ public class Bogeyman extends NightmareMonster {
         return hasLineOfSight(player) || level().clip(new ClipContext(chest, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
     }
 
+    /** Fere um jogador do quarto. Quem está com Coragem leva menos. */
+    public boolean strike(ServerLevel level, ServerPlayer player, DamageSource source, Attack by) {
+        return player.hurtServer(level, source, BogeymanRules.taken(BogeymanRules.damage(by), player.hasEffect(SomniumEffects.COURAGE)));
+    }
+
+    public void strike(ServerLevel level, ServerPlayer player, Attack by) { strike(level, player, damageSources().mobAttack(this), by); }
+
+    public @Nullable MusicBoxBlockEntity box() { return box; }
+
     /** Corre em linha reta até trocar por nulo, ou bater. */
     public void dash(@Nullable Vec3 step) {
         dash = step;
@@ -185,7 +202,7 @@ public class Bogeyman extends NightmareMonster {
     }
 
     public void leave(Hideout hideout) {
-        hideout.peek(false);
+        hideout.show(Hideout.Mood.BURST);
         inside = null;
         outTicks = unreachableTicks = stillTicks = 0;
         healthOut = getHealth();
@@ -205,7 +222,7 @@ public class Bogeyman extends NightmareMonster {
         playSound(sound("trapped"), 2, 1);
     }
 
-    private List<Hideout> open() { return box.hideouts().stream().filter(hideout -> !hideout.isShut()).toList(); }
+    public List<Hideout> open() { return box.hideouts().stream().filter(hideout -> !hideout.isShut()).toList(); }
 
     private boolean isFree(Hideout hideout) { return fits(hideout.mouth()); }
 
@@ -226,14 +243,18 @@ public class Bogeyman extends NightmareMonster {
 
     /** Desmancha em pano e reaparece onde puder: ninguém o prende. */
     private void slip(ServerLevel level) {
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 2, getZ(), 40, 0.6, 1.4, 0.6, 0.02);
-        playSound(sound("slip"), 1.5F, 1);
+        puff(level);
         var near = open().stream().min(Comparator.comparingDouble(this::distanceToSqr));
         if (near.isPresent()) enter(near.get());
         else {
             setPos(freeSpot());
             stillTicks = 0;
         }
+    }
+
+    private void puff(ServerLevel level) {
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 2, getZ(), 40, 0.6, 1.4, 0.6, 0.02);
+        playSound(sound("slip"), 1.5F, 1);
     }
 
     @Override
@@ -267,21 +288,50 @@ public class Bogeyman extends NightmareMonster {
         if (++hiddenTicks == LURK_TICKS || hiddenTicks > LURK_TICKS && !isFree(inside)) {
             Hideout exit = exit(target);
             if (exit != null) {
-                inside.peek(false);
+                inside.show(Hideout.Mood.CALM);
                 inside = exit;
-                exit.peek(true);
+                exit.show(Hideout.Mood.PEEK);
                 setPos(exit.position());
                 exit.playSound(sound("peek"), 2, 1);
             }
         }
-        if (hiddenTicks > LURK_TICKS && target != null && sinceAttack >= interval()) begin(Attack.LUNGE);
+        if (hiddenTicks > LURK_TICKS && target != null && sinceAttack >= interval() && !seek()) begin(sequence.used(way(inside)));
     }
 
-    /** Os esconderijos se ligam por dentro. De preferência, um com caminho livre até o alvo. */
+    /** O que ele faz ao sair de cada um. */
+    private static Attack way(Hideout hideout) {
+        return switch (hideout.kind()) {
+            case WARDROBE -> Attack.LUNGE;
+            case BED -> Attack.GRAB;
+            case CHEST -> Attack.JACK;
+        };
+    }
+
+    /** O Esconde-esconde, quando é hora dele e há onde brincar. */
+    private boolean seek() {
+        int due = BogeymanRules.seeksDue(getHealth(), getMaxHealth());
+        var free = open().stream().filter(this::isFree).toList();
+        if (seeks >= due || free.isEmpty() || open().size() < 2) return false;
+        seeks = due;
+        if (inside == null) puff((ServerLevel) level());
+        else inside.show(Hideout.Mood.CALM);
+        enter(free.get(random.nextInt(free.size())));
+        begin(sequence.used(Attack.SEEK));
+        return true;
+    }
+
+    /**
+     * Os esconderijos se ligam por dentro. De preferência, um que não repita a última saída; depois, um com caminho livre
+     * até o alvo, ou com ele ao alcance do braço.
+     */
     private @Nullable Hideout exit(@Nullable ServerPlayer target) {
         var free = open().stream().filter(this::isFree).toList();
         if (free.isEmpty()) return null;
+        var fresh = free.stream().filter(hideout -> way(hideout) != sequence.last()).toList();
+        if (!fresh.isEmpty()) free = fresh;
         var clear = target == null ? List.<Hideout>of() : free.stream().filter(hideout -> {
+            if (hideout.isBed()) return hideout.getBoundingBox().distanceToSqr(target.position()) <= Grab.REACH * Grab.REACH;
+            if (hideout.kind() == Hideout.Kind.CHEST) return true; // salta por cima
             Vec3 from = hideout.mouth().add(0, 1.2, 0), to = target.position().add(0, 1.2, 0), way = to.subtract(from);
             return level().clip(new ClipContext(from, way.length() <= Lunge.REACH ? to : from.add(way.normalize().scale(Lunge.REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
         }).toList();
@@ -307,8 +357,9 @@ public class Bogeyman extends NightmareMonster {
         boolean retreat = refuge.isPresent() && (BogeymanRules.mustHide(outTicks, healthOut - getHealth(), getMaxHealth()) || unreachable && sinceAttack < outTicks);
         boolean atDoor = retreat && position().distanceTo(refuge.get().mouth()) < DOORSTEP; // o ataque espera: senão ele nunca acaba de entrar
         if (!atDoor && sinceAttack >= interval()) {
-            Attack next = sequence.next(false, reached ? distance : Double.MAX_VALUE, bed() != null && !bed().isShut(), box.litLamps() + playerLights(level).size());
-            if (next == null && !unreachable) next = Attack.LUNGE; // longe e sem luz para apagar: corre até lá
+            if (seek()) return;
+            Attack next = sequence.next(reached ? distance : Double.MAX_VALUE, bed() != null && !bed().isShut(), box.litLamps() + playerLights(level).size(), box.litLamps() == RoomLayout.LAMPS.size());
+            if (next == null && !unreachable) next = sequence.used(Attack.LUNGE); // longe e sem luz para apagar: corre até lá
             if (next != null) {
                 begin(next);
                 return;
@@ -360,12 +411,18 @@ public class Bogeyman extends NightmareMonster {
 
     /** Começa este ataque agora, no lugar do que estiver em curso. */
     public void begin(Attack next) {
+        endAttack();
         kind = next;
         attack = switch (next) {
-            case LUNGE -> new Lunge();
+            case LUNGE -> new Lunge(Attack.LUNGE);
             case SWEEP -> new Sweep();
             case HANDS -> new Hands();
             case BREATH -> new Breath();
+            case GRAB -> new Grab();
+            case JACK -> new Jack();
+            case HANGERS -> new Hangers();
+            case CEILING -> new Ceiling();
+            case SEEK -> new Seek();
         };
         attackTick = sinceAttack = enterTicks = 0;
         getNavigation().stop();
@@ -381,7 +438,11 @@ public class Bogeyman extends NightmareMonster {
     }
 
     private void endAttack() {
+        BogeymanAttack ended = attack;
+        if (ended == null) return;
         attack = null;
+        sinceAttack = Math.min(sinceAttack, interval() - REST_TICKS); // depois dos longos, sempre há um respiro
+        ended.stop(this);
         kind = null;
         dash = null;
     }
@@ -407,7 +468,7 @@ public class Bogeyman extends NightmareMonster {
             super.travel(input);
             return;
         }
-        if (box != null && !RoomLayout.isInside(box.center(), position().add(dash))) dash = Vec3.ZERO; // a porta não é saída
+        if (box != null && !RoomLayout.isInside(box.center(), position().add(dash.x, 0, dash.z))) dash = dash.multiply(0, 1, 0); // a porta não é saída
         move(MoverType.SELF, dash);
     }
 
@@ -425,6 +486,7 @@ public class Bogeyman extends NightmareMonster {
             Entity attacker = source.getEntity();
             if (box != null && attacker != null && (!RoomLayout.isInside(box.center(), attacker.position()) || !isStunned() && isTooHigh(attacker))) return false;
             damage *= BogeymanRules.damageFactor(level.getBrightness(LightLayer.BLOCK, blockPosition()), isHidden(), isStunned(), source.is(DamageTypeTags.IS_PROJECTILE));
+            damage = BogeymanRules.dealt(damage, attacker instanceof LivingEntity brave && brave.hasEffect(SomniumEffects.COURAGE));
             if (damage <= 0) return false;
         }
         return super.hurtServer(level, source, damage);
@@ -468,6 +530,12 @@ public class Bogeyman extends NightmareMonster {
         bar.setProgress(0);
         if (box != null && level() instanceof ServerLevel level) box.onDefeated(level);
     }
+
+    @Override
+    protected boolean isAlwaysExperienceDropper() { return true; }
+
+    @Override
+    protected int getBaseExperienceReward(ServerLevel level) { return box != null && box.isFirstVictory(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE; }
 
     @Override
     protected void tickDeath() {

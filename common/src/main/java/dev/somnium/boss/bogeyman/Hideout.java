@@ -34,37 +34,45 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** As portas de um armário, ou a colcha da cama. A caixa de música os cria; a madeira em volta é do quarto. */
+/** As portas de um armário, a colcha da cama ou a tampa do baú. A caixa de música os cria; a madeira em volta é do quarto. */
 public class Hideout extends Entity implements GeoEntity {
     public static final int HOLD_TICKS = 20, SHUT_TICKS = 300;
     /** O jogo repete o uso a cada 4 ticks; com atraso de rede, menos regular. */
     private static final int GAP_TICKS = 10;
     private static final double MOUTH = 1.25;
-    private static final EntityDataAccessor<Boolean> BED = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN), SHUT = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN),
-        PEEK = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.BOOLEAN);
+    private static final int BURST_TICKS = 15, SWING_TICKS = 3;
+    private static final double CHEST_SKIN = 0.06; // por dentro há barreiras: o toque tem de achar o baú antes delas
+    private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.INT), MOOD = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.INT);
 
-    private static final RawAnimation OPEN = RawAnimation.begin().thenLoop("open"), PEEKING = RawAnimation.begin().thenLoop("peek"), CLOSED = RawAnimation.begin().thenLoop("shut");
-    private static final int SWING_TICKS = 5;
+    public enum Kind { WARDROBE, BED, CHEST }
+
+    /** O que se vê por fora. A ordem vai pela rede. */
+    public enum Mood {
+        CALM("open"), /** Algo se mexe lá dentro; na cama, na frente ou de um lado. */ STIR("stir"), STIR_LEFT("stir_left"), STIR_RIGHT("stir_right"), /** Os botões dele, de tamanhos diferentes. */ PEEK("peek"), /** Botões falsos, iguais. */ FAKE("fake"), BURST("burst"), SHUT("shut");
+
+        private final RawAnimation animation;
+
+        Mood(String name) { animation = name.equals("burst") ? RawAnimation.begin().thenPlayAndHold(name) : RawAnimation.begin().thenLoop(name); }
+    }
 
     private record Hold(long first, long last) {}
 
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private final Map<UUID, Hold> holds = new HashMap<>();
     private @Nullable MusicBoxBlockEntity box;
-    private int shutTicks;
+    private int shutTicks, burstTicks;
 
     public Hideout(EntityType<? extends Hideout> type, Level level) {
         super(type, level);
         noPhysics = true;
     }
 
-    /** @param wardrobe a posição em {@link RoomLayout#WARDROBES}, ou nulo para a cama */
-    static Hideout create(ServerLevel level, MusicBoxBlockEntity box, @Nullable Vec3i wardrobe) {
+    /** @param cells o vão que ele ocupa no modelo do quarto, e {@code front} para onde se abre */
+    static Hideout create(ServerLevel level, MusicBoxBlockEntity box, Kind kind, List<Vec3i> cells, Direction front) {
         var hideout = new Hideout(SomniumEntities.HIDEOUT, level);
         hideout.box = box;
-        hideout.entityData.set(BED, wardrobe == null);
-        Vec3i front = wardrobe == null ? new Vec3i(0, 0, 1) : RoomLayout.wardrobeFront(wardrobe).getUnitVec3i(), turned = RoomLayout.turn(box.facing(), front);
-        List<Vec3i> cells = wardrobe == null ? RoomLayout.bedCells() : RoomLayout.wardrobeCells(wardrobe);
+        hideout.entityData.set(KIND, kind.ordinal());
+        Vec3i turned = RoomLayout.turn(box.facing(), front.getUnitVec3i());
         AABB space = AABB.encapsulatingFullBlocks(box.at(cells.getFirst()), box.at(cells.getLast()));
         hideout.snapTo(space.getCenter().x, space.minY, space.getCenter().z, Direction.getApproximateNearest(turned.getX(), 0, turned.getZ()).toYRot(), 0);
         level.addFreshEntity(hideout);
@@ -72,46 +80,64 @@ public class Hideout extends Entity implements GeoEntity {
     }
 
     @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<Hideout>("doors", SWING_TICKS, test -> test.setAndContinue(isShut() ? CLOSED : isPeeking() ? PEEKING : OPEN))); }
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<Hideout>("doors", SWING_TICKS, test -> test.setAndContinue(mood().animation))); }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder data) {
-        data.define(BED, false);
-        data.define(SHUT, false);
-        data.define(PEEK, false);
+        data.define(KIND, 0);
+        data.define(MOOD, 0);
     }
 
-    public boolean isBed() { return entityData.get(BED); }
+    public Kind kind() { return Kind.values()[entityData.get(KIND)]; }
 
-    public boolean isShut() { return entityData.get(SHUT); }
+    public boolean isBed() { return kind() == Kind.BED; }
+
+    public Mood mood() { return Mood.values()[entityData.get(MOOD)]; }
+
+    /** Trancado, só {@link #open} o muda. */
+    public void show(Mood mood) {
+        if (isShut()) return;
+        entityData.set(MOOD, mood.ordinal());
+        burstTicks = mood == Mood.BURST ? BURST_TICKS : 0;
+    }
+
+    public boolean isShut() { return mood() == Mood.SHUT; }
 
     /** Os botões dele brilham aqui: é por aqui que vai sair. */
-    public boolean isPeeking() { return entityData.get(PEEK); }
-
-    public void peek(boolean peeking) { entityData.set(PEEK, peeking); }
+    public boolean isPeeking() { return mood() == Mood.PEEK; }
 
     /** Para onde ele se abre. */
     public Direction front() { return Direction.fromYRot(getYRot()); }
 
     /** Meia largura e meia profundidade do vão. A moldura do armário não conta. */
-    private double halfAcross() { return isBed() ? 2.5 : RoomLayout.WARDROBE_HALF - 0.5; }
+    private double halfAcross() { return kind() == Kind.WARDROBE ? RoomLayout.WARDROBE_HALF - 0.5 : kind() == Kind.CHEST ? 2.5 + CHEST_SKIN : 2.5; }
 
-    private double halfDepth() { return isBed() ? 3.5 : RoomLayout.WARDROBE_DEPTH / 2.0; }
+    private double halfDepth() { return switch (kind()) {
+        case WARDROBE -> RoomLayout.WARDROBE_DEPTH / 2.0;
+        case BED -> 3.5;
+        case CHEST -> 1.5 + CHEST_SKIN;
+    }; }
+
+    private double height() { return switch (kind()) {
+        case WARDROBE -> RoomLayout.WARDROBE_HEIGHT - 1;
+        case BED -> 2;
+        case CHEST -> 3;
+    }; }
 
     @Override
     protected AABB makeBoundingBox(Vec3 at) {
         boolean northSouth = front().getAxis() == Direction.Axis.Z;
         double x = northSouth ? halfAcross() : halfDepth(), z = northSouth ? halfDepth() : halfAcross();
-        return new AABB(at.x - x, at.y, at.z - z, at.x + x, at.y + (isBed() ? 2 : RoomLayout.WARDROBE_HEIGHT - 1), at.z + z);
+        return new AABB(at.x - x, at.y, at.z - z, at.x + x, at.y + height(), at.z + z);
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (key == BED) setBoundingBox(makeBoundingBox(position()));
+        if (key == KIND) setBoundingBox(makeBoundingBox(position()));
     }
 
     @Override
@@ -126,7 +152,7 @@ public class Hideout extends Entity implements GeoEntity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 where) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer holder) hold(holder);
+        if (player instanceof ServerPlayer holder && !(kind() == Kind.CHEST && box != null && box.claim(holder))) hold(holder);
         return InteractionResult.SUCCESS;
     }
 
@@ -152,7 +178,7 @@ public class Hideout extends Entity implements GeoEntity {
         }
         shutTicks = SHUT_TICKS;
         if (!isShut()) playSound(SomniumSounds.of("entity.hideout.shut"), 1.5F, 1);
-        entityData.set(SHUT, true);
+        show(Mood.SHUT);
         if (box != null && box.boss() != null) box.boss().shutIn(this);
     }
 
@@ -167,8 +193,7 @@ public class Hideout extends Entity implements GeoEntity {
     void open() {
         shutTicks = 0;
         holds.clear();
-        entityData.set(SHUT, false);
-        entityData.set(PEEK, false);
+        entityData.set(MOOD, Mood.CALM.ordinal());
     }
 
     @Override
@@ -176,6 +201,7 @@ public class Hideout extends Entity implements GeoEntity {
         super.tick();
         if (level().isClientSide()) return;
         if (box == null || box.isRemoved()) discard();
+        else if (burstTicks > 0 && --burstTicks == 0) show(Mood.CALM);
         else if (shutTicks > 0 && --shutTicks == 0) {
             open();
             playSound(SomniumSounds.of("entity.hideout.open"), 1, 1);

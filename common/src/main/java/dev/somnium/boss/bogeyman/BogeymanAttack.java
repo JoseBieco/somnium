@@ -7,4 +7,7 @@ public interface BogeymanAttack {
 
     /** Chamado depois do aviso, com 0 no primeiro tick. Falso quando acabou. */
     boolean run(Bogeyman boss, int tick);
+
+    /** Chamado uma vez quando acaba, seja como for: desfaz o que ficou no quarto. */
+    default void stop(Bogeyman boss) {}
 }

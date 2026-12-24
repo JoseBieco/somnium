@@ -114,7 +114,7 @@ public class HideoutGameTest {
                 if (!arena.level().noCollision(player)) wrong += " preso em " + player.position().subtract(arena.at(0, 0, 0));
                 if (player.getHealth() < player.getMaxHealth()) wrong += " ferido";
             }
-            boolean moved = inWardrobe.getX() < arena.at(12, 0, 0).x - 1 && underBed.getZ() > arena.at(0, 0, -2).z;
+            boolean moved = inWardrobe.getX() < arena.at(12, 0, 0).x - 1 && underBed.getZ() > arena.at(0, 0, -4).z;
             BogeymanGameTest.close(arena, inWardrobe, underBed);
             helper.assertTrue(wrong.isEmpty() && moved, wrong + ", saíram " + moved);
             helper.succeed();
@@ -141,8 +141,8 @@ public class HideoutGameTest {
             List<Integer> gaps = new ArrayList<>();
             for (int i = 1; i < attacks.size(); i++) gaps.add(attacks.get(i) - attacks.get(i - 1));
             BogeymanGameTest.close(arena, player);
-            // Só o bote, que dura 48 ticks, passa dos 40.
-            helper.assertTrue(gaps.size() >= 8 && gaps.stream().allMatch(gap -> gap >= 40 && gap <= 55) && gaps.stream().filter(gap -> gap == 40).count() * 2 > gaps.size(), "intervalos: " + gaps);
+            // Os ataques longos passam dos 40, e depois deles há um respiro.
+            helper.assertTrue(gaps.size() >= 5 && gaps.stream().allMatch(gap -> gap >= 40 && gap <= 125) && gaps.contains(40), "intervalos: " + gaps);
             helper.succeed();
         });
     }

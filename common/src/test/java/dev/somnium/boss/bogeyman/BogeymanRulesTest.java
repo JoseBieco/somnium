@@ -44,8 +44,8 @@ class BogeymanRulesTest {
 
     @Test
     void avisosEDanos() {
-        int[] warnings = {30, 20, 30, 30};
-        float[] damages = {8, 6, 5, 0};
+        int[] warnings = {30, 20, 30, 30, 30, 40, 24, 20, 70};
+        float[] damages = {8, 6, 5, 0, 6, 7, 4, 9, 12};
         for (Attack attack : Attack.values()) {
             assertEquals(warnings[attack.ordinal()], BogeymanRules.warning(attack));
             assertEquals(damages[attack.ordinal()], BogeymanRules.damage(attack));
@@ -60,18 +60,52 @@ class BogeymanRulesTest {
     }
 
     @Test
-    void ordemDosAtaques() {
+    void nenhumSeRepeteETodosSaem() {
         var sequence = new BogeymanRules.Sequence();
-        for (int i = 0; i < 20; i++) assertEquals(LUNGE, sequence.next(true, 20, true, 6));
         Set<Attack> seen = new HashSet<>();
-        for (int i = 0; i < 20; i++) seen.add(sequence.next(false, 3, true, 2));
-        assertEquals(Set.of(SWEEP, HANDS, BREATH), seen);
+        Attack last = null;
         for (int i = 0; i < 20; i++) {
-            assertNotEquals(HANDS, sequence.next(false, 3, false, 2));
-            assertNotEquals(BREATH, sequence.next(false, 3, true, 0));
-            assertNotEquals(SWEEP, sequence.next(false, 5.1, true, 2));
+            Attack next = sequence.next(3, true, 2, false);
+            assertNotEquals(last, next);
+            seen.add(last = next);
         }
-        assertEquals(SWEEP, sequence.next(false, 5, false, 0));
-        assertNull(sequence.next(false, 9, false, 0));
+        assertEquals(Set.of(SWEEP, HANGERS, HANDS, CEILING, BREATH), seen);
+    }
+
+    @Test
+    void soOQueServe() {
+        var sequence = new BogeymanRules.Sequence();
+        for (int i = 0; i < 20; i++) {
+            assertNotEquals(HANDS, sequence.next(3, false, 2, false));
+            assertNotEquals(BREATH, sequence.next(3, true, 0, false));
+            assertNotEquals(SWEEP, sequence.next(5.1, true, 2, false));
+            assertNotEquals(HANGERS, sequence.next(14.1, true, 2, false));
+        }
+        sequence.used(CEILING);
+        assertNull(sequence.next(Double.MAX_VALUE, false, 0, false));
+    }
+
+    @Test
+    void quartoAcesoChamaOSopro() {
+        var sequence = new BogeymanRules.Sequence();
+        assertEquals(BREATH, sequence.next(3, true, 6, true));
+        assertNotEquals(BREATH, sequence.next(3, true, 6, true));
+        assertEquals(BREATH, sequence.next(3, true, 6, true));
+    }
+
+    @Test
+    void coragem() {
+        assertEquals(13, BogeymanRules.dealt(10, true), 0.001);
+        assertEquals(10, BogeymanRules.dealt(10, false));
+        assertEquals(8, BogeymanRules.taken(10, true), 0.001);
+        assertEquals(10, BogeymanRules.taken(10, false));
+    }
+
+    @Test
+    void esconderijosPorVida() {
+        assertEquals(0, BogeymanRules.seeksDue(241, 400));
+        assertEquals(1, BogeymanRules.seeksDue(240, 400));
+        assertEquals(1, BogeymanRules.seeksDue(121, 400));
+        assertEquals(2, BogeymanRules.seeksDue(120, 400));
     }
 }
