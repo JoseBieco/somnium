@@ -8,6 +8,7 @@ Primeira parte da 2.0, "Sonhos Recorrentes": um chefe e o quarto dele. Ainda nã
 - **Luz e portas são a defesa:** ele só se fere de verdade na luz ou atordoado. Segurar uma porta aberta a tranca; trancá-la com ele dentro o derruba.
 - **Quarto Gigante:** cama, quatro armários, estante, cavalinho e baú de brinquedos no dobro do tamanho. Nada nele se quebra.
 - **Cinco blocos novos com receita:** Papel de Parede Listrado e Desbotado, Janela Acesa, Retalhos e Bloco de Letras.
+- **Floresta da Paralisia:** a névoa fecha a 96 blocos, e não mais a 72.
 - Música própria da luta e 20 sons novos, todos com legenda.
 
 ## 1.1.0

@@ -5,7 +5,7 @@
 | # | Critério | Situação |
 |---|---|---|
 | P6, P7, P9 | Protótipos | Aprovados |
-| P8 | Casarão visível na névoa | **Falta o autor escolher** a folha de fotos. Só pesa na Entrega 12 |
+| P8 | Casarão visível na névoa | O autor escolheu 96 blocos; a Floresta já usa |
 | 11.1 | Luta entre 2.400 e 4.200 ticks (mediana) | Provado com jogadores automáticos: 2.635 |
 | 11.2 | Quarto com menos de 3 ms por tick | Provado: 1,23 ms, com o jogador automático incluído |
 | 11.3 | Pelo menos 55% do piso iluminado com 6 abajures | Provado: 78%; com 4, 55%; com 2, 30% |

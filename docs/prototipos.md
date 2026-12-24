@@ -139,9 +139,9 @@ Servidor dedicado e repetidor TCP com 75 ms em cada sentido, dentro do teste, a 
 
 **Muda na Entrega da montaria:** 0,06 por tick, não 0,12. O impulso de 0,72 sobe 2,1 blocos; para os 2,5 pedidos será preciso mais, o que também alonga o voo.
 
-## P8, o Casarão na névoa da Floresta: ESPERA A ESCOLHA DO DONO
+## P8, o Casarão na névoa da Floresta: APROVADO COM 96
 
-Fachada de 41×36 com janelas acesas, num corredor aberto. Folha: `prototipos/p8-nevoa.png`. A 64 blocos com a névoa atual (72), a casa quase some. Com 96, lê-se a silhueta e as janelas; com 128, fica nítida.
+Fachada de 41×36 com janelas acesas, num corredor aberto. Folha: `prototipos/p8-nevoa.png`. A 64 blocos com a névoa atual (72), a casa quase some. Com 96, lê-se a silhueta e as janelas; com 128, fica nítida. **O dono escolheu 96** em 24/12/2026, e a Floresta já usa esse valor.
 
 ## P9, mostrador e quadro em 3×3: APROVADO
 
