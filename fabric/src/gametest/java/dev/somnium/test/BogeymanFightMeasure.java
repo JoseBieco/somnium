@@ -82,6 +82,11 @@ public class BogeymanFightMeasure {
             random = RandomSource.create(seed);
             player = arena.player(helper, 0, 5);
             spot = player.position();
+            if (System.getenv("COM_URSINHO") != null) {
+                var bear = arena.spawn(dev.somnium.registry.SomniumEntities.PATCHED_BEAR, 2, 1, 5);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(dev.somnium.registry.SomniumBlocks.DREAM_WOOL));
+                bear.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            }
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
             player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
             player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));

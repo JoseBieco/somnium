@@ -38,6 +38,7 @@ public class ManorClientTest implements FabricClientGameTest {
                 if (found == null) throw new AssertionError("nenhum Casarão a até 100 regiões");
                 StructureStart built = plane.getChunk(found.getFirst()).getStartForStructure(manor.value());
                 house = (ManorIslandPiece) built.getPieces().getFirst();
+                map(plane);
             });
             shot("longe", 34, 24, 100, 25, 24, 30);
             shot("frente", 14, 9, 72, 27, 14, 30);
@@ -66,6 +67,23 @@ public class ManorClientTest implements FabricClientGameTest {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();
         }
+    }
+
+    /** O Quarto Trancado: metade dos baús traz o mapa, e ele marca um Casarão de verdade. */
+    private void map(ServerLevel plane) {
+        var table = plane.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Somnium.id("chests/locked_room")));
+        int maps = 0;
+        for (int i = 0; i < 40; i++) {
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(plane).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, new Vec3(500, 100, 500)).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            for (var item : table.getRandomItems(params, 7_919L * i)) {
+                if (!item.is(net.minecraft.world.item.Items.FILLED_MAP)) continue;
+                maps++;
+                var mark = item.get(net.minecraft.core.component.DataComponents.MAP_DECORATIONS).decorations().values().iterator().next();
+                if (Math.hypot(mark.x() - house.center().getX(), mark.z() - house.center().getZ()) > 64) throw new AssertionError("o mapa marca " + mark + ", e a casa está em " + house.center());
+            }
+        }
+        System.out.println("MEDE mapas em 40 baús: " + maps);
+        if (maps < 10 || maps > 30) throw new AssertionError(maps + " mapas em 40 baús");
     }
 
     private void shot(String name, int x, int y, int z, int toX, int toY, int toZ) {

@@ -141,6 +141,19 @@ public class ChestLootGameTest {
         helper.succeed();
     }
 
+    @GameTest
+    public void casarao(GameTestHelper helper) {
+        Item umbrite = OreGear.UMBRITE.raw, lunarite = OreGear.LUNARITE.raw, wool = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("white_wool"));
+        helper.assertTrue(wool != Items.AIR, "lã branca não existe");
+        roll(helper, "manor_common").only(Items.BREAD, Items.CANDLE, Items.STRING, Items.PAPER, lunarite).amount(lunarite, 1, 3);
+        roll(helper, "manor_library").only(Items.BOOK, Items.PAPER, Items.ENCHANTED_BOOK, Items.EXPERIENCE_BOTTLE).amount(Items.PAPER, 2, 6).levels("lucidity", 1, 2).chance(0.4, "Lucidez", stack -> level(stack, "lucidity") > 0)
+            .chance(0.5, "frasco", stack -> stack.is(Items.EXPERIENCE_BOTTLE));
+        roll(helper, "manor_wardrobe").only(Items.LEATHER, wool, Items.LEATHER_BOOTS, SomniumBlocks.PATCHWORK.asItem(), umbrite).amount(umbrite, 0, 2).chance(0.35, "Umbrita", stack -> stack.is(umbrite));
+        roll(helper, "manor_attic").only(OreGear.UMBRITE.ingot, SomniumItems.WAKEFULNESS_CRYSTAL, SomniumBlocks.LETTER_BLOCK.asItem(), Items.ENCHANTED_BOOK, SomniumItems.MUSIC_DISC_INSOMNIA).amount(OreGear.UMBRITE.ingot, 2, 4)
+            .levels("lucidity", 1, 2).chance(0.5, "Lucidez", stack -> level(stack, "lucidity") > 0).chance(0.2, "disco", stack -> stack.is(SomniumItems.MUSIC_DISC_INSOMNIA));
+        helper.succeed();
+    }
+
     /** O mapa fica de fora: aqui não há arena para achar, e o StructureClientTest o prova num mundo de verdade. */
     @GameTest
     public void observatorio(GameTestHelper helper) {
