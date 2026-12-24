@@ -122,24 +122,25 @@ public class BogeymanRewardGameTest {
         var player = arena.player(helper, 0, 0);
         var lamp = arena.floor().above();
         double[] closest = {99};
-        dev.somnium.entity.Cuckoo[] mob = {null};
+        net.minecraft.world.entity.Mob[] mob = {null};
         WeaverGameTest.ticks(helper, now -> {
             var level = arena.level();
             player.setHealth(player.getMaxHealth());
             if (now == 5) {
-                // Um teto dá o escuro em que eles nascem, e a pedra em volta esconde a luz do abajur: o que se mede é só o raio.
-                for (int x = -15; x <= 15; x++) for (int z = -15; z <= 15; z++) level.setBlock(arena.floor().offset(x, 6, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+                // Uma caixa de pedra dá o escuro em que eles nascem, e a pedra em volta esconde a luz do abajur: o que se mede é só o raio.
+                for (int x = -15; x <= 15; x++) for (int z = -15; z <= 15; z++) for (int y = 1; y <= 6; y++)
+                    if (y == 6 || Math.abs(x) == 15 || Math.abs(z) == 15) level.setBlockAndUpdate(arena.floor().offset(x, y, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
                 level.setBlockAndUpdate(lamp, SomniumBlocks.NIGHT_LIGHT.defaultBlockState());
                 for (var side : net.minecraft.core.Direction.values()) if (side != net.minecraft.core.Direction.DOWN) level.setBlockAndUpdate(lamp.relative(side), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
                 player.setPos(arena.at(2, 1, 0));
             }
             if (now == 40) {
-                var guest = SomniumEntities.CUCKOO.create(level, EntitySpawnReason.NATURAL);
+                var guest = SomniumEntities.CRAWLING_PHANTOM.create(level, EntitySpawnReason.NATURAL);
                 guest.setPos(arena.at(5, 1, 0));
                 boolean near = guest.checkSpawnRules(level, EntitySpawnReason.NATURAL);
                 guest.setPos(arena.at(12, 1, 0));
                 boolean far = guest.checkSpawnRules(level, EntitySpawnReason.NATURAL);
-                guest.setPos(arena.at(12, 1, 0));
+                guest.setPos(arena.at(10, 1, 0));
                 level.addFreshEntity(guest);
                 guest.setTarget(player);
                 mob[0] = guest;
@@ -150,7 +151,7 @@ public class BogeymanRewardGameTest {
                 closest[0] = Math.min(closest[0], mob[0].position().distanceTo(Vec3.atCenterOf(lamp)));
             }
             if (now == 160) {
-                var guest = SomniumEntities.CUCKOO.create(level, EntitySpawnReason.NATURAL);
+                var guest = SomniumEntities.CRAWLING_PHANTOM.create(level, EntitySpawnReason.NATURAL);
                 guest.setPos(arena.at(5, 1, 0));
                 helper.assertTrue(guest.checkSpawnRules(level, EntitySpawnReason.NATURAL), "apagado, ainda impede de nascer");
             }
