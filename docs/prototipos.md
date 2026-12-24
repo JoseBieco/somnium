@@ -112,3 +112,37 @@ Feito direto em `main` (Tarefa 8), 22/12/2026, Minecraft 26.4.1. Repetível com 
 | Levantar, sofrer dano ou sair do jogo no meio | cancela |
 
 **Cuidado.** O gancho precisa ser em `doTick`, não em `tick`. O jogo aumenta o contador em `doTick` e checa se todos dormiram antes do `tick` seguinte: com o gancho em `tick`, a noite passaria.
+
+## P6, estatísticas do jogo para o Diário: APROVADO
+
+Ramo `spike/p6-p9-entrega-11` (os quatro juntos), 24/12/2026, Minecraft 26.4.1.
+
+**Abordagem.** Duas entradas próprias em `BuiltInRegistries.CUSTOM_STAT` (`place/crypt`, `seen/mist_ram`), somadas com `awardStat`. O cliente pede com `ServerboundClientCommandPacket.REQUEST_STATS`, como a tela de Estatísticas.
+
+| Verificação | Resultado |
+|---|---|
+| Depois de pedir | 3 e 7, como no servidor |
+| Reabrir o mundo e pedir de novo | 3 e 7 |
+| Sem pedir | 0 e 0: o Diário precisa pedir ao abrir |
+
+Nenhum pacote próprio.
+
+## P7, Carneiro montado com 150 ms de atraso: APROVADO, com outro número
+
+Servidor dedicado e repetidor TCP com 75 ms em cada sentido, dentro do teste, a 20 ticks por segundo de verdade. Latência medida pelo servidor: 131 a 150 ms. Plataformas da mesma altura, vão de 12 blocos, 0,35 bloco por tick.
+
+| Queda máxima ao planar | Travessias | Correções do servidor |
+|---|---|---|
+| 0,12 por tick (especificação) | 0 de 20 | 0 |
+| 0,09 | 0 de 20 | 0 |
+| **0,06** | **20 de 20** | **0** |
+
+**Muda na Entrega da montaria:** 0,06 por tick, não 0,12. O impulso de 0,72 sobe 2,1 blocos; para os 2,5 pedidos será preciso mais, o que também alonga o voo.
+
+## P8, o Casarão na névoa da Floresta: ESPERA A ESCOLHA DO DONO
+
+Fachada de 41×36 com janelas acesas, num corredor aberto. Folha: `prototipos/p8-nevoa.png`. A 64 blocos com a névoa atual (72), a casa quase some. Com 96, lê-se a silhueta e as janelas; com 128, fica nítida.
+
+## P9, mostrador e quadro em 3×3: APROVADO
+
+Nove estados de um bloco, cada um com um terço da mesma textura de 48×48, e um quadro do jogo (`painting_variant`) de 3×3. Sem emenda visível de frente nem em ângulo: `prototipos/p9-tres-por-tres.png`.
