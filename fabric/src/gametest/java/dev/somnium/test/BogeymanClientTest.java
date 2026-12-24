@@ -13,7 +13,7 @@ import dev.somnium.boss.bogeyman.RoomLayout;
 import dev.somnium.client.BossMusic;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,22 +21,23 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
-/** O Quarto Gigante e cada ato do Bicho-Papão, com a luta de verdade. As capturas são para conferir a olho. */
+/** O Quarto Gigante e cada ato do Bicho-Papão, com a luta de verdade, num servidor dedicado. As capturas são para conferir a olho. */
 public class BogeymanClientTest implements FabricClientGameTest {
     private static final BlockPos CENTER = new BlockPos(8, 200, 8);
     private static final int PATIENCE = 400;
 
     private ClientGameTestContext client;
-    private TestSingleplayerContext world;
+    private TestDedicatedServerContext world;
 
     @Override
     public void runTest(ClientGameTestContext context) {
         client = context;
-        world = context.worldBuilder().create();
-        try {
-            world.getServer().runCommand("gamerule send_command_feedback false");
-            world.getServer().runCommand("gamerule spawn_mobs false");
-            world.getServer().runCommand("place template somnium:giant_room " + (CENTER.getX() - 14) + " " + CENTER.getY() + " " + (CENTER.getZ() - 14));
+        world = context.worldBuilder().createServer(); // dedicado: o que o cliente mostra veio mesmo pela rede
+        try (var connection = world.connect()) {
+            connection.waitForChunksDownload();
+            world.runCommand("gamerule send_command_feedback false");
+            world.runCommand("gamerule spawn_mobs false");
+            world.runCommand("place template somnium:giant_room " + (CENTER.getX() - 14) + " " + CENTER.getY() + " " + (CENTER.getZ() - 14));
             server(player -> {
                 player.setGameMode(GameType.CREATIVE);
                 look(player, -11, 9, 11, 0, 3, -4);
@@ -168,13 +169,13 @@ public class BogeymanClientTest implements FabricClientGameTest {
 
     private void until(Predicate<Bogeyman> ready) {
         for (int i = 0; i < PATIENCE; i++) {
-            if (world.getServer().computeOnServer(server -> ready.test(boss(server.getPlayerList().getPlayers().getFirst())))) return;
+            if (world.computeOnServer(server -> ready.test(boss(server.getPlayerList().getPlayers().getFirst())))) return;
             client.waitTicks(1);
         }
         throw new AssertionError("o chefe não chegou lá em " + PATIENCE + " ticks");
     }
 
-    private void server(Consumer<ServerPlayer> action) { world.getServer().runOnServer(server -> action.accept(server.getPlayerList().getPlayers().getFirst())); }
+    private void server(Consumer<ServerPlayer> action) { world.runOnServer(server -> action.accept(server.getPlayerList().getPlayers().getFirst())); }
 
     private void photo(String name) { client.takeScreenshot("papao_" + name); }
 }

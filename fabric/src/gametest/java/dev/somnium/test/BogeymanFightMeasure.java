@@ -38,8 +38,10 @@ public class BogeymanFightMeasure {
     public void luta(GameTestHelper helper) {
         List<Fighter> fighters = new ArrayList<>();
         for (int i = 0; i < FIGHTS; i++) fighters.add(new Fighter(helper, BogeymanGameTest.room(helper, 400 + i), i));
+        long[] start = {0};
         WeaverGameTest.ticks(helper, now -> {
             if (now < 60) return; // a luz assenta
+            if (now == 60) start[0] = System.nanoTime();
             fighters.forEach(fighter -> fighter.tick(now - 60));
             if (now < LIMIT && fighters.stream().anyMatch(fighter -> fighter.end == 0)) return;
             var times = fighters.stream().map(fighter -> fighter.end == 0 ? LIMIT : fighter.end).sorted().toList();
@@ -49,6 +51,8 @@ public class BogeymanFightMeasure {
             Map<String, Integer> wounds = new TreeMap<>();
             fighters.forEach(fighter -> fighter.wounds.forEach((cause, n) -> wounds.merge(cause, n, Integer::sum)));
             System.out.println("MEDE dano sofrido x10 " + wounds + ", maçãs " + fighters.stream().map(fighter -> fighter.eaten).toList());
+            // Os ticks correm sem espera: o tempo total é o custo. Inclui os jogadores automáticos.
+            System.out.printf("MEDE custo: %.2f ms por tick e por quarto%n", (System.nanoTime() - start[0]) / 1e6 / (now - 60) / FIGHTS);
             fighters.forEach(Fighter::close);
             helper.succeed();
         });

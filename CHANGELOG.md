@@ -1,5 +1,15 @@
 # Histórico
 
+## 2.0.0-alpha.1
+
+Primeira parte da 2.0, "Sonhos Recorrentes": um chefe e o quarto dele. Ainda não aparece sozinho no mundo; para jogar, `/place template somnium:giant_room` e dar corda na caixa de música.
+
+- **Bicho-Papão:** chefe feito de roupas e cabides. Entra num armário e sai por outro, com a porta entreaberta como aviso. Bote, Varrida, Mãos sob a cama e Sopro, que apaga os abajures.
+- **Luz e portas são a defesa:** ele só se fere de verdade na luz ou atordoado. Segurar uma porta aberta a tranca; trancá-la com ele dentro o derruba.
+- **Quarto Gigante:** cama, quatro armários, estante, cavalinho e baú de brinquedos no dobro do tamanho. Nada nele se quebra.
+- **Cinco blocos novos com receita:** Papel de Parede Listrado e Desbotado, Janela Acesa, Retalhos e Bloco de Letras.
+- Música própria da luta e 20 sons novos, todos com legenda.
+
 ## 1.1.0
 
 O que muda para quem vem da 1.0:
