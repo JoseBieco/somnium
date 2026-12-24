@@ -631,81 +631,18 @@ def cotton(palette, seed=0):
 
 
 def mist_ram():
-    """Carneiro que é meio nuvem: chifres em espiral dourada, cara sonolenta e cascos que se desfazem em névoa."""
-    ram = Creature('mist_ram', 128, 128, gap=.016)
+    """Só os ovos: os dois modelos são feitos no Blockbench (docs/modelos)."""
     PUFF = [(150, 142, 190), (184, 177, 216), (212, 207, 234), (234, 231, 247), (252, 251, 255)]
-    skin, dark, horn, puff = carved(SKIN, 3), carved(FACE, 5), carved(HORN, 2), cotton(PUFF)
-
-    def hoof(face, x, y, w, h, color):
-        if face == 'bottom': return None
-        if y >= h - 2: return (*PUFF[3 - (x + y) % 2], 255) if (x + y) % 2 == 0 or y == h - 2 else None
-        return dark(face, x, y, w, h, color)
-
-    def face_paint(face, x, y, w, h, color):
-        # Olhos semicerrados, um traço aceso sob a pálpebra, e bochecha rosada.
-        if face in ('left', 'right'):
-            fore = w - 1 - x if face == 'right' else x
-            if y == 2 and fore in (1, 2): return (*FACE[0], 255)
-            if y == 3 and fore in (1, 2): return (*GLOW[fore == 1], LIT)
-            if y == 4 and fore in (0, 1): return (196, 136, 178, 255)
-        if face == 'front' and x in (0, w - 1) and y in (2, 3): return (*GLOW[1], LIT) if y == 3 else (*FACE[0], 255)
-        return dark(face, x, y, w, h, color)
-
-    def nose(face, x, y, w, h, color):
-        if face == 'front' and y == 1 and x in (0, w - 1): return (*FACE[0], 255)
-        if face == 'front' and y == 0: return (196, 136, 178, 255)
-        return dark(face, x, y, w, h, color)
-
-    def rings(face, x, y, w, h, color):
-        return (*HORN[1 if face == 'top' else 0], 255) if (x if face in ('left', 'right') else y) % 3 == 2 and face != 'front' else horn(face, x, y, w, h, color)
-
-    ram.bone('root')
-    body = ram.bone('body', 'root', (0, 11, 0))
-    ram.cube(body, (-3.5, 8, -6.5), (7, 7, 13), SKIN, skin)
-    wool = ram.bone('wool', 'body', (0, 11, 0))
-    ram.cube(wool, (-5, 7.5, -7), (10, 9, 14), PUFF, puff)
-    for origin, size in (((-4, 15.6, -7.6), (8, 3, 6)), ((-3, 16, -1), (6, 2, 6)), ((-4, 8.6, -9), (8, 7, 3)), ((-3.5, 9, 6), (7, 6, 2))): ram.cube(wool, origin, size, PUFF, puff)
-    ram.pair(wool, wool, (4, 10, -7.4), (3, 5, 6), PUFF, puff)
-    ram.pair(wool, wool, (3.8, 9, 0), (3, 6, 6), PUFF, cotton(PUFF, 2))
-    ram.pair(wool, wool, (2.4, 6.4, -3), (3, 2, 5), PUFF, puff)
-    tail = ram.bone('tail', 'body', (0, 14, 7))
-    ram.cube(tail, (-1.5, 11.4, 6.6), (3, 4, 3), PUFF, puff)
-
-    head = ram.bone('head', 'body', (0, 14, -7))
-    ram.cube(head, (-2.5, 12, -13), (5, 6, 6), FACE, face_paint)
-    ram.cube(head, (-2, 12, -15.4), (4, 3, 3), FACE, nose)
-    ram.cube(head, (-3, 17, -12.6), (6, 2, 5), PUFF, puff)
-    ram.cube(head, (-1.5, 18.4, -13), (3, 1, 3), PUFF, puff)
-    ram.pair(head, head, (2.2, 14.6, -9), (4, 1, 2), FACE, dark, rotation=(0, 10, -24), pivot=(2.4, 15, -8))
-    # Espiral de verdade: cada gomo gira em torno do mesmo eixo e abre para fora.
-    left, right = ram.bone('left_horn', 'head', (2.5, 16, -9)), ram.bone('right_horn', 'head', (-2.5, 16, -9))
-    for i in range(7):
-        turn, size = math.radians(80 - i * 44), 2 if i < 5 else 1
-        radius = 3.5 - i * .22
-        y, z = 14.6 + radius * math.sin(turn), -8.6 - radius * math.cos(turn)
-        ram.pair(left, right, (2.4 + i * .32, round(y - size / 2, 2), round(z - 1.5, 2)), (size, size, 3), HORN, rings, rotation=(round(math.degrees(turn) - 90, 1), 0, 0), pivot=(3 + i * .32, round(y, 2), round(z, 2)), inflate=.12 - i * .02)
-
-    for name, x, z in (('left_front', .9, -6.1), ('right_front', -3.9, -6.1), ('left_back', .9, 2.6), ('right_back', -3.9, 2.6)):
-        leg = ram.bone(name + '_leg', 'root', (x + 1.5, 8.5, z + 1.5))
-        ram.cube(leg, (x, 0, z), (3, 9, 3), FACE, hoof)
-        ram.cube(leg, (x, 6, z), (3, 3, 3), PUFF, puff, inflate=.4)
-
-    ram.animate('idle', 4, {'wool': {'scale': {0: [1, 1, 1], 2: [1.025, 1.045, 1.02], 4: [1, 1, 1]}}, 'head': {'position': {0: [0, 0, 0], 2: [0, -.5, 0], 4: [0, 0, 0]}, 'rotation': {0: [0, 0, 0], 2: [5, 0, 0], 4: [0, 0, 0]}},
-                            'tail': {'rotation': {0: [0, 0, 0], 2.6: [0, 0, 0], 2.8: [0, 16, 0], 3: [0, -16, 0], 3.2: [0, 12, 0], 3.4: [0, 0, 0], 4: [0, 0, 0]}}}, loop=True)
-    ram.animate('walk', 1, {'left_front_leg': {'rotation': swing(28, 1)}, 'right_back_leg': {'rotation': swing(28, 1)}, 'right_front_leg': {'rotation': swing(-28, 1)}, 'left_back_leg': {'rotation': swing(-28, 1)},
-                            'body': {'position': {0: [0, 0, 0], .25: [0, .7, 0], .5: [0, 0, 0], .75: [0, .7, 0], 1: [0, 0, 0]}, 'rotation': swing(2, 1, 2)},
-                            'wool': {'scale': {0: [1, 1, 1], .25: [1.01, .97, 1.01], .5: [1, 1.03, 1], .75: [1.01, .97, 1.01], 1: [1, 1, 1]}},
-                            'head': {'rotation': {0: [0, 0, 0], .25: [4, 0, 0], .5: [0, 0, 0], .75: [4, 0, 0], 1: [0, 0, 0]}}, 'tail': {'rotation': swing(12, 1, 1)}}, loop=True)
-    down = {0: [0, 0, 0], .2: [0, -8, -2], 1.8: [0, -8, -2], 2: [0, 0, 0]}
-    chew = {0: [0, 0, 0], .2: [42, 0, 0], **{round(.4 + i * .2, 2): [34 if i % 2 else 46, 0, 0] for i in range(7)}, 1.8: [42, 0, 0], 2: [0, 0, 0]}
-    ram.animate('eat', 2, {'head': {'position': down, 'rotation': chew}})
-    ram.animate('dissolve', .5, {'root': {'scale': {0: [1.6, .05, 1.6], .3: [.9, 1.12, .9], .5: [1, 1, 1]}}})
-    ram.save()
     egg('mist_ram', [(118, 108, 164), *PUFF[1:]], [
         '................', '................', '................', '................',
         '.HHH........HHH.', 'HiiiH..ww..HiiiH', 'Hi.jiHwwwwHij.iH', 'Hij..Hffffhi.jiH',
         '.HiiiffffffiiiH.', '..HHHKcffcKHHH..', '.....fffffff....', '.....gFFFFg.....',
         '.....gFKKFg.....', '......gggg......', '................', '................'], {'H': HORN[0], 'h': HORN[0], 'i': HORN[2], 'j': HORN[3], 'w': PUFF[4], 'f': FACE[2], 'F': FACE[3], 'g': FACE[0], 'K': (40, 34, 60), 'c': (120, 226, 236)})
+    egg('sleepless_ram', [(118, 108, 164), *PUFF[1:]], [
+        '................', '................', '................', '................',
+        '.HHH........HHH.', 'HiiiH..ww..HiiiH', 'Hi.jiHwwwwHij.iH', 'Hij..Hffffhi.jiH',
+        '.HiiiffffffiiiH.', '..HHHccffccHHH..', '....fccffccf....', '.....gFFFFg.....',
+        '.....tKtKtg.....', '.....gtKtK......', '................', '................'], {'H': HORN[0], 'h': HORN[0], 'i': HORN[2], 'j': HORN[3], 'w': PUFF[4], 'f': FACE[2], 'F': FACE[3], 'g': FACE[0], 'K': (40, 34, 60), 'c': (120, 226, 236), 't': HORN[3]})
 
 
 def sleepwalker():
@@ -718,6 +655,26 @@ def sleepwalker():
         '.......pps......', '......ppp.......', '.....ppppp......', '....wwwwwwww....',
         '....ffffffff....', '....fKKffKKf....', '....ffffffff....', '..wPwPwPwPwPw...',
         '..wPwPwPwPwPw...', '...wPwPwPwPw....', '................', '................'], {'s': STAR[3], 'p': PJ[1], 'w': SHEET[2], 'P': PJ[2], 'f': FLESH[2], 'K': FACE[0]})
+
+
+def bark_eye():
+    """Só o ovo: o modelo é feito no Blockbench (docs/modelos/bark_eye.bbmodel)."""
+    BARK = [(33, 27, 44), (47, 39, 61), (64, 54, 80), (86, 74, 104), (112, 98, 132)]
+    egg('bark_eye', BARK, [
+        '................', '................', '................', '................',
+        '.......b........', '......b...b.....', '.....bbbbbb.....', '....bwwwwwwb....',
+        '...bwwiIIiwwb...', '...bwvIKKIwwb...', '...bwwIKKIvwb...', '....bwwiiwwb....',
+        '.....bbIbbb.....', '.......I........', '................', '................'], {'b': BARK[4], 'w': (214, 204, 226), 'v': (148, 96, 156), 'i': (138, 70, 214), 'I': (190, 132, 255), 'K': (20, 16, 28)})
+
+
+def cuckoo():
+    """Só o ovo: a casa e o pássaro são feitos no Blockbench (docs/modelos/cuckoo.bbmodel e cuckoo_bird.bbmodel)."""
+    HOUSE = [(66, 48, 78), (84, 63, 94), (106, 80, 114), (134, 106, 140), (168, 140, 170)]
+    egg('cuckoo', HOUSE, [
+        '................', '................', '................', '.......rr.......',
+        '......rRRr......', '.....rRKKRr.....', '....rRrKYrRr....', '...rRr.gg.rRr...',
+        '...r.gddddg.r...', '.....ddKddd.....', '.....ddKKdd.....', '.....gddddg.....',
+        '.......gg.......', '......gggg......', '................', '................'], {'r': (62, 68, 120), 'R': (90, 98, 168), 'g': (198, 172, 138), 'd': (226, 220, 232), 'K': (36, 26, 46), 'Y': (255, 206, 112)})
 
 
 def cloud_allay():
@@ -1096,5 +1053,7 @@ if __name__ == '__main__':
     pendulum_specter()
     mist_ram()
     sleepwalker()
+    bark_eye()
+    cuckoo()
     cloud_allay()
     memory_firefly()

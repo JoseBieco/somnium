@@ -575,6 +575,156 @@ def sleepwalker_truce(rng, i):
     return room(out, 1.3, .35, 2400)
 
 
+@sound('entity/sleepless_ram/reveal')
+def sleepless_ram_reveal(rng, i):
+    """O balido começa igual ao dos outros e desce para algo que não é carneiro."""
+    out = silence(1.9)
+    put(out, 0, shaped(throat(rng, [(0, 196), (.2, 208), (.45, 120), (1, 62)], 1.2, ((620, 1), (1150, .7), (2500, .3)), .012, .9), .04, .9), 1)
+    put(out, .3, swell(noise(rng, .9, 180, 900), .8), .4)
+    return room(out, 1.3, .3, 3200)
+
+
+@sound('entity/sleepless_ram/charge')
+def sleepless_ram_charge(rng, i):
+    """Cascos em disparada sobre um sopro."""
+    out = silence(1.3)
+    for k in range(6): put(out, .02 + k * .13, struck(82 + 9 * (k % 2), BOX, .16, rng), .9)
+    put(out, 0, swell(whoosh(rng, 1.0, 200, 1800, .6)), .6)
+    return room(out, .9, .25, 2600)
+
+
+@sound('entity/sleepless_ram/hurt1', 'entity/sleepless_ram/hurt2', 'entity/sleepless_ram/hurt3')
+def sleepless_ram_hurt(rng, i):
+    hz = (156, 175, 139)[i]
+    return room(shaped(throat(rng, [(0, hz), (.25, hz * 1.25), (1, hz * .7)], .45, ((600, 1), (1250, .7)), .012, .8), .05, .8), .9, .3, 2800)
+
+
+@sound('entity/sleepless_ram/death')
+def sleepless_ram_death(rng, i):
+    """Enfim dorme: o ronco grave vira o balido manso do rebanho."""
+    out = silence(2.4)
+    put(out, 0, shaped(throat(rng, [(0, 110), (.3, 98), (1, 82)], .9, ((560, 1), (1000, .5)), .012, .8), .05, .9), 1)
+    put(out, .8, swell(throat(rng, [(0, 180), (.2, 196), (1, 131)], 1.1, ((620, 1), (1150, .5)), .003, .4), .8), .6)
+    return room(out, 1.9, .45, 2400)
+
+
+@sound('entity/sleepless_ram/truce')
+def sleepless_ram_truce(rng, i):
+    """Um balido curto, de boca fechada."""
+    out = silence(1.4)
+    put(out, 0, swell(throat(rng, [(0, 165), (.4, 185), (1, 175)], .6, ((420, 1), (900, .4)), .003, .4), .9), .8)
+    return room(out, 1.2, .35, 2200)
+
+
+@sound('entity/bark_eye/open')
+def bark_eye_open(rng, i):
+    """A casca racha e algo molhado se abre atrás dela."""
+    out = silence(1.5)
+    put(out, 0, grind(rng, .45, 14, 40, 190), .7)
+    put(out, .4, crack(rng, 240, .7), .8)
+    put(out, .42, swell(whoosh(rng, .5, 250, 1400, .3)), .8)
+    put(out, .5, swell(throat(rng, [(0, 98), (.4, 156), (1, 139)], .7, ((480, 1), (1500, .5)), .003, .5), .9), .4)
+    return room(out, 1.2, .3, 3200)
+
+
+@sound('entity/bark_eye/shoot')
+def bark_eye_shoot(rng, i):
+    """Uma gota que se solta: a nota sobe e estala."""
+    t = times(.22)
+    out = silence(.8)
+    put(out, 0, np.sin(2 * np.pi * np.cumsum(260 + 700 * (t / .22) ** 2) / RATE) * np.exp(-t * 9), .9)
+    put(out, .1, swell(whoosh(rng, .4, 500, 3200, .3)), .5)
+    return room(out, 1.1, .35, 4000)
+
+
+@sound('entity/bark_eye/hurt1', 'entity/bark_eye/hurt2', 'entity/bark_eye/hurt3')
+def bark_eye_hurt(rng, i):
+    hz = (311, 349, 277)[i]
+    out = silence(.6)
+    put(out, 0, struck(hz * .6, WOOD, .2, rng), .8)
+    put(out, 0, shaped(throat(rng, [(0, hz), (.2, hz * 1.35), (1, hz * .8)], .35, ((700, 1), (1700, .6)), .008, .6), .05, .9), .8)
+    return room(out, .9, .3, 3600)
+
+
+@sound('entity/bark_eye/death')
+def bark_eye_death(rng, i):
+    """O lamento seca e o nó se solta da árvore."""
+    out = silence(2.2)
+    put(out, 0, swell(throat(rng, [(0, 294), (.3, 330), (1, 110)], 1.2, ((560, 1), (1400, .5)), .005, .6), .8), .9)
+    put(out, .9, crack(rng, 200), 1)
+    put(out, 1.2, crack(rng, 150, .6), .5)
+    return room(out, 1.7, .4, 2800)
+
+
+@sound('entity/bark_eye/truce')
+def bark_eye_truce(rng, i):
+    """A madeira range devagar, como uma pálpebra que pesa."""
+    out = silence(1.5)
+    put(out, 0, grind(rng, .7, 26, 12, 240), .5)
+    put(out, .2, struck(freq(67), BOX, .9, soft=.006), .3)
+    return room(out, 1.3, .4, 2200)
+
+
+@sound('entity/cuckoo/ambient1', 'entity/cuckoo/ambient2')
+def cuckoo_ambient(rng, i):
+    """Tique-taque manco, de relógio com um dente a menos."""
+    out = silence(2.2)
+    for k, at in enumerate(((0, .5, 1.12, 1.5), (0, .42, .95, 1.6))[i]): clockwork(rng, at, out, .8, (1.25, 1)[k % 2])
+    return room(out, 1.3, .3, 3000)
+
+
+@sound('entity/cuckoo/warning')
+def cuckoo_warning(rng, i):
+    """A corda dispara: os tiques se juntam em um segundo e o mecanismo prende."""
+    out, at, k = silence(1.3), 0, 0
+    while at < .95:
+        clockwork(rng, at, out, .6 + .5 * at, 1.2 + .5 * at)
+        at += .17 - .12 * at
+        k += 1
+    put(out, .3, grind(rng, .6, 30, 90, 520), .35)
+    return room(out, .8, .25, 4200)
+
+
+@sound('entity/cuckoo/pop')
+def cuckoo_pop(rng, i):
+    """A porta bate, a mola solta e o "cu-co" sai desafinado."""
+    out = silence(1.6)
+    put(out, 0, struck(190, WOOD, .25, rng), 1)
+    t = times(.5)
+    put(out, 0, np.sin(2 * np.pi * np.cumsum(300 + 220 * np.exp(-t * 5) * np.sin(2 * np.pi * 26 * t)) / RATE) * np.exp(-t * 7), .4)
+    put(out, .05, swell(throat(rng, [(0, 784), (1, 760)], .26, ((800, 1), (1600, .25)), .002, .3), .6), .9)
+    put(out, .4, swell(throat(rng, [(0, 622), (.5, 600), (1, 560)], .42, ((640, 1), (1300, .25)), .002, .35), .6), .9)
+    return room(out, 1.3, .3, 4200)
+
+
+@sound('entity/cuckoo/hurt1', 'entity/cuckoo/hurt2', 'entity/cuckoo/hurt3')
+def cuckoo_hurt(rng, i):
+    out = silence(.6)
+    put(out, 0, struck((260, 300, 225)[i], WOOD, .25, rng), 1)
+    put(out, .02, struck((1240, 1390, 1110)[i], METAL, .3, rng), .35)
+    return room(out, .8, .25, 3800)
+
+
+@sound('entity/cuckoo/death')
+def cuckoo_death(rng, i):
+    """O último "cu-co" escorrega e as engrenagens caem no chão."""
+    out = silence(2.4)
+    put(out, 0, swell(throat(rng, [(0, 740), (1, 700)], .28, ((800, 1), (1600, .25)), .004, .4), .6), .8)
+    put(out, .4, swell(throat(rng, [(0, 587), (1, 220)], .9, ((560, 1), (1100, .3)), .006, .5), .7), .8)
+    for at in (.7, .84, 1.02, 1.1, 1.3): put(out, at, struck(rng.uniform(700, 2100), METAL, .3, rng), .4)
+    put(out, .9, struck(120, WOOD, .4, rng), 1)
+    return room(out, 1.5, .35, 3200)
+
+
+@sound('entity/cuckoo/truce')
+def cuckoo_truce(rng, i):
+    """Duas notas de caixinha de música no intervalo do cuco."""
+    out = silence(1.6)
+    put(out, 0, struck(freq(79), BOX, 1.0, soft=.003), .7)
+    put(out, .3, struck(freq(75), BOX, 1.1, soft=.003), .7)
+    return room(out, 1.4, .35, 3200)
+
+
 # ---- Itens e blocos
 
 @sound('item/spectral_hand_bell/ring1', 'item/spectral_hand_bell/ring2')

@@ -299,5 +299,12 @@
   "item.somnium.umbrite_helmet.desc.2": "Calms Bark Eyes and Cuckoos",
   "item.somnium.umbrite_chestplate.desc.2": "Calms Bark Eyes and Cuckoos",
   "item.somnium.umbrite_leggings.desc.2": "Calms Bark Eyes and Cuckoos",
-  "item.somnium.umbrite_boots.desc.2": "Calms Bark Eyes and Cuckoos"
+  "item.somnium.umbrite_boots.desc.2": "Calms Bark Eyes and Cuckoos",
+  "entity.somnium.sleepless_ram": "Sleepless Ram",
+  "item.somnium.sleepless_ram_spawn_egg": "Sleepless Ram Spawn Egg",
+  "subtitles.somnium.sleepless_ram.reveal": "Sleepless Ram opens its mouth",
+  "subtitles.somnium.sleepless_ram.charge": "Sleepless Ram charges",
+  "subtitles.somnium.sleepless_ram.hurt": "Sleepless Ram hurts",
+  "subtitles.somnium.sleepless_ram.death": "Sleepless Ram finally sleeps",
+  "subtitles.somnium.sleepless_ram.truce": "Sleepless Ram greets"
 }

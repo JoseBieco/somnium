@@ -15,6 +15,7 @@ import dev.somnium.entity.ParalysisSentinel;
 import dev.somnium.entity.PendulumSpecter;
 import dev.somnium.entity.RisingBlockEntity;
 import dev.somnium.entity.SandBolt;
+import dev.somnium.entity.SleeplessRam;
 import dev.somnium.entity.Sleepwalker;
 import dev.somnium.entity.Updraft;
 import dev.somnium.entity.WindmillSails;
@@ -50,11 +51,14 @@ public final class SomniumEntities {
     public static EntityType<ParalysisSentinel> PARALYSIS_SENTINEL;
     public static EntityType<PendulumSpecter> PENDULUM_SPECTER;
     public static EntityType<Sleepwalker> SLEEPWALKER;
+    public static EntityType<SleeplessRam> SLEEPLESS_RAM;
     public static EntityType<NightmareWeaver> NIGHTMARE_WEAVER;
     public static EntityType<WeaverClone> WEAVER_CLONE;
     public static EntityType<InsomniaNeedle> INSOMNIA_NEEDLE;
     public static EntityType<TemporalWeb> TEMPORAL_WEB;
     public static SoundEvent SENTINEL_STEP;
+    /** Perto da chegada, o Sonho não traz hostis. */
+    public static final int DREAM_SAFE_RADIUS = 200;
 
     private SomniumEntities() {}
 
@@ -68,6 +72,7 @@ public final class SomniumEntities {
         PARALYSIS_SENTINEL = monster(registrar, "paralysis_sentinel", EntityType.Builder.of(ParalysisSentinel::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10), ParalysisSentinel.createAttributes());
         PENDULUM_SPECTER = monster(registrar, "pendulum_specter", EntityType.Builder.of(PendulumSpecter::new, MobCategory.MONSTER).sized(0.8F, 2.2F).eyeHeight(1.8F).clientTrackingRange(8), PendulumSpecter.createAttributes());
         SLEEPWALKER = monster(registrar, "sleepwalker", EntityType.Builder.of(Sleepwalker::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8), Sleepwalker.createAttributes());
+        SLEEPLESS_RAM = monster(registrar, "sleepless_ram", EntityType.Builder.of(SleeplessRam::new, MobCategory.MONSTER).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10), SleeplessRam.createAttributes());
         NIGHTMARE_WEAVER = entity(registrar, "nightmare_weaver", EntityType.Builder.of(NightmareWeaver::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(NIGHTMARE_WEAVER, NightmareWeaver.createAttributes());
         WEAVER_CLONE = entity(registrar, "weaver_clone", EntityType.Builder.of(WeaverClone::new, MobCategory.MONSTER).sized(2.5F, 2.2F).eyeHeight(1.4F).fireImmune().notInPeaceful().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));

@@ -40,6 +40,8 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/sleepwalker:** `entity/sleepwalker/ambient1`, `entity/sleepwalker/ambient2`, `entity/sleepwalker/ambient3`, `entity/sleepwalker/death`, `entity/sleepwalker/hurt1`, `entity/sleepwalker/hurt2`, `entity/sleepwalker/hurt3`, `entity/sleepwalker/truce`, `entity/sleepwalker/wake`
 
+**entity/sleepless_ram:** `entity/sleepless_ram/charge`, `entity/sleepless_ram/death`, `entity/sleepless_ram/hurt1`, `entity/sleepless_ram/hurt2`, `entity/sleepless_ram/hurt3`, `entity/sleepless_ram/reveal`, `entity/sleepless_ram/truce`
+
 **entity/updraft:** `entity/updraft/start`
 
 **item/astral_clock:** `item/astral_clock/use`

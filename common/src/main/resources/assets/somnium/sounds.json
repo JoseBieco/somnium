@@ -458,5 +458,37 @@
     "sounds": [
       "somnium:entity/sleepwalker/truce"
     ]
+  },
+  "entity.sleepless_ram.reveal": {
+    "subtitle": "subtitles.somnium.sleepless_ram.reveal",
+    "sounds": [
+      "somnium:entity/sleepless_ram/reveal"
+    ]
+  },
+  "entity.sleepless_ram.charge": {
+    "subtitle": "subtitles.somnium.sleepless_ram.charge",
+    "sounds": [
+      "somnium:entity/sleepless_ram/charge"
+    ]
+  },
+  "entity.sleepless_ram.hurt": {
+    "subtitle": "subtitles.somnium.sleepless_ram.hurt",
+    "sounds": [
+      "somnium:entity/sleepless_ram/hurt1",
+      "somnium:entity/sleepless_ram/hurt2",
+      "somnium:entity/sleepless_ram/hurt3"
+    ]
+  },
+  "entity.sleepless_ram.death": {
+    "subtitle": "subtitles.somnium.sleepless_ram.death",
+    "sounds": [
+      "somnium:entity/sleepless_ram/death"
+    ]
+  },
+  "entity.sleepless_ram.truce": {
+    "subtitle": "subtitles.somnium.sleepless_ram.truce",
+    "sounds": [
+      "somnium:entity/sleepless_ram/truce"
+    ]
   }
 }

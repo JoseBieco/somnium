@@ -299,5 +299,12 @@
   "item.somnium.umbrite_helmet.desc.2": "Acalma Olhos da Casca e Cucos",
   "item.somnium.umbrite_chestplate.desc.2": "Acalma Olhos da Casca e Cucos",
   "item.somnium.umbrite_leggings.desc.2": "Acalma Olhos da Casca e Cucos",
-  "item.somnium.umbrite_boots.desc.2": "Acalma Olhos da Casca e Cucos"
+  "item.somnium.umbrite_boots.desc.2": "Acalma Olhos da Casca e Cucos",
+  "entity.somnium.sleepless_ram": "Carneiro Insone",
+  "item.somnium.sleepless_ram_spawn_egg": "Ovo de Carneiro Insone",
+  "subtitles.somnium.sleepless_ram.reveal": "Carneiro Insone abre a boca",
+  "subtitles.somnium.sleepless_ram.charge": "Carneiro Insone investe",
+  "subtitles.somnium.sleepless_ram.hurt": "Carneiro Insone se fere",
+  "subtitles.somnium.sleepless_ram.death": "Carneiro Insone enfim dorme",
+  "subtitles.somnium.sleepless_ram.truce": "Carneiro Insone cumprimenta"
 }
