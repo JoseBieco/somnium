@@ -15,7 +15,16 @@
               "half": "lower"
             }
           },
-          "name": "somnium:wardrobe"
+          "name": "somnium:wardrobe",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "include": [
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            }
+          ]
         }
       ],
       "rolls": 1

@@ -1,11 +1,15 @@
 package dev.somnium.item;
 
 import dev.somnium.registry.SomniumEntities;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.Vec3;
 
@@ -25,8 +29,16 @@ public class PatchedBearItem extends Item {
         if (!level.noCollision(bear) || !level.addFreshEntity(bear)) return InteractionResult.FAIL;
         ItemStack stack = context.getItemInHand();
         bear.unpack(stack);
-        stack.shrink(1); // também no Criativo: ele guarda um item, e assim não se copia
+        // Troca a pilha em vez de gastá-la: no Criativo o jogo devolve a gasta, e ele guarda um item.
+        if (context.getPlayer() == null) stack.shrink(1);
+        else context.getPlayer().setItemInHand(context.getHand(), ItemStack.EMPTY);
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    @Override
+    public void onDestroyed(ItemEntity entity) {
+        var held = entity.getItem().set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        if (held != null) ItemUtils.onContainerDestroyed(entity, held.nonEmptyItemCopyStream());
     }
 
     @Override

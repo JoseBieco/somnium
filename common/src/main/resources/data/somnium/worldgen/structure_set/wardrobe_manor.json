@@ -4,27 +4,27 @@
     "avoid": [
       {
         "other_set": "somnium:forgotten_observatory",
-        "chunk_count": 5
-      },
-      {
-        "other_set": "somnium:broken_dial",
         "chunk_count": 6
       },
       {
+        "other_set": "somnium:broken_dial",
+        "chunk_count": 7
+      },
+      {
         "other_set": "somnium:paralysis_crypt",
-        "chunk_count": 5
+        "chunk_count": 7
       },
       {
         "other_set": "somnium:inverted_pendulum_tower",
-        "chunk_count": 5
+        "chunk_count": 6
       },
       {
         "other_set": "somnium:allay_gazebo",
-        "chunk_count": 5
+        "chunk_count": 6
       },
       {
         "other_set": "somnium:hanging_windmill",
-        "chunk_count": 5
+        "chunk_count": 6
       }
     ],
     "locate_offset": [

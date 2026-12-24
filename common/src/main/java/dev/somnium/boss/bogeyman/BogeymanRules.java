@@ -14,7 +14,7 @@ public final class BogeymanRules {
     /** A luz do bloco nos pés que o fere de verdade. */
     public static final int LIT = 8;
     public static final double SWEEP_REACH = 5, HANGER_REACH = 14;
-    private static final float BASE_HEALTH = 400, PER_EXTRA_PLAYER = 0.5F, HEALTH_CAP = 1024; // o teto é do atributo do jogo
+    private static final float BASE_HEALTH = 440, PER_EXTRA_PLAYER = 0.5F, HEALTH_CAP = 1024; // o teto é do atributo do jogo
     private static final float DARK = 0.2F;
     private static final double PATIENCE = 0.15; // em double: 400 × 0,15F passa de 60
     private static final int OUT_TICKS = 160;

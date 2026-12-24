@@ -9,7 +9,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "somnium:bedside_table"
+          "name": "somnium:bedside_table",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "include": [
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            }
+          ]
         }
       ]
     }

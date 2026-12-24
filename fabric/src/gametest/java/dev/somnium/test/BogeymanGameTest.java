@@ -81,7 +81,7 @@ public class BogeymanGameTest {
             var bosses = bosses(arena);
             String got = before + " e " + lit(arena) + " abajures, " + bosses.size() + " chefe, vida " + bosses.getFirst().getHealth() + ", " + box(arena).state() + ", " + box(arena).litLamps();
             close(arena, first);
-            helper.assertTrue(got.equals("6 e 2 abajures, 1 chefe, vida 400.0, FIGHTING, 2"), got);
+            helper.assertTrue(got.equals("6 e 2 abajures, 1 chefe, vida 440.0, FIGHTING, 2"), got);
             helper.succeed();
         });
     }
@@ -95,7 +95,7 @@ public class BogeymanGameTest {
             wind(arena, players[0]);
             float health = bosses(arena).getFirst().getHealth();
             close(arena, players);
-            helper.assertTrue(health == 600, "dois dentro e um fora: " + health);
+            helper.assertTrue(health == 660, "dois dentro e um fora: " + health);
             helper.succeed();
         });
     }
@@ -221,7 +221,7 @@ public class BogeymanGameTest {
             boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(outside), 10);
             float health = boss.getHealth();
             close(arena, inside, outside);
-            helper.assertTrue(health == 400, "vida " + health);
+            helper.assertTrue(health == 440, "vida " + health);
             helper.succeed();
         });
     }
@@ -241,7 +241,7 @@ public class BogeymanGameTest {
             wind(arena, player);
             float health = bosses(arena).getFirst().getHealth();
             close(arena, player);
-            helper.assertTrue(got.equals("READY, 0, 6") && health == 400, got + ", nova luta com " + health);
+            helper.assertTrue(got.equals("READY, 0, 6") && health == 440, got + ", nova luta com " + health);
             helper.succeed();
         });
     }

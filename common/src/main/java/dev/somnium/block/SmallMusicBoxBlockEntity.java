@@ -11,11 +11,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.JukeboxSongPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -62,7 +62,11 @@ public class SmallMusicBoxBlockEntity extends BlockEntity {
     }
 
     private void eject(ServerLevel level) {
-        if (!disc.isEmpty()) Block.popResource(level, worldPosition.above(), disc);
+        if (!disc.isEmpty()) { // como a jukebox: a regra block_drops não vale para o que é do jogador
+            var item = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.01, worldPosition.getZ() + 0.5, disc);
+            item.setDefaultPickUpDelay();
+            level.addFreshEntity(item);
+        }
         disc = ItemStack.EMPTY;
     }
 

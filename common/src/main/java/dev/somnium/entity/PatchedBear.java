@@ -11,6 +11,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
+import dev.somnium.Somnium;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
 import dev.somnium.boss.bogeyman.Hideout;
@@ -64,6 +65,8 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
     public static final int DOWN_TICKS = 100, LAMP_TICKS = 200;
     /** Da escada do Hall, cobre a casa, o jardim e o Quarto. */
     private static final int HOUSE = 64, WAVE_TICKS = 400;
+    /** O jogo repete o clique segurado a cada 4 ticks: sem pausa, a lã que sobra iria para a mão dele, e quem o pega o soltaria de novo. */
+    private static final int PAUSE_TICKS = 10, STUCK_TICKS = 40;
     private static final double NEAR = 3, FAR = 14, LAMP_REACH = 2.2, GREET = 5;
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     private static final EntityDataAccessor<Boolean> MENDED = SynchedEntityData.defineId(PatchedBear.class, EntityDataSerializers.BOOLEAN);
@@ -73,8 +76,8 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
     private @Nullable UUID friend;
     private @Nullable Vec3 safe;
     private @Nullable MusicBoxBlockEntity fight;
-    private int downTicks, sinceLamp;
-    private long nextWave;
+    private int downTicks, sinceLamp, stuckTicks;
+    private long nextWave, nextTouch;
 
     public PatchedBear(EntityType<? extends PatchedBear> type, Level level) { super(type, level); }
 
@@ -103,6 +106,8 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
         ItemStack stack = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND || stack.is(Items.NAME_TAG)) return super.mobInteract(player, hand);
         if (!(level() instanceof ServerLevel level) || !isAlive()) return InteractionResult.SUCCESS;
+        long now = level.getGameTime();
+        if (now < nextTouch) return InteractionResult.SUCCESS_SERVER;
         if (!isMended()) mend(level, player, stack);
         else if (stack.isEmpty() && player.isShiftKeyDown()) carry(level, player);
         else if (!stack.isEmpty()) hold(player, stack);
@@ -125,6 +130,7 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
         entityData.set(MENDED, true);
         friend = player.getUUID();
         setHomeTo(blockPosition(), HOUSE);
+        nextTouch = level.getGameTime() + PAUSE_TICKS;
         triggerAnim("action", "mend");
         playSound(SomniumSounds.of("entity.patched_bear.mend"), 1, 1);
         level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1, getZ(), 5, 0.3, 0.2, 0.3, 0);
@@ -134,7 +140,7 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
     private void hold(Player player, ItemStack stack) {
         if (!getMainHandItem().isEmpty() || !stack.getItem().canFitInsideContainerItems()) return;
         setItemSlot(EquipmentSlot.MAINHAND, stack.copyWithCount(1));
-        stack.shrink(1); // também no Criativo: ele o devolve
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack.copyWithCount(stack.getCount() - 1)); // pilha nova: no Criativo o jogo devolve a gasta, e ele devolve o item
         wave();
     }
 
@@ -149,10 +155,12 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
         playSound(SomniumSounds.of("entity.patched_bear.squeak"), 1, 1.2F);
         discard();
         player.setItemInHand(InteractionHand.MAIN_HAND, item);
+        player.getCooldowns().addCooldown(item, PAUSE_TICKS);
     }
 
-    /** Ao sair do item: consertado, e sem casa para seguir ninguém. */
+    /** Ao sair do item: consertado. Só segue alguém se for posto no Casarão. */
     public void unpack(ItemStack item) {
+        if (level() instanceof ServerLevel level && level.structureManager().getStructureWithPieceAt(blockPosition(), structure -> structure.is(Somnium.id("wardrobe_manor"))) != null) setHomeTo(blockPosition(), HOUSE);
         entityData.set(MENDED, true);
         setCustomName(item.get(DataComponents.CUSTOM_NAME));
         setItemSlot(EquipmentSlot.MAINHAND, item.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyOne());
@@ -207,8 +215,9 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
         show(Mood.STAND);
         getLookControl().setLookAt(leader);
         double distance = distanceTo(leader);
+        stuckTicks = distance > NEAR && getNavigation().isDone() ? stuckTicks + 1 : 0; // o amigo num andar a que ele não chega
         if (distance <= NEAR) getNavigation().stop();
-        else if (distance > FAR && leader.onGround() && level().noCollision(this, getBoundingBox().move(leader.position().subtract(position())))) {
+        else if ((distance > FAR || stuckTicks > STUCK_TICKS) && leader.onGround() && level().noCollision(this, getBoundingBox().move(leader.position().subtract(position())))) {
             getNavigation().stop();
             teleportTo(leader.getX(), leader.getY(), leader.getZ());
         } else if (tickCount % 10 == 0) getNavigation().moveTo(leader, 1);
@@ -253,6 +262,7 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(level, source, damage);
+        if (source.getEntity() == null) return false; // afogar ou sufocar não o prende sentado
         if (downTicks == 0) playSound(SomniumSounds.of("entity.patched_bear.squeak"), 1, 0.9F);
         downTicks = DOWN_TICKS;
         return false;

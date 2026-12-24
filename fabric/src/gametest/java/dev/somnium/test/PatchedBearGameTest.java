@@ -59,6 +59,7 @@ public class PatchedBearGameTest {
         use(first, bear, new ItemStack(Items.STRING), false);
         boolean torn = !bear.isMended() && first.getMainHandItem().getCount() == 1;
         use(first, bear, new ItemStack(SomniumBlocks.DREAM_WOOL, 3), false);
+        bear.interact(first, InteractionHand.MAIN_HAND, Vec3.ZERO); // o clique segurado não lhe põe a lã na mão
         int left = first.getMainHandItem().getCount();
         WeaverGameTest.ticks(helper, now -> {
             if (now == 2) first.teleportTo(arena.at(-14, 1, 0).x, arena.at(0, 1, 0).y, arena.at(0, 1, 0).z);
@@ -101,20 +102,23 @@ public class PatchedBearGameTest {
         var arena = NightmareArena.open(helper, 442);
         var player = arena.player(helper, 0, 0);
         var bear = mended(arena, player, 3, 0);
-        use(player, bear, new ItemStack(Items.CLOCK, 2), false);
-        int kept = player.getMainHandItem().getCount();
-        var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, arena.level().registryAccess());
-        bear.saveWithoutId(output);
-        bear.discard();
-        var again = arena.spawn(SomniumEntities.PATCHED_BEAR, 3, 1, 0);
-        again.load(TagValueInput.create(ProblemReporter.DISCARDING, arena.level().registryAccess(), output.buildResult()));
-        boolean same = again.isMended() && again.getMainHandItem().is(Items.CLOCK) && again.getMainHandItem().getCount() == 1 && again.hasHome();
-        use(player, again, ItemStack.EMPTY, false);
-        boolean returned = player.getMainHandItem().is(Items.CLOCK) && again.getMainHandItem().isEmpty();
-        arena.close();
-        TestPlayers.leave(player);
-        helper.assertTrue(kept == 1 && same && returned, "guardou " + kept + ", igual " + same + ", devolveu " + returned);
-        helper.succeed();
+        WeaverGameTest.ticks(helper, now -> {
+            if (now != 15) return; // passou a pausa do conserto
+            use(player, bear, new ItemStack(Items.CLOCK, 2), false);
+            int kept = player.getMainHandItem().getCount();
+            var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, arena.level().registryAccess());
+            bear.saveWithoutId(output);
+            bear.discard();
+            var again = arena.spawn(SomniumEntities.PATCHED_BEAR, 3, 1, 0);
+            again.load(TagValueInput.create(ProblemReporter.DISCARDING, arena.level().registryAccess(), output.buildResult()));
+            boolean same = again.isMended() && again.getMainHandItem().is(Items.CLOCK) && again.getMainHandItem().getCount() == 1 && again.hasHome();
+            use(player, again, ItemStack.EMPTY, false);
+            boolean returned = player.getMainHandItem().is(Items.CLOCK) && again.getMainHandItem().isEmpty();
+            arena.close();
+            TestPlayers.leave(player);
+            helper.assertTrue(kept == 1 && same && returned, "guardou " + kept + ", igual " + same + ", devolveu " + returned);
+            helper.succeed();
+        });
     }
 
     @GameTest(maxTicks = 100)
@@ -123,28 +127,81 @@ public class PatchedBearGameTest {
         var player = arena.player(helper, 0, 0);
         var other = arena.player(helper, 1, 0);
         var bear = mended(arena, player, 3, 0);
-        bear.setCustomName(Component.literal("Tito"));
-        use(player, bear, new ItemStack(Items.CLOCK), false);
-        use(player, bear, ItemStack.EMPTY, true);
-        boolean stays = bear.isAlive() && player.getMainHandItem().isEmpty();
-        var data = SomniumSavedData.get(arena.level().getServer());
-        data.markBogeymanVictory(player.getUUID());
-        data.markBogeymanVictory(other.getUUID());
-        use(player, bear, ItemStack.EMPTY, true);
-        use(other, bear, ItemStack.EMPTY, true); // no mesmo tick
-        ItemStack carried = player.getMainHandItem().copy();
-        String got = carried + ", o outro " + other.getMainHandItem() + ", restam " + bears(arena).size();
-        boolean one = carried.is(SomniumItems.PATCHED_BEAR) && carried.getCount() == 1 && other.getMainHandItem().isEmpty() && bears(arena).isEmpty();
-        place(arena, player, 5, 5);
-        var placed = bears(arena);
-        boolean back = placed.size() == 1 && placed.getFirst().isMended() && placed.getFirst().getMainHandItem().is(Items.CLOCK) && placed.getFirst().hasCustomName() && player.getMainHandItem().isEmpty();
-        use(player, placed.getFirst(), new ItemStack(SomniumItems.PATCHED_BEAR), false);
-        boolean nested = placed.getFirst().getMainHandItem().is(SomniumItems.PATCHED_BEAR);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now != 15) return; // passou a pausa do conserto
+            bear.setCustomName(Component.literal("Tito"));
+            use(player, bear, new ItemStack(Items.CLOCK), false);
+            use(player, bear, ItemStack.EMPTY, true);
+            boolean stays = bear.isAlive() && player.getMainHandItem().isEmpty();
+            var data = SomniumSavedData.get(arena.level().getServer());
+            data.markBogeymanVictory(player.getUUID());
+            data.markBogeymanVictory(other.getUUID());
+            use(player, bear, ItemStack.EMPTY, true);
+            use(other, bear, ItemStack.EMPTY, true); // no mesmo tick
+            ItemStack carried = player.getMainHandItem().copy();
+            String got = carried + ", o outro " + other.getMainHandItem() + ", restam " + bears(arena).size();
+            boolean one = carried.is(SomniumItems.PATCHED_BEAR) && carried.getCount() == 1 && other.getMainHandItem().isEmpty() && bears(arena).isEmpty();
+            place(arena, player, 5, 5);
+            boolean paused = bears(arena).isEmpty(); // o clique segurado não o solta de novo
+            player.getCooldowns().removeCooldown(player.getCooldowns().getCooldownGroup(player.getMainHandItem()));
+            place(arena, player, 5, 5);
+            var placed = bears(arena);
+            boolean back = placed.size() == 1 && placed.getFirst().isMended() && placed.getFirst().getMainHandItem().is(Items.CLOCK) && placed.getFirst().hasCustomName() && player.getMainHandItem().isEmpty();
+            use(player, placed.getFirst(), new ItemStack(SomniumItems.PATCHED_BEAR), false);
+            boolean nested = placed.getFirst().getMainHandItem().is(SomniumItems.PATCHED_BEAR);
+            arena.close();
+            TestPlayers.leave(player);
+            TestPlayers.leave(other);
+            helper.assertTrue(paused && stays && one && back && !nested, "antes da vitória ficou " + stays + "; " + got + "; de volta " + back + "; um dentro do outro " + nested);
+            helper.succeed();
+        });
+    }
+
+    /** No Criativo o jogo devolve a pilha usada: nem o Ursinho nem o item dele podem se copiar. Os cliques passam pelo caminho de verdade. */
+    @GameTest(maxTicks = 100)
+    public void criativo(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 446);
+        var player = arena.player(helper, 0, 0);
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.PATCHED_BEAR));
+        place(arena, player, 3, 0);
+        place(arena, player, 6, 0);
+        int placed = bears(arena).size();
+        boolean empty = player.getMainHandItem().isEmpty();
+        var bear = bears(arena).getFirst();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND, 2));
+        player.interactOn(bear, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        int left = player.getMainHandItem().getCount(), held = bear.getMainHandItem().getCount();
         arena.close();
         TestPlayers.leave(player);
-        TestPlayers.leave(other);
-        helper.assertTrue(stays && one && back && !nested, "antes da vitória ficou " + stays + "; " + got + "; de volta " + back + "; um dentro do outro " + nested);
+        helper.assertTrue(placed == 1 && empty && left == 1 && held == 1, "postos " + placed + ", mão vazia " + empty + ", sobraram " + left + ", com ele " + held);
         helper.succeed();
+    }
+
+    /** Sem quem o ataque, nada o derruba; e o item destruído solta o que ele guardava. */
+    @GameTest(maxTicks = 100)
+    public void semAgressor(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 447);
+        var player = arena.player(helper, 0, 0);
+        var bear = mended(arena, player, 3, 0);
+        var stack = new ItemStack(SomniumItems.PATCHED_BEAR);
+        stack.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(List.of(new ItemStack(Items.CLOCK))));
+        Vec3 far = arena.at(10, 1, 10);
+        var dropped = new net.minecraft.world.entity.item.ItemEntity(arena.level(), far.x, far.y, far.z, stack);
+        arena.level().addFreshEntity(dropped);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                bear.hurtServer(arena.level(), arena.level().damageSources().drown(), 2);
+                dropped.hurtServer(arena.level(), arena.level().damageSources().cactus(), 100);
+            }
+            if (now != 8) return;
+            boolean up = bear.mood() == Mood.STAND;
+            boolean clock = arena.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(arena.floor()).inflate(20)).stream().anyMatch(item -> item.getItem().is(Items.CLOCK));
+            arena.close();
+            TestPlayers.leave(player);
+            helper.assertTrue(up && clock, "de pé " + up + ", relógio no chão " + clock);
+            helper.succeed();
+        });
     }
 
     /** Em casa ele fica sentado onde foi posto. */

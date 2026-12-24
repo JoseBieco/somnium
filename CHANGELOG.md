@@ -1,5 +1,16 @@
 # Histórico
 
+## 2.0.0-alpha.3
+
+O Casarão dos Armários inteiro, em volta do Quarto. Ele nasce sozinho na Floresta da Paralisia, a 800 blocos ou mais do centro, só em áreas novas do mundo.
+
+- **A casa:** jardim, hall, sala de jantar, cozinha, biblioteca, corredor dos armários, torre, sótão e a escada por fora até o Quarto. O Quarto e os abajures não se quebram; o resto, sim.
+- **O corredor ensina a luz:** no escuro, os armários se abrem devagar, e de dois deles sai um Rastejante. Com luz diante da porta, param.
+- **Ursinho Remendado:** mora no Hall. Uma Lã Onírica conserta o braço, e ele segue você pela casa. Na luta, acende um abajur a cada 10 segundos e aponta por onde o Bicho-Papão vai sair; no Esconde-esconde, só cobre os olhos. Não morre. Depois da vitória, agachar e clicar com a mão vazia o leva para casa, onde ele guarda 1 item.
+- **Quatro blocos:** Papel de Parede Rasgado, Piso Xadrez, Azulejo de Porcelana e Quadro, com seis imagens.
+- **Três móveis:** Guarda-roupa, com 27 espaços; Criado-mudo, com 9; e Caixinha de Música, que toca o tema do Casarão ou os discos do mod.
+- **Mapa do Casarão** em metade dos baús do Quarto Trancado.
+
 ## 2.0.0-alpha.2
 
 O Bicho-Papão depois da primeira partida. Para jogar, `/place template somnium:giant_room` numa área livre; os quartos da alpha.1 não servem mais para a luta: coloque um novo.

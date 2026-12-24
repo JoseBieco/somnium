@@ -64,6 +64,13 @@ public class FurnitureBlockEntity extends RandomizableContainerBlockEntity {
         setChanged();
     }
 
+    /** A metade de cima do guarda-roupa também dá sinal ao comparador. */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level != null && getBlockState().getBlock() instanceof WardrobeBlock) level.updateNeighbourForOutputSignal(worldPosition.above(), getBlockState().getBlock());
+    }
+
     public boolean isRestless() { return restless; }
 
     private void swing(Level level, boolean open) {

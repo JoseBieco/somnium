@@ -109,7 +109,7 @@
   "entity.patched_bear.mend": {
     "subtitle": "subtitles.somnium.patched_bear.mend",
     "sounds": [
-      "somnium:entity/patched_bear/mend1"
+      "somnium:entity/patched_bear/mend"
     ]
   },
   "entity.patched_bear.squeak": {

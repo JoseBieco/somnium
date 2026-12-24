@@ -136,7 +136,7 @@ Corte (lado sul)                     Piso do Quarto Gigante (27×27, pé-direito
 | **Biblioteca** | Livros sobre "como dormir"; escada de rodinhas | Página do Diário |
 | **Corredor dos armários** | Doze armários iguais. Alguns abrem devagar quando se passa | 3 Rastejantes, 2 deles dentro de armários |
 | **Quarto Gigante** | Móveis no dobro do tamanho: o jogador vira criança | A luta |
-| **Sótão** | Os brinquedos que ele guardou | Prêmio, aberto após a vitória; Ursinho Remendado |
+| **Sótão** | Os brinquedos que ele guardou | Baú do sótão; sobe-se por dentro da chaminé |
 
 No Quarto Gigante, os 6 abajures, 4 armários e a cama são indestrutíveis. O resto do casarão pode ser quebrado, menos o piso, as paredes e a porta do Quarto.
 
@@ -434,7 +434,7 @@ Só dois, cada um ligado a um lugar e com uma função.
 Uma pelúcia gasta, de meio bloco, com um braço faltando. Fica no Casarão, encolhido no Hall.
 
 - Dar 1 Lã Onírica conserta o braço. Ele passa a seguir o jogador **dentro do casarão**.
-- Na luta, corre até o abajur apagado mais próximo e o acende, a cada 200 ticks. Quando o chefe se esconde, aponta o armário certo.
+- Na luta, corre até o abajur apagado mais próximo e o acende, a cada 200 ticks. Quando o chefe se esconde, aponta o esconderijo certo; no Esconde-esconde, só cobre os olhos.
 - Se atingido, só cai sentado por 100 ticks. Não morre.
 - Depois da vitória, pode ser levado para casa: vira bloco e volta a ser criatura ao ser colocado. Fora do casarão, senta, acena e guarda 1 item na mão.
 

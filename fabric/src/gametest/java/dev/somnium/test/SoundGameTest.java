@@ -19,7 +19,12 @@ public class SoundGameTest {
         var registered = new TreeSet<String>();
         BuiltInRegistries.SOUND_EVENT.keySet().forEach(id -> { if (id.getNamespace().equals(Somnium.MOD_ID)) registered.add(id.getPath()); });
         try (var in = new InputStreamReader(Somnium.class.getResourceAsStream("/assets/somnium/sounds.json"), StandardCharsets.UTF_8)) {
-            helper.assertValueEqual(new TreeSet<>(JsonParser.parseReader(in).getAsJsonObject().keySet()), registered, Component.literal("eventos de som"));
+            var json = JsonParser.parseReader(in).getAsJsonObject();
+            for (var event : json.entrySet()) for (var sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
+                var name = net.minecraft.resources.Identifier.parse(sound.isJsonObject() ? sound.getAsJsonObject().get("name").getAsString() : sound.getAsString());
+                helper.assertTrue(!name.getNamespace().equals(Somnium.MOD_ID) || Somnium.class.getResource("/assets/somnium/sounds/" + name.getPath() + ".ogg") != null, Component.literal(event.getKey() + " cita " + name));
+            }
+            helper.assertValueEqual(new TreeSet<>(json.keySet()), registered, Component.literal("eventos de som"));
         }
         helper.succeed();
     }
