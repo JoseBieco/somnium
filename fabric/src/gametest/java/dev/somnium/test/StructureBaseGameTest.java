@@ -78,7 +78,7 @@ public class StructureBaseGameTest {
     }
 
     private static RadialSpreadPlacement radial() {
-        return new RadialSpreadPlacement(new Vec3i(8, 0, 8), AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1, 77, Optional.empty(), 24, 8, 600, 1200);
+        return new RadialSpreadPlacement(new Vec3i(8, 0, 8), AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1, 77, Optional.empty(), 24, 8, 600, 1200, List.of());
     }
 
     @GameTest
