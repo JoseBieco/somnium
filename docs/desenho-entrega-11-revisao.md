@@ -1,6 +1,6 @@
 # Entrega 11, segunda rodada: o Bicho-Papão depois da primeira partida (desenho)
 
-Proposto a partir dos sete comentários do autor. Onde divergir de `desenho-entrega-11.md` ou da especificação, vale este. Versão: `2.0.0-alpha.2`; o resto do Casarão passa para a `alpha.3`.
+Aprovado em 24/12/2026, a partir dos sete comentários do autor. Onde divergir de `desenho-entrega-11.md` ou da especificação, vale este. Versão: `2.0.0-alpha.2`; o resto do Casarão passa para a `alpha.3`.
 
 **Por quê:** a luta parecia ter um ataque só. A medida confirma: em 28 ataques seguidos, 13 foram Varrida, 8 Mãos, 6 Bote e 1 Sopro. Três deles pedem a mesma resposta, sair da frente.
 
