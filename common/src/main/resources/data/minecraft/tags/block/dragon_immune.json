@@ -4,6 +4,13 @@
     "somnium:awakening_portal",
     "somnium:dial_stone",
     "somnium:weaver_altar",
-    "somnium:weaver_cocoon"
+    "somnium:weaver_cocoon",
+    "somnium:sealed_planks",
+    "somnium:sealed_striped_wallpaper",
+    "somnium:sealed_faded_wallpaper",
+    "somnium:sealed_window",
+    "somnium:sealed_patchwork",
+    "somnium:giant_lamp",
+    "somnium:music_box"
   ]
 }

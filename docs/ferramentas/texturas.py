@@ -859,7 +859,7 @@ MINERAL_ICONS = {
 
 # Um molde por peça, nas proporções dos itens do jogo; cada metal muda as cores e alguns pixels.
 # o d m l w: metal, do contorno ao brilho. k s S: cabo. a A: detalhe.
-GEAR = {
+GEAR_ROWS = {
     'helmet': [
         '................',
         '................',
@@ -1077,7 +1077,7 @@ GEAR_MARKS = {
 
 
 def gear_icon(kind, piece, pal):
-    rows = [list(row) for row in GEAR[piece]]
+    rows = [list(row) for row in GEAR_ROWS[piece]]
     for mark in GEAR_MARKS[kind].get(piece, '').split():
         x, y, c = mark.split(',')
         rows[int(y)][int(x)] = c
@@ -1251,7 +1251,7 @@ def minerals():
     for kind, pal in MINERAL.items():
         save(mineral_ore(kind), f'block/{kind}_ore'); save(mineral_block(kind), f'block/{kind}_block'); save(mineral_raw_block(kind), f'block/raw_{kind}_block')
         for name, rows in MINERAL_ICONS[kind].items(): save(mineral_icon(rows, pal), f'item/raw_{kind}' if name == 'raw' else f'item/{kind}_{name}')
-        for piece in GEAR: save(gear_icon(kind, piece, pal), f'item/{kind}_{piece}')
+        for piece in GEAR_ROWS: save(gear_icon(kind, piece, pal), f'item/{kind}_{piece}')
         save(spear_in_hand(pal, '3,3,A 4,4,A 4,5,a 5,6,A 6,6,a' if kind == 'umbrite' else ''), f'item/{kind}_spear_in_hand')
         save(worn(WORN, WORN_MARKS[kind], pal), f'entity/equipment/humanoid/{kind}'); save(worn(WORN_LEGS, WORN_LEGS_MARKS[kind], pal), f'entity/equipment/humanoid_leggings/{kind}')
     gold = VIGIL | {'a': VIGIL['g'], 'A': VIGIL['y'], 'S': (126, 102, 80)}
@@ -1259,7 +1259,86 @@ def minerals():
     save(spear_in_hand(gold), 'item/wakefulness_spear_in_hand')
 
 
+# O Casarão dos Armários: as mesmas lãs desbotadas do Bicho-Papão.
+PETROL = [(22, 40, 50), (32, 56, 66), (46, 76, 84), (66, 100, 104), (96, 132, 130)]
+WINE = [(48, 20, 34), (74, 32, 48), (102, 48, 62), (134, 72, 80)]
+MUSTARD = [(98, 68, 32), (142, 102, 48), (182, 140, 70), (214, 178, 106)]
+PAPER = [(92, 88, 92), (116, 112, 110), (140, 136, 128), (164, 160, 146)]
+
+
+def wallpaper(faded):
+    """Listras de 4 com um losango miúdo na clara. O desbotado perde contraste e ganha manchas de umidade."""
+    im = new(); dark, mid, light, gem = (PAPER[0], PAPER[1], PAPER[2], PAPER[3]) if faded else (PETROL[1], PETROL[2], PETROL[3], MUSTARD[2])
+    for y in range(16):
+        for x in range(16):
+            col = x % 8
+            color = dark if col in (0, 7) else mid if col in (1, 6) else light if col in (2, 5) else mid
+            if col in (3, 4) and y % 8 in (3, 4): color = gem
+            elif col in (2, 5) and y % 8 in (3, 4): color = dark
+            elif col in (3, 4) and y % 8 in (2, 5): color = light
+            im.putpixel((x, y), rgba(color))
+    if faded:
+        for cx, cy, r in ((5, 11, 2.8), (12, 3, 1.8)):
+            for y in range(16):
+                for x in range(16):
+                    if math.hypot(x - cx, (y - cy) * .7) < r: im.putpixel((x, y), rgba(((78, 74, 74), (98, 92, 86), (118, 111, 100), (118, 111, 100))[PAPER.index(im.getpixel((x, y))[:3])]))
+    return im
+
+
+def lit_window(light=False):
+    """Quatro vidros âmbar e uma cruz de madeira. A claridade é maior embaixo, como de vela."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            frame = x in (0, 15) or y in (0, 15) or x in (7, 8) or y in (7, 8)
+            if frame:
+                if not light: im.putpixel((x, y), rgba(DEAD[3] if y in (0, 7) or x in (0, 7) else DEAD[1]))
+            else: im.putpixel((x, y), rgba(AMBER[2] if y in (5, 6, 13, 14) and x % 8 in (3, 4) else AMBER[1] if y % 8 > 3 else AMBER[0]))
+    return im
+
+
+def patchwork():
+    """Quatro retalhos: liso, xadrez, listra e bolinha. A linha clara corre por dentro da emenda."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            u, v, which = x % 8, y % 8, (x // 8) + 2 * (y // 8)
+            pal = (WINE, PETROL[1:], MUSTARD, PETROL)[which]
+            tone = (2, 1 + (u // 2 + v // 2) % 2, 1 + (v % 4 < 2), 1 + (u in (2, 3) and v in (2, 3) or u in (5, 6) and v in (5, 6)) * 2)[which]
+            if u == 7 or v == 7: tone = 0
+            im.putpixel((x, y), rgba(PAPER[3] if (u == 0 and v % 3 == 1) or (v == 0 and u % 3 == 1) else pal[tone]))
+    return im
+
+
+def lamp_brass():
+    im = new()
+    for y in range(16):
+        for x in range(16): im.putpixel((x, y), rgba(BRASS[0 if y in (0, 15) else 3 if x % 8 == 2 else 2 if x % 8 in (1, 3) else 1]))
+    return im
+
+
+def lamp_shade(lit):
+    """Pano plissado com barra. Aceso, a claridade vem de baixo."""
+    im = new(); pal = [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
+    for y in range(16):
+        for x in range(16): im.putpixel((x, y), rgba(MUSTARD[1] if y in (0, 1) else pal[0] if x % 4 == 0 else pal[2] if x % 4 == 2 and (y > 7 or not lit) else pal[1]))
+    return im
+
+
+def music_box():
+    """Madeira laqueada com moldura de latão e uma lua no meio."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            moon = math.hypot(x - 7.5, y - 8) < 3.6 and math.hypot(x - 9, y - 7) > 2.9
+            im.putpixel((x, y), rgba(BRASS[1] if edge else BRASS[3] if moon else PETROL[1 if (y + x // 5) % 4 else 0]))
+    return im
+
+
 def main():
+    save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
+    save(lamp_brass(), 'block/giant_lamp_brass'); save(lamp_shade(False), 'block/giant_lamp_shade'); save(lamp_shade(True), 'block/giant_lamp_shade_lit'); save(music_box(), 'block/music_box')
     minerals()
     save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')
     save(wings_worn(), 'entity/equipment/wings/twilight_wings'); save(head_bone(), 'block/weaver_head'); save(head_eye(), 'block/weaver_head_eye'); save(facets(DEAD, 62), 'block/weaver_head_hollow')

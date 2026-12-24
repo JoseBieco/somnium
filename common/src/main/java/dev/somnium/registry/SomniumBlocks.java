@@ -12,7 +12,9 @@ import dev.somnium.block.DialStoneBlock;
 import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
+import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.GiantLavenderBlock;
+import dev.somnium.block.MusicBoxBlock;
 import dev.somnium.block.NightmareBedBlock;
 import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
@@ -22,6 +24,7 @@ import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.block.WeaverAltarBlock;
 import dev.somnium.block.WeaverHeadBlock;
 import dev.somnium.boss.WeaverAltarBlockEntity;
+import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
@@ -131,6 +134,15 @@ public final class SomniumBlocks {
 
     public static Block WEAVER_HEAD;
     public static BlockEntityType<WeaverAltarBlockEntity> WEAVER_ALTAR_ENTITY;
+    /** Quarto Gigante. Os {@code SEALED_*} têm o desenho dos blocos do jogador, mas não quebram. */
+    public static Block SEALED_PLANKS;
+    public static Block SEALED_STRIPED_WALLPAPER;
+    public static Block SEALED_FADED_WALLPAPER;
+    public static Block SEALED_WINDOW;
+    public static Block SEALED_PATCHWORK;
+    public static Block GIANT_LAMP;
+    public static Block MUSIC_BOX;
+    public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
 
     public static void register(Registrar registrar) {
         DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", p -> new DreamGrassBlock(p, ResourceKey.create(Registries.BLOCK, Somnium.id("dream_dirt"))),
@@ -224,6 +236,16 @@ public final class SomniumBlocks {
         WEAVER_ALTAR_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("weaver_altar"), () -> new BlockEntityType<>(WeaverAltarBlockEntity::new, Set.of(WEAVER_ALTAR)));
         WEAVER_HEAD = withItem(registrar, "weaver_head", WeaverHeadBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1).sound(BlockSoundSets.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
         WEAVER_COCOON = block(registrar, "weaver_cocoon", Block::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.WOOL));
+
+        SEALED_PLANKS = block(registrar, "sealed_planks", Block::new, arena().mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.WOOD));
+        SEALED_STRIPED_WALLPAPER = block(registrar, "sealed_striped_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD));
+        SEALED_FADED_WALLPAPER = block(registrar, "sealed_faded_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.WOOD));
+        SEALED_WINDOW = block(registrar, "sealed_window", Block::new, arena().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.GLASS));
+        SEALED_PATCHWORK = block(registrar, "sealed_patchwork", Block::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOL));
+        GIANT_LAMP = block(registrar, "giant_lamp", GiantLampBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.LANTERN).noOcclusion()
+            .lightLevel(state -> state.getValue(GiantLampBlock.LIT) && state.getValue(GiantLampBlock.PART) == 0 ? 15 : 0));
+        MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
+        MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
 
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);

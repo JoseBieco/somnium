@@ -76,7 +76,11 @@
             "dev.somnium.test.AdvancementGameTest",
             "dev.somnium.test.RitualHintGameTest",
             "dev.somnium.test.ProgressionGameTest",
-            "dev.somnium.test.SoundGameTest"
+            "dev.somnium.test.SoundGameTest",
+            "dev.somnium.test.GiantRoomGameTest",
+            "dev.somnium.test.BogeymanGameTest",
+            "dev.somnium.test.HideoutGameTest",
+            "dev.somnium.test.BogeymanAttackGameTest"
         ]
     },
     "depends": {

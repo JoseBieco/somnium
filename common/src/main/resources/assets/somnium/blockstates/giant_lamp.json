@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "lit=false,part=0": {
+      "model": "somnium:block/giant_lamp_0"
+    },
+    "lit=true,part=0": {
+      "model": "somnium:block/giant_lamp_0"
+    },
+    "lit=false,part=1": {
+      "model": "somnium:block/giant_lamp_1"
+    },
+    "lit=true,part=1": {
+      "model": "somnium:block/giant_lamp_1"
+    },
+    "lit=false,part=2": {
+      "model": "somnium:block/giant_lamp_2"
+    },
+    "lit=true,part=2": {
+      "model": "somnium:block/giant_lamp_2_lit"
+    }
+  }
+}

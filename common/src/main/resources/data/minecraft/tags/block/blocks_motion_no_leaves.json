@@ -20,6 +20,13 @@
     "somnium:lunarite_block",
     "somnium:umbrite_ore",
     "somnium:raw_umbrite_block",
-    "somnium:umbrite_block"
+    "somnium:umbrite_block",
+    "somnium:sealed_planks",
+    "somnium:sealed_striped_wallpaper",
+    "somnium:sealed_faded_wallpaper",
+    "somnium:sealed_window",
+    "somnium:sealed_patchwork",
+    "somnium:giant_lamp",
+    "somnium:music_box"
   ]
 }

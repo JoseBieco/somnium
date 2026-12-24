@@ -602,7 +602,38 @@ def watchmaker_workshop():
     m.save('watchmaker_workshop')
 
 
+
+def giant_room():
+    """Quarto Gigante, em volume. As posições repetem RoomLayout.java, com o meio do piso em (14, 0, 14)."""
+    c, edge, top = 14, 28, 15
+    m = Model(29, 16, 29)
+    m.fill(0, 0, 0, edge, top, edge, lambda x, y, z: 'sealed_planks' if y in (0, top) else 'air')
+    for x in range(edge + 1):
+        for z in range(edge + 1):
+            if x in (0, edge) or z in (0, edge):
+                for y in range(1, top): m.set(x, y, z, 'sealed_planks' if y == 1 else 'sealed_striped_wallpaper' if y < 10 else 'sealed_faded_wallpaper')
+    for a in (5, 6, 7, 21, 22, 23):  # janelas ao norte, leste e oeste
+        for y in range(5, 10):
+            m.set(a, y, 0, 'sealed_window'); m.set(0, y, a, 'sealed_window'); m.set(edge, y, a, 'sealed_window')
+    m.fill(c + 7, 1, edge, c + 9, 5, edge, 'air')  # porta
+    for x, z in ((0, -13), (13, 0), (0, 13), (-13, 0)):  # armários: moldura; as portas são de Hideout
+        for across in range(-2, 3):
+            for out in range(2):
+                for y in range(1, 8):
+                    dx, dz = (across, -out if z > 0 else out) if z else (-out if x > 0 else out, across)
+                    m.set(c + x + dx, y, c + z + dz, 'sealed_planks' if abs(across) == 2 or y == 7 else 'air')
+    m.fill(c - 3, 3, c - 8, c + 3, 3, c - 1, 'sealed_patchwork')  # cama
+    m.fill(c - 3, 1, c - 9, c + 3, 6, c - 9, 'sealed_planks')
+    for x in (c - 3, c + 3): m.fill(x, 1, c - 1, x, 2, c - 1, 'sealed_planks')
+    for x in (-7, 7):
+        for z in (-8, 0, 8):
+            for part in range(3): m.set(c + x, 1 + part, c + z, f'giant_lamp[lit=true,part={part}]')
+    m.set(c, 1, c + 7, 'music_box[facing=south]')
+    m.save('giant_room')
+
+
 if __name__ == '__main__':
+    giant_room()
     forgotten_bed()
     empty_pen()
     for n in range(1, 7): statue_circle(n)
