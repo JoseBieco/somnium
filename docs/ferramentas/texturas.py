@@ -1310,6 +1310,40 @@ def patchwork():
     return im
 
 
+GLYPHS = {'a': ('.##.', '#..#', '#..#', '####', '#..#', '#..#'), 'b': ('###.', '#..#', '###.', '#..#', '#..#', '###.'), 'z': ('####', '...#', '..#.', '.#..', '#...', '####'), 'question': ('.##.', '#..#', '...#', '..#.', '....', '..#.')}
+
+
+def letter_block(kind):
+    """Cubo de madeira clara com moldura pintada, uma cor por letra, e a tinta gasta nas quinas."""
+    im = new(); pal = {'a': PETROL, 'b': WINE, 'z': MUSTARD, 'question': PETROL}[kind]; ink = {'a': WINE[2], 'b': PETROL[3], 'z': PETROL[1], 'question': MUSTARD[2]}[kind]
+    for y in range(16):
+        for x in range(16):
+            rim, corner = min(x, y, 15 - x, 15 - y), min(x, 15 - x) + min(y, 15 - y)
+            color = pal[1 if rim == 0 else 2] if rim < 2 else PAPER[3 if (x + y * 3) % 7 else 2]
+            if corner < 2: color = PAPER[1]
+            if rim == 2: color = PAPER[2]
+            im.putpixel((x, y), rgba(color))
+    for y, row in enumerate(GLYPHS[kind]):
+        for x, mark in enumerate(row):
+            if mark == '#': im.putpixel((6 + x, 5 + y), rgba(ink)); im.putpixel((5 + x, 5 + y), rgba(ink))
+    return im
+
+
+def giant_books():
+    """Quatro lombadas do tamanho de gente sobre uma prateleira."""
+    im = new(); at = 0
+    for wide, top, pal in ((5, 1, WINE), (3, 3, MUSTARD), (4, 0, PETROL), (4, 2, PAPER)):
+        for x in range(wide):
+            for y in range(14):
+                band = y in (top + 2, 11)
+                color = DEAD[0] if y < top else pal[0] if x == wide - 1 else pal[-1] if band else pal[2 if x == 0 else 1]
+                im.putpixel((at + x, y), rgba(color))
+        at += wide
+    for x in range(16):
+        im.putpixel((x, 14), rgba(DEAD[3])); im.putpixel((x, 15), rgba(DEAD[1]))
+    return im
+
+
 def lamp_brass():
     im = new()
     for y in range(16):
@@ -1338,6 +1372,8 @@ def music_box():
 
 def main():
     save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
+    for kind in GLYPHS: save(letter_block(kind), f'block/letter_block_{kind}')
+    save(giant_books(), 'block/giant_books')
     save(lamp_brass(), 'block/giant_lamp_brass'); save(lamp_shade(False), 'block/giant_lamp_shade'); save(lamp_shade(True), 'block/giant_lamp_shade_lit'); save(music_box(), 'block/music_box')
     minerals()
     save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')

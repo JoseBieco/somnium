@@ -616,6 +616,21 @@ def giant_room():
         for y in range(5, 10):
             m.set(a, y, 0, 'sealed_window'); m.set(0, y, a, 'sealed_window'); m.set(edge, y, a, 'sealed_window')
     m.fill(c + 7, 1, edge, c + 9, 5, edge, 'air')  # porta
+    # Relevo: pilares, cornija sobre o papel listrado, peitoril e vigas. Nada disso passa de um bloco para dentro.
+    for a in range(-13, 14):
+        for x, z in ((a, -13), (a, 13), (-13, a), (13, a)):
+            m.set(c + x, 10, c + z, 'sealed_planks')
+            if abs(a) in (5, 11): m.fill(c + x, 1, c + z, c + x, top - 1, c + z, 'sealed_planks')
+            if 6 <= abs(a) <= 10 and z != 13: m.set(c + x, 4, c + z, 'sealed_planks')
+        for z in (-9, -3, 3, 9): m.set(c + a, top - 1, c + z, 'sealed_planks')
+    m.fill(c - 5, 0, c + 1, c + 5, 0, c + 9, lambda x, y, z: 'sealed_striped_wallpaper' if x in (c - 5, c + 5) or z in (c + 1, c + 9) else 'sealed_patchwork')  # tapete
+    for y, row in enumerate(('PPPPP', 'BBBBB', 'BB.LB', 'PPPPP', 'BBB.B', 'BBBBB', 'PPPPP'), 1):  # estante, a oeste do armário sul
+        for x, mark in enumerate(row):
+            if mark != '.': m.set(c - 10 + x, y, c + 13, {'P': 'sealed_planks', 'B': 'sealed_books', 'L': 'sealed_letter_block'}[mark])
+    for x, y, z in ((11, 1, 11), (11, 2, 11), (11, 1, 10), (10, 1, 12), (-9, 1, 10)): m.set(c + x, y, c + z, 'sealed_letter_block')
+    m.set(c - 11, 2, c - 9, 'giant_rocking_horse[facing=south]')  # um modelo só vai de 1 bloco abaixo a 2 acima do seu
+    m.set(c + 11, 1, c - 12, 'giant_toy_chest[facing=south]')
+    for x, y, z in ((-11, 1, -10), (-11, 1, -8), (-11, 1, -9), (10, 1, -12)): m.set(c + x, y, c + z, 'mc:barrier')
     for x, z in ((0, -13), (13, 0), (0, 13), (-13, 0)):  # armários: moldura; as portas são de Hideout
         for across in range(-2, 3):
             for out in range(2):
@@ -624,7 +639,10 @@ def giant_room():
                     m.set(c + x + dx, y, c + z + dz, 'sealed_planks' if abs(across) == 2 or y == 7 else 'air')
     m.fill(c - 3, 3, c - 8, c + 3, 3, c - 1, 'sealed_patchwork')  # cama
     m.fill(c - 3, 1, c - 9, c + 3, 6, c - 9, 'sealed_planks')
-    for x in (c - 3, c + 3): m.fill(x, 1, c - 1, x, 2, c - 1, 'sealed_planks')
+    for x in (c - 3, c + 3):
+        m.fill(x, 1, c - 1, x, 4, c - 1, 'sealed_planks')
+        m.set(x, 7, c - 9, 'sealed_letter_block')
+    for x in (c - 2, c - 1, c + 1, c + 2): m.set(x, 4, c - 8, 'sealed_pillow')
     for x in (-7, 7):
         for z in (-8, 0, 8):
             for part in range(3): m.set(c + x, 1 + part, c + z, f'giant_lamp[lit=true,part={part}]')

@@ -47,6 +47,11 @@ public class BogeymanClientTest implements FabricClientGameTest {
             });
             client.waitTicks(100);
             photo("quarto");
+            for (double[] at : new double[][] {{0, 1, 4, -11, 2, -9}, {5, 2, -4, 11, 1.5, -12}, {-3, 2, 5, -8, 4, 13}, {4, 2, 5, 11, 2, 11}, {8, 1, 13, 0, 4, -4}}) {
+                server(player -> look(player, at[0], at[1], at[2], at[3], at[4], at[5]));
+                client.waitTicks(10);
+                photo("canto_" + (int) at[3] + "_" + (int) at[5]);
+            }
             server(player -> look(player, 7, 1, 6, 13, 3, 0));
             client.waitTicks(10);
             photo("armario_aberto");

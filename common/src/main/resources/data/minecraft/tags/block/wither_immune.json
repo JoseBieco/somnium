@@ -11,6 +11,11 @@
     "somnium:sealed_window",
     "somnium:sealed_patchwork",
     "somnium:giant_lamp",
-    "somnium:music_box"
+    "somnium:music_box",
+    "somnium:sealed_letter_block",
+    "somnium:sealed_books",
+    "somnium:sealed_pillow",
+    "somnium:giant_rocking_horse",
+    "somnium:giant_toy_chest"
   ]
 }

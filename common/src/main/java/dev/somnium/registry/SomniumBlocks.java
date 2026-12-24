@@ -13,6 +13,7 @@ import dev.somnium.block.DialStoneBlock;
 import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
+import dev.somnium.block.FurnitureBlock;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.MusicBoxBlock;
@@ -141,6 +142,16 @@ public final class SomniumBlocks {
     public static Block SEALED_FADED_WALLPAPER;
     public static Block SEALED_WINDOW;
     public static Block SEALED_PATCHWORK;
+    public static Block SEALED_LETTER_BLOCK;
+    public static Block SEALED_BOOKS;
+    public static Block SEALED_PILLOW;
+    public static Block GIANT_ROCKING_HORSE;
+    public static Block GIANT_TOY_CHEST;
+    public static Block STRIPED_WALLPAPER;
+    public static Block FADED_WALLPAPER;
+    public static Block LIT_WINDOW;
+    public static Block PATCHWORK;
+    public static Block LETTER_BLOCK;
     public static Block GIANT_LAMP;
     public static Block MUSIC_BOX;
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
@@ -243,6 +254,16 @@ public final class SomniumBlocks {
         SEALED_FADED_WALLPAPER = block(registrar, "sealed_faded_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.WOOD));
         SEALED_WINDOW = block(registrar, "sealed_window", Block::new, arena().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
         SEALED_PATCHWORK = block(registrar, "sealed_patchwork", Block::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOL));
+        SEALED_LETTER_BLOCK = block(registrar, "sealed_letter_block", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
+        SEALED_BOOKS = block(registrar, "sealed_books", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
+        SEALED_PILLOW = block(registrar, "sealed_pillow", Block::new, arena().mapColor(MapColor.WOOL).sound(BlockSoundSets.WOOL));
+        GIANT_ROCKING_HORSE = block(registrar, "giant_rocking_horse", FurnitureBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
+        GIANT_TOY_CHEST = block(registrar, "giant_toy_chest", FurnitureBlock::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOD).noOcclusion());
+        STRIPED_WALLPAPER = withItem(registrar, "striped_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
+        FADED_WALLPAPER = withItem(registrar, "faded_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(2.0F, 3.0F));
+        LETTER_BLOCK = withItem(registrar, "letter_block", Block::new, wood().mapColor(MapColor.WOOD).strength(2.0F, 3.0F));
+        LIT_WINDOW = withItem(registrar, "lit_window", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
+        PATCHWORK = withItem(registrar, "patchwork", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
         GIANT_LAMP = block(registrar, "giant_lamp", GiantLampBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.LANTERN).noOcclusion()
             .lightLevel(state -> state.getValue(GiantLampBlock.LIT) && state.getValue(GiantLampBlock.PART) == 0 ? 15 : 0));
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
@@ -253,6 +274,8 @@ public final class SomniumBlocks {
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_TALL_GRASS, LIGHT_STRAND}) registrar.flammable(block, 60, 100);
+        for (Block block : new Block[] {STRIPED_WALLPAPER, FADED_WALLPAPER, LETTER_BLOCK}) registrar.flammable(block, 5, 20);
+        registrar.flammable(PATCHWORK, 30, 60);
         registrar.flammable(DREAM_LEAVES, 30, 60);
         registrar.flammable(DREAM_WOOL, 30, 60);
     }

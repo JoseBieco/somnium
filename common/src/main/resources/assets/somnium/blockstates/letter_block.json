@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium:block/letter_block_a"
+      },
+      {
+        "model": "somnium:block/letter_block_b"
+      },
+      {
+        "model": "somnium:block/letter_block_z"
+      },
+      {
+        "model": "somnium:block/letter_block_question"
+      }
+    ]
+  }
+}

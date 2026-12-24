@@ -27,6 +27,16 @@
     "somnium:sealed_window",
     "somnium:sealed_patchwork",
     "somnium:giant_lamp",
-    "somnium:music_box"
+    "somnium:music_box",
+    "somnium:striped_wallpaper",
+    "somnium:faded_wallpaper",
+    "somnium:lit_window",
+    "somnium:patchwork",
+    "somnium:letter_block",
+    "somnium:sealed_letter_block",
+    "somnium:sealed_books",
+    "somnium:sealed_pillow",
+    "somnium:giant_rocking_horse",
+    "somnium:giant_toy_chest"
   ]
 }
