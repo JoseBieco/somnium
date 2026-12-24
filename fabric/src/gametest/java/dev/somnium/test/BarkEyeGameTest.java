@@ -200,10 +200,13 @@ public class BarkEyeGameTest {
             for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(-3, 0, -3), arena.floor().offset(3, 0, 3))) level.setBlock(pos, SomniumBlocks.INSOMNIA_STONE.defaultBlockState(), 2);
             var tree = level.registryAccess().lookupOrThrow(Registries.FEATURE).getValue(Somnium.id("paralysis_tree"));
             int eyes = 0;
-            for (int seed = 0; seed < 1000; seed++) {
+            var rules = level.getGameRules();
+            for (int seed = -100; seed < 1000; seed++) {
+                rules.set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MONSTERS, seed >= 0, level.getServer());
                 for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(-9, 1, -9), arena.floor().offset(9, 16, 9))) if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
                 helper.assertTrue(tree.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed * 7919L), arena.floor().above()), "a árvore não nasceu");
                 var found = level.getEntitiesOfClass(BarkEye.class, new AABB(arena.floor()).inflate(12));
+                helper.assertTrue(seed >= 0 || found.isEmpty(), "nasceu com spawn_monsters desligado");
                 helper.assertTrue(found.size() <= 1, found.size() + " na mesma árvore");
                 for (BarkEye eye : found) {
                     eyes++;

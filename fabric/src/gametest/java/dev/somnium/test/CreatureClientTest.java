@@ -262,6 +262,15 @@ public class CreatureClientTest implements FabricClientGameTest {
         shot("sonambulo_e_insone_revelado");
         server(p -> {
             clear(p.level());
+            p.setGameMode(GameType.CREATIVE); // não é presa: ele fica parado
+            var ram = spawn(p.level(), SomniumEntities.SLEEPLESS_RAM, 0, 4, 160);
+            ram.hurtServer(p.level(), p.level().damageSources().playerAttack(p), 1);
+        });
+        client.waitTicks(60); // o aviso já acabou
+        shot("insone_revelado_parado");
+        server(p -> p.setGameMode(GameType.SURVIVAL));
+        server(p -> {
+            clear(p.level());
             for (int y = 1; y <= 5; y++) p.level().setBlock(STAGE.offset(3, y, 7), SomniumBlocks.PARALYSIS_LOG.defaultBlockState(), 2);
             spawn(p.level(), SomniumEntities.BARK_EYE, 3, 6, 180).setNoAi(false);
             p.level().getEntitiesOfClass(dev.somnium.entity.BarkEye.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).getFirst().attach(STAGE.offset(3, 2, 7), net.minecraft.core.Direction.NORTH);

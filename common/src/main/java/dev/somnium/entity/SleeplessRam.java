@@ -43,7 +43,8 @@ import net.minecraft.world.phys.Vec3;
 public class SleeplessRam extends TruceMob {
     private static final double REVEAL_RANGE = 3;
     private static final EntityDataAccessor<Boolean> REVEALED = SynchedEntityData.defineId(SleeplessRam.class, EntityDataSerializers.BOOLEAN);
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), WALK = RawAnimation.begin().thenLoop("walk");
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), WALK = RawAnimation.begin().thenLoop("walk"),
+        IDLE_REVEALED = RawAnimation.begin().thenLoop("idle_revealed"), WALK_REVEALED = RawAnimation.begin().thenLoop("walk_revealed");
 
     public SleeplessRam(EntityType<? extends SleeplessRam> type, Level level) { super(type, level, Truce.DREAM); }
 
@@ -128,7 +129,7 @@ public class SleeplessRam extends TruceMob {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(this.<SleeplessRam>movement(ram -> ram.walkAnimation.speed() > 0.015F ? WALK : IDLE),
+        controllers.add(this.<SleeplessRam>movement(ram -> ram.walkAnimation.speed() > 0.015F ? ram.isRevealed() ? WALK_REVEALED : WALK : ram.isRevealed() ? IDLE_REVEALED : IDLE),
             new AnimationController<SleeplessRam>("action", 2, test -> PlayState.STOP)
                 .triggerableAnim("reveal", RawAnimation.begin().thenPlay("reveal"))
                 .triggerableAnim("charge", RawAnimation.begin().thenPlay("charge")));

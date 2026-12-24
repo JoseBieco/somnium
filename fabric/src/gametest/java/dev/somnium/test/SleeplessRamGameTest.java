@@ -25,6 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -242,7 +243,7 @@ public class SleeplessRamGameTest {
     }
 
     /** Quantos de 400 rebanhos nascidos a esta distância do centro trazem um Insone. */
-    private static int herds(GameTestHelper helper, int distance, Difficulty difficulty) {
+    private static int herds(GameTestHelper helper, int distance, Difficulty difficulty, EntitySpawnReason reason) {
         var level = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         var at = new BlockPos(-distance, 210, 0);
         level.setChunkForced(at.getX() >> 4, 0, true);
@@ -255,8 +256,8 @@ public class SleeplessRamGameTest {
             first.snapTo(Vec3.atBottomCenterOf(at), 0, 0);
             second.snapTo(Vec3.atBottomCenterOf(at), 0, 0);
             var instance = new DifficultyInstance(difficulty, 0, 0, 0);
-            var group = first.finalizeSpawn(level, instance, EntitySpawnReason.CHUNK_GENERATION, null);
-            second.finalizeSpawn(level, instance, EntitySpawnReason.CHUNK_GENERATION, group);
+            var group = first.finalizeSpawn(level, instance, reason, null);
+            second.finalizeSpawn(level, instance, reason, group);
             List<SleeplessRam> impostors = level.getEntitiesOfClass(SleeplessRam.class, where);
             helper.assertTrue(impostors.size() <= 1, impostors.size() + " no mesmo rebanho");
             for (SleeplessRam ram : impostors) {
@@ -269,18 +270,21 @@ public class SleeplessRamGameTest {
         return found;
     }
 
-    /** Espera a área carregar: antes disso, a busca não enxerga quem nasceu nela. */
-    @GameTest(maxTicks = 400)
+    @GameTest(maxTicks = 100)
     public void rebanho(GameTestHelper helper) {
         var level = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         for (int distance : new int[] {150, 300}) level.setChunkForced(-distance >> 4, 0, true);
-        helper.startSequence().thenWaitUntil(() -> {
-            for (int distance : new int[] {150, 300}) helper.assertTrue(level.isPositionEntityTicking(new BlockPos(-distance, 210, 0)), "a área não carregou");
-        }).thenExecute(() -> {
-            int far = herds(helper, 300, Difficulty.NORMAL), near = herds(helper, 150, Difficulty.NORMAL), peaceful = herds(helper, 300, Difficulty.PEACEFUL);
-            helper.assertTrue(far >= 95 && far <= 170, far + " de 400 rebanhos");
-            helper.assertTrue(near == 0, near + " a 150 blocos do centro");
-            helper.assertTrue(peaceful == 0, peaceful + " no Pacífico");
-        }).thenSucceed();
+        NightmareArena.await(level, new BlockPos(-150, 210, 0), new BlockPos(-300, 210, 0));
+        var born = EntitySpawnReason.CHUNK_GENERATION;
+        int far = herds(helper, 300, Difficulty.NORMAL, born), near = herds(helper, 150, Difficulty.NORMAL, born), peaceful = herds(helper, 300, Difficulty.PEACEFUL, born), later = herds(helper, 300, Difficulty.NORMAL, EntitySpawnReason.NATURAL);
+        var rules = level.getGameRules();
+        rules.set(GameRules.SPAWN_MONSTERS, false, level.getServer());
+        int off = herds(helper, 300, Difficulty.NORMAL, born);
+        rules.set(GameRules.SPAWN_MONSTERS, true, level.getServer());
+        helper.assertTrue(far >= 95 && far <= 170, far + " de 400 rebanhos");
+        helper.assertTrue(near == 0, near + " a 150 blocos do centro");
+        helper.assertTrue(peaceful == 0, peaceful + " no Pacífico");
+        helper.assertTrue(later == 0 && off == 0, later + " em área já gerada, " + off + " com spawn_monsters desligado");
+        helper.succeed();
     }
 }

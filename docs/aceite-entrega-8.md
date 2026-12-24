@@ -61,9 +61,14 @@ O jogador A usava um elmo de Lunarita; o B, nada. Um mod auxiliar colocava as cr
 | Olho aberto, lágrima e pássaro no ar | os dois veem |
 | Conexão | ninguém foi desconectado |
 
+## Revisão independente
+
+Nenhum defeito grave. Corrigidos: o Insone revelado fechava a boca e parecia disfarçado de novo; Insone e Olho nasciam com a regra `spawn_monsters` desligada; o Insone também vinha em rebanhos nascidos depois, em áreas já exploradas; e o README errava o que acorda o Sonâmbulo.
+
 ## O que falta
 
 - Partidas de pessoas: se o Sonâmbulo dá chance de escapar, se o Insone engana e se a quantidade agrada.
 - O jogador das medições fica parado. Quem anda encontra mais criaturas do que a tabela mostra.
-- Numa rodada da suíte, o XP do Cuco não estava mais no chão um segundo depois da morte. Em 24 repetições isoladas ele caiu sempre. O teste agora confere no tick da morte, e a causa não foi achada.
+- Numa rodada da suíte, um segundo depois da morte do Cuco, o teste não achou o XP no chão. Em 24 repetições isoladas ele caiu sempre, e a revisão não achou causa no mod. O teste agora confere no tick da morte.
+- Um Sonâmbulo acordado que não consegue chegar ao barulho recalcula o caminho com frequência. Esse caso não foi medido à parte.
 - Linux e latência alta não foram testados.

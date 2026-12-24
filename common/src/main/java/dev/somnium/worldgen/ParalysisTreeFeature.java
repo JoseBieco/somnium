@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
 /** Árvore com forma de gente que travou no meio de um gesto: duas pernas, tronco, cabeça, braços e dedos, com teias penduradas. */
@@ -123,6 +124,7 @@ public record ParalysisTreeFeature() implements Feature {
 
         /** Num lado livre do tronco, de 2 a 5 blocos do chão. */
         void eye(int shoulders, int lean) {
+            if (!level.getLevel().getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
             record Spot(BlockPos log, Direction face) {}
             var spots = new ArrayList<Spot>();
             for (int u = 2; u <= Math.min(5, shoulders); u++) for (int f = 0; f <= lean; f++) {

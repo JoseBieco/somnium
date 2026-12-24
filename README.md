@@ -93,7 +93,7 @@ Shattered gears and giant clock hands in amber air, with sand that falls upward.
 | ![Cloud Allay](docs/readme/mob-cloud-allay.png) | **Cloud Allay**<br>20 HP, peaceful<br><br>Ring a Spectral Hand Bell nearby and it opens a rising draft that lifts you through the air. |
 | ![Mist Ram](docs/readme/mob-mist-ram.png) | **Mist Ram**<br>8 HP, peaceful<br><br>Shear it for 1 to 3 Dream Wool and breed it with Spectral Lavender. When hit, it dissolves into mist and reappears a few blocks away. |
 | ![Memory Firefly](docs/readme/mob-memory-firefly.png) | **Memory Firefly**<br>Cannot be hurt<br><br>Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo or a Windmill. |
-| ![Sleepwalker](docs/readme/mob-sleepwalker.png) | **Sleepwalker**<br>26 HP, 5 damage<br><br>Walks in its sleep and wakes to noise: running, jumping, breaking blocks, shooting. It goes to where it *heard* you, so stop, sneak and step aside.<br><br>**Drops:** 0 to 1 Raw Lunarite, rarely a Cloud Step book |
+| ![Sleepwalker](docs/readme/mob-sleepwalker.png) | **Sleepwalker**<br>26 HP, 5 damage<br><br>Walks in its sleep and wakes to noise: walking nearby, running, jumping, breaking or placing blocks. It goes to where it *heard* you, so stop, sneak and step aside.<br><br>**Drops:** 0 to 1 Raw Lunarite, rarely a Cloud Step book |
 | ![Sleepless Ram](docs/readme/mob-sleepless-ram.png) | **Sleepless Ram**<br>16 HP, 6 damage<br><br>Hides among Mist Rams, but never blinks or grazes. Come within 3 blocks, or try to shear it, and it opens its mouth and charges in a straight line.<br><br>**Drops:** 1 to 3 Dream Wool |
 
 ### The Nightmare
