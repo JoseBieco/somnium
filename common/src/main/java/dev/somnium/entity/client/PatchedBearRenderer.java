@@ -9,6 +9,9 @@ import dev.somnium.entity.PatchedBear;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
@@ -20,6 +23,9 @@ public class PatchedBearRenderer extends GeoEntityRenderer<PatchedBear, LivingEn
         withRenderLayer(renderer -> new ItemInHandGeoLayer<>(context, renderer, "arm_right", "arm_left"));
         shadowRadius = 0.25F;
     }
+
+    @Override
+    public @Nullable RenderType getRenderType(LivingEntityRenderState state, Identifier texture) { return state.isInvisible ? super.getRenderType(state, texture) : RenderTypes.entityCutoutCull(texture); }
 
     @Override
     public void addRenderData(PatchedBear bear, @Nullable Void related, LivingEntityRenderState state, float partialTick) { state.addGeckolibData(MENDED, bear.isMended()); }

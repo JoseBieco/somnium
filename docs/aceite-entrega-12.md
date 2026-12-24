@@ -8,9 +8,9 @@
 | Da trilha à varanda sem quebrar nem pôr bloco | Provado nos quatro giros: `ManorGameTest.percurso` |
 | Nenhum trecho de parede com mais de 5×5 sem relevo; nenhum cômodo vazio | Conferido em foto, sem medida automática |
 | Seis mundos: nenhum cortado, soterrado ou sobreposto | Provado: `ManorWorldsMeasure`, seis sementes, 0 vãos, 0 blocos de terreno ou árvore dentro, 0 lugares por cima, Quarto alcançado em todos |
-| Distância até o mais próximo, meta de 900 | @DIST@ |
-| Luta sem o Ursinho, mediana de 2 a 3,5 minutos | @SEM@ |
-| Luta com o Ursinho, só anotada | @COM@ |
+| Distância até o mais próximo, meta de 900 | Provado: mediana de 831 blocos em seis sementes; o pior caso, 2.623 |
+| Luta sem o Ursinho, mediana de 2 a 3,5 minutos | Provado com vida 440: medianas de 2.453, 2.561 e 2.500 ticks em três medidas de dez lutas, sem mortes |
+| Luta com o Ursinho, só anotada | 1.960 ticks, cerca de 1 min 38 s, em dez lutas, sem mortes |
 | O Ursinho não se perde nem se duplica | Provado: `PatchedBearGameTest`, 8 testes, também no Criativo |
 | Mapa em metade dos baús do Quarto Trancado | 22 de 40 baús num mundo de verdade, todos marcando a casa |
 | Shaders; dois computadores | **Não provado** |
@@ -32,7 +32,7 @@ Nada crítico. Corrigido:
 |---|---|---|
 | No Criativo, o Ursinho e o item dele se copiavam | A pilha é trocada, não gasta | `criativo`, falhou antes |
 | O som do conserto apontava para um arquivo que não existe | Nome certo; a suíte agora confere todos os arquivos de som | `registroEArquivoCombinam` |
-| A ilha do Casarão podia, raramente, cortar uma Cripta ou um Observatório | Distância mínima maior | Pela conta; o caso não foi reproduzido |
+| A ilha do Casarão podia, raramente, cortar uma Cripta ou um Observatório | Distância mínima maior para esses dois e para o Mostrador. A grade passou de 28 para 24 chunks, para ele não ficar raro | Pela conta; o caso não foi reproduzido. `SpacingGameTest` e `distancia` |
 | Afogar ou sufocar o prendia sentado; o item destruído levava junto o que guardava | Só um agressor o derruba; o item solta o conteúdo | `semAgressor`, falhou antes |
 | Segurar o clique punha lã na mão dele, ou o soltava logo depois de pegar | Pausa de 10 ticks | `consertar`, `levar` |
 | Levado e trazido de volta ao Casarão, não seguia mais ninguém; em andares diferentes, esperava parado | Volta a seguir se posto na casa; depois de 2 segundos sem caminho, vai até o amigo | Sem teste |
@@ -47,4 +47,8 @@ Ficam como estão:
 
 ## Testes automáticos
 
-@SUITE@
+492 GameTests e os testes de regras aprovados. Os sete testes de tela passam, em duas partes: os quatro primeiros numa rodada, os três últimos em outra.
+
+- O teste de tela das criaturas achou o Ursinho desenhado dos dois lados, o que riscaria as peças finas. Corrigido.
+- O teste da Névoa falhou uma vez porque tirou a foto antes de o terreno aparecer. O teste agora espera; a Névoa não mudou.
+- `ManorClientTest` (fotos e mapa) e `ManorWorldsMeasure` rodam à parte, fora da suíte.

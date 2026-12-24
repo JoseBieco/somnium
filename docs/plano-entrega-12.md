@@ -17,7 +17,7 @@
 | Acréscimos | Cozinha a oeste do jantar e torre de escada a sudeste, que vieram do desenho da forma A |
 | Sótão | Escada de mão dentro da chaminé, a partir da lareira do corredor |
 | Terreno | `ManorStructure` com `ManorIslandPiece`: ilha própria, entre nove pontos vizinhos, fica no que tem a borda mais nivelada, perto do alto do relevo; na altura média ela nascia num poço. Rampa de 12 blocos na borda. Uma peça só do código limpa e aterra; os modelos vêm depois dela |
-| Lugar | Conjunto `wardrobe_manor`, `radial_spread`, de 800 blocos para fora, espaçamento 28 e separação 10 (mediana medida: 843 blocos), evitando os seis conjuntos que vêm antes. Os conjuntos pequenos e médios do Pesadelo passam a evitá-lo |
+| Lugar | Conjunto `wardrobe_manor`, `radial_spread`, de 800 blocos para fora, espaçamento 24 e separação 10 (mediana medida: 831 blocos), evitando os seis conjuntos que vêm antes. Os conjuntos pequenos e médios do Pesadelo passam a evitá-lo |
 | Caixa de música do jogador | `small_music_box` |
 
 ## Tarefas

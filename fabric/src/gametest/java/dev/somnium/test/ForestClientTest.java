@@ -51,6 +51,8 @@ public class ForestClientTest implements FabricClientGameTest {
                 plane.setBlock(pos, (pos.getX() % 2 == 0 ? Blocks.SEA_LANTERN : Blocks.COAL_BLOCK).defaultBlockState(), 2);
             p.teleportTo(plane, 0.5, 231, 900.5, java.util.Set.of(), 0, 0, true);
         });
+        client.waitTicks(20); // a troca de dimensão
+        world.getConnection().waitForChunksRender();
         double clear = contrast("nevoa_sem");
         server(p -> fill(p, stage.offset(-6, 1, 3), stage.offset(6, 4, 4), SomniumBlocks.SOLID_MIST));
         double outside = contrast("nevoa_por_fora");
