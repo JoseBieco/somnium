@@ -56,6 +56,26 @@ public class SpacingGameTest {
         helper.succeed();
     }
 
+    /** Nos dados de verdade: cada conjunto novo fica longe de todos os que vêm antes dele. */
+    @GameTest
+    public void conjuntosNovosEvitamOsAnteriores(GameTestHelper helper) {
+        ServerLevel plane = StructureSite.plane(helper);
+        var state = state(plane, 5);
+        var before = new java.util.ArrayList<>(List.of("forgotten_observatory", "broken_dial", "paralysis_crypt", "inverted_pendulum_tower", "allay_gazebo", "hanging_windmill"));
+        for (String id : List.of("dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
+            var placement = set(plane, id).value().placement();
+            int kept = count((x, z) -> {
+                if (!placement.isStructureChunk(state, x, z)) return false;
+                for (String other : before) helper.assertTrue(!state.hasStructureChunkInRange(set(plane, other), x, z, 3), id + " perto de " + other + " em " + x + ", " + z);
+                helper.assertTrue(!id.equals("dream_small") || Math.hypot(x * 16 + 8, z * 16 + 8) >= 240, "Insone perto do centro: " + x + ", " + z);
+                return true;
+            });
+            helper.assertTrue(kept > 50, id + ": só " + kept);
+            before.add(id);
+        }
+        helper.succeed();
+    }
+
     /** Sem os campos novos, vale como antes. */
     @GameTest
     public void semLista(GameTestHelper helper) {

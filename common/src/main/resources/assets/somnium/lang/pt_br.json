@@ -325,5 +325,8 @@
   "subtitles.somnium.cuckoo.pop": "Cuco salta",
   "subtitles.somnium.cuckoo.hurt": "Cuco se fere",
   "subtitles.somnium.cuckoo.death": "Cuco para de vez",
-  "subtitles.somnium.cuckoo.truce": "Cuco cumprimenta"
+  "subtitles.somnium.cuckoo.truce": "Cuco cumprimenta",
+  "item.somnium.crumpled_note": "Bilhete amassado",
+  "item.somnium.crumpled_note.1": "Eles andam dormindo. Não os acorde.",
+  "item.somnium.crumpled_note.2": "Vista a prata daqui e será um deles."
 }

@@ -14,6 +14,8 @@ public final class SomniumStructures {
     public static final StructurePieceType DIAL_PIECE = (StructurePieceType.ContextlessType) DialPiece::new;
     public static final StructureType<CryptStructure> CRYPT = () -> CryptStructure.CODEC;
     public static final StructurePieceType CRYPT_PIECE = (StructurePieceType.ContextlessType) CryptPiece::new;
+    public static final StructureType<MazeStructure> MAZE = () -> MazeStructure.CODEC;
+    public static final StructurePieceType MAZE_PIECE = (StructurePieceType.ContextlessType) MazePiece::new;
 
     private SomniumStructures() {}
 
@@ -25,6 +27,8 @@ public final class SomniumStructures {
         registrar.register(BuiltInRegistries.STRUCTURE_PIECE, Somnium.id("broken_dial"), () -> DIAL_PIECE);
         registrar.register(BuiltInRegistries.STRUCTURE_TYPE, Somnium.id("paralysis_crypt"), () -> CRYPT);
         registrar.register(BuiltInRegistries.STRUCTURE_PIECE, Somnium.id("paralysis_crypt"), () -> CRYPT_PIECE);
+        registrar.register(BuiltInRegistries.STRUCTURE_TYPE, Somnium.id("lavender_maze"), () -> MAZE);
+        registrar.register(BuiltInRegistries.STRUCTURE_PIECE, Somnium.id("lavender_maze"), () -> MAZE_PIECE);
         registrar.register(BuiltInRegistries.STRUCTURE_PLACEMENT, Somnium.id("radial_spread"), () -> RadialSpreadPlacement.CODEC);
     }
 }

@@ -53,6 +53,8 @@
             "dev.somnium.test.TowerGameTest",
             "dev.somnium.test.ChestLootGameTest",
             "dev.somnium.test.BootGameTest",
+            "dev.somnium.test.PlacesGameTest",
+            "dev.somnium.test.MazeGameTest",
             "dev.somnium.test.ClearingGameTest",
             "dev.somnium.test.DimensionGameTest",
             "dev.somnium.test.MistRamGameTest",

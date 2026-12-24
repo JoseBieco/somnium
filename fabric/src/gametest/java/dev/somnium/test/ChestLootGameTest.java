@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 import dev.somnium.Somnium;
+import dev.somnium.item.OreGear;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumItems;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -109,6 +110,34 @@ public class ChestLootGameTest {
             .chance(0.2, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
         roll(helper, "inverted_tower_final").only(SomniumItems.DREAM_HOURGLASS, Items.ENCHANTED_BOOK).levels("temporal_anchor", 1, 3)
             .chance(0.5, "Ampulheta", stack -> stack.is(SomniumItems.DREAM_HOURGLASS)).chance(1, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void pequenasDaUmPontoUm(GameTestHelper helper) {
+        Item lunarite = OreGear.LUNARITE.raw, umbrite = OreGear.UMBRITE.raw, wool = SomniumBlocks.DREAM_WOOL.asItem(), sand = SomniumBlocks.TIME_SAND.asItem();
+        roll(helper, "forgotten_bed").only(Items.PAPER, lunarite, Items.COBWEB, Items.CLOCK).amount(lunarite, 1, 3).amount(Items.COBWEB, 1, 2).amount(Items.PAPER, 1, 1)
+            .chance(1, "bilhete", stack -> stack.is(Items.PAPER) && stack.get(DataComponents.LORE).lines().size() == 2 && stack.has(DataComponents.ITEM_NAME))
+            .chance(0.2, "Relógio", stack -> stack.is(Items.CLOCK));
+        roll(helper, "empty_pen").only(wool, Items.SHEARS, lunarite).amount(wool, 2, 5).amount(lunarite, 1, 2)
+            .chance(1, "tesoura gasta", stack -> stack.is(Items.SHEARS) && stack.getDamageValue() >= stack.getMaxDamage() * 0.39 && stack.getDamageValue() <= stack.getMaxDamage() * 0.81);
+        roll(helper, "statue_circle").only(umbrite, SomniumItems.WAKEFULNESS_ESSENCE, Items.ENCHANTED_BOOK).amount(umbrite, 1, 3).amount(SomniumItems.WAKEFULNESS_ESSENCE, 1, 1)
+            .levels("awakening", 1, 2).chance(0.25, "Despertar", stack -> level(stack, "awakening") > 0);
+        roll(helper, "fallen_hand").only(umbrite, sand).amount(umbrite, 1, 3).amount(sand, 1, 3);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void mediasDaUmPontoUm(GameTestHelper helper) {
+        Item lunarite = OreGear.LUNARITE.ingot, umbrite = OreGear.UMBRITE.ingot, wool = SomniumBlocks.DREAM_WOOL.asItem();
+        roll(helper, "cloud_nursery").only(wool, lunarite, Items.ENCHANTED_BOOK).amount(wool, 2, 4).amount(lunarite, 1, 3).levels("cloud_step", 1, 1)
+            .chance(0.3, "Passo de Nuvem", stack -> level(stack, "cloud_step") > 0);
+        roll(helper, "lavender_maze").only(lunarite, Items.POTION, Items.ENCHANTED_BOOK).amount(lunarite, 2, 4).amount(Items.POTION, 1, 1).levels("lucidity", 1, 1)
+            .chance(1, "Queda Lenta", stack -> stack.is(Items.POTION) && stack.get(DataComponents.POTION_CONTENTS).is(Potions.SLOW_FALLING)).chance(0.4, "Lucidez", stack -> level(stack, "lucidity") > 0);
+        roll(helper, "locked_room").only(umbrite, SomniumItems.WAKEFULNESS_CRYSTAL, Items.ENCHANTED_BOOK).amount(umbrite, 2, 4).amount(SomniumItems.WAKEFULNESS_CRYSTAL, 1, 2).levels("lucidity", 1, 2)
+            .chance(0.3, "Lucidez", stack -> level(stack, "lucidity") > 0);
+        roll(helper, "watchmaker_workshop").only(SomniumItems.SPECTRAL_GEAR, umbrite, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(SomniumItems.SPECTRAL_GEAR, 1, 3).amount(umbrite, 1, 3)
+            .amount(SomniumItems.STELLAR_MEMBRANE, 1, 2).levels("temporal_anchor", 1, 1).chance(0.3, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
         helper.succeed();
     }
 
