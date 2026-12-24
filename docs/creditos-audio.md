@@ -42,6 +42,10 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/sleepless_ram:** `entity/sleepless_ram/charge`, `entity/sleepless_ram/death`, `entity/sleepless_ram/hurt1`, `entity/sleepless_ram/hurt2`, `entity/sleepless_ram/hurt3`, `entity/sleepless_ram/reveal`, `entity/sleepless_ram/truce`
 
+**entity/bark_eye:** `entity/bark_eye/death`, `entity/bark_eye/hurt1`, `entity/bark_eye/hurt2`, `entity/bark_eye/hurt3`, `entity/bark_eye/open`, `entity/bark_eye/shoot`, `entity/bark_eye/truce`
+
+**entity/cuckoo:** `entity/cuckoo/ambient1`, `entity/cuckoo/ambient2`, `entity/cuckoo/death`, `entity/cuckoo/hurt1`, `entity/cuckoo/hurt2`, `entity/cuckoo/hurt3`, `entity/cuckoo/pop`, `entity/cuckoo/truce`, `entity/cuckoo/warning`
+
 **entity/updraft:** `entity/updraft/start`
 
 **item/astral_clock:** `item/astral_clock/use`

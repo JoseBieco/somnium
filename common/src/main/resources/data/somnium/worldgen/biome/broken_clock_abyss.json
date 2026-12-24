@@ -23,6 +23,11 @@
               "type": "somnium:pendulum_specter",
               "weight": 5,
               "count": 1
+            },
+            {
+              "type": "somnium:cuckoo",
+              "weight": 10,
+              "count": 1
             }
           ]
         }

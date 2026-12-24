@@ -57,6 +57,8 @@
             "dev.somnium.test.SleepwalkerGameTest",
             "dev.somnium.test.TruceGameTest",
             "dev.somnium.test.SleeplessRamGameTest",
+            "dev.somnium.test.BarkEyeGameTest",
+            "dev.somnium.test.CuckooGameTest",
             "dev.somnium.test.UpdraftGameTest",
             "dev.somnium.test.FireflyGameTest",
             "dev.somnium.test.DreamCatcherGameTest",

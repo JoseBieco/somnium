@@ -490,5 +490,76 @@
     "sounds": [
       "somnium:entity/sleepless_ram/truce"
     ]
+  },
+  "entity.bark_eye.open": {
+    "subtitle": "subtitles.somnium.bark_eye.open",
+    "sounds": [
+      "somnium:entity/bark_eye/open"
+    ]
+  },
+  "entity.bark_eye.shoot": {
+    "subtitle": "subtitles.somnium.bark_eye.shoot",
+    "sounds": [
+      "somnium:entity/bark_eye/shoot"
+    ]
+  },
+  "entity.bark_eye.hurt": {
+    "subtitle": "subtitles.somnium.bark_eye.hurt",
+    "sounds": [
+      "somnium:entity/bark_eye/hurt1",
+      "somnium:entity/bark_eye/hurt2",
+      "somnium:entity/bark_eye/hurt3"
+    ]
+  },
+  "entity.bark_eye.death": {
+    "subtitle": "subtitles.somnium.bark_eye.death",
+    "sounds": [
+      "somnium:entity/bark_eye/death"
+    ]
+  },
+  "entity.bark_eye.truce": {
+    "subtitle": "subtitles.somnium.bark_eye.truce",
+    "sounds": [
+      "somnium:entity/bark_eye/truce"
+    ]
+  },
+  "entity.cuckoo.ambient": {
+    "subtitle": "subtitles.somnium.cuckoo.ambient",
+    "sounds": [
+      "somnium:entity/cuckoo/ambient1",
+      "somnium:entity/cuckoo/ambient2"
+    ]
+  },
+  "entity.cuckoo.warning": {
+    "subtitle": "subtitles.somnium.cuckoo.warning",
+    "sounds": [
+      "somnium:entity/cuckoo/warning"
+    ]
+  },
+  "entity.cuckoo.pop": {
+    "subtitle": "subtitles.somnium.cuckoo.pop",
+    "sounds": [
+      "somnium:entity/cuckoo/pop"
+    ]
+  },
+  "entity.cuckoo.hurt": {
+    "subtitle": "subtitles.somnium.cuckoo.hurt",
+    "sounds": [
+      "somnium:entity/cuckoo/hurt1",
+      "somnium:entity/cuckoo/hurt2",
+      "somnium:entity/cuckoo/hurt3"
+    ]
+  },
+  "entity.cuckoo.death": {
+    "subtitle": "subtitles.somnium.cuckoo.death",
+    "sounds": [
+      "somnium:entity/cuckoo/death"
+    ]
+  },
+  "entity.cuckoo.truce": {
+    "subtitle": "subtitles.somnium.cuckoo.truce",
+    "sounds": [
+      "somnium:entity/cuckoo/truce"
+    ]
   }
 }
