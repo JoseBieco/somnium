@@ -72,3 +72,18 @@ Nenhum defeito grave. Corrigidos: o Insone revelado fechava a boca e parecia dis
 - Numa rodada da suíte, um segundo depois da morte do Cuco, o teste não achou o XP no chão. Em 24 repetições isoladas ele caiu sempre, e a revisão não achou causa no mod. O teste agora confere no tick da morte.
 - Um Sonâmbulo acordado que não consegue chegar ao barulho recalcula o caminho com frequência. Esse caso não foi medido à parte.
 - Linux e latência alta não foram testados.
+
+## Ajuste depois da partida (1.1.0-alpha.3)
+
+O usuário andou pelos biomas e quase não encontrou criaturas. O teto de 4 hostis no Sonho deixou de valer, a pedido dele. A medição agora usa um jogador que anda a passo normal por 5 minutos em cada bioma, nos mundos 11, 22 e 33, e conta criaturas diferentes à vista, a até 48 blocos.
+
+| À vista, soma dos 3 mundos | alpha.2 | alpha.3 |
+|---|---|---|
+| Sonâmbulos no Bosque | 21 | 73 |
+| Insones nos Campos | 14 | 65 (com 20% de chance de rebanho; a versão final usa 15%) |
+| Cucos no Abismo | 18 | 55 |
+
+- Bosque: `energy_budget` de 0,10 para 0,35 e grupos de 1 a 3. Dá em média 7 a 11 hostis a até 64 blocos; eram 2 a 3 onde não havia Pesadelo por perto.
+- Campos: chance de rebanho por chunk de 10% para 15%, e Insone em metade deles.
+- Abismo: Cuco com peso 20 e grupos de 1 a 2, Phantom Abissal de 1 a 3, Espectro com peso 10.
+- Floresta: sem mudança. Já tem de 20 a 35 hostis a até 64 blocos.

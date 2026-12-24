@@ -234,6 +234,21 @@ public class CreatureClientTest implements FabricClientGameTest {
         });
         client.waitTicks(20);
         shot("conjunto_vigilia");
+        server(p -> {
+            clear(p.level());
+            for (int i = 0; i < 4; i++) {
+                var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                stand.snapTo(STAGE.getX() + 2.5 - i * 1.4, STAGE.getY() + 1, STAGE.getZ() + 3, 180 * (1 - i % 2), 0);
+                stand.setShowArms(true);
+                String metal = i < 2 ? "lunarite_" : "umbrite_";
+                var pieces = java.util.Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD, "helmet", net.minecraft.world.entity.EquipmentSlot.CHEST, "chestplate", net.minecraft.world.entity.EquipmentSlot.LEGS, "leggings",
+                    net.minecraft.world.entity.EquipmentSlot.FEET, "boots", net.minecraft.world.entity.EquipmentSlot.MAINHAND, i % 2 == 0 ? "spear" : "sword");
+                pieces.forEach((slot, piece) -> stand.setItemSlot(slot, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(dev.somnium.Somnium.id(metal + piece)))));
+                p.level().addFreshEntity(stand);
+            }
+        });
+        client.waitTicks(20);
+        shot("conjuntos_minerios");
         server(p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(STAGE).inflate(20)).forEach(e -> e.discard()));
         world.getServer().runCommand("difficulty peaceful");
     }

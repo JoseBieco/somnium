@@ -53,7 +53,8 @@
         "min_delay": 1200,
         "max_delay": 3600
       }
-    }
+    },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.15
   },
   "carvers": [],
   "downfall": 0.5,

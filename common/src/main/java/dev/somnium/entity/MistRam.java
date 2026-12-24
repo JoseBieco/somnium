@@ -104,11 +104,11 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
     /** Fecha os olhos por 4 ticks a cada 4 a 7 segundos. É o que falta ao Insone. */
     public boolean isBlinking() { return (tickCount + getId() * 31) % (80 + getId() % 61) < 4; }
 
-    /** Um terço dos rebanhos que nascem com o mundo traz um Insone no meio. O primeiro do grupo chega sem {@code groupData}. */
+    /** Metade dos rebanhos que nascem com o mundo traz um Insone no meio. O primeiro do grupo chega sem {@code groupData}. */
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData groupData) {
         boolean herd = groupData == null && reason == EntitySpawnReason.CHUNK_GENERATION && level.getLevel().getGameRules().get(GameRules.SPAWN_MONSTERS);
-        if (herd && difficulty.getDifficulty() != Difficulty.PEACEFUL && Math.hypot(getX(), getZ()) >= SomniumEntities.DREAM_SAFE_RADIUS && random.nextInt(3) == 0) {
+        if (herd && difficulty.getDifficulty() != Difficulty.PEACEFUL && Math.hypot(getX(), getZ()) >= SomniumEntities.DREAM_SAFE_RADIUS && random.nextBoolean()) {
             SleeplessRam impostor = SomniumEntities.SLEEPLESS_RAM.create(level.getLevel(), reason);
             if (impostor != null) {
                 impostor.snapTo(getX(), getY(), getZ(), getYRot(), 0);

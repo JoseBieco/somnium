@@ -842,48 +842,246 @@ def head_eye():
 
 # Lunarita: lisa, com meias-luas. Umbrita: angulosa, com veios vermelhos.
 MINERAL = {
-    'lunarite': {'o': (52, 62, 98), 'd': (104, 122, 168), 'm': (150, 172, 212), 'l': (194, 212, 238), 'w': (238, 246, 255), 'a': (72, 104, 190), 'A': (110, 158, 240), 's': (120, 102, 164), 'k': (74, 60, 112)},
-    'umbrite': {'o': (16, 9, 26), 'd': (40, 24, 58), 'm': (62, 38, 88), 'l': (94, 62, 126), 'w': (138, 100, 172), 'a': (170, 30, 52), 'A': (244, 78, 84), 's': (64, 54, 80), 'k': (33, 27, 44)},
+    'lunarite': {'o': (52, 62, 98), 'd': (104, 122, 168), 'm': (150, 172, 212), 'l': (194, 212, 238), 'w': (238, 246, 255), 'a': (72, 104, 190), 'A': (110, 158, 240), 's': (120, 102, 164), 'k': (62, 50, 96), 'S': (150, 132, 190)},
+    'umbrite': {'o': (16, 9, 26), 'd': (40, 24, 58), 'm': (62, 38, 88), 'l': (94, 62, 126), 'w': (138, 100, 172), 'a': (170, 30, 52), 'A': (244, 78, 84), 's': (64, 54, 80), 'k': (33, 27, 44), 'S': (86, 74, 104)},
 }
-# m: metal, a e A: detalhe, s: cabo. O contorno e a luz saem da silhueta.
+# m: metal, a e A: detalhe. O contorno e a luz saem da silhueta.
 MINERAL_ICONS = {
     'lunarite': {
-        'sword': ['', '.............m', '............mm', '...........mAm', '..........mAm', '.........mAm', '........mAm', '.......mAm', '...m..mAm', '..m..mAm', '..mm.am', '...mmm', '...smmm', '..s...mm', '.A'],
-        'pickaxe': ['', '....mmmmm', '..mmmmmmmmm', '........mAmm', '.........mmmm', '........s.mmm', '.......s...mmm', '......s....mmm', '.....s.....mmm', '....s......mm', '...s.......mm', '..s........m', '.s', '', ''],
-        'axe': ['', '.......mmm', '.....mmmmmm', '....mmmmmmms', '....mAmmmmsm', '....mAmmmsmm', '....mAmmsm', '.....mmsm', '......s', '.....s', '....s', '...s', '..s', '', ''],
-        'shovel': ['', '..........mmm', '.........mmmmm', '........mmAAmm', '........mAmmmm', '........mmmmm', '.........smm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', ''],
-        'hoe': ['', '....mmmmm', '...mmmmmmmm', '...m....mAmm', '.........mmm', '.........s', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', '.s', ''],
-        'spear': ['', '............mm', '...........mAm', '..........mAm', '.........mmm', '........amm', '.......sa', '......s', '.....s', '....s', '...s', '..s', '.s', '', ''],
-        'helmet': ['', '', '.....mmmmmm', '....mmmmmmmm', '...mmmmAmmmmm', '...mmmAAmmmmm', '...mmmAAmmmmm', '...mmmmAAmmmm', '...mmmmmmmmmm', '...mmm....mmm', '...mmm....mmm', '...mm......mm'],
-        'chestplate': ['', '..mmm....mmm', '.mmmmm..mmmmm', '.mmmmmmmmmmmm', '.mmmmmmAmmmmm', '..m.mmAAmmm.m', '....mmAAmmm', '....mmmAAmm', '....mmmmmmm', '....mmmmmmm', '....maaaaam', '....mmmmmmm', '.....mmmmm'],
-        'leggings': ['', '....mmmmmmm', '....maaaaam', '....mmmmmmm', '....mmmmmmm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm', '....mAm.mAm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm', '....mmm.mmm'],
-        'boots': ['', '', '', '...mmm...mmm', '...mam...mam', '...mmm...mmm', '...mmm...mmm', '...mmm...mmm', '..mmmm...mmmm', '.mmmmm...mmmmm', '.mAmmm...mmmAm', '.mmmmm...mmmmm'],
         'ingot': ['', '', '', '', '', '......mmmmm', '....mmmmmmmm', '..mmmmmmmmmmm', '..mmmmAAmmmmm', '..mmmAAmmmmmm', '..mmmmmmmmmm', '..mmmmmmmm', '..mmmmm'],
         'raw': ['', '', '......mmm', '....mmmmmm', '...mmmAAmmm', '..mmmAAmmmmm', '..mmmAmmmmmmm', '..mmmAAmmmmmm', '..mmmmAAmmmmm', '...mmmmmmmmm', '...mmmmmmmm', '.....mmmmm'],
     },
     'umbrite': {
-        'sword': ['', '............mm', '...........mmm', '..........mAm', '.........mAmm', '........mAm', '......mmAm', '.......Amm', '..m..mAm', '.mmmmAmm', '...mmam', '...mmm', '..s.mmm', '.s....m', 'A'],
-        'pickaxe': ['', '..mmmmm', '...mmmAmmm', '......mAAmm', '.........mmmm', '........s.mAmm', '.......s..mAm', '......s....Amm', '.....s.....mm', '....s......mmm', '...s........m', '..s.........m', '.s', '', ''],
-        'axe': ['', '...m...mm', '....mmmmmmm', '....mmmAmmms', '....mAAmmmsm', '...mmAmmmsmmm', '....mAmmsm', '...mmmmsm', '......s', '.....s', '....s', '...s', '..s', '', ''],
-        'shovel': ['', '............mm', '.........mmmmm', '........mmmAmm', '........mmAmm', '........mAAmm', '........msmm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', ''],
-        'hoe': ['', '...mmmmmm', '..mm.mmAAmm', '..m.....mAmm', '..m......mm', '.........sm', '........s', '.......s', '......s', '.....s', '....s', '...s', '..s', '.s', ''],
-        'spear': ['', '.............m', '...........mmm', '.........mmAm', '..........Amm', '........mam', '.......smmm', '......s.m', '.....s', '....s', '...s', '..s', '.s', '', ''],
-        'helmet': ['', '..m.........m', '..mm..mm...mm', '..mmmmmmmmmmm', '...mmmmAmmmm', '...mmmmAmmmm', '...mmmAAmmmm', '...mmmAmmmmm', '...mmmmmmmmm', '...mm.....mm', '...mmm...mmm', '....m.....m'],
-        'chestplate': ['.m..........m', '.mmmm....mmmm', '..mmmm..mmmm', '.mmmmmmmmmmmm', '.mm.mmAmmm.mm', '..m.mmAAmm.m', '....mmmAmm', '....mmAAmm', '....mmAmmm', '....mmmmmm', '....mammam', '....mmmmmm', '.....m..m'],
-        'leggings': ['', '....mmmmmmm', '....mmaaamm', '...mmmmmmmmm', '....mmmmmmm', '....mAm.mAm', '....mAm.mAm', '...mmmm.mmmm', '....mAm.mAm', '....mmm.mmm', '....mmm.mmm', '....mm...mm', '....m.....m'],
-        'boots': ['', '', '..m........m', '..mmmm..mmmm', '...mAm..mAm', '...mAm..mAm', '...mmm..mmm', '..mmmm..mmmm', '...mmm..mmm', '..mmmm..mmmm', '.mmaam..maamm', 'mmmmmm..mmmmmm'],
         'ingot': ['', '', '', '', '', '......mmmmm', '....mmmmAmmm', '..mmmmmAAmmmm', '..mmmmAmmmmmm', '..mmAAmmmmmmm', '..mAmmmmmmm', '..mmmmmmmm', '..mmmmm'],
         'raw': ['', '.......m', '......mmm..m', '...m.mmAmmmm', '...mmmmAmmmm', '..mmmmAAmmmm', '..mmAmAmmmmmm', '...mAAmmmAmm', '..mmmAmmAAmmm', '..mmmmmmAmmm', '....mmmmmmm', '.....mm.mm'],
     },
 }
 
-# As quatro peças de Vigília da Entrega 7: o mesmo azul, com ouro no encaixe.
-VIGIL_TOOLS = {
-    'axe': ['', '...m...mm', '...mm.mmmm', '...mmmmmmms', '...mmmmmAsa', '...mmmmAsAa', '...mm.mmaam', '...m...sa', '.......s', '......s', '.....s', '....s', '...a', '..A', ''],
-    'shovel': ['', '...........mmm', '.........mmmmm', '........mmmmmm', '........mmmmmm', '........mmmmm', '........aAmm', '.......aAa', '.......sa', '......s', '.....s', '....s', '...a', '..A', ''],
-    'hoe': ['', '...mmmmmm', '..mmmmmmmAa', '..mm...mmAsa', '..m.....aaa', '.........s', '........s', '.......s', '......s', '.....s', '....s', '...a', '..A', '', ''],
-    'spear': ['', '.............m', '...........mm', '..........mmm', '.........mmm', '.......a.mm', '.......aAa', '.......saa', '......s.', '.....s', '....s', '...s', '..a', '.A', ''],
+# Um molde por peça, nas proporções dos itens do jogo; cada metal muda as cores e alguns pixels.
+# o d m l w: metal, do contorno ao brilho. k s S: cabo. a A: detalhe.
+GEAR = {
+    'helmet': [
+        '................',
+        '................',
+        '................',
+        '.....oooooo.....',
+        '....owllllmo....',
+        '...owlllllmmo...',
+        '...owllmmmmmo...',
+        '...ollmmmmmdo...',
+        '...olmoooomdo...',
+        '...olmoooomdo...',
+        '...oldo..oddo...',
+        '....oo....oo....',
+        '................',
+        '................',
+        '................',
+        '................',
+    ],
+    'chestplate': [
+        '................',
+        '................',
+        '.oooo......oooo.',
+        '.owllo....olmmo.',
+        '.owlllooooolmdo.',
+        '.ollmwlllllmddo.',
+        '..oomwllllmmoo..',
+        '...oowllllmmo...',
+        '....ollllmmmo...',
+        '....ollllmmdo...',
+        '....olllmmmdo...',
+        '....olmmmmddo...',
+        '.....odddddo....',
+        '......ooooo.....',
+        '................',
+        '................',
+    ],
+    'leggings': [
+        '................',
+        '................',
+        '...oooooooooo...',
+        '...owwllllllo...',
+        '...owllmmmmdo...',
+        '...owllmmmmdo...',
+        '...owlmoolmdo...',
+        '...owlmo.olmo...',
+        '...ollmo.olmo...',
+        '...ollmo.olmo...',
+        '...ollmo.olmo...',
+        '...olmdo.omdo...',
+        '...olmdo.omdo...',
+        '...ooooo.oooo...',
+        '................',
+        '................',
+    ],
+    'boots': [
+        '................',
+        '................',
+        '................',
+        '...oooo..oooo...',
+        '...owlo..owlo...',
+        '...owlo..owlo...',
+        '...olmo..olmo...',
+        '...olmo..olmo...',
+        '..oollo..ollmo..',
+        '.owllmo..olmmmo.',
+        '.olmmdo..olmmdo.',
+        '.oooooo..oooooo.',
+        '................',
+        '................',
+        '................',
+        '................',
+    ],
+    'sword': [
+        '.............ooo',
+        '............owlo',
+        '...........owlmo',
+        '..........owlmo.',
+        '.........owlmo..',
+        '........owlmo...',
+        '..oo...owlmo....',
+        '..olo.owlmo.....',
+        '..odlowlmo......',
+        '...odllmo.......',
+        '...oodmo........',
+        '..ksoddoo.......',
+        '.kSsooldlo......',
+        'okSk..oodo......',
+        'olmo....oo......',
+        '.oo.............',
+    ],
+    'pickaxe': [
+        '................',
+        '....oooooo......',
+        '...owwlllmoko...',
+        '....oooommsSko..',
+        '.......okSsdo...',
+        '........kSsmmo..',
+        '.......kSskomo..',
+        '......kSsk.olo..',
+        '.....kSsk..olo..',
+        '....kSsk...owo..',
+        '...kSsk....owo..',
+        '..kSsk......o...',
+        '.kSsk...........',
+        '.ksk............',
+        '..k.............',
+        '................',
+    ],
+    'axe': [
+        '................',
+        '.......ooo......',
+        '......owllo.....',
+        '.....owllmoko...',
+        '....owllmmSsk...',
+        '....ollmmSskmo..',
+        '....oolmSskmmo..',
+        '......ookskddo..',
+        '......kSsoodo...',
+        '.....kSsk..o....',
+        '....kSsk........',
+        '...kSsk.........',
+        '..kSsk..........',
+        '..ksk...........',
+        '...k............',
+        '................',
+    ],
+    'shovel': [
+        '................',
+        '...........ooo..',
+        '.........oowllo.',
+        '........owllmmo.',
+        '........ollmmmo.',
+        '........olmmddo.',
+        '.........kmddo..',
+        '........kSkoo...',
+        '.......kSsk.....',
+        '......kSsk......',
+        '.....kSsk.......',
+        '....kSsk........',
+        '...kSsk.........',
+        '..kSsk..........',
+        '..ksk...........',
+        '...k............',
+    ],
+    'hoe': [
+        '................',
+        '......oooo......',
+        '.....owwllooko..',
+        '......oolmmSsk..',
+        '........okSsko..',
+        '........kSskmo..',
+        '.......kSskomo..',
+        '......kSsk.oo...',
+        '.....kSsk.......',
+        '....kSsk........',
+        '...kSsk.........',
+        '..kSsk..........',
+        '..ksk...........',
+        '...k............',
+        '................',
+        '................',
+    ],
+    'spear': [
+        '............oooo',
+        '..........oowwlo',
+        '.........owwllmo',
+        '........owllmmo.',
+        '........ollmmdo.',
+        '.......oolmmdo..',
+        '.......kSmmddo..',
+        '......kSskoodo..',
+        '.....kSsk..oo...',
+        '....kSsk........',
+        '...kSsk.........',
+        '..kSsk..........',
+        '.kaAk...........',
+        'kaAk............',
+        'kAk.............',
+        '.k..............',
+    ],
 }
+# x,y,cor sobre o molde. Lunarita: meia-lua. Umbrita: pontas curtas e veio vermelho. Vigília: encaixe de ouro.
+GEAR_MARKS = {
+    'lunarite': {
+        'helmet': '8,4,a 7,5,a 8,5,A 7,6,a 8,6,A 8,7,a 9,7,a 9,4,a',
+        'chestplate': '8,4,a 7,5,a 8,5,A 6,6,a 7,6,A 6,7,a 7,7,A 7,8,a 8,8,A 8,9,a 5,11,a 6,11,a 7,11,A 8,11,a 9,11,a 10,11,a',
+        'leggings': '4,4,a 5,4,A 6,4,a 7,4,a 8,4,a 9,4,a 10,4,a 11,4,a 5,9,A 10,9,A',
+        'boots': '4,4,A 5,4,a 10,4,A 11,4,a',
+        'sword': '5,9,a 4,9,A 5,10,a 11,4,A 9,6,A 2,13,A',
+        'pickaxe': '11,3,A 12,6,A',
+        'axe': '7,4,A 6,5,A 7,6,A',
+        'shovel': '10,4,A 10,5,A',
+        'hoe': '10,3,A',
+        'spear': '12,3,A 11,4,A 10,5,A',
+    },
+    'umbrite': {
+        'helmet': '2,1,o 3,1,o 12,1,o 13,1,o 2,2,o 3,2,w 4,2,o 11,2,o 12,2,l 13,2,o 2,3,o 3,3,l 4,3,o 11,3,o 12,3,m 13,3,o 3,4,o 4,4,l 12,4,o 8,4,A 7,5,A 8,6,A 8,7,a 5,9,o 6,9,. 9,9,.',
+        'chestplate': '1,1,o 0,2,o 1,2,w 2,2,l 14,1,o 13,2,m 14,2,l 15,2,o 8,5,A 7,6,A 7,7,A 8,8,A 8,9,a 7,10,a 5,8,a 8,12,o 8,13,.',
+        'leggings': '7,3,A 8,3,A 9,3,a 5,7,A 5,8,A 4,9,a 10,8,A 11,9,a 5,13,. 6,12,o 6,13,. 9,12,o 9,13,.',
+        'boots': '5,5,A 4,6,A 5,7,a 11,5,A 10,6,A 11,7,a 2,7,o 13,7,o 3,10,a 12,10,a',
+        'sword': '12,2,A 11,3,A 11,4,a 9,5,A 8,6,A 8,7,a 6,8,A 11,1,o 12,1,l 8,4,o 9,4,l 12,6,. 1,13,A 2,13,a',
+        'pickaxe': '7,2,A 8,3,A 12,6,A 12,7,A 11,9,a 4,1,o 3,2,. 4,2,l 3,1,. 4,3,o 14,8,o',
+        'axe': '6,4,A 7,4,A 7,5,A 6,6,a 4,2,o 5,2,o 5,3,l 4,3,o 3,4,. 4,4,l',
+        'shovel': '12,2,A 11,3,A 11,4,A 10,5,a 14,1,o 13,1,l 13,0,o',
+        'hoe': '8,2,A 9,3,A 4,2,o 5,2,l 5,1,o 4,3,o 12,6,a',
+        'spear': '13,2,A 12,3,A 12,4,a 10,5,A 10,6,a 8,3,o 9,3,l 9,2,o 8,4,o',
+    },
+    'wakefulness': {
+        'axe': '8,6,a 9,6,A 9,7,a 3,11,a 4,11,A 3,12,a',
+        'shovel': '9,6,a 10,6,A 9,7,a 3,12,a 4,12,A',
+        'hoe': '10,4,a 11,4,A 11,5,a 3,11,a 4,11,A',
+        'spear': '8,5,a 8,6,A 9,7,a',
+    },
+}
+
+
+def gear_icon(kind, piece, pal):
+    rows = [list(row) for row in GEAR[piece]]
+    for mark in GEAR_MARKS[kind].get(piece, '').split():
+        x, y, c = mark.split(',')
+        rows[int(y)][int(x)] = c
+    return pixels([''.join(row) for row in rows], pal)
 
 
 def mineral_icon(rows, pal):
@@ -936,57 +1134,116 @@ def mineral_raw_block(kind):
     return im
 
 
-def spear_in_hand(pal, spikes):
-    """32x32, de baixo à esquerda até a ponta em cima à direita, como o modelo do jogo espera."""
+# Ponta da lança na mão, 32x32, no canto de cima à esquerda, como o modelo do jogo espera.
+SPEAR_HEAD = ['oooo......', 'owwloo....', 'owllmmoo..', 'olwllmmdoo', '.olwllmddo', '.olmwlmdo.', '..olmwlo..', '..ommdsSk.', '..oddokSsk', '...oo..kSs']
+
+
+def spear_in_hand(pal, vein=''):
     im = Image.new('RGBA', (32, 32))
-    metal = {}
-    for i in range(24): metal[(2 + i, 29 - i)] = 's'
-    for i in range(8):
-        wide = min(i + 1, 8 - i, 3) if not spikes else (3, 1, 3, 2, 2, 1, 1, 1)[i]
-        for w in range(-wide + 1, wide):
-            x, y = 22 + i + (w + 1) // 2, 9 - i + w // 2
-            if 0 < x < 31 and 0 < y < 31: metal[(x, y)] = 'A' if w == 0 else 'm'
-    for x, y in ((19, 12), (20, 11), (20, 12), (21, 11)): metal[(x, y)] = 'a'
-    for (x, y), c in metal.items():
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            p = (x + dx, y + dy)
-            if p not in metal: im.putpixel(p, rgba(pal['k' if c == 's' else 'o']))
-    for (x, y), c in metal.items():
-        if c == 'm': c = 'w' if (x - 1, y) not in metal or (x, y - 1) not in metal else 'd' if (x + 1, y) not in metal or (x, y + 1) not in metal else 'l'
-        im.putpixel((x, y), rgba(pal[c]))
+    for i in range(8, 31):
+        grip = 15 <= i <= 20
+        for x, y, c in ((i, i, 'A' if grip else 'S'), (i + 1, i, 'a' if grip else 's'), (i, i + 1, 'k')): im.putpixel((x, y), rgba(pal[c]))
+    for x, y, c in ((30, 30, 'l'), (31, 30, 'm'), (30, 31, 'd'), (31, 31, 'o'), (29, 30, 'o')): im.putpixel((x, y), rgba(pal[c]))
+    for y, row in enumerate(SPEAR_HEAD):
+        for x, c in enumerate(row):
+            if c != '.': im.putpixel((x, y), rgba(pal[c]))
+    for mark in vein.split():
+        x, y, c = mark.split(',')
+        im.putpixel((int(x), int(y)), rgba(pal[c]))
     return im
 
 
-def mineral_armor(kind, legs):
+# Armadura vestida. Cada linha é a volta inteira da peça: lado direito | frente | lado esquerdo | costas.
+WORN = {
+    'head': (0, 8, [
+        'ddmmllll|lwwwwwwl|llllmmdd|dmllllmd',
+        'dmmmmmll|mllllllm|llmmmmmd|dmmllmmd',
+        'dmmmmmml|lmmllmml|lmmmmmmd|dmmllmmd',
+        'odmmmmmm|loommool|mmmmmmdo|dmmmmmmd',
+        'oddmmmml|m......m|lmmmmddo|dmmmmmmd',
+        '.oddddmm|m......m|mmddddo.|oddmmddo',
+        '..oooodm|m......m|mdoooo..|.oddddo.',
+        '......oo|o......o|oo......|..oooo..']),
+    'head_top': (8, 0, ['dmmllmmd', 'mmllllmm', 'mmllllmm', 'mmllllmm', 'mmlwwlmm', 'mllwwllm', 'mllwwllm', 'llwwwwll']),
+    'body': (16, 20, [
+        '.dd.|lw....wl|.dd.|lwl..lwl',
+        'dmmd|lwl..lwl|dmmd|mllllllm',
+        'dmmd|mllwwllm|dmmd|mllmmllm',
+        'dmmd|mlllllmm|dmmd|dmmmmmmd',
+        'dmmd|mlmddmld|dmmd|dmlmmlmd',
+        'dmmd|dmmddmmd|dmmd|dmlmmlmd',
+        'dddd|ddmddmdd|dddd|ddmmmmdd',
+        'dmmd|dlllllmd|dmmd|dmllllmd',
+        'dmmd|dmmmmmmd|dmmd|dmmmmmmd',
+        'oddo|oddddddo|oddo|oddddddo',
+        'dmmd|dlllllmd|dmmd|dmllllmd',
+        'o..o|oddmmddo|o..o|oddddddo']),
+    'arm': (40, 20, [
+        'lwwl|lwll|dddd|llwl',
+        'mllm|lllm|dddd|mllm',
+        'dmmd|mmmd|oooo|dmmm',
+        'oddo|oddo|....|oddo',
+        'lmmm|mmmd|....|dmmm',
+        'oddo|.oo.|....|.oo.']),
+    'arm_top': (44, 16, ['lllm', 'lwlm', 'lwlm', 'lllm']),
+    'boot': (0, 27, [
+        'lwwl|lwwl|llll|lwwl',
+        'dmmd|mmmm|dmmd|dmmd',
+        'dmmd|mlmd|dmmd|dmmd',
+        'mmml|lwll|mmmm|mmmm',
+        'oddd|dddd|dddo|oooo']),
+    'boot_sole': (8, 16, ['oooo'] * 4),
+}
+WORN_LEGS = {
+    'body': (16, 27, [
+        'lmml|lmmmmmml|lmml|lmmmmmml',
+        'llll|llwwwwll|llll|llllllll',
+        'mddm|mddllddm|mddm|mddddddm',
+        'dmmd|dmmmmmmd|dmmd|dmmmmmmd',
+        'dddd|dmddddmd|dddd|dddddddd']),
+    'leg': (0, 20, [
+        'mllm|llll|mmmm|mllm',
+        'dmmd|lmmm|dmmd|dmmd',
+        'dmmd|lmmd|dmmd|dmmd',
+        'oddo|dmmd|oddo|dmmd',
+        'mllm|lwwl|mmmm|dmmd',
+        'dmmd|lmmm|dmmd|dmmd',
+        'oddo|odmo|oddo|oddo',
+        'dmmd|lmmd|dmmd|dmmd',
+        'oddo|oddo|oddo|oddo']),
+}
+# x,y,cor na textura. A partir de x=32 em cima fica a segunda camada da cabeça, que dá relevo ao elmo.
+WORN_MARKS = {
+    # diadema de lua na testa, meia-lua no peito, debrum azul
+    'lunarite': '41,8,w 46,8,l 41,9,w 42,9,l 45,9,l 46,9,m 42,10,w 43,10,w 44,10,l 45,10,m 43,11,A 44,11,a '
+                '24,22,a 25,22,a 23,23,a 24,23,A 23,24,a 24,24,A 23,25,a 24,25,A 24,26,a 25,26,a '
+                '20,29,a 21,29,a 22,29,a 23,29,A 24,29,A 25,29,a 26,29,a 27,29,a 32,29,a 33,29,a 34,29,a 35,29,a 36,29,a 37,29,a 38,29,a 39,29,a '
+                '40,23,a 41,23,A 42,23,A 43,23,a 44,23,a 45,23,a 46,23,a 47,23,a 52,23,a 53,23,a 54,23,a 55,23,a '
+                '0,28,a 1,28,A 2,28,A 3,28,a 4,28,a 5,28,A 6,28,A 7,28,a 8,28,a 9,28,a 10,28,a 11,28,a 12,28,a 13,28,a 14,28,a 15,28,a',
+    # chifres curvos na segunda camada, veio aceso no peito, barras quebradas
+    'umbrite': '40,8,w 41,8,w 40,9,w 41,9,l 40,10,l 46,8,w 47,8,w 47,9,w 46,9,l 47,10,l 43,10,A 44,11,A 43,9,a '
+               '39,8,w 38,8,w 39,9,w 38,9,l 37,9,l 39,10,l 38,10,l 37,10,m 36,10,m 38,11,m '
+               '48,8,w 49,8,w 48,9,w 49,9,l 50,9,l 48,10,l 49,10,l 50,10,m 51,10,m 49,11,m '
+               '24,22,A 23,23,A 24,24,A 23,25,a 24,26,A 25,27,A 25,28,a 35,23,A 36,24,A 35,25,a 36,26,A 36,27,a '
+               '21,31,. 24,31,. 26,31,. 33,31,. 36,31,. 38,31,. 41,21,A 42,22,A 41,23,a 41,25,. 43,25,. 45,25,o 52,25,. 55,25,. '
+               '5,28,A 6,29,A 6,30,a',
+}
+WORN_LEGS_MARKS = {
+    'lunarite': '23,28,A 24,28,A 5,25,A 6,25,A 1,25,a 2,25,a',
+    'umbrite': '23,28,A 24,28,A 5,21,A 5,22,A 6,23,a 1,22,A 2,23,a 4,28,. 7,28,. 1,28,. 10,28,. 13,28,.',
+}
+
+
+def worn(parts, marks, pal):
     """Textura vestida, 64x32, no desenho de caixas do jogo."""
-    pal = MINERAL[kind]; smooth = kind == 'lunarite'
     im = Image.new('RGBA', (64, 32))
-    def box(x, y, w, h, d, top=0, bottom=None, front=()):
-        bottom = h if bottom is None else bottom
-        for i in range(2 * (w + d)):
-            jag = 0 if smooth else (0, 1, 2, 1)[i % 4]  # a Umbrita termina em pontas
-            for j in range(top, bottom - jag):
-                side = i in (0, d - 1, d, d + w - 1, d + w, 2 * d + w - 1, 2 * d + w)
-                c = 'w' if j == top else 'l' if side or j == top + 1 else 'd' if j >= bottom - jag - 2 else 'm'
-                if smooth and j == bottom - 2: c = 'a'
-                if not smooth and (i * 5 + j * 3) % 17 == 0 and j > top: c = 'a'
-                im.putpixel((x + i, y + d + j), rgba(pal[c]))
-        for i, j, c in front: im.putpixel((x + d + i, y + d + j), rgba(pal[c]))
-        if top == 0:
-            for i in range(w):
-                for j in range(d): im.putpixel((x + d + i, y + j), rgba(pal['w' if i + j < 3 else 'l' if i + j < w else 'm']))
-    moon = ((4, 1, 'w'), (3, 1, 'A'), (3, 2, 'w'), (3, 3, 'A'), (4, 4, 'w'), (2, 2, 'A'), (2, 3, 'A'), (5, 4, 'A'))
-    vein = ((3, 0, 'A'), (3, 1, 'A'), (4, 2, 'A'), (4, 3, 'a'), (3, 4, 'A'), (3, 5, 'a'), (5, 1, 'a'))
-    mark = moon if smooth else vein
-    if legs:
-        box(16, 16, 8, 12, 4, top=7); box(0, 16, 4, 12, 4, bottom=10, front=() if smooth else ((1, 3, 'A'), (2, 4, 'A'), (1, 5, 'a')))
-        return im
-    box(0, 0, 8, 8, 8, bottom=7, front=mark)
-    for x in range(9, 15):
-        for y in range(13, 16): im.putpixel((x, y), (0, 0, 0, 0))
-    box(16, 16, 8, 12, 4, bottom=11, front=[(i, j + 2, c) for i, j, c in mark])
-    box(40, 16, 4, 12, 4, bottom=5 if smooth else 7)
-    box(0, 16, 4, 12, 4, top=7)
+    for x0, y0, rows in parts.values():
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row.replace('|', '').replace(' ', '')):
+                if c != '.': im.putpixel((x0 + x, y0 + y), rgba(pal[c]))
+    for mark in marks.split():
+        x, y, c = mark.split(',')
+        im.putpixel((int(x), int(y)), rgba(pal[c]) if c != '.' else (0, 0, 0, 0))
     return im
 
 
@@ -994,11 +1251,12 @@ def minerals():
     for kind, pal in MINERAL.items():
         save(mineral_ore(kind), f'block/{kind}_ore'); save(mineral_block(kind), f'block/{kind}_block'); save(mineral_raw_block(kind), f'block/raw_{kind}_block')
         for name, rows in MINERAL_ICONS[kind].items(): save(mineral_icon(rows, pal), f'item/raw_{kind}' if name == 'raw' else f'item/{kind}_{name}')
-        save(spear_in_hand(pal, kind == 'umbrite'), f'item/{kind}_spear_in_hand')
-        save(mineral_armor(kind, False), f'entity/equipment/humanoid/{kind}'); save(mineral_armor(kind, True), f'entity/equipment/humanoid_leggings/{kind}')
-    gold = VIGIL | {'a': VIGIL['g'], 'A': VIGIL['y'], 'd': VIGIL['m'], 'm': VIGIL['l'], 'l': VIGIL['w']}
-    for name, rows in VIGIL_TOOLS.items(): save(mineral_icon(rows, gold), f'item/wakefulness_{name}')
-    save(spear_in_hand(gold, False), 'item/wakefulness_spear_in_hand')
+        for piece in GEAR: save(gear_icon(kind, piece, pal), f'item/{kind}_{piece}')
+        save(spear_in_hand(pal, '3,3,A 4,4,A 4,5,a 5,6,A 6,6,a' if kind == 'umbrite' else ''), f'item/{kind}_spear_in_hand')
+        save(worn(WORN, WORN_MARKS[kind], pal), f'entity/equipment/humanoid/{kind}'); save(worn(WORN_LEGS, WORN_LEGS_MARKS[kind], pal), f'entity/equipment/humanoid_leggings/{kind}')
+    gold = VIGIL | {'a': VIGIL['g'], 'A': VIGIL['y'], 'S': (126, 102, 80)}
+    for piece in ('axe', 'shovel', 'hoe', 'spear'): save(gear_icon('wakefulness', piece, gold), f'item/wakefulness_{piece}')
+    save(spear_in_hand(gold), 'item/wakefulness_spear_in_hand')
 
 
 def main():

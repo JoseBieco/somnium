@@ -39,7 +39,7 @@ public class DreamSpawnGameTest {
 
     @GameTest
     public void listas(GameTestHelper helper) {
-        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1", "sleepwalker", "1-1"));
+        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1", "sleepwalker", "1-3"));
         expect(helper, "spectral_lavender_fields", null, Map.of("mist_ram", "2-4", "memory_firefly", "1-1"));
         helper.succeed();
     }
@@ -48,7 +48,7 @@ public class DreamSpawnGameTest {
     @GameTest
     public void orcamento(GameTestHelper helper) {
         var cost = spawns(helper, "cloudgrove").getMobSpawnCost(SomniumEntities.SLEEPWALKER);
-        helper.assertTrue(cost != null && cost.charge() == 1 && cost.energyBudget() == 0.1, "orçamento: " + cost);
+        helper.assertTrue(cost != null && cost.charge() == 1 && cost.energyBudget() == 0.35, "orçamento: " + cost);
         helper.succeed();
     }
 

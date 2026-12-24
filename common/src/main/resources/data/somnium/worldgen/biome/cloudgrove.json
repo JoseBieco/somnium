@@ -5,7 +5,7 @@
         "spawn_costs": {
           "somnium:sleepwalker": {
             "charge": 1.0,
-            "energy_budget": 0.1
+            "energy_budget": 0.35
           }
         },
         "spawns_by_category": {
@@ -13,7 +13,11 @@
             {
               "type": "somnium:sleepwalker",
               "weight": 10,
-              "count": 1
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              }
             }
           ],
           "ambient": [
