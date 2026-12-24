@@ -10,7 +10,9 @@ import dev.somnium.block.GiantLampBlock;
 import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
+import dev.somnium.boss.bogeyman.GrabbingArm;
 import dev.somnium.boss.bogeyman.Hideout;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.boss.bogeyman.RoomLayout;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -53,6 +55,10 @@ public class BogeymanFightMeasure {
             System.out.println("MEDE dano sofrido x10 " + wounds + ", maçãs " + fighters.stream().map(fighter -> fighter.eaten).toList());
             // Os ticks correm sem espera: o tempo total é o custo. Inclui os jogadores automáticos.
             System.out.printf("MEDE custo: %.2f ms por tick e por quarto%n", (System.nanoTime() - start[0]) / 1e6 / (now - 60) / FIGHTS);
+            Map<Attack, Integer> attacks = new TreeMap<>();
+            fighters.forEach(fighter -> fighter.attacks.forEach((kind, n) -> attacks.merge(kind, n, Integer::sum)));
+            int count = attacks.values().stream().mapToInt(Integer::intValue).sum();
+            System.out.println("MEDE ataques " + attacks + ", o mais comum " + Math.round(100.0 * attacks.values().stream().mapToInt(Integer::intValue).max().orElse(0) / count) + "%, Coragem em " + Math.round(100.0 * fighters.stream().mapToInt(fighter -> fighter.brave).sum() / times.stream().mapToInt(Integer::intValue).sum()) + "% do tempo");
             fighters.forEach(Fighter::close);
             helper.succeed();
         });
@@ -63,7 +69,8 @@ public class BogeymanFightMeasure {
         private final ServerPlayer player;
         private final RandomSource random;
         private final Map<String, Integer> wounds = new TreeMap<>();
-        private int end, deaths, eaten, apples = 8, swing, busy, seen, peeked, shut, lamps;
+        private final Map<Attack, Integer> attacks = new TreeMap<>();
+        private int brave, end, deaths, eaten, apples = 8, swing, busy, seen, held, peeked, shut, lamps;
         private boolean careless, willHold;
         private float health = 20;
         private double dealt, inLight, side = 1;
@@ -103,9 +110,18 @@ public class BogeymanFightMeasure {
                 careless = random.nextInt(5) == 0;
                 side = random.nextBoolean() ? 1 : -1;
                 before = boss.attack();
+                if (before != null) attacks.merge(before, 1, Integer::sum);
             }
             seen++;
-            if (busy <= 0) act(boss);
+            if (player.hasEffect(SomniumEffects.COURAGE)) brave++;
+            var arm = arena.level().getEntitiesOfClass(GrabbingArm.class, player.getBoundingBox().inflate(1.5)).stream().filter(GrabbingArm::isHolding).findFirst().orElse(null);
+            if (arm != null) { // arrastado: anda com o braço, e bate nele se não errou desta vez
+                spot = spot.add(player.getDeltaMovement().multiply(1, 0, 1));
+                if (held++ > REACTION && !careless) arm.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 7);
+            } else {
+                held = 0;
+                if (busy <= 0) act(boss);
+            }
             player.setPos(spot);
         }
 
@@ -136,13 +152,27 @@ public class BogeymanFightMeasure {
             Vec3 threat = from == null ? boss.position() : from.mouth();
             if (from != null && from.isPeeking() && attack == null) {
                 if (peeked++ == 0) willHold = random.nextBoolean();
-            } else if (attack == null) peeked = 0;
+            } else if (from != null && from.isPeeking() && attack == Attack.SEEK) { // achar o verdadeiro entre cinco leva mais
+                if (peeked++ == 0) willHold = random.nextBoolean();
+            } else peeked = 0;
             if (from != null && willHold && peeked > REACTION && !from.isShut()) {
                 if (WeaverGameTest.flat(spot, threat) > 1.5) go(threat);
                 else if (seen % 4 == 0) {
                     from.hold(player);
                     if (from.isShut()) shut++;
                 }
+                return;
+            }
+            int late = boss.attackTick() - (attack == null ? 0 : BogeymanRules.warning(attack));
+            // Os que caem do alto: sai da sombra depois que ela para.
+            if (!careless && (attack == Attack.JACK && late > -6 + REACTION / 2 && late < 16 || attack == Attack.CEILING && late > 48 && late < 72)) {
+                Vec3 away = attack == Attack.CEILING ? spot.subtract(boss.position()).multiply(1, 0, 1) : spot.subtract(arena.at(0, 1, 0)).multiply(-1, 0, -1);
+                go(spot.add((away.length() < 0.1 ? new Vec3(1, 0, 0) : away.normalize()).scale(5)));
+                return;
+            }
+            if (!careless && attack == Attack.HANGERS && late > -8 && late < 30 || attack == Attack.SEEK && !careless && late > 15) {
+                Vec3 line = spot.subtract(threat).multiply(1, 0, 1).normalize();
+                go(spot.add(-line.z * side * 3, 0, line.x * side * 3));
                 return;
             }
             if (aware && attack == Attack.LUNGE) {
@@ -182,10 +212,10 @@ public class BogeymanFightMeasure {
             Vec3 step = goal.subtract(spot).multiply(1, 0, 1);
             Vec3 next = spot.add(step.length() > RUN ? step.normalize().scale(RUN) : step), middle = arena.at(0, 1, 0);
             double x = Math.clamp(next.x - middle.x, -12, 12), z = Math.clamp(next.z - middle.z, -12, 12);
-            if (Math.abs(x) < 4 && z < 0.5 && z > -9.5) {
+            if (Math.abs(x) < 4 && z < -2.5) {
                 x = Math.abs(spot.x - middle.x) >= 4 ? Math.copySign(4, x) : x;
-                z = Math.abs(spot.x - middle.x) >= 4 ? Math.min(0.5, spot.z - middle.z + RUN) : 0.5;
-                if (z == 0.5 && goal.z < middle.z) x = spot.x - middle.x + Math.copySign(RUN, goal.x - middle.x);
+                z = Math.abs(spot.x - middle.x) >= 4 ? Math.min(-2.5, spot.z - middle.z + RUN) : -2.5;
+                if (z == -2.5 && goal.z < middle.z) x = spot.x - middle.x + Math.copySign(RUN, goal.x - middle.x);
             }
             spot = new Vec3(middle.x + x, middle.y, middle.z + z);
         }

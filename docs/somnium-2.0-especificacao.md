@@ -99,6 +99,8 @@ Se o prazo apertar, este é o primeiro corte.
 
 ## 3. Bicho-Papão
 
+> **Mudou depois da primeira partida.** Ataques, luzes, móveis, prêmio e fachada valem como em `desenho-entrega-11-revisao.md`. As seções 3.2 a 3.4 abaixo são a versão original.
+
 `bogeyman` (The Bogeyman). O que se escondia no armário, agora do tamanho do medo que se tinha dele.
 
 ### 3.1 Aparência
@@ -549,11 +551,12 @@ Cada entrega ganha desenho e plano próprios ao começar, como nas anteriores, e
 | Entrega | Versão | Conteúdo | Pronta quando |
 |---|---|---|---|
 | **11. Fatia pronta** | 2.0.0-alpha.1 | P6 a P9. Quarto Gigante e Bicho-Papão até a etapa D | **Você aprova a foto e a luta** |
-| **12. Casarão** | 2.0.0-alpha.2 | Resto do casarão, Ursinho, blocos do Casarão, móveis, recompensas, mapa | Critérios 3.5; lista 2.4 |
-| **13. Alvorada** | 2.0.0-alpha.3 | Despertador, Torre, Latão, blocos da Alvorada, recompensas, mapa | Critérios 4.5; listas 2.3 e 2.4 |
-| **14. Carneiro e Coruja** | 2.0.0-alpha.4 | Montaria, sela, Coruja, pelúcias e troféus | Critérios 7.4 |
-| **15. Diário** | 2.0.0-alpha.5 | Tela, textos, desenhos, páginas soltas | Critérios 6.5 |
-| **16. Falso Despertar** | 2.0.0-alpha.6 | Clareira falsa e os três quartos | Critérios 5.3 |
+| **11. Segunda rodada** | 2.0.0-alpha.2 | Cinco ataques, Coragem, esconderijos novos, prêmio no baú, fachada | **Você aprova a luta e a fachada** |
+| **12. Casarão** | 2.0.0-alpha.3 | Resto do casarão, Ursinho, blocos do Casarão, móveis, recompensas, mapa | Critérios 3.5; lista 2.4 |
+| **13. Alvorada** | 2.0.0-alpha.4 | Despertador, Torre, Latão, blocos da Alvorada, recompensas, mapa | Critérios 4.5; listas 2.3 e 2.4 |
+| **14. Carneiro e Coruja** | 2.0.0-alpha.5 | Montaria, sela, Coruja, pelúcias e troféus | Critérios 7.4 |
+| **15. Diário** | 2.0.0-alpha.6 | Tela, textos, desenhos, páginas soltas | Critérios 6.5 |
+| **16. Falso Despertar** | 2.0.0-alpha.7 | Clareira falsa e os três quartos | Critérios 5.3 |
 | **17. Aceite** | 2.0.0 | Revisão da 2.5, conquistas, sons, música, README, partidas | Tudo, em mundo novo e em mundo da 1.1 |
 
 **Por que nesta ordem.** A 11 testa o que é mais arriscado: a qualidade. O Diário vem depois dos chefes e criaturas, porque descreve todos eles. A Pena-de-sono, da receita do Diário, sai na 14.

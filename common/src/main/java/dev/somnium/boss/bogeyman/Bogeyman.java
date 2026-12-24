@@ -321,21 +321,21 @@ public class Bogeyman extends NightmareMonster {
     }
 
     /**
-     * Os esconderijos se ligam por dentro. De preferência, um que não repita a última saída; depois, um com caminho livre
-     * até o alvo, ou com ele ao alcance do braço.
+     * Os esconderijos se ligam por dentro. De preferência, um com caminho livre até o alvo, ou com
+     * ele ao alcance do braço; entre esses, a saída usada há mais tempo.
      */
     private @Nullable Hideout exit(@Nullable ServerPlayer target) {
         var free = open().stream().filter(this::isFree).toList();
         if (free.isEmpty()) return null;
-        var fresh = free.stream().filter(hideout -> way(hideout) != sequence.last()).toList();
-        if (!fresh.isEmpty()) free = fresh;
         var clear = target == null ? List.<Hideout>of() : free.stream().filter(hideout -> {
             if (hideout.isBed()) return hideout.getBoundingBox().distanceToSqr(target.position()) <= Grab.REACH * Grab.REACH;
             if (hideout.kind() == Hideout.Kind.CHEST) return true; // salta por cima
             Vec3 from = hideout.mouth().add(0, 1.2, 0), to = target.position().add(0, 1.2, 0), way = to.subtract(from);
             return level().clip(new ClipContext(from, way.length() <= Lunge.REACH ? to : from.add(way.normalize().scale(Lunge.REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
         }).toList();
-        var from = clear.isEmpty() ? free : clear;
+        var useful = clear.isEmpty() ? free : clear;
+        Attack next = sequence.exit(useful.stream().map(Bogeyman::way).toList());
+        var from = useful.stream().filter(hideout -> way(hideout) == next).toList();
         return from.get(random.nextInt(from.size()));
     }
 

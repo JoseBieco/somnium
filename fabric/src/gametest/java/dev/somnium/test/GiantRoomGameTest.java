@@ -77,6 +77,7 @@ public class GiantRoomGameTest {
             helper.assertTrue(level.getBlockState(RoomLayout.at(center, facing, cell)).isAir(), "vão da cama em " + cell);
             if (cell.getY() == 2) helper.assertTrue(sealed(level.getBlockState(RoomLayout.at(center, facing, cell.above()))), "colchão sobre " + cell);
         }
+        for (Vec3i cell : RoomLayout.chestCells()) helper.assertTrue(sealed(level.getBlockState(RoomLayout.at(center, facing, cell))), "baú em " + cell);
         for (Vec3i cell : RoomLayout.doorCells()) helper.assertTrue(level.getBlockState(RoomLayout.at(center, facing, cell)).isAir(), "porta em " + cell);
         int edge = RoomLayout.HALF + 1, holes = 0;
         for (int x = -edge; x <= edge; x++) for (int y = 0; y <= RoomLayout.HEIGHT + 1; y++) for (int z = -edge; z <= edge; z++)
@@ -173,12 +174,12 @@ public class GiantRoomGameTest {
             var spots = floor(arena, facing);
             share[lit[0]] = spots.stream().filter(pos -> arena.level().getBrightness(LightLayer.BLOCK, pos) >= BogeymanRules.LIT).count() / (double) spots.size();
             System.out.printf("MEDE luz do quarto: %d abajures, %.0f%% do piso, tick %d%n", lit[0], share[lit[0]] * 100, now);
-            if (lit[0] > 2) {
+            if (lit[0] > 0) {
                 for (int i = 0; i < 2; i++) GiantLampBlock.set(arena.level(), arena.floor().offset(RoomLayout.LAMPS.get(--lit[0])), false);
                 return;
             }
             arena.close();
-            helper.assertTrue(share[6] >= 0.55 && share[4] < share[6] && share[2] < share[4], "luz: " + share[6] + ", " + share[4] + ", " + share[2]);
+            helper.assertTrue(share[6] >= 0.55 && share[4] < share[6] && share[2] < share[4] && share[0] == 0, "luz: " + java.util.Arrays.toString(share));
             helper.succeed();
         });
     }

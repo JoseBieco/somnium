@@ -4,6 +4,14 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumItems;
+import net.minecraft.client.CameraType;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
@@ -46,7 +54,14 @@ public class BogeymanClientTest implements FabricClientGameTest {
                 mc.gui.hud.toggle();
                 mc.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(0.02); // em zero, o jogo nem a toca
             });
-            client.waitTicks(100);
+            world.runCommand("time set 12600");
+            for (int[] at : new int[][] {{-34, 34}, {34, 34}, {-34, -34}, {34, -34}}) {
+                server(player -> look(player, at[0], 14, at[1], 0, 10, 0));
+                client.waitTicks(at[0] < 0 && at[1] > 0 ? 100 : 30);
+                photo("fachada_" + at[0] + "_" + at[1]);
+            }
+            server(player -> look(player, -11, 9, 11, 0, 3, -4));
+            client.waitTicks(20);
             photo("quarto");
             for (double[] at : new double[][] {{0, 1, 4, -11, 2, -9}, {5, 2, -4, 11, 1.5, -12}, {-3, 2, 5, -8, 4, 13}, {4, 2, 5, 11, 2, 11}, {8, 1, 13, 0, 4, -4}}) {
                 server(player -> look(player, at[0], at[1], at[2], at[3], at[4], at[5]));
@@ -71,6 +86,31 @@ public class BogeymanClientTest implements FabricClientGameTest {
             photo("bote");
             pose(Attack.SWEEP, 23, "varrida");
             pose(Attack.BREATH, 33, "sopro");
+            pose(Attack.HANGERS, 18, "cabides_aviso");
+            until(boss -> boss.attackTick() >= 30);
+            photo("cabides");
+            until(boss -> boss.attack() != Attack.HANGERS);
+            server(player -> {
+                relight(player);
+                stand(player, 7);
+            });
+            begin(Attack.CEILING, 22, "teto_salto");
+            until(boss -> boss.attackTick() >= 60);
+            server(player -> look(player, -6, 1, 6, boss(player).getX() - CENTER.getX() - 0.5, 9, boss(player).getZ() - CENTER.getZ() - 0.5));
+            client.waitTicks(4);
+            photo("teto");
+            from(0, Attack.JACK, 15, "bau_mexe", 4, 1, -2, 9, 2.5, -10);
+            until(boss -> boss.attackTick() >= 47);
+            photo("bau_salto");
+            until(boss -> boss.attack() != Attack.JACK);
+            from(4, Attack.GRAB, 14, "colcha_mexe", 4, 1, 3, 0, 1, -4);
+            until(boss -> boss.attackTick() >= 37);
+            photo("braco");
+            client.waitTicks(8);
+            photo("braco_longe");
+            until(boss -> boss.attack() != Attack.GRAB);
+            from(1, Attack.SEEK, 30, "esconde_esconde", -5, 1, 5, 5, 2, -8);
+            until(boss -> boss.attack() != Attack.SEEK);
             server(player -> {
                 Bogeyman boss = boss(player);
                 aside(boss);
@@ -107,6 +147,25 @@ public class BogeymanClientTest implements FabricClientGameTest {
             photo("morte");
             client.waitTicks(60);
             if (playing()) throw new AssertionError("a música da luta continua depois do fim");
+            server(player -> look(player, 6, 1, -4, 10, 2, -11));
+            client.waitTicks(10);
+            photo("premio");
+            server(player -> {
+                var level = player.level();
+                BlockPos floor = CENTER.offset(0, 1, 2);
+                level.setBlockAndUpdate(floor.west(2), SomniumBlocks.BOGEYMAN_HOOD.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
+                level.setBlockAndUpdate(floor, SomniumBlocks.BOGEYMAN_PLUSH.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
+                level.setBlockAndUpdate(floor.east(2), SomniumBlocks.NIGHT_LIGHT.defaultBlockState());
+                player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(SomniumBlocks.BOGEYMAN_HOOD));
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.BOGEYMAN_HANGER));
+                look(player, 0, 1, 5, 0, 1.4, 2);
+            });
+            client.runOnClient(mc -> mc.gui.hud.toggle());
+            client.waitTicks(15);
+            photo("itens");
+            client.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            client.waitTicks(5);
+            photo("capuz");
         } finally {
             world.close();
         }
@@ -124,6 +183,18 @@ public class BogeymanClientTest implements FabricClientGameTest {
         server(player -> {
             relight(player);
             stand(player, 4.5);
+        });
+        begin(attack, tick, name);
+    }
+
+    /** Começa um ataque de dentro de um esconderijo, com a câmera em {@code x y z} olhando para {@code atX atY atZ}. */
+    private void from(int hideout, Attack attack, int tick, String name, double x, double y, double z, double atX, double atY, double atZ) {
+        server(player -> {
+            relight(player);
+            Bogeyman boss = boss(player);
+            if (boss.inside() != null) boss.leave(boss.inside());
+            boss.enter(box(player).hideouts().get(hideout));
+            look(player, x, y, z, atX, atY, atZ);
         });
         begin(attack, tick, name);
     }

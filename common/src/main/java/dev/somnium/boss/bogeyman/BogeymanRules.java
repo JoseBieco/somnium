@@ -1,6 +1,7 @@
 package dev.somnium.boss.bogeyman;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.jspecify.annotations.Nullable;
@@ -68,16 +69,18 @@ public final class BogeymanRules {
     /** Qual ataque vem agora: o que serve e saiu há mais tempo, nunca o último. */
     public static final class Sequence {
         private final List<Attack> outside = new ArrayList<>(List.of(Attack.SWEEP, Attack.HANGERS, Attack.HANDS, Attack.CEILING, Attack.BREATH));
+        private final List<Attack> exits = new ArrayList<>(List.of(Attack.LUNGE, Attack.GRAB, Attack.JACK));
         private @Nullable Attack last;
-
-        public @Nullable Attack last() { return last; }
 
         /** Conta também os que saem dos esconderijos. */
         public Attack used(Attack attack) {
             last = attack;
-            if (outside.remove(attack)) outside.add(attack);
+            for (var line : List.of(outside, exits)) if (line.remove(attack)) line.add(attack);
             return attack;
         }
+
+        /** Destas saídas, a que foi usada há mais tempo. */
+        public Attack exit(Collection<Attack> open) { return exits.stream().filter(open::contains).findFirst().orElseThrow(); }
 
         /**
          * @param distance até o alvo, ou {@link Double#MAX_VALUE} se ele está fora do alcance

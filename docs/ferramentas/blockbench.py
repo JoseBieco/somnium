@@ -11,7 +11,7 @@ from PIL import Image
 ASSETS = 'common/src/main/resources/assets/somnium/'
 STEP = .1
 # nome: (peças sempre acesas, peças acesas só na textura <nome>_lit)
-GLOW = {'bogeyman': ('button_(big|small)$', 'button_(big|small)$|stitch_|_seam_'), 'giant_wardrobe': ('eye_glow', None), 'giant_bed_skirt': ('eye_glow', None), 'shadow_hand': ('^claw_', None)}
+GLOW = {'bogeyman': ('button_(big|small)$', 'button_(big|small)$|stitch_|_seam_'), 'giant_wardrobe': ('eye_glow', None), 'giant_bed_skirt': ('eye_glow', None), 'shadow_hand': ('^claw_', None), 'giant_toy_chest': ('eye_glow', None), 'grabbing_arm': ('^claw_', None)}
 
 
 def curve(keys):

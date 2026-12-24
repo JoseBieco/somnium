@@ -18,9 +18,9 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
-/** As portas do armário ou a colcha da cama. */
+/** As portas do armário, a colcha da cama ou a tampa do baú. */
 public class HideoutRenderer extends GeoEntityRenderer<Hideout, EntityRenderState> {
-    private static final DataTicket<Boolean> BED = DataTicket.create("somnium_bed", Boolean.class);
+    private static final DataTicket<Hideout.Kind> KIND = DataTicket.create("somnium_hideout", Hideout.Kind.class);
 
     public HideoutRenderer(EntityRendererProvider.Context context) {
         super(context, new Model());
@@ -31,7 +31,7 @@ public class HideoutRenderer extends GeoEntityRenderer<Hideout, EntityRenderStat
     }
 
     @Override
-    public void addRenderData(Hideout hideout, @Nullable Void related, EntityRenderState state, float partialTick) { state.addGeckolibData(BED, hideout.isBed()); }
+    public void addRenderData(Hideout hideout, @Nullable Void related, EntityRenderState state, float partialTick) { state.addGeckolibData(KIND, hideout.kind()); }
 
     /** A cornija e a colcha passam da caixa da entidade. */
     @Override
@@ -45,9 +45,17 @@ public class HideoutRenderer extends GeoEntityRenderer<Hideout, EntityRenderStat
     public @Nullable RenderType getRenderType(EntityRenderState state, Identifier texture) { return RenderTypes.entityCutoutCull(texture); }
 
     private static final class Model extends GeoModel<Hideout> {
-        private final GeoModel<Hideout> wardrobe = new DefaultedEntityGeoModel<>(Somnium.id("giant_wardrobe")), bed = new DefaultedEntityGeoModel<>(Somnium.id("giant_bed_skirt"));
+        private final GeoModel<Hideout> wardrobe = new DefaultedEntityGeoModel<>(Somnium.id("giant_wardrobe")), bed = new DefaultedEntityGeoModel<>(Somnium.id("giant_bed_skirt")), chest = new DefaultedEntityGeoModel<>(Somnium.id("giant_toy_chest"));
 
-        private GeoModel<Hideout> of(GeoRenderState state) { return state.getOrDefaultGeckolibData(BED, false) ? bed : wardrobe; }
+        private GeoModel<Hideout> of(Hideout.Kind kind) {
+            return switch (kind) {
+                case WARDROBE -> wardrobe;
+                case BED -> bed;
+                case CHEST -> chest;
+            };
+        }
+
+        private GeoModel<Hideout> of(GeoRenderState state) { return of(state.getOrDefaultGeckolibData(KIND, Hideout.Kind.WARDROBE)); }
 
         @Override
         public Identifier getModelResource(GeoRenderState state) { return of(state).getModelResource(state); }
@@ -56,6 +64,6 @@ public class HideoutRenderer extends GeoEntityRenderer<Hideout, EntityRenderStat
         public Identifier getTextureResource(GeoRenderState state) { return of(state).getTextureResource(state); }
 
         @Override
-        public Identifier getAnimationResource(Hideout hideout) { return (hideout.isBed() ? bed : wardrobe).getAnimationResource(hideout); }
+        public Identifier getAnimationResource(Hideout hideout) { return of(hideout.kind()).getAnimationResource(hideout); }
     }
 }

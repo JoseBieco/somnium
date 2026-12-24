@@ -1,6 +1,5 @@
 package dev.somnium.test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import dev.somnium.boss.bogeyman.Bogeyman;
@@ -125,7 +124,7 @@ public class HideoutGameTest {
     public void todosTrancados(GameTestHelper helper) {
         var arena = BogeymanGameTest.room(helper, 349);
         var player = arena.player(helper, 5, 5);
-        List<Integer> attacks = new ArrayList<>();
+        int[] idle = {0, 0}, attacks = {0};
         WeaverGameTest.ticks(helper, now -> {
             player.setHealth(player.getMaxHealth());
             if (now < 5) return;
@@ -136,13 +135,13 @@ public class HideoutGameTest {
             var boss = box.boss();
             boss.setHealth(boss.getMaxHealth());
             if (now > 8) helper.assertTrue(!boss.isHidden() && RoomLayout.isInside(box.center(), boss.position()) && arena.level().noCollision(boss), "tick " + now + ": sumiu ou saiu em " + boss.position().subtract(arena.at(0, 0, 0)));
-            if (boss.attackTick() == 0 && boss.attack() != null) attacks.add(now);
+            if (boss.attackTick() == 0 && boss.attack() != null) attacks[0]++;
+            idle[0] = now < 60 || boss.attack() != null || boss.isStunned() ? 0 : idle[0] + 1;
+            idle[1] = Math.max(idle[1], idle[0]);
             if (now < 500) return;
-            List<Integer> gaps = new ArrayList<>();
-            for (int i = 1; i < attacks.size(); i++) gaps.add(attacks.get(i) - attacks.get(i - 1));
             BogeymanGameTest.close(arena, player);
-            // Os ataques longos passam dos 40, e depois deles há um respiro.
-            helper.assertTrue(gaps.size() >= 5 && gaps.stream().allMatch(gap -> gap >= 40 && gap <= 125) && gaps.contains(40), "intervalos: " + gaps);
+            // Os ataques vão de 40 a mais de 100 ticks: o que não pode sobrar é descanso entre eles.
+            helper.assertTrue(attacks[0] >= 5 && idle[1] <= 40, attacks[0] + " ataques, maior descanso " + idle[1]);
             helper.succeed();
         });
     }

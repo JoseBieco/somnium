@@ -310,4 +310,27 @@ public class BogeymanTricksGameTest {
             helper.succeed();
         });
     }
+
+    /** Com o alvo ao alcance de todas, ele reveza entre armário, cama e baú. */
+    @GameTest(maxTicks = 1200)
+    public void revezaAsSaidas(GameTestHelper helper) {
+        var arena = BogeymanGameTest.room(helper, 429);
+        var player = arena.player(helper, 0, 0);
+        List<Attack> ways = new ArrayList<>();
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) in(arena, player, 1);
+            if (now <= 5 || ways.size() == 6) return;
+            player.setHealth(20);
+            player.setPos(arena.at(0, 1, 0));
+            var boss = BogeymanGameTest.box(arena).boss();
+            if (boss.attack() != null) {
+                ways.add(boss.attack());
+                boss.enter(BogeymanGameTest.box(arena).hideouts().get(1));
+            }
+            if (ways.size() < 6) return;
+            BogeymanGameTest.close(arena, player);
+            helper.assertTrue(ways.equals(List.of(Attack.LUNGE, Attack.GRAB, Attack.JACK, Attack.LUNGE, Attack.GRAB, Attack.JACK)), "saídas: " + ways);
+            helper.succeed();
+        });
+    }
 }

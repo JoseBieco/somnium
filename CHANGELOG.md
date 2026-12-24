@@ -1,5 +1,17 @@
 # Histórico
 
+## 2.0.0-alpha.2
+
+O Bicho-Papão depois da primeira partida. Para jogar, `/place template somnium:giant_room` numa área livre; um quarto da alpha.1 continua com os móveis antigos.
+
+- **Cinco ataques novos:** Puxão, um braço que sai da cama; Caixa-surpresa, do baú; Cabides, que vão e voltam; Do Teto; e Esconde-esconde, em que só um dos cinco esconderijos é o verdadeiro. Nenhum ataque sai duas vezes seguidas.
+- **Coragem:** com os seis abajures acesos, todos no quarto causam 30% mais dano e recebem 20% menos.
+- **Quarto mais escuro** com as luzes apagadas: as janelas não clareiam mais o chão.
+- **Cama e baú:** a cama encosta na parede, o armário de trás saiu, e o baú de brinquedos virou esconderijo. A colcha e a tampa se mexem antes de ele sair.
+- **Prêmio no baú, guardado para cada jogador:** Cabide do Papão, que se arremessa e volta à mão; Abajur de Cabeceira, que afasta os hostis do mod; Capuz; Pelúcia; Umbrita; Essência de Vigília; e às vezes o livro Lucidez II.
+- **Experiência:** 1.000 na primeira vitória e 300 nas seguintes. O Tecelão sobe para 1.500 e 450.
+- **Lado de fora:** o quarto virou a ala alta de um casarão, com telhado torto, chaminé, venezianas e varanda.
+
 ## 2.0.0-alpha.1
 
 Primeira parte da 2.0, "Sonhos Recorrentes": um chefe e o quarto dele. Ainda não aparece sozinho no mundo; para jogar, `/place template somnium:giant_room` e dar corda na caixa de música.

@@ -12,9 +12,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Enfeite de pano que olha para quem o põe: a pelúcia e o capuz do Bicho-Papão. */
 public class PlushBlock extends HorizontalDirectionalBlock {
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 14, 13);
+    public static final VoxelShape PLUSH = Block.box(3, 0, 3, 13, 15, 13), HOOD = Block.box(0, 0, 0, 16, 16, 16);
 
-    public PlushBlock(Properties properties) { super(properties); }
+    private final VoxelShape shape;
+
+    public PlushBlock(VoxelShape shape, Properties properties) {
+        super(properties);
+        this.shape = shape;
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }
@@ -23,5 +28,5 @@ public class PlushBlock extends HorizontalDirectionalBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()); }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return shape; }
 }

@@ -67,6 +67,7 @@ public class ProgressionGameTest {
 
         gather("Tecelão", table -> table.startsWith("gameplay/weaver") || table.equals("entities/nightmare_weaver"));
         have.addAll(List.of(SomniumItems.WEAVER_SPINDLE, SomniumItems.MUSIC_DISC_INSOMNIA, SomniumBlocks.WEAVER_HEAD.asItem())); // o altar entrega na primeira vitória: WeaverRewardGameTest
+        gather("Bicho-Papão", table -> table.startsWith("gameplay/bogeyman"));
         craft(helper);
         need(helper, "gastar o Fuso", SomniumItems.ASTRAL_CLOCK, SomniumItems.TWILIGHT_WINGS);
 

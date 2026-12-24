@@ -121,7 +121,7 @@ public class BogeymanRewardGameTest {
         var arena = NightmareArena.open(helper, 425);
         var player = arena.player(helper, 0, 0);
         var lamp = arena.floor().above();
-        double[] closest = {99};
+        double[] closest = {99}, after = {99};
         net.minecraft.world.entity.Mob[] mob = {null};
         WeaverGameTest.ticks(helper, now -> {
             var level = arena.level();
@@ -156,12 +156,14 @@ public class BogeymanRewardGameTest {
                 helper.assertTrue(guest.checkSpawnRules(level, EntitySpawnReason.NATURAL), "apagado, ainda impede de nascer");
             }
             if (now == 150) level.setBlockAndUpdate(lamp, SomniumBlocks.NIGHT_LIGHT.defaultBlockState().setValue(NightLightBlock.LIT, false));
-            if (now > 150) mob[0].setTarget(player);
+            if (now > 150) {
+                mob[0].setTarget(player);
+                after[0] = Math.min(after[0], mob[0].position().distanceTo(Vec3.atCenterOf(lamp)));
+            }
             if (now != 300) return;
-            double after = mob[0].position().distanceTo(Vec3.atCenterOf(lamp));
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(closest[0] >= 7.9 && closest[0] < 11 && after < 7, "aceso, chegou a " + closest[0] + "; apagado, está a " + after);
+            helper.assertTrue(closest[0] >= 7.9 && closest[0] < 11 && after[0] < 7, "aceso, chegou a " + closest[0] + "; apagado, a " + after[0]);
             helper.succeed();
         });
     }

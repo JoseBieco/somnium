@@ -647,7 +647,7 @@ def manor_wing(room):
             lost = rng.randrange(5) if rng.random() < .4 else 9
             for k in range(5):
                 x, z = place(b, 1)
-                if k != lost: w.set(x, oy + 5 + k, z, f'mc:dark_oak_trapdoor[facing={face},half=bottom,open=true]')
+                if k != lost: w.set(x, oy + 5 + k, z, f'mc:warped_trapdoor[facing={face},half=bottom,open=true]')
     for a in (5, 21):
         window(lambda b, out: (b, z0 - out), 'north', 'x', ox + a)
         window(lambda b, out: (x0 - out, b), 'west', 'z', oz + a)
@@ -714,7 +714,7 @@ def manor_wing(room):
     for x in range(dx0 - 5, dx1 + 5):
         for z in range(front, front + 7):
             k = (z - front) // 2
-            w.set(x, oy + 10 - k, z, tile() if (z - front) % 2 == 0 else 'mc:deepslate_tile_slab[type=top]')
+            w.set(x, oy + 10 - k, z, tile() if (z - front) % 2 == 0 else 'mc:deepslate_tile_slab[type=bottom]')
             if x in (dx0 - 4, dx1 + 3) and z < front + 6:
                 for y in range(oy + 8, oy + 10 - k): w.set(x, y, z, 'paralysis_planks')
     for x in (dx0 - 1, dx1 + 1): w.set(x, oy + 7, front + 5 - 1, 'mc:soul_lantern[hanging=true]'); w.set(x, oy + 8, front + 4, 'paralysis_fence')

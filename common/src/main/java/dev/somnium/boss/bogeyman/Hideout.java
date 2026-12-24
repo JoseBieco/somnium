@@ -39,7 +39,7 @@ public class Hideout extends Entity implements GeoEntity {
     public static final int HOLD_TICKS = 20, SHUT_TICKS = 300;
     /** O jogo repete o uso a cada 4 ticks; com atraso de rede, menos regular. */
     private static final int GAP_TICKS = 10;
-    private static final double MOUTH = 1.25;
+    private static final double MOUTH = 1.25, BED_MOUTH = 2; // o colchão avança um bloco além da colcha
     private static final int BURST_TICKS = 15, SWING_TICKS = 3;
     private static final double CHEST_SKIN = 0.06; // por dentro há barreiras: o toque tem de achar o baú antes delas
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.INT), MOOD = SynchedEntityData.defineId(Hideout.class, EntityDataSerializers.INT);
@@ -147,7 +147,7 @@ public class Hideout extends Entity implements GeoEntity {
     }
 
     /** O chão em frente, com espaço para o corpo dele. */
-    public Vec3 mouth() { return position().add(front().getUnitVec3().scale(halfDepth() + MOUTH)); }
+    public Vec3 mouth() { return position().add(front().getUnitVec3().scale(halfDepth() + (isBed() ? BED_MOUTH : MOUTH))); }
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 where) {

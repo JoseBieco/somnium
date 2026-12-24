@@ -1,5 +1,6 @@
 """Gera as texturas 16x16 dos blocos e itens. Rodar da raiz do projeto: python docs/ferramentas/texturas.py"""
 import math
+import os
 import random
 from PIL import Image
 
@@ -1353,7 +1354,7 @@ def lamp_brass():
 
 def lamp_shade(lit, golden=False):
     """Pano plissado com barra. Aceso, a claridade vem de baixo; dourado, vem do pano todo."""
-    im = new(); pal = ['#ffd75e', '#ffe98f', '#fffbd6'] if golden else [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
+    im = new(); pal = [(255, 215, 94), (255, 233, 143), (255, 251, 214)] if golden else [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
     for y in range(16):
         for x in range(16): im.putpixel((x, y), rgba(MUSTARD[1] if y in (0, 1) else pal[0] if x % 4 == 0 else pal[2] if x % 4 == 2 and (y > 7 or not lit) else pal[1]))
     return im
@@ -1370,7 +1371,57 @@ def music_box():
     return im
 
 
+def hx(code): return tuple(int(code[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def hanger():
+    """O Cabide do Papão, na diagonal: o gancho de arame é o cabo, e a madeira curva abre para o alto."""
+    im = new(); wood = [hx('#6b5747'), hx('#97826c'), hx('#c3ae92')]; wire = [hx('#6f7486'), hx('#aab0c2')]
+    def line(a, b, color):
+        n = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
+        for i in range(n + 1): im.putpixel((round(a[0] + (b[0] - a[0]) * i / n), round(a[1] + (b[1] - a[1]) * i / n)), rgba(color))
+    line((4, 2), (13, 11), wood[0]); line((5, 2), (13, 10), wood[1])
+    line((6, 8), (4, 2), wood[1]); line((7, 8), (5, 3), wood[2]); line((7, 9), (13, 11), wood[1]); line((8, 8), (13, 10), wood[2])
+    line((5, 10), (3, 12), wire[1]); line((2, 12), (2, 14), wire[0]); line((3, 14), (4, 14), wire[1])
+    im.putpixel((6, 9), rgba(BUTTON)); im.putpixel((7, 9), rgba(hx('#fff0c8'))); im.putpixel((6, 8), rgba(hx('#fff0c8'))); im.putpixel((7, 8), rgba(BUTTON))
+    solid = {(x, y) for x in range(16) for y in range(16) if im.getpixel((x, y))[3]}
+    for x, y in solid:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) not in solid and 0 <= x + dx < 16 and 0 <= y + dy < 16: im.putpixel((x + dx, y + dy), rgba(hx('#2a2028')))
+    return im
+
+
+BUTTON = hx('#ffb94f')
+
+
+def courage():
+    """Coragem: um botão aceso, com raios."""
+    im = Image.new('RGBA', (18, 18))
+    for y in range(18):
+        for x in range(18):
+            r, a = math.hypot(x - 8.5, y - 8.5), math.degrees(math.atan2(y - 8.5, x - 8.5)) % 45
+            hole = (abs(x - 8.5) in (1.5,) and abs(y - 8.5) in (1.5,))
+            if hole: color = hx('#6b3a1c')
+            elif r < 4.2: color = hx('#ffe9a8') if x + y < 16 else hx('#ffcf6a')
+            elif r < 5.4: color = hx('#e8963a') if x + y > 17 else hx('#ffc24d')
+            elif 6.4 < r < 8.8 and (a < 11 or a > 34): color = hx('#ffd98a') if r < 7.6 else hx('#e8963a')
+            else: continue
+            im.putpixel((x, y), rgba(color))
+    return im
+
+
+def sleeve():
+    """A manga do braço que sai da cama: listras de vinho e uma costura."""
+    im = new(); pal = [hx('#4e273e'), hx('#632c3e'), hx('#7b3e47')]
+    for y in range(16):
+        for x in range(16):
+            band = pal[0] if y % 8 < 3 else pal[1]
+            im.putpixel((x, y), rgba(hx('#c0a580') if x == 8 and y % 4 < 2 else pal[2] if y % 8 == 3 and x % 3 else band))
+    return im
+
+
 def main():
+    os.makedirs(OUT + 'mob_effect', exist_ok=True); save(hanger(), 'item/bogeyman_hanger'); save(courage(), 'mob_effect/courage'); save(sleeve(), 'entity/grabbing_sleeve')
     save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
     for kind in GLYPHS: save(letter_block(kind), f'block/letter_block_{kind}')
     save(giant_books(), 'block/giant_books')
