@@ -18,7 +18,7 @@ No centro fica o **Sonho**: bosques de nuvem, campos de lavanda, criaturas quase
 
 - **4 biomas**, cada um com paisagem e som próprios, e música para o Sonho, o Pesadelo e o chefe
 - **12 criaturas** e **1 chefe** em três fases
-- **6 estruturas**, de gazebos a uma torre invertida
+- **14 estruturas**, de uma cama esquecida a uma torre invertida
 - **Equipamento de Vigília**: uma alternativa à Netherite, não um nível acima
 - **Itens que mudam o jeito de jogar**: uma ampulheta que atrasa o mundo, um pêndulo que devolve você no tempo, um manto que plana, asas que voam sem foguete
 - **18 conquistas** que servem de guia
@@ -65,7 +65,7 @@ At its heart lies the **Dream**: cloud groves, lavender fields, mostly gentle cr
 
 - **4 biomes**, each with its own landscape and ambience, and music for the Dream, the Nightmare and the boss
 - **12 creatures** and **1 boss** with three phases
-- **6 structures**, from gazebos to an inverted tower
+- **14 structures**, from a forgotten bed to an inverted tower
 - **Wakefulness gear**: an alternative to Netherite, not a tier above it
 - **Items that change how you play**: an hourglass that slows the world, a pendulum that takes you back in time, a mantle that glides, wings that need no fireworks
 - **18 advancements** that double as a guide

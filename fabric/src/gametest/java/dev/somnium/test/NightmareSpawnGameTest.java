@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumEntities;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,7 +31,8 @@ public class NightmareSpawnGameTest {
         // Todo monstro do mod está na tag, e nenhum fica no Pacífico: é este sinal que o jogo usa para remover e para não gerar.
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) if (BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(Somnium.MOD_ID)) {
             helper.assertTrue(hostiles().contains(type) == (type.getCategory() == MobCategory.MONSTER), type + " fora da tag onírica");
-            if (type.getCategory() == MobCategory.MONSTER) helper.assertFalse(type.isAllowedInPeaceful(), type + " fica no Pacífico");
+            // A Sentinela sai sozinha, para as estátuas dela ficarem: ver StatueGameTest.pacifico.
+            if (type.getCategory() == MobCategory.MONSTER && type != SomniumEntities.PARALYSIS_SENTINEL) helper.assertFalse(type.isAllowedInPeaceful(), type + " fica no Pacífico");
         }
         helper.succeed();
     }

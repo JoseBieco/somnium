@@ -15,7 +15,7 @@ O que falta saber sobre o Somnium só uma pessoa jogando responde: se dá para d
 |---|---|
 | 1. Chegar ao Plano | Aviso no chat após 3 noites sem dormir, repetido a cada dia |
 | 2. Fazer a Cama do Pesadelo | Livro de receitas, ao pegar os materiais. Conquista "Atalho para os Sonhos" |
-| 3. Achar o mapa da arena | Conquista "Rumo ao Mostrador": Observatório, na fronteira do Sonho. Vagalumes levam a Gazebos e Moinhos |
+| 3. Achar o mapa da arena | Conquista "Rumo ao Mostrador": Observatório, na fronteira do Sonho. Vagalumes levam a Gazebos, Moinhos, Berçários e Labirintos |
 | 4. Forjar Vigília | Conquista "Despertar Espectral" diz os materiais e a bancada. "Não Pisque" explica a Sentinela |
 | 5. Montar a Ampulheta | Livro de receitas. A descrição dela diz que o altar aceita uma |
 | 6. Despertar e vencer | Conquistas "Despertando o Pesadelo" e "Quebra de Ilusão". O altar pede a Ampulheta e depois avisa que guarda a recompensa |
