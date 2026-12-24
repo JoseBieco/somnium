@@ -115,6 +115,7 @@ final class StructureSite {
     }
 
     static <T extends Entity> List<T> entities(ServerLevel plane, StructureStart start, Class<T> type) {
+        NightmareArena.await(plane, chunks(start).stream().map(ChunkPos::getWorldPosition).toArray(BlockPos[]::new));
         return plane.getEntitiesOfClass(type, AABB.of(start.getBoundingBox()).inflate(6));
     }
 
