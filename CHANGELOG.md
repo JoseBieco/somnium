@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.1.0-alpha.3
+- Ícones das ferramentas e armaduras de Lunarita e Umbrita refeitos nas proporções do jogo; machado, pá, enxada e lança de Vigília também
+- Armaduras de Lunarita e Umbrita vestidas refeitas: gola, ombreiras, placas e rosto aberto, com diadema de lua numa e chifres e veio aceso na outra
+- A lança na mão estava desenhada na diagonal contrária à do jogo
+- Mais criaturas: cerca de três vezes mais Sonâmbulos no Bosque, mais rebanhos nos Campos, com um Insone em metade deles, e mais Cucos, Phantoms Abissais e Espectros no Abismo. O centro do Sonho continua sem hostis
+- **Mundos já começados:** os rebanhos a mais só aparecem em áreas novas
+
 ## 1.1.0-alpha.2
 - Quatro criaturas: o Sonâmbulo, que anda dormindo e acorda com barulho; o Carneiro Insone, escondido nos rebanhos; o Olho da Casca, nos troncos da Floresta; e o Cuco, uma casinha no Abismo que solta um pássaro
 - Trégua: uma peça de armadura de Lunarita acalma o Sonâmbulo e o Carneiro Insone; uma de Umbrita, o Olho e o Cuco. Bater em um deles quebra a trégua com a dupla por 30 segundos

@@ -281,7 +281,7 @@ public class SleeplessRamGameTest {
         rules.set(GameRules.SPAWN_MONSTERS, false, level.getServer());
         int off = herds(helper, 300, Difficulty.NORMAL, born);
         rules.set(GameRules.SPAWN_MONSTERS, true, level.getServer());
-        helper.assertTrue(far >= 95 && far <= 170, far + " de 400 rebanhos");
+        helper.assertTrue(far >= 165 && far <= 235, far + " de 400 rebanhos");
         helper.assertTrue(near == 0, near + " a 150 blocos do centro");
         helper.assertTrue(peaceful == 0, peaceful + " no Pacífico");
         helper.assertTrue(later == 0 && off == 0, later + " em área já gerada, " + off + " com spawn_monsters desligado");
