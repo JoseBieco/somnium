@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 /** O chão do Casarão: aterra e limpa o terreno da casa e do jardim, e desce em rampa até o relevo em volta. */
 public class ManorIslandPiece extends StructurePiece {
     /** O meio da ilha fica entre a casa e o jardim, {@code SHIFT} blocos à frente do centro da casa. */
-    private static final int SHIFT = 10, WIDE = 29, LONG = 40, RAMP = 8, CLEAR = 64, DEEPEST = 32;
+    private static final int SHIFT = 10, WIDE = 29, LONG = 40, RAMP = 12, CLEAR = 64, DEEPEST = 32;
 
     private final BlockPos center;
     private final Rotation door;

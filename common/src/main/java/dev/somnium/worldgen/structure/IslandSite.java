@@ -75,7 +75,7 @@ public final class IslandSite {
         return Optional.empty();
     }
 
-    private static boolean allowed(Structure.GenerationContext context, int x, int z, int footprint) {
+    static boolean allowed(Structure.GenerationContext context, int x, int z, int footprint) {
         double gap = CENTER_GAP + footprint / 2.0;
         return (double) x * x + (double) z * z >= gap * gap
             && context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(100), QuartPos.fromBlock(z)));
@@ -83,15 +83,8 @@ public final class IslandSite {
 
     private static int along(int cell, int footprint) { return cell * (footprint - 1) / 4 - footprint / 2; }
 
-    private static int top(Structure.GenerationContext context, int x, int z) {
+    static int top(Structure.GenerationContext context, int x, int z) {
         return context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
-    }
-
-    /** As 25 alturas de uma grade de {@code footprint} blocos em volta do ponto. */
-    static int[] heights(Structure.GenerationContext context, int x, int z, int footprint) {
-        int[] heights = new int[25];
-        for (int cell = 0; cell < 25; cell++) heights[cell] = top(context, x + along(cell % 5, footprint), z + along(cell / 5, footprint));
-        return heights;
     }
 
     static Rotation door(int[] heights, int floor) {

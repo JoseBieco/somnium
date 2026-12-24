@@ -3,6 +3,7 @@ package dev.somnium.worldgen.structure;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import com.mojang.serialization.MapCodec;
 import dev.somnium.Somnium;
@@ -18,18 +19,41 @@ public class ManorStructure extends Structure {
     public static final MapCodec<ManorStructure> CODEC = simpleCodec(ManorStructure::new);
     /** Metade da planta de 48×48 da casa: o canto do modelo fica a isto do centro. */
     private static final int HALF = 24;
-    private static final int UPPER = 14, GARDEN = 34, SEARCH = 80, NO_LAND = 96, LOWEST = 80, HIGHEST = 120;
+    private static final int UPPER = 14, GARDEN = 34, STEP = 20, NEAR = 12, NO_LAND = 96, LOWEST = 80, HIGHEST = 150;
 
     public ManorStructure(StructureSettings settings) { super(settings); }
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        int x = context.chunkPos().getMiddleBlockX(), z = context.chunkPos().getMiddleBlockZ();
-        int[] heights = IslandSite.heights(context, x, z, SEARCH), land = Arrays.stream(heights).filter(y -> y > IslandSite.LOWEST_LAND).sorted().toArray();
-        int floor = land.length == 0 ? NO_LAND : Math.clamp(land[land.length / 2], LOWEST, HIGHEST);
-        BlockPos center = new BlockPos(x, floor, z);
-        return Optional.of(new GenerationStub(center, builder -> pieces(context.structureTemplateManager(), center, IslandSite.door(heights, floor)).forEach(builder::addPiece)));
+        // Uma grade só para os nove lugares: cada altura custa uma coluna inteira de ruído.
+        Integer[][] grid = new Integer[7][7];
+        Site best = null;
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) {
+            int x = context.chunkPos().getMiddleBlockX() + (i - 1) * STEP, z = context.chunkPos().getMiddleBlockZ() + (j - 1) * STEP;
+            if (!IslandSite.allowed(context, x, z, 5 * STEP)) continue;
+            int[] heights = new int[25];
+            for (int cell = 0; cell < 25; cell++) {
+                int column = i + cell % 5, row = j + cell / 5;
+                if (grid[column][row] == null) grid[column][row] = IslandSite.top(context, context.chunkPos().getMiddleBlockX() + (column - 3) * STEP, context.chunkPos().getMiddleBlockZ() + (row - 3) * STEP);
+                heights[cell] = grid[column][row];
+            }
+            Site site = site(x, z, heights);
+            if (best == null || site.score > best.score) best = site;
+        }
+        if (best == null) return Optional.empty();
+        Site site = best;
+        return Optional.of(new GenerationStub(site.center, builder -> pieces(context.structureTemplateManager(), site.center, site.door).forEach(builder::addPiece)));
     }
+
+    /** O piso fica perto do alto do relevo da borda: mais baixo, a casa nasceria num poço. */
+    private static Site site(int x, int z, int[] heights) {
+        int[] edge = IntStream.range(0, 25).filter(cell -> cell % 5 % 4 == 0 || cell / 5 % 4 == 0).map(cell -> heights[cell]).toArray(), land = Arrays.stream(edge).filter(y -> y > IslandSite.LOWEST_LAND).sorted().toArray();
+        int floor = land.length == 0 ? NO_LAND : Math.clamp(land[(land.length - 1) * 7 / 10], LOWEST, HIGHEST), score = 0;
+        for (int y : edge) score += Math.abs(y - floor) <= NEAR ? 1 : y > floor ? -2 : 0;
+        return new Site(new BlockPos(x, floor, z), IslandSite.door(heights, floor), score);
+    }
+
+    private record Site(BlockPos center, Rotation door, int score) {}
 
     /** A ilha vem primeiro: ela limpa o espaço que os modelos ocupam. */
     public static List<StructurePiece> pieces(StructureTemplateManager templates, BlockPos center, Rotation door) {

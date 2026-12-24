@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 
@@ -80,6 +81,7 @@ public class ManorGameTest {
         ServerLevel plane = StructureSite.plane(helper);
         var set = SpacingGameTest.set(plane, ID).value();
         var nearest = new java.util.ArrayList<Double>();
+        int around = 0, above = 0, level = 0;
         for (long seed = 1; seed <= 6; seed++) {
             var state = SpacingGameTest.state(plane, seed);
             var random = StructureSite.randomState(plane, seed);
@@ -87,7 +89,15 @@ public class ManorGameTest {
             for (int x = -190; x <= 190; x++) for (int z = -190; z <= 190; z++) {
                 if (!set.placement().isStructureChunk(state, x, z)) continue;
                 var start = StructureSite.start(plane, ID, random, seed, new ChunkPos(x, z));
-                if (start != null) found.add(island(start).center());
+                if (start == null) continue;
+                BlockPos at = island(start).center();
+                found.add(at);
+                if (x % 4 == 0) for (int i = 0; i < 16; i++) {
+                    int y = plane.getChunkSource().getGenerator().getFirstOccupiedHeight(at.getX() + (int) (44 * Math.cos(i * Math.PI / 8)), at.getZ() + (int) (44 * Math.sin(i * Math.PI / 8)), Heightmap.Types.WORLD_SURFACE_WG, plane, random);
+                    around++;
+                    if (y > at.getY() + 16) above++;
+                    else if (y >= at.getY() - 16) level++;
+                }
             }
             helper.assertTrue(found.stream().allMatch(at -> Math.hypot(at.getX(), at.getZ()) >= 780), "perto do centro no mundo " + seed);
             for (int x = -1600; x <= 1600; x += 400) for (int z = -1600; z <= 1600; z += 400) {
@@ -97,6 +107,8 @@ public class ManorGameTest {
         }
         double[] sorted = nearest.stream().mapToDouble(d -> d).sorted().toArray();
         System.out.println("MEDE casarao: mediana " + (int) sorted[sorted.length / 2] + ", pior " + (int) sorted[sorted.length - 1] + ", melhor " + (int) sorted[0]);
+        System.out.println("MEDE volta do casarao: no nível " + 100 * level / around + "%, acima " + 100 * above / around + "%, de " + around);
+        helper.assertTrue(level * 100 > around * 65 && above * 100 < around * 3, "a casa nasce num poço ou num pico: " + level + " no nível e " + above + " acima, de " + around);
         helper.assertTrue(sorted[sorted.length / 2] > 600 && sorted[sorted.length / 2] < 1100, "mediana " + sorted[sorted.length / 2]);
         helper.succeed();
     }
