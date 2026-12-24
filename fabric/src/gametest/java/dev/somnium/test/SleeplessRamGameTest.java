@@ -269,16 +269,18 @@ public class SleeplessRamGameTest {
         return found;
     }
 
-    @GameTest(maxTicks = 100)
+    /** Espera a área carregar: antes disso, a busca não enxerga quem nasceu nela. */
+    @GameTest(maxTicks = 400)
     public void rebanho(GameTestHelper helper) {
         var level = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         for (int distance : new int[] {150, 300}) level.setChunkForced(-distance >> 4, 0, true);
-        helper.runAfterDelay(20, () -> {
+        helper.startSequence().thenWaitUntil(() -> {
+            for (int distance : new int[] {150, 300}) helper.assertTrue(level.isPositionEntityTicking(new BlockPos(-distance, 210, 0)), "a área não carregou");
+        }).thenExecute(() -> {
             int far = herds(helper, 300, Difficulty.NORMAL), near = herds(helper, 150, Difficulty.NORMAL), peaceful = herds(helper, 300, Difficulty.PEACEFUL);
-            helper.assertTrue(far >= 160 && far <= 240, far + " de 400 rebanhos");
+            helper.assertTrue(far >= 95 && far <= 170, far + " de 400 rebanhos");
             helper.assertTrue(near == 0, near + " a 150 blocos do centro");
             helper.assertTrue(peaceful == 0, peaceful + " no Pacífico");
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 }

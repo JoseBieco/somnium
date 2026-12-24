@@ -41,7 +41,16 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
         arena.force(true);
         for (BlockPos pos : BlockPos.betweenClosed(arena.floor.offset(-HALF, 0, -HALF), arena.floor.offset(HALF, 0, HALF)))
             plane.setBlock(pos, SomniumBlocks.INSOMNIA_BRICKS.defaultBlockState(), 2 | 16);
+        arena.await();
         return arena;
+    }
+
+    /** Antes de o piso carregar por inteiro, as buscas do jogo não enxergam quem está nele. */
+    private void await() {
+        long limit = System.nanoTime() + 20_000_000_000L;
+        while (System.nanoTime() < limit && !(level.isPositionEntityTicking(floor.offset(-HALF, 0, -HALF)) && level.isPositionEntityTicking(floor.offset(HALF, 0, -HALF))
+            && level.isPositionEntityTicking(floor.offset(-HALF, 0, HALF)) && level.isPositionEntityTicking(floor.offset(HALF, 0, HALF))))
+            if (!level.getChunkSource().pollTask()) Thread.onSpinWait();
     }
 
     private void force(boolean on) {

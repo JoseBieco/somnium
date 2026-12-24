@@ -23,7 +23,7 @@ Aprovado em 23/12/2026. Recorte de `somnium-1.1-especificacao.md` (seções 4, 5
 
 | Ponto | Decisão | Motivo |
 |---|---|---|
-| Nascimento do Carneiro Insone | Nasce **junto com o rebanho**, em metade deles, e fica, como os outros. Não usa a regra de luz | Medido em 4 lugares: só 1,3% do chão dos Campos tem luz 0, por causa da Lavanda. Pela regra original ele quase nunca nasceria. Metade dos rebanhos de 2 a 4 dá 1 para cada 6 |
+| Nascimento do Carneiro Insone | Nasce **junto com o rebanho**, em um terço deles (era metade; a medição deu 1 para cada 4 carneiros), e fica, como os outros. Não usa a regra de luz | Medido em 4 lugares: só 1,3% do chão dos Campos tem luz 0, por causa da Lavanda. Pela regra original ele quase nunca nasceria. Metade dos rebanhos de 2 a 4 dá 1 para cada 6 |
 | Sonâmbulo acordado | Vai até o último barulho e ataca quem encostar. Não sabe onde o jogador está | A especificação diz que parar e agachar é uma saída. Se ele perseguisse o jogador por 200 ticks, não seria |
 | Agachado quebrando ou colocando bloco | Faz barulho mesmo assim | A tabela se contradiz nesse caso. Agachado **andando**, nunca |
 | Cuco | A casa e o pássaro são duas entidades. Com a porta aberta, os dois recebem dano normal | O pássaro voa até 12 blocos e precisa ser acertável lá. A vida é uma só |

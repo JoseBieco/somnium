@@ -1,5 +1,6 @@
 package dev.somnium.test;
 
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -13,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -37,15 +39,48 @@ public class DreamSpawnGameTest {
 
     @GameTest
     public void listas(GameTestHelper helper) {
-        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1"));
+        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1", "sleepwalker", "1-1"));
         expect(helper, "spectral_lavender_fields", null, Map.of("mist_ram", "2-4", "memory_firefly", "1-1"));
         helper.succeed();
     }
 
+    /** O controle que o jogo usa para espaçar os Endermen na Floresta Distorcida. */
+    @GameTest
+    public void orcamento(GameTestHelper helper) {
+        var cost = spawns(helper, "cloudgrove").getMobSpawnCost(SomniumEntities.SLEEPWALKER);
+        helper.assertTrue(cost != null && cost.charge() == 1 && cost.energyBudget() == 0.1, "orçamento: " + cost);
+        helper.succeed();
+    }
+
+    /** No escuro, nenhum a 199 blocos do centro, e algum a 201. */
+    @GameTest(maxTicks = 200)
+    public void longeDoCentro(GameTestHelper helper) {
+        var plane = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
+        BlockPos near = new BlockPos(0, 240, 199), far = new BlockPos(0, 240, 201);
+        for (int x = -1; x <= 1; x++) for (int z = 11; z <= 13; z++) plane.setChunkForced(x, z, true);
+        for (BlockPos pos : List.of(near, far)) plane.setBlock(pos.below(), SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState(), 2);
+        int[] found = {0};
+        helper.startSequence().thenIdle(20).thenExecute(() -> {
+            for (int i = 0; i < 2000; i++) {
+                helper.assertFalse(sleepwalks(plane, near), "nasceu a 199 blocos");
+                if (sleepwalks(plane, far)) found[0]++;
+            }
+            for (BlockPos pos : List.of(near, far)) plane.removeBlock(pos.below(), false);
+            for (int x = -1; x <= 1; x++) for (int z = 11; z <= 13; z++) plane.setChunkForced(x, z, false);
+            helper.assertTrue(found[0] > 0, "nenhum a 201 blocos");
+        }).thenSucceed();
+    }
+
+    private static boolean sleepwalks(ServerLevel level, BlockPos pos) { return SpawnPlacements.checkSpawnRules(SomniumEntities.SLEEPWALKER, level, EntitySpawnReason.NATURAL, pos, level.getRandom()); }
+
+    private static MobSpawnSettings spawns(GameTestHelper helper, String biome) {
+        return helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, Somnium.id(biome))).value()
+            .getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
+    }
+
     /** {@code only} nulo confere todas as categorias. */
     static void expect(GameTestHelper helper, String biome, MobCategory only, Map<String, String> expected) {
-        var settings = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, Somnium.id(biome))).value()
-            .getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
+        var settings = spawns(helper, biome);
         Map<String, String> found = new TreeMap<>();
         for (MobCategory category : MobCategory.values()) for (var entry : settings.getMobsToSpawn(category).unwrap()) {
             if (only != null && category != only) continue;

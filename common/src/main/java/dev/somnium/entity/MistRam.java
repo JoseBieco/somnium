@@ -107,7 +107,7 @@ public class MistRam extends Animal implements Shearable, GeoEntity {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData groupData) {
         boolean herd = groupData == null && (reason == EntitySpawnReason.CHUNK_GENERATION || reason == EntitySpawnReason.NATURAL);
-        if (herd && difficulty.getDifficulty() != Difficulty.PEACEFUL && Math.hypot(getX(), getZ()) >= SomniumEntities.DREAM_SAFE_RADIUS && random.nextBoolean()) {
+        if (herd && difficulty.getDifficulty() != Difficulty.PEACEFUL && Math.hypot(getX(), getZ()) >= SomniumEntities.DREAM_SAFE_RADIUS && random.nextInt(3) == 0) {
             SleeplessRam impostor = SomniumEntities.SLEEPLESS_RAM.create(level.getLevel(), reason);
             if (impostor != null) {
                 impostor.snapTo(getX(), getY(), getZ(), getYRot(), 0);
