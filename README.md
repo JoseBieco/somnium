@@ -18,7 +18,7 @@ Somnium adds the **Insomnia Plane**, a dimension of floating islands you first r
 
 - A new dimension with **4 biomes**, original music and ambience
 - **12 creatures** and a **three-phase boss**
-- **6 structures** to explore, from peaceful gazebos to an upside-down tower
+- **14 structures** to explore, from an abandoned bed to an upside-down tower
 - **Two new ores**, Lunarite and Umbrite, each strong in the other's half of the Plane
 - **Wakefulness gear**, an alternative to Netherite rather than a tier above it
 - Items that change how you move and fight: a time-slowing hourglass, a pendulum that cheats death, wings that need no fireworks
@@ -151,6 +151,21 @@ Five floors hanging from the underside of an island. You climb *down*. The last 
 ![Broken Dial](docs/readme/structure-broken-dial.jpg)
 
 A giant clock face ringed by pillars and rising drafts. This is where the Weaver sleeps.
+
+### Smaller places
+
+You will find these far more often than the ones above.
+
+| | |
+|---|---|
+| ![Forgotten Bed](docs/readme/structure-forgotten-bed.jpg) | ![Empty Pen](docs/readme/structure-empty-pen.jpg) |
+| **Forgotten Bed** · Cloudgrove. Someone left a crumpled note in the barrel. | **Empty Pen** · Spectral Lavender Fields. The gate is open and four rams stayed. Look closely before you walk in. |
+| ![Cloud Nursery](docs/readme/structure-cloud-nursery.jpg) | ![Lavender Maze](docs/readme/structure-lavender-maze.jpg) |
+| **Cloud Nursery** · Cloudgrove. Three Cloud Allays and a staircase of cradles. The chest is in the highest one. | **Lavender Maze** · Spectral Lavender Fields. Every maze is different, and there is always a way to the middle. |
+| ![Statue Circle](docs/readme/structure-statue-circle.jpg) | ![Locked Room](docs/readme/structure-locked-room.jpg) |
+| **Statue Circle** · Paralysis Forest. Six Sentinels around a chest. Five are stone. | **Locked Room** · Paralysis Forest. A child's bedroom without a door. Something is under the bed. |
+| ![Fallen Hand](docs/readme/structure-fallen-hand.jpg) | ![Watchmaker's Workshop](docs/readme/structure-watchmaker-workshop.jpg) |
+| **Fallen Hand** · Broken Clock Abyss. A clock hand as tall as a tree, with a barrel at its foot. | **Watchmaker's Workshop** · Broken Clock Abyss. Three of the clocks still work. |
 
 ---
 

@@ -1,6 +1,7 @@
 """Gera os modelos .nbt das estruturas. Rodar da raiz do projeto: python docs/ferramentas/estruturas.py
 O lado sul (z maior) é a porta. Posição não escrita fica como o terreno estava; use 'air' para abrir espaço."""
 import gzip
+import math
 import os
 import random
 import struct
@@ -17,9 +18,13 @@ class Byte(int): pass
 class Doubles(list): pass
 
 
+class Single(float): pass
+
+
 def tag_id(v):
     if isinstance(v, (Byte, bool)): return 1
     if isinstance(v, int): return 3
+    if isinstance(v, Single): return 5
     if isinstance(v, float): return 6
     if isinstance(v, str): return 8
     if isinstance(v, dict): return 10
@@ -34,6 +39,7 @@ def payload(v):
     k = tag_id(v)
     if k == 1: return struct.pack('>b', int(v))
     if k == 3: return struct.pack('>i', v)
+    if k == 5: return struct.pack('>f', v)
     if k == 6: return struct.pack('>d', v)
     if k == 8: return text(v)
     if k == 9: return struct.pack('>bi', tag_id(v[0]) if v else 0, len(v)) + b''.join(map(payload, v))
@@ -66,6 +72,9 @@ class Model:
 
     def chest(self, x, y, z, loot, facing='south'):
         self.set(x, y, z, f'mc:chest[facing={facing}]', {'id': 'minecraft:chest', 'LootTable': 'somnium:chests/' + loot})
+
+    def barrel(self, x, y, z, loot, facing='up'):
+        self.set(x, y, z, f'mc:barrel[facing={facing}]', {'id': 'minecraft:barrel', 'LootTable': 'somnium:chests/' + loot})
 
     def entity(self, x, y, z, name, **nbt):
         """Em pé no centro do bloco. Sem a marca de persistente, o mob some a 128 blocos do jogador."""
@@ -377,7 +386,230 @@ def tower_tip():
     m.save('tower/tip')
 
 
+def forgotten_bed():
+    """Uma cama de casal que alguém largou no meio do Bosque."""
+    m = Model(5, 8, 5)
+    clear(m)
+    m.fill(0, 0, 0, 4, 0, 4, lambda x, y, z: 'dream_planks' if 0 < x < 4 and z < 3 else 'dream_grass_block')
+    for x in (1, 2):
+        m.set(x, 1, 1, 'mc:light_blue_bed[facing=north,part=head]')
+        m.set(x, 1, 2, 'mc:light_blue_bed[facing=north,part=foot]')
+        m.set(x, 1, 0, 'dream_planks')
+    m.set(0, 1, 0, 'dream_fence'); m.set(3, 1, 0, 'dream_fence')
+    # A coberta escorregou para o chão.
+    for x, z, color in ((1, 3, 'light_blue'), (2, 3, 'light_blue'), (0, 2, 'light_blue'), (1, 4, 'white')): m.set(x, 1, z, f'mc:{color}_carpet')
+    m.barrel(3, 1, 1, 'forgotten_bed')
+    m.set(4, 1, 1, 'dream_fence'); m.set(4, 2, 1, 'dream_fence'); m.set(4, 3, 1, 'mc:lantern')
+    m.set(4, 1, 3, 'spectral_lavender'); m.set(0, 1, 4, 'dream_tall_grass'); m.set(4, 1, 4, 'dream_tall_grass')
+    m.save('forgotten_bed')
+
+
+def empty_pen():
+    """Um cercado de porteira aberta, com quatro carneiros. Um deles não pisca."""
+    m = Model(9, 8, 9)
+    clear(m)
+    m.fill(0, 0, 0, 8, 0, 8, lambda x, y, z: 'dream_dirt' if (x * 7 + z * 5) % 11 < 3 and 0 < x < 8 and 0 < z < 8 else 'dream_grass_block')
+    for i in range(9):
+        for x, z in ((i, 0), (i, 8), (0, i), (8, i)): m.set(x, 1, z, 'dream_fence')
+    for x, z in ((0, 0), (8, 0), (0, 8), (8, 8), (3, 8), (5, 8)):
+        m.set(x, 1, z, 'dream_log'); m.set(x, 2, z, 'mc:lantern' if x in (3, 5) else 'dream_slab')
+    m.set(4, 1, 8, 'dream_fence_gate[facing=south,open=true]')
+    # Cocho, feno e um abrigo pequeno para o barril.
+    m.set(6, 1, 1, 'mc:water_cauldron[level=3]'); m.set(7, 1, 1, 'mc:hay_block'); m.set(7, 1, 2, 'mc:hay_block'); m.set(7, 2, 1, 'mc:hay_block')
+    m.barrel(1, 1, 1, 'empty_pen')
+    for x, z in ((3, 1), (1, 3), (3, 3)): m.fill(x, 1, z, x, 2, z, 'dream_fence')
+    m.fill(1, 1, 3, 1, 2, 3, 'dream_fence')
+    m.fill(1, 3, 1, 3, 3, 3, 'dream_slab')
+    for x, z in ((5, 3), (2, 6), (6, 6), (4, 5), (7, 4)): m.set(x, 1, z, 'dream_tall_grass')
+    for x, z, name in ((5, 2, 'mist_ram'), (3, 5, 'mist_ram'), (6, 5, 'sleepless_ram'), (2, 6, 'mist_ram')): m.entity(x, 1, z, name)
+    m.save('empty_pen')
+
+
+def statue_circle(real):
+    """Seis Sentinelas de rosto coberto em volta do baú. A de número `real` só espera."""
+    m = Model(11, 8, 11)
+    clear(m)
+    c = 5
+    disc(m, 0, c, c, 5.4, lambda x, y, z: 'polished_insomnia_stone' if 2.6 < math.hypot(x - c, z - c) < 3.4 else 'insomnia_stone' if (x * 3 + z * 5) % 7 == 0 else 'insomnia_bricks')
+    m.chest(c, 1, c, 'statue_circle')
+    m.set(c, 0, c, 'polished_insomnia_stone')
+    for i in range(6):
+        angle = math.pi / 3 * i
+        dx, dz = 4 * math.cos(angle), 4 * math.sin(angle)
+        m.set(round(c + dx), 0, round(c + dz), 'polished_insomnia_stone')
+        yaw = math.degrees(math.atan2(dx, -dz))
+        m.entity(c + dx, 1, c + dz, 'paralysis_sentinel', Guise='waiting' if i == real - 1 else 'statue', Rotation=[Single(yaw), Single(0)])
+    for x, z in ((3, 3), (7, 7), (7, 3), (3, 7)):
+        m.set(x, 0, z, 'insomnia_stone'); m.set(x, 1, z, 'pale_fingers')
+    m.save(f'statue_circle_{real}')
+
+
+def fallen_hand():
+    """Um ponteiro do tamanho de uma árvore, cravado torto no Abismo."""
+    m = Model(7, 17, 7)
+    clear(m)
+    disc(m, 0, 3, 3, 3.6, lambda x, y, z: 'insomnia_stone' if (x + z * 2) % 5 else 'insomnia_bricks')
+    def at(y): return 1 + y * 4 / 15  # inclina para leste
+    for y in range(0, 16):
+        x = at(y)
+        # A lâmina: fina na ponta cravada, larga no meio, fina de novo até o eixo.
+        half = 0 if y < 2 or y > 10 else 1 if y < 4 or y > 8 else 2 if y != 6 else 3
+        for z in range(3 - half, 4 + half):
+            edge = abs(z - 3) == half
+            m.set(int(x), y, z, 'polished_insomnia_stone' if edge and half else 'stone_gear[axis=y]')
+            if not edge or not half: m.set(int(x) + 1, y, z, 'stone_gear[axis=y]')
+    # O anel do eixo, na ponta de cima.
+    for y, z in ((12, 2), (12, 4), (13, 1), (13, 5), (14, 1), (14, 5), (15, 2), (15, 4), (16, 3)): m.set(4, y, z, 'polished_insomnia_stone')
+    for y in (13, 14):
+        for x in (4, 5): m.set(x, y, 3, 'stone_gear[axis=x]')
+        for z in (2, 4): m.set(4, y, z, 'air')
+    m.set(4, 11, 3, 'polished_insomnia_stone')
+    # O chão rachado em volta.
+    for x, z, h in ((0, 2, 1), (0, 4, 2), (4, 1, 1), (3, 5, 1), (5, 3, 1)): m.fill(x, 1, z, x, h, z, 'insomnia_stone')
+    m.set(6, 0, 1, 'insomnia_stone'); m.set(6, 1, 1, 'clock_hand')
+    m.barrel(4, 1, 5, 'fallen_hand')
+    m.set(5, 1, 5, 'stone_gear[axis=y]')
+    m.save('fallen_hand')
+
+
+def cloud_nursery():
+    """Oito berços de nuvem em espiral, pendurados numa armação de troncos. O baú está no mais alto."""
+    m = Model(15, 15, 15)
+    clear(m)
+    m.fill(0, 0, 0, 14, 0, 14, 'dream_grass_block')
+    top = 12
+    for x in (1, 13):
+        for z in (1, 13): m.fill(x, 0, z, x, top, z, 'dream_log')
+    for i in range(2, 13):
+        for z in (1, 13): m.set(i, top, z, 'dream_log[axis=x]')
+        for x in (1, 13): m.set(x, top, i, 'dream_log[axis=z]')
+        m.set(7, top, i, 'stripped_dream_log[axis=z]')
+    # Copas nos quatro cantos.
+    for cx in (1, 13):
+        for cz in (1, 13):
+            for y, r in ((top + 1, 1.5), (top + 2, .8)):
+                for x in range(15):
+                    for z in range(15):
+                        if math.hypot(x - cx, z - cz) <= r: m.set(x, y, z, 'dream_leaves[persistent=true]')
+    cradles = ((2, 12), (2, 7), (2, 2), (7, 2), (12, 2), (12, 7), (12, 12), (7, 12))
+    for i, (cx, cz) in enumerate(cradles):
+        y = i + 1
+        for x in range(cx - 1, cx + 2):
+            for z in range(cz - 1, cz + 2):
+                if m.get(x, y, z) == 'dream_log': continue
+                m.set(x, y, z, 'dream_wool' if (x, z) == (cx, cz) else 'dense_cloud')
+        # Os fios descem da armação até a beira de fora do berço.
+        for x, z in ((cx - 1, cz - 1), (cx + 1, cz - 1), (cx - 1, cz + 1), (cx + 1, cz + 1)):
+            if (m.get(x, top, z) or 'air') == 'air' or m.get(x, y, z) == 'dream_log': continue
+            for h in range(y + 1, top): m.set(x, h, z, 'light_strand')
+    # Um degrau de nuvem entre um berço e o seguinte.
+    for i, ((ax, az), (bx, bz)) in enumerate(zip(cradles, cradles[1:])):
+        for step in (2, 3): m.set(ax + (bx > ax) * step - (bx < ax) * step, i + 2, az + (bz > az) * step - (bz < az) * step, 'dense_cloud')
+    m.chest(7, 9, 12, 'cloud_nursery', 'north')
+    m.set(7, 0, 7, 'dream_planks'); m.set(7, 1, 7, 'stripped_dream_wood'); m.set(7, 2, 7, 'mc:bell[attachment=floor,facing=south]')
+    for x, z in ((5, 5), (9, 9), (9, 5), (5, 9), (4, 11), (10, 3), (6, 8), (10, 7)): m.set(x, 1, z, 'spectral_lavender' if (x + z) % 4 else 'dream_tall_grass')
+    for x, z in ((7, 4), (7, 10)): m.set(x, top - 1, z, 'mc:lantern[hanging=true]')
+    for x, y, z in ((5, 4, 7), (9, 6, 7), (7, 7, 5)): m.entity(x, y, z, 'cloud_allay')
+    m.save('cloud_nursery')
+
+
+def locked_room():
+    """O quarto de uma criança, no meio da floresta. Quem fez não deixou porta."""
+    m = Model(13, 11, 13)
+    clear(m)
+    # Casca de tábua por fora, papel de parede por dentro.
+    m.fill(1, 0, 1, 11, 6, 11, 'paralysis_planks')
+    m.fill(2, 1, 2, 10, 5, 10, lambda x, y, z: 'mc:light_blue_wool' if (x + z) % 2 else 'dream_wool')
+    m.fill(2, 1, 2, 10, 1, 10, 'stripped_dream_wood')
+    m.fill(3, 1, 3, 9, 5, 9, 'air')
+    m.fill(3, 0, 3, 9, 0, 9, lambda x, y, z: 'dream_planks')
+    # Telhado de duas águas.
+    for i, y in enumerate(range(7, 11)):
+        for z in range(0, 13):
+            for x, side in ((i + (i > 0) * 1, 'east'), (12 - i - (i > 0) * 1, 'west')):
+                m.set(x, y, z, f'paralysis_stairs[facing={side},half=bottom]')
+        m.fill(2 + i, y, 1, 10 - i, y, 1, 'paralysis_planks'); m.fill(2 + i, y, 11, 10 - i, y, 11, 'paralysis_planks')
+    m.fill(5, 10, 0, 7, 10, 12, 'paralysis_slab[type=bottom]')
+    # Cunhais de tronco: é neles que os Olhos se prendem.
+    for x in (1, 11):
+        for z in (1, 11): m.fill(x, 0, z, x, 6, z, 'paralysis_log')
+    # A luz do quarto acesa, vista de fora.
+    for x, z in ((6, 11), (6, 10), (1, 7), (2, 7)): m.fill(x, 2, z, x, 3, z, 'mc:glass')
+    # O buraco do telhado, longe da cama.
+    m.fill(8, 6, 8, 8, 10, 8, 'air')
+    # Cama de gigante, com um vão embaixo.
+    m.fill(3, 2, 3, 5, 2, 7, 'dream_planks'); m.fill(3, 3, 3, 5, 3, 7, 'mc:light_blue_wool'); m.fill(3, 3, 3, 5, 3, 4, 'mc:white_wool')
+    m.fill(3, 4, 3, 5, 4, 3, 'dream_planks')
+    for x, z in ((3, 3), (5, 3), (3, 7), (5, 7)): m.set(x, 1, z, 'stripped_dream_wood')
+    # Brinquedos: blocos, uma torre caída e um trenzinho sem trilho.
+    m.set(8, 1, 3, 'mc:bookshelf'); m.set(9, 1, 3, 'mc:bookshelf'); m.set(9, 2, 3, 'mc:bookshelf')
+    for x, y, z, color in ((9, 1, 6, 'red'), (9, 1, 7, 'yellow'), (9, 2, 6, 'blue'), (8, 1, 7, 'lime')): m.set(x, y, z, f'mc:{color}_wool')
+    m.set(6, 1, 9, 'mc:orange_carpet'); m.set(4, 1, 9, 'mc:note_block'); m.set(3, 1, 9, 'mc:jukebox')
+    m.set(8, 2, 3, 'mc:lantern')
+    m.set(6, 5, 6, 'mc:lantern[hanging=true]')
+    m.fill(6, 1, 5, 7, 1, 7, 'mc:pink_carpet')
+    m.chest(7, 1, 3, 'locked_room')
+    m.entity(11, 2, 12, 'bark_eye'); m.entity(0, 2, 1, 'bark_eye')
+    m.entity(4, 1, 5, 'crawling_phantom')
+    m.save('locked_room')
+
+
+def watchmaker_workshop():
+    """A oficina de quem consertava o tempo. Três dos relógios ainda funcionam."""
+    m = Model(17, 13, 17)
+    clear(m)
+    m.fill(1, 0, 1, 15, 0, 15, lambda x, y, z: 'polished_insomnia_stone' if x in (1, 15) or z in (1, 15) else 'paralysis_planks' if (x + z) % 5 else 'insomnia_bricks')
+    for y in range(1, 7):
+        for i in range(1, 16):
+            for x, z in ((i, 1), (i, 15), (1, i), (15, i)):
+                m.set(x, y, z, 'paralysis_log' if i in (1, 5, 11, 15) else 'insomnia_bricks' if y < 3 else 'paralysis_planks')
+    m.fill(1, 7, 1, 15, 7, 15, 'insomnia_bricks')
+    # Beiral e telhado baixo, com uma claraboia quebrada.
+    for i in range(17):
+        for x, z, inward in ((i, 0, 'south'), (i, 16, 'north'), (0, i, 'east'), (16, i, 'west')): m.set(x, 7, z, f'insomnia_brick_stairs[facing={inward},half=bottom]')
+    m.fill(3, 8, 3, 13, 8, 13, 'insomnia_brick_slab[type=bottom]')
+    m.fill(6, 7, 6, 10, 8, 10, 'air')
+    for x in range(6, 11):
+        for z in range(6, 11):
+            if (x * 3 + z) % 4: m.set(x, 7, z, 'mc:glass')
+    # Porta larga e, em cima dela, o mostrador parado que se vê de longe.
+    m.fill(7, 1, 15, 9, 4, 15, 'air')
+    for x in range(4, 13):
+        for y in range(5, 13):
+            d = math.hypot(x - 8, y - 8.5)
+            if d <= 4.2 and y > 4: m.set(x, y, 15, 'polished_insomnia_stone' if d > 3.2 else 'dream_wool')
+    for x, y in ((8, 8), (8, 9), (8, 10), (8, 11), (9, 8), (10, 8)): m.set(x, y, 15, 'stone_gear[axis=y]')
+    m.set(8, 8, 16, 'stone_gear[axis=z]')
+    # Relógios de parede: moldura de madeira e uma engrenagem no meio.
+    for x, z, axis in ((3, 1, 'z'), (13, 1, 'z'), (1, 3, 'x'), (1, 13, 'x'), (15, 3, 'x'), (15, 13, 'x'), (1, 8, 'x'), (15, 8, 'x')):
+        for d in (-1, 0, 1):
+            for y in (3, 4, 5):
+                px, pz = (x + d, z) if axis == 'z' else (x, z + d)
+                m.set(px, y, pz, f'stone_gear[axis={axis}]' if d == 0 and y == 4 else 'stripped_dream_wood')
+    # Bancadas junto às paredes.
+    for z, block in ((4, 'mc:smithing_table'), (5, 'mc:crafting_table'), (6, 'paralysis_planks'), (11, 'paralysis_planks'), (12, 'mc:grindstone[face=floor,facing=east]')): m.set(2, 1, z, block)
+    for z, block in ((4, 'mc:bookshelf'), (5, 'mc:bookshelf'), (6, 'mc:bookshelf'), (11, 'mc:bookshelf'), (12, 'mc:bookshelf')):
+        m.set(14, 1, z, block)
+        if z != 5: m.set(14, 2, z, block)
+    m.set(2, 2, 6, 'mc:lantern'); m.set(2, 2, 11, 'stone_gear[axis=x]'); m.set(14, 2, 5, 'mc:lantern')
+    for x, z in ((4, 2), (12, 2)): m.set(x, 1, z, 'mc:barrel[facing=up]'); m.set(x, 2, z, 'stone_gear[axis=y]')
+    # Um pêndulo parado e engrenagens soltas no chão.
+    m.set(8, 6, 11, 'mc:iron_chain[axis=y]'); m.set(8, 5, 11, 'stone_gear[axis=z]')
+    for x, z, axis in ((5, 13, 'y'), (12, 13, 'x'), (5, 5, 'y')): m.set(x, 1, z, f'stone_gear[axis={axis}]')
+    for x, z in ((5, 8), (11, 8)): m.set(x, 6, z, 'mc:lantern[hanging=true]')
+    m.chest(8, 1, 2, 'watchmaker_workshop')
+    for x, z in ((8, 5), (5, 9), (11, 9)): m.set(x, 0, z, 'polished_insomnia_stone'); m.entity(x, 1, z, 'cuckoo')
+    m.save('watchmaker_workshop')
+
+
 if __name__ == '__main__':
+    forgotten_bed()
+    empty_pen()
+    for n in range(1, 7): statue_circle(n)
+    fallen_hand()
+    cloud_nursery()
+    locked_room()
+    watchmaker_workshop()
     for n in range(1, 6):
         for k in 'ab': tower_floor(n, k)
     tower_tip()

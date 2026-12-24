@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.1.0-alpha.4
+- Oito lugares novos. No Sonho: Cama Esquecida, Cercado Vazio, Berçário de Nuvens e Labirinto de Lavanda, diferente a cada vez. No Pesadelo: Círculo de Estátuas, Ponteiro Caído, Quarto Trancado e Oficina do Relojoeiro
+- São bem mais frequentes que os antigos: há um lugar pequeno a cerca de 160 blocos e um médio a cerca de 350
+- Vagalumes também levam ao Berçário e ao Labirinto
+- Árvores, lagoas e engrenagens gigantes não nascem mais dentro das estruturas, novas ou antigas
+- **Mundos já começados:** tudo isso só aparece em áreas novas. Bem na divisa com o que já foi explorado, um lugar pode sair cortado
+
 ## 1.1.0-alpha.3
 - Ícones das ferramentas e armaduras de Lunarita e Umbrita refeitos nas proporções do jogo; machado, pá, enxada e lança de Vigília também
 - Armaduras de Lunarita e Umbrita vestidas refeitas: gola, ombreiras, placas e rosto aberto, com diadema de lua numa e chifres e veio aceso na outra

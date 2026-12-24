@@ -55,7 +55,7 @@ final class StructureSite {
     /** As primeiras {@code count} que servem, a partir de {@code from} blocos do centro, em grade de {@code step} chunks. */
     static List<StructureStart> starts(ServerLevel plane, String id, RandomState state, long seed, int count, int from, int step) {
         var found = new ArrayList<StructureStart>();
-        for (int r = from / 16 / step; r < 400 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+        for (int r = from / 16 / step; r < 800 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
             if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
             var start = start(plane, id, state, seed, new ChunkPos(x * step, z * step));
             if (start != null) found.add(start);
@@ -78,13 +78,21 @@ final class StructureSite {
     }
 
     /** Cada estrutura constrói num anel só dela: os testes rodam juntos e um apagaria as entidades do outro. Até 2.000 mede o DimensionGameTest. */
-    private static int region(String id) {
+    static int region(String id) {
         return switch (id) {
             case "allay_gazebo" -> 2200;
             case "hanging_windmill" -> 2800;
             case "forgotten_observatory" -> 3400;
             case "paralysis_crypt" -> 4000;
             case "inverted_pendulum_tower" -> 4600;
+            case "forgotten_bed" -> 5200;
+            case "empty_pen" -> 5600;
+            case "statue_circle" -> 6000;
+            case "fallen_hand" -> 6400;
+            case "cloud_nursery" -> 6800;
+            case "locked_room" -> 7200;
+            case "watchmaker_workshop" -> 7600;
+            case "lavender_maze" -> 8000;
             default -> 0;
         };
     }

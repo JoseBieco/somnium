@@ -20,6 +20,7 @@ public record GiantGearFeature() implements Feature {
 
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        if (BuiltGround.near(level, origin, 6)) return false;
         int radius = 3 + random.nextInt(3);
         Direction side = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
         for (int i = -1; i <= 1; i++) if (!level.getBlockState(origin.relative(side, i).below()).isSolidRender()) return false;

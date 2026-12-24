@@ -21,6 +21,7 @@ public record ShallowPondFeature() implements Feature {
     /** {@code origin} é o primeiro bloco livre acima do chão. */
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        if (BuiltGround.near(level, origin, 7)) return false;
         int radius = random.nextIntBetweenInclusive(3, 5), reach = radius + MARGIN;
         BlockPos surface = origin.below();
         for (BlockPos pos : BlockPos.betweenClosed(surface.offset(-reach, 0, -reach), surface.offset(reach, 0, reach))) {

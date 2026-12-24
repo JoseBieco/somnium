@@ -325,5 +325,8 @@
   "subtitles.somnium.cuckoo.pop": "Cuckoo pops out",
   "subtitles.somnium.cuckoo.hurt": "Cuckoo hurts",
   "subtitles.somnium.cuckoo.death": "Cuckoo stops for good",
-  "subtitles.somnium.cuckoo.truce": "Cuckoo greets"
+  "subtitles.somnium.cuckoo.truce": "Cuckoo greets",
+  "item.somnium.crumpled_note": "Crumpled Note",
+  "item.somnium.crumpled_note.1": "They walk in their sleep. Do not wake them.",
+  "item.somnium.crumpled_note.2": "Wear the silver of this place and you are one of them."
 }

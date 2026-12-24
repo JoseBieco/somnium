@@ -32,6 +32,7 @@ public record ParalysisTreeFeature() implements Feature {
 
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        if (BuiltGround.near(level, origin, 5)) return false;
         var body = new Body(level, random, origin, Direction.Plane.HORIZONTAL.getRandomDirection(random));
         int left = body.floor(-1), right = body.floor(1);
         if (left > STEP || right > STEP) return false;

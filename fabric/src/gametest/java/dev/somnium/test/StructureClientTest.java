@@ -47,7 +47,17 @@ public class StructureClientTest implements FabricClientGameTest {
         VIEWS.put("forgotten_observatory", new int[] {22, 13});
         VIEWS.put("paralysis_crypt", new int[] {26, 24});
         VIEWS.put("inverted_pendulum_tower", new int[] {36, 22});
+        VIEWS.put("forgotten_bed", new int[] {7, 4});
+        VIEWS.put("empty_pen", new int[] {11, 7});
+        VIEWS.put("statue_circle", new int[] {6, 4});
+        VIEWS.put("fallen_hand", new int[] {16, 8});
+        VIEWS.put("cloud_nursery", new int[] {17, 10});
+        VIEWS.put("lavender_maze", new int[] {24, 20});
+        VIEWS.put("locked_room", new int[] {16, 9});
+        VIEWS.put("watchmaker_workshop", new int[] {19, 10});
     }
+
+    private static final List<String> INSIDE = List.of("locked_room", "watchmaker_workshop");
 
     private ClientGameTestContext client;
     private TestSingleplayerContext world;
@@ -63,6 +73,7 @@ public class StructureClientTest implements FabricClientGameTest {
             var found = locate();
             views(found);
             if (System.getenv("SO_FOTO") != null) return;
+            clean();
             spin(found.get("hanging_windmill"));
             climbBack(found.get("broken_dial"));
             firefly();
@@ -223,6 +234,49 @@ public class StructureClientTest implements FabricClientGameTest {
         });
     }
 
+    /** Na geração de verdade as árvores e as lagoas vêm depois: o que barra ou abre passagem tem de continuar igual ao modelo. */
+    private void clean() {
+        world.getServer().runOnServer(server -> {
+            ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+            var broken = new java.util.TreeMap<String, String>();
+            for (String name : List.of("forgotten_bed", "empty_pen", "cloud_nursery", "lavender_maze", "statue_circle", "fallen_hand", "locked_room", "watchmaker_workshop")) {
+                var structure = StructureSite.structure(plane, name);
+                var seen = new java.util.HashSet<BlockPos>();
+                int worst = 0, touched = 0;
+                for (int i = 0; i < 24; i++) {
+                    double far = 1400 + i % 3 * 500;
+                    var near = plane.getChunkSource().getGenerator().findNearestMapStructure(plane, HolderSet.direct(structure), BlockPos.containing(Math.cos(i * 0.262) * far, 100, Math.sin(i * 0.262) * far), 40, false);
+                    if (near == null || !seen.add(near.getFirst())) continue;
+                    var start = plane.getChunk(near.getFirst().getX() >> 4, near.getFirst().getZ() >> 4).getStartForStructure(structure.value());
+                    // A copa de fora entra pela borda: os vizinhos também têm de estar prontos.
+                    var chunks = StructureSite.chunks(start);
+                    for (var chunk : chunks) for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) plane.getChunk(chunk.x() + x, chunk.z() + z);
+                    var before = new java.util.HashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+                    for (BlockPos pos : StructureSite.find(plane, start, state -> true)) before.put(pos, plane.getBlockState(pos));
+                    for (var chunk : chunks) StructureSite.place(plane, start, chunk);
+                    int different = 0;
+                    var kinds = new java.util.TreeMap<String, Integer>();
+                    for (var entry : before.entrySet()) {
+                        var now = plane.getBlockState(entry.getKey());
+                        if (entry.getValue().getCollisionShape(plane, entry.getKey()).isEmpty() != now.getCollisionShape(plane, entry.getKey()).isEmpty() || entry.getValue().getFluidState().isEmpty() != now.getFluidState().isEmpty()) {
+                            different++;
+                            kinds.merge(entry.getValue().getBlock().getDescriptionId() + ">" + now.getBlock().getDescriptionId(), 1, Integer::sum);
+                        }
+                    }
+                    if (different > 0) {
+                        touched++;
+                        System.out.println("ESTRUTURA invasão em " + name + " " + start.getBoundingBox() + ": " + kinds);
+                    }
+                    worst = Math.max(worst, different);
+                    StructureSite.release(plane, start);
+                }
+                System.out.println("ESTRUTURA invasão em " + name + ": " + touched + " de " + seen.size() + " lugares, até " + worst + " blocos");
+                if (touched > 0) broken.put(name, touched + " de " + seen.size() + ", até " + worst);
+            }
+            check(broken.isEmpty(), "a natureza entrou em " + broken);
+        });
+    }
+
     private BlockPos seam;
 
     /** Gera só os chunks de um lado de um Observatório que cruza a divisa. */
@@ -316,6 +370,10 @@ public class StructureClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();
             client.waitTicks(40);
             client.takeScreenshot("estrutura_" + entry.getKey());
+            if (!INSIDE.contains(entry.getKey())) continue;
+            world.getServer().runOnServer(server -> player(server).teleportTo(server.getLevel(Somnium.INSOMNIA_PLANE), at.getX() + 3.2, at.getY() + 2.2, at.getZ() + 3.2, java.util.Set.of(), 135, 15, true));
+            client.waitTicks(40);
+            client.takeScreenshot("dentro_" + entry.getKey());
         }
     }
 
