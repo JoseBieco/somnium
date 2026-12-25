@@ -18,6 +18,7 @@ public final class SomniumStructures {
     public static final StructurePieceType MAZE_PIECE = (StructurePieceType.ContextlessType) MazePiece::new;
     public static final StructureType<ManorStructure> MANOR = () -> ManorStructure.CODEC;
     public static final StructureType<DawnTowerStructure> DAWN_TOWER = () -> DawnTowerStructure.TOWER_CODEC;
+    public static final StructureType<FalseClearingStructure> FALSE_CLEARING = () -> FalseClearingStructure.CLEARING_CODEC;
     public static final StructurePieceType MANOR_ISLAND_PIECE = (StructurePieceType.ContextlessType) ManorIslandPiece::new;
 
     private SomniumStructures() {}
@@ -34,6 +35,7 @@ public final class SomniumStructures {
         registrar.register(BuiltInRegistries.STRUCTURE_PIECE, Somnium.id("lavender_maze"), () -> MAZE_PIECE);
         registrar.register(BuiltInRegistries.STRUCTURE_TYPE, Somnium.id("wardrobe_manor"), () -> MANOR);
         registrar.register(BuiltInRegistries.STRUCTURE_TYPE, Somnium.id("dawn_tower"), () -> DAWN_TOWER);
+        registrar.register(BuiltInRegistries.STRUCTURE_TYPE, Somnium.id("false_clearing"), () -> FALSE_CLEARING);
         registrar.register(BuiltInRegistries.STRUCTURE_PIECE, Somnium.id("manor_island"), () -> MANOR_ISLAND_PIECE);
         registrar.register(BuiltInRegistries.STRUCTURE_PLACEMENT, Somnium.id("radial_spread"), () -> RadialSpreadPlacement.CODEC);
     }

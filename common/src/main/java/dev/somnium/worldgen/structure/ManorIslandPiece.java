@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public class ManorIslandPiece extends StructurePiece {
     /** {@code shift} é quanto o meio da ilha fica à frente do centro da construção. A ordem vai para o disco. */
     public enum Shape {
-        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78);
+        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78), CLEARING(0, 24, 24, 48);
 
         private final int shift, wide, length, clear;
 
@@ -93,15 +93,16 @@ public class ManorIslandPiece extends StructurePiece {
         for (int x = Math.max(boundingBox.minX(), chunkBox.minX()); x <= Math.min(boundingBox.maxX(), chunkBox.maxX()); x++)
             for (int z = Math.max(boundingBox.minZ(), chunkBox.minZ()); z <= Math.min(boundingBox.maxZ(), chunkBox.maxZ()); z++) {
                 double across = (turned ? z - middle.getZ() : x - middle.getX()) / (double) shape.wide, along = (turned ? x - middle.getX() : z - middle.getZ()) / (double) shape.length;
-                double edge = Math.pow(Math.pow(across, 4) + Math.pow(along, 4), 0.25);
+                double edge = shape == Shape.CLEARING ? Math.hypot(across, along) : Math.pow(Math.pow(across, 4) + Math.pow(along, 4), 0.25);
                 // Além da borda, um degrau por bloco.
                 int slope = edge <= 1 ? 0 : (int) Math.ceil((edge - 1) * shape.wide);
                 if (slope > RAMP) continue;
                 for (int y = slope + 1; y <= shape.clear; y++) if (!level.getBlockState(pos.set(x, center.getY() + y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                if (shape == Shape.TOWER) turf(level, pos, x, z, slope);
-                int depth = slope == 0 ? Math.min(DEEPEST, 3 + (int) (22 * (1 - edge * edge) + noise(x >> 1, z >> 1) * 5)) : ground(level, pos, x, z, slope);
+                if (shape != Shape.MANOR) turf(level, pos, x, z, slope);
+                int depth = slope == 0 ? Math.min(DEEPEST, shape == Shape.CLEARING ? 5 + (int) (24 * Math.sqrt(1 - edge * edge) + noise(x >> 1, z >> 1) * 3) : 3 + (int) (22 * (1 - edge * edge) + noise(x >> 1, z >> 1) * 5)) : ground(level, pos, x, z, slope);
                 for (int y = slope; y <= depth; y++)
-                    if (IslandTemplatePiece.soft(level.getBlockState(pos.set(x, center.getY() - y, z)))) level.setBlock(pos, shape.ground(y - Math.max(0, slope)), 2);
+                    // O gramado da Clareira falsa é liso como o da verdadeira, seja qual for a pedra que havia ali.
+                    if (IslandTemplatePiece.soft(level.getBlockState(pos.set(x, center.getY() - y, z))) || shape == Shape.CLEARING && slope == 0 && y < 4) level.setBlock(pos, shape.ground(y - Math.max(0, slope)), 2);
             }
     }
 

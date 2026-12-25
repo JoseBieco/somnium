@@ -1,6 +1,6 @@
 # Entrega 16: o Falso Despertar (desenho)
 
-À espera do sim do autor. Recorte de `somnium-2.0-especificacao.md` (seção 5). Onde divergirem, vale este. Versão: `2.0.0-alpha.7`.
+Aprovado pelo autor em 25/12/2026, com o quarto B. Recorte de `somnium-2.0-especificacao.md` (seção 5). Onde divergirem, vale este. Versão: `2.0.0-alpha.7`.
 
 **Por quê:** é o sonho que todo mundo já teve: acordar, começar o dia e perceber que ainda está dormindo. Os dois chefes assustam ou expulsam. Este lugar engana, e quem presta atenção vence.
 

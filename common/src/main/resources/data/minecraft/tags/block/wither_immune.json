@@ -17,6 +17,19 @@
     "somnium:sealed_pillow",
     "somnium:giant_rocking_horse",
     "somnium:dawn_hub",
-    "somnium:dawn_chest"
+    "somnium:dawn_chest",
+    "somnium:false_awakening_frame",
+    "somnium:false_heart",
+    "somnium:false_window",
+    "somnium:false_awakening_portal",
+    "somnium:false_door",
+    "somnium:false_bed",
+    "somnium:false_clock",
+    "somnium:false_portrait",
+    "somnium:false_shadow",
+    "somnium:false_plant",
+    "somnium:false_candle",
+    "somnium:false_plush",
+    "somnium:false_coffee"
   ]
 }

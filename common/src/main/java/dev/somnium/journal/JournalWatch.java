@@ -120,6 +120,8 @@ public final class JournalWatch {
         var start = level.structureManager().getStructureWithPieceAt(pos, structure -> structure.unwrapKey().filter(key -> key.identifier().getNamespace().equals(Somnium.MOD_ID)).isPresent());
         if (start == null) return null;
         var id = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(start.getStructure());
-        return id == null ? null : Journal.page(id.getPath());
+        Journal.Page page = id == null ? null : Journal.page(id.getPath());
+        // O Diário não entrega o truque: a página da Clareira falsa só vale para quem já caiu nele.
+        return page != null && page.name().equals("false_clearing") && Journal.state(player.getStats(), page) == Journal.State.UNKNOWN ? null : page;
     }
 }

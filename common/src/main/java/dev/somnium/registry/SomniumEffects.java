@@ -14,6 +14,9 @@ public final class SomniumEffects {
     /** Não faz nada: leva até a tela quantos Toques do Despertador a pessoa já ouviu. */
     public static Holder<MobEffect> WAKING;
 
+    /** Não faz nada: cala o ambiente e devolve os passos em quem está na Clareira falsa. */
+    public static Holder<MobEffect> HUSH;
+
     private SomniumEffects() {}
 
     public static void register(Registrar registrar) {
@@ -21,5 +24,7 @@ public final class SomniumEffects {
         COURAGE = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(courage);
         var waking = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("waking"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xFFC9B8) {});
         WAKING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(waking);
+        var hush = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("hush"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xB9B4C4) {});
+        HUSH = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(hush);
     }
 }

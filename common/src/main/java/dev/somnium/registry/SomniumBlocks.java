@@ -143,6 +143,11 @@ public final class SomniumBlocks {
 
     public static Block BOGEYMAN_HOOD, BOGEYMAN_PLUSH, NIGHT_LIGHT;
 
+    /** Clareira falsa. */
+    public static Block FALSE_AWAKENING_FRAME, FALSE_AWAKENING_PORTAL, FALSE_HEART, FALSE_DOOR;
+    public static BlockEntityType<dev.somnium.falseawakening.FalseHeartBlockEntity> FALSE_HEART_ENTITY;
+    public static final java.util.Map<dev.somnium.falseawakening.Odd, Block> ODD = new java.util.EnumMap<>(dev.somnium.falseawakening.Odd.class);
+
     private SomniumBlocks() {}
 
     public static Block WEAVER_HEAD;
@@ -198,6 +203,17 @@ public final class SomniumBlocks {
         AWAKENING_PORTAL = block(registrar, "awakening_portal", AwakeningPortalBlock::new,
             BlockBehaviour.Properties.of().noCollision().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS)
                 .lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
+
+        FALSE_AWAKENING_FRAME = block(registrar, "false_awakening_frame", Block::new, arena().mapColor(MapColor.GOLD));
+        FALSE_AWAKENING_PORTAL = block(registrar, "false_awakening_portal", p -> new AwakeningPortalBlock(p) {
+            /** Nem faísca nem tilintar: aqui nada faz som. */
+            @Override
+            public void animateTick(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {}
+        }, arena().noCollision().sound(BlockSoundSets.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
+        FALSE_HEART = block(registrar, "false_heart", dev.somnium.falseawakening.FalseHeartBlock::new, arena());
+        FALSE_HEART_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("false_heart"), () -> new BlockEntityType<>(dev.somnium.falseawakening.FalseHeartBlockEntity::new, Set.of(FALSE_HEART)));
+        FALSE_DOOR = block(registrar, "false_door", dev.somnium.falseawakening.FalseDoorBlock::new, arena().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        for (var odd : dev.somnium.falseawakening.Odd.values()) ODD.put(odd, block(registrar, "false_" + odd.id, p -> new dev.somnium.falseawakening.OddBlock(odd, p), odd(odd)));
 
         STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         STRIPPED_DREAM_WOOD = withItem(registrar, "stripped_dream_wood", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
@@ -372,6 +388,17 @@ public final class SomniumBlocks {
     /** Nada quebra a arena, e ela não vira item. */
     private static BlockBehaviour.Properties arena() {
         return BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE).isValidSpawn((state, level, pos, type) -> false);
+    }
+
+    /** Os objetos do quarto falso não quebram: sem eles, a porta nunca teria o que esperar. */
+    private static BlockBehaviour.Properties odd(dev.somnium.falseawakening.Odd odd) {
+        var properties = arena().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.IMMOVEABLE);
+        return switch (odd) {
+            case WINDOW -> properties.lightLevel(state -> new int[] {13, 10, 4, 4}[state.getValue(dev.somnium.falseawakening.OddBlock.PHASE)]);
+            case BED -> properties.noOcclusion();
+            case CANDLE -> properties.noOcclusion().noCollision().lightLevel(state -> 9);
+            default -> properties.noOcclusion().noCollision();
+        };
     }
 
     private static BlockBehaviour.Properties deadWood() { return wood().mapColor(MapColor.COLOR_BLACK); }

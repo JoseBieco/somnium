@@ -1,0 +1,11 @@
+{
+  "type": "somnium:false_clearing",
+  "biomes": "#somnium:nightmare",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": []
+    }
+  },
+  "step": "top_layer_modification"
+}

@@ -47,7 +47,7 @@ public final class Journal {
         pages(Kind.CREATURE, true, "mist_ram", "cloud_allay", "memory_firefly", "pillow_owl", "patched_bear"),
         pages(Kind.CREATURE, false, "sleepless_ram", "sleepwalker", "bark_eye", "cuckoo", "paralysis_sentinel", "crawling_phantom", "abyssal_phantom", "distorted_vex", "pendulum_specter"),
         pages(Kind.PLACE, false, "clearing", "allay_gazebo", "cloud_nursery", "empty_pen", "forgotten_bed", "statue_circle", "hanging_windmill", "lavender_maze", "watchmaker_workshop", "forgotten_observatory", "dawn_tower",
-            "paralysis_crypt", "locked_room", "wardrobe_manor", "fallen_hand", "inverted_pendulum_tower", "broken_dial"),
+            "paralysis_crypt", "locked_room", "wardrobe_manor", "fallen_hand", "inverted_pendulum_tower", "broken_dial", "false_clearing"),
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */

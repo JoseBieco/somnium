@@ -46,12 +46,17 @@ public class ManorStructure extends Structure {
     }
 
     /** O piso fica perto do alto do relevo da borda: mais baixo, a casa nasceria num poço. */
-    private static Site site(int x, int z, int[] heights) {
+    private Site site(int x, int z, int[] heights) {
         int[] edge = IntStream.range(0, 25).filter(cell -> cell % 5 % 4 == 0 || cell / 5 % 4 == 0).map(cell -> heights[cell]).toArray(), land = Arrays.stream(edge).filter(y -> y > IslandSite.LOWEST_LAND).sorted().toArray();
-        int floor = land.length == 0 ? NO_LAND : Math.clamp(land[(land.length - 1) * 7 / 10], LOWEST, HIGHEST), score = 0;
+        int floor = land.length == 0 ? NO_LAND : Math.clamp(floor(heights, land), LOWEST, highest()), score = 0;
         for (int y : edge) score += Math.abs(y - floor) <= NEAR ? 1 : y > floor ? -2 : 0;
         return new Site(new BlockPos(x, floor, z), IslandSite.door(heights, floor), score);
     }
+
+    /** {@code edge} são as alturas da borda, em ordem. */
+    protected int floor(int[] heights, int[] edge) { return edge[(edge.length - 1) * 7 / 10]; }
+
+    protected int highest() { return HIGHEST; }
 
     private record Site(BlockPos center, Rotation door, int score) {}
 

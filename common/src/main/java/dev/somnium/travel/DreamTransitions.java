@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 
 import dev.somnium.Somnium;
+import dev.somnium.falseawakening.FalseHeartBlockEntity;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData.ReturnPoint;
@@ -44,8 +45,16 @@ public final class DreamTransitions {
     }
 
     private static void tickPortal(ServerPlayer player) {
-        if (!player.level().getBlockState(player.blockPosition()).is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
-        else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) leave(player);
+        var inside = player.level().getBlockState(player.blockPosition());
+        boolean lie = inside.is(SomniumBlocks.FALSE_AWAKENING_PORTAL);
+        if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
+        else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) {
+            if (!lie) leave(player);
+            else {
+                IN_PORTAL.remove(player);
+                FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.fall(player));
+            }
+        }
     }
 
     private static void tickRitual(ServerPlayer player) {

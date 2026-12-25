@@ -469,7 +469,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<MistRam>("move", 5, test -> test.setAndContinue(isGliding() ? GLIDE : !test.isMoving() ? IDLE : isVehicle() ? GALLOP : WALK)),
+        controllers.add(new AnimationController<MistRam>("move", 5, test -> isNoAi() ? PlayState.STOP : test.setAndContinue(isGliding() ? GLIDE : !test.isMoving() ? IDLE : isVehicle() ? GALLOP : WALK)),
             new AnimationController<MistRam>("action", 2, test -> PlayState.STOP)
                 .triggerableAnim("eat", RawAnimation.begin().thenPlay("eat"))
                 .triggerableAnim("dissolve", RawAnimation.begin().thenPlay("dissolve")));

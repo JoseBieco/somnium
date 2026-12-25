@@ -41,6 +41,10 @@
       {
         "other_set": "somnium:dawn_tower",
         "chunk_count": 6
+      },
+      {
+        "other_set": "somnium:false_clearing",
+        "chunk_count": 6
       }
     ],
     "locate_offset": [

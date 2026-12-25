@@ -483,6 +483,18 @@
     "Quebre uma Ampulheta Onírica no altar. Se perder, tentar de novo é de graça.",
     "Break a Dream Hourglass on the altar. If you lose, trying again is free."
   ],
+  "journal.somnium.false_clearing.name": [
+    "Clareira Falsa",
+    "False Clearing"
+  ],
+  "journal.somnium.false_clearing.quote": [
+    "\"Acordei no meu quarto e fiz café. Só depois reparei na chuva: caía numa metade da janela.\"",
+    "\"I woke in my room and made coffee. Only then did I notice the rain: it fell in one half of the window.\""
+  ],
+  "journal.somnium.false_clearing.tip": [
+    "Toque no que está errado. Tocar no que está certo muda o erro de lugar. A cama leva de volta ao gramado.",
+    "Touch what is wrong. Touching what is right moves the mistake. The bed takes you back to the lawn."
+  ],
   "journal.somnium.bogeyman.quote": [
     "\"Ouvi alguém no armário e ri.\"",
     "\"I heard someone in the wardrobe and laughed.\""

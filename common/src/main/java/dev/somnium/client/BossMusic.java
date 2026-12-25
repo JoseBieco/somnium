@@ -23,6 +23,7 @@ public final class BossMusic {
     private static Music track(String sound) { return new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of(sound)), 0, 0, true); }
 
     public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) { 
+        if (Hush.on(mc.player)) return null;
         Music fight = fight(mc);
         if (fight == null && isAtTower(mc)) return TOWER;
         return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
