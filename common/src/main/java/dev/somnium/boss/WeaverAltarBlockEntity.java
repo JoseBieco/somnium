@@ -247,7 +247,10 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (boss == null || boss.isRemoved()) create(level);
         health = boss.getHealth();
         participants.addAll(boss.attackers());
-        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) if (participants.add(player.getUUID())) Journal.fight(player, Journal.page("nightmare_weaver"));
+        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) {
+            participants.add(player.getUUID());
+            Journal.fight(player, Journal.page("nightmare_weaver"));
+        }
         away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + missed + 1 : 0;
         setChanged();
         if (away >= LEAVE_TICKS) sleep();

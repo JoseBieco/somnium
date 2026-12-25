@@ -10,6 +10,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import com.google.common.collect.MapMaker;
 import dev.somnium.Somnium;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumEntities;
@@ -56,10 +57,14 @@ public final class Journal {
     private static final String SEEN = "seen", STUDIED = "studied", FOUGHT = "fought", LOST = "lost";
     /** O registro do jogo só reconhece o mesmo objeto que recebeu, não outro igual. */
     private static final Map<String, Identifier> IDS = new ConcurrentHashMap<>();
+    /** O chefe que cada um está enfrentando. */
+    private static final Map<Player, Fight> FIGHTS = new MapMaker().weakKeys().makeMap();
     private static final Identifier LATEST = Somnium.id("journal/latest");
 
     /** Tipo próprio: no tipo comum, a tela de Estatísticas listaria o nome de cada página ainda por descobrir. */
     private static StatType<Identifier> type;
+
+    private record Fight(Page boss, ServerLevel level) {}
 
     private Journal() {}
 
@@ -106,7 +111,7 @@ public final class Journal {
     public static State state(StatsCounter stats, Page page) {
         // As mortes que o jogo já contava valem: é o que um mundo de antes do Diário tem.
         if (has(stats, page, STUDIED) || page.type() != null && stats.getValue(Stats.ENTITY_KILLED.get(page.type())) > 0) return State.STUDIED;
-        return has(stats, page, SEEN) || fought(stats, page) ? State.SEEN : State.UNKNOWN;
+        return has(stats, page, SEEN) || fought(stats, page) || lost(stats, page) ? State.SEEN : State.UNKNOWN;
     }
 
     /** Quantas vezes a página foi vista. */
@@ -128,20 +133,42 @@ public final class Journal {
 
     public static void study(ServerPlayer player, Page page) { if (!has(player.getStats(), page, STUDIED)) mark(player, page, STUDIED); }
 
-    public static void fight(ServerPlayer player, Page boss) { mark(player, boss, FOUGHT); }
+    /** O altar chama a cada tick para quem está na luta. */
+    public static void fight(ServerPlayer player, Page boss) {
+        if (!fought(player.getStats(), boss)) mark(player, boss, FOUGHT);
+        FIGHTS.put(player, new Fight(boss, player.level()));
+    }
+
+    /** Perde na hora quem morre ou acorda: sem ninguém por perto a arena descarrega, e o altar nunca daria a luta por perdida. */
+    public static void tick(ServerPlayer player) {
+        Fight fight = FIGHTS.get(player);
+        if (fight != null && (!player.isAlive() || player.level() != fight.level)) quit(player);
+    }
+
+    public static void quit(ServerPlayer player) {
+        Fight fight = FIGHTS.remove(player);
+        if (fight != null) lose(player, fight.boss);
+    }
 
     public static void lose(ServerPlayer player, Page boss) { mark(player, boss, LOST); }
 
     /** A luta acabou sem vitória, para quem ainda está no jogo. */
-    public static void lost(ServerLevel level, Collection<UUID> fighters, String boss) { online(level, fighters).forEach(player -> lose(player, page(boss))); }
+    public static void lost(ServerLevel level, Collection<UUID> fighters, String boss) { online(level, fighters).forEach(player -> {
+        FIGHTS.remove(player);
+        lose(player, page(boss));
+    }); }
 
-    public static void won(ServerLevel level, Collection<UUID> fighters, String boss) { online(level, fighters).forEach(player -> study(player, page(boss))); }
+    public static void won(ServerLevel level, Collection<UUID> fighters, String boss) { online(level, fighters).forEach(player -> {
+        FIGHTS.remove(player);
+        study(player, page(boss));
+    }); }
 
     private static Stream<ServerPlayer> online(ServerLevel level, Collection<UUID> players) { return players.stream().map(level.getServer().getPlayerList()::getPlayer).filter(Objects::nonNull); }
 
     /** Só a primeira vez de cada marca é novidade, e só para quem ainda não sabia tudo. */
     private static void mark(ServerPlayer player, Page page, String mark) {
-        boolean news = !has(player.getStats(), page, mark) && !has(player.getStats(), page, STUDIED);
+        // A morte já foi contada quando ela mesma estuda a página: aí só a marca diz se é novidade.
+        boolean news = !has(player.getStats(), page, mark) && (mark.equals(STUDIED) || state(player.getStats(), page) != State.STUDIED);
         player.awardStat(type.get(id(page, mark)));
         if (!news) return;
         player.getStats().setValue(player, type.get(LATEST), PAGES.indexOf(page) + 1);

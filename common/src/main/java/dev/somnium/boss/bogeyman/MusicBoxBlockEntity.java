@@ -203,7 +203,10 @@ public class MusicBoxBlockEntity extends BlockEntity {
             level.sendParticles(ParticleTypes.WAX_ON, lid.x, lid.y, lid.z, 6, 1.2, 0.3, 0.7, 0);
         }
         if (state != State.FIGHTING) return;
-        for (ServerPlayer player : players()) if (!player.isCreative() && fighters.add(player.getUUID())) Journal.fight(player, Journal.page("bogeyman"));
+        for (ServerPlayer player : players()) if (!player.isCreative()) {
+            fighters.add(player.getUUID());
+            Journal.fight(player, Journal.page("bogeyman"));
+        }
         encourage(level);
         // Um só ajuda, por mais que tragam.
         level.getEntitiesOfClass(PatchedBear.class, new AABB(center).inflate(RoomLayout.HALF, RoomLayout.HEIGHT, RoomLayout.HALF), bear -> bear.isMended() && RoomLayout.isInside(center, bear.position()))

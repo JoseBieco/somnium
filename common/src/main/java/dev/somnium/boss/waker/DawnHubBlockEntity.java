@@ -221,7 +221,10 @@ public class DawnHubBlockEntity extends BlockEntity {
         }
         tendChest(level);
         if (!isFighting()) return;
-        for (ServerPlayer player : fighters()) if (fighters.add(player.getUUID())) Journal.fight(player, Journal.page("waker"));
+        for (ServerPlayer player : fighters()) {
+            fighters.add(player.getUUID());
+            Journal.fight(player, Journal.page("waker"));
+        }
         hearers(level).forEach(this::showMarks);
         away = fighters().isEmpty() ? away + 1 : 0;
         if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL) reset(State.READY);

@@ -130,11 +130,11 @@ public class JournalClientTest implements FabricClientGameTest {
             mc.options.framerateLimit().set(260);
             mc.options.enableVsync().set(false);
         });
-        double[] sum = new double[3];
-        for (int round = 0; round < 3; round++) for (int what = 0; what < 3; what++) {
+        double[] sum = new double[4];
+        for (int round = 0; round < 3; round++) for (int what = 0; what < 4; what++) {
             int kind = what;
             client.runOnClient(mc -> mc.gui.setScreen(kind == 0 ? null : kind == 1 ? new net.minecraft.client.gui.screens.PauseScreen(true) : new JournalScreen(true)));
-            if (kind == 2) client.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(2, 2));
+            if (kind >= 2) client.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(kind == 2 ? 2 : 1, 2));
             client.waitTicks(30);
             for (int i = 0; i < 3; i++) {
                 client.waitTicks(20);
@@ -142,7 +142,7 @@ public class JournalClientTest implements FabricClientGameTest {
             }
         }
         close();
-        System.out.printf("MEDE quadros: jogo %.0f, menu do jogo %.0f, Diário %.0f%n", sum[0], sum[1], sum[2]);
+        System.out.printf("MEDE quadros: jogo %.0f, menu do jogo %.0f, Diário no Tecelão %.0f, Diário num lugar %.0f%n", sum[0], sum[1], sum[2], sum[3]);
     }
 
     /** Um mundo de antes do Diário tem só as mortes que o jogo contava: elas aparecem estudadas, e nada mais. */

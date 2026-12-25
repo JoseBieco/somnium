@@ -32,6 +32,7 @@ public final class JournalWatch {
 
     private static final class Gaze {
         private @Nullable UUID at;
+        private Journal.@Nullable Page page;
         private int looks;
         private Journal.@Nullable Page place;
     }
@@ -53,11 +54,12 @@ public final class JournalWatch {
             if (gaze.looks < LOOKS) gaze.looks = 0;
             return;
         }
-        if (!mob.getUUID().equals(gaze.at)) {
-            gaze.at = mob.getUUID();
-            gaze.looks = 0;
-        }
-        if (gaze.looks < LOOKS && ++gaze.looks == LOOKS) Journal.saw(player, Journal.page(mob.getType()));
+        // Até contar vale a espécie: num rebanho, a mira passa de um para outro.
+        Journal.Page page = Journal.page(mob.getType());
+        if (page != gaze.page || gaze.looks == LOOKS && !mob.getUUID().equals(gaze.at)) gaze.looks = 0;
+        gaze.page = page;
+        gaze.at = mob.getUUID();
+        if (gaze.looks < LOOKS && ++gaze.looks == LOOKS) Journal.saw(player, page);
     }
 
     private static @Nullable Mob watched(ServerPlayer player) {

@@ -60,6 +60,7 @@ public class FireflyGameTest {
         watch(helper, new Vec3(300.5, 230, 0.5), InteractionHand.OFF_HAND, (player, path) -> {
             double closer = path.getFirst().horizontalDistance() - path.getLast().horizontalDistance();
             helper.assertTrue(closer >= 5, "aproximou " + closer);
+            helper.assertTrue(JournalGameTest.state(player, "memory_firefly") == dev.somnium.journal.Journal.State.STUDIED, "segui-lo não o estudou");
             for (Vec3 at : path) helper.assertTrue(at.distanceTo(new Vec3(300.5, 230, 0.5)) <= 12, "deixou o jogador para trás: " + at);
         });
     }
@@ -69,6 +70,7 @@ public class FireflyGameTest {
         watch(helper, new Vec3(0.5, 230, 300.5), InteractionHand.MAIN_HAND, (player, path) -> {
             double closer = path.getFirst().horizontalDistance() - path.getLast().horizontalDistance();
             helper.assertTrue(Math.abs(closer) < 7 && path.stream().allMatch(at -> at.distanceTo(path.getFirst()) < 8), "guiou com o Relógio na mão principal: " + closer);
+            helper.assertTrue(JournalGameTest.state(player, "memory_firefly") != dev.somnium.journal.Journal.State.STUDIED, "estudou sem seguir");
         });
     }
 

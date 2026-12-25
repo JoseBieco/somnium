@@ -107,7 +107,10 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     }
 
     @Inject(method = "disconnect()V", at = @At("HEAD"))
-    private void somnium$leaveBed(CallbackInfo ci) { DreamTransitions.onDisconnect((ServerPlayer) (Object) this); }
+    private void somnium$leave(CallbackInfo ci) {
+        DreamTransitions.onDisconnect((ServerPlayer) (Object) this);
+        Journal.quit((ServerPlayer) (Object) this);
+    }
 
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
     @Inject(method = "doTick", at = @At("TAIL"))
@@ -122,6 +125,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         InsomniaHint.tick(self);
         OwlWatch.tick(self);
         JournalWatch.tick(self);
+        Journal.tick(self);
     }
 
     @Inject(method = "awardStat", at = @At("TAIL"))

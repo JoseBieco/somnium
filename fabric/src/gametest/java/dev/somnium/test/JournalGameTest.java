@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** O progresso do Diário: quando cada página se abre, e para quem. */
 public class JournalGameTest {
-    private static State state(ServerPlayer player, String page) { return Journal.state(player.getStats(), Journal.page(page)); }
+    static State state(ServerPlayer player, String page) { return Journal.state(player.getStats(), Journal.page(page)); }
 
     /** Um jogador olhando para o sul e a criatura parada à frente dele. */
     private static ServerPlayer facing(GameTestHelper helper, Mob mob) {
@@ -223,6 +223,71 @@ public class JournalGameTest {
             helper.assertTrue(net.minecraft.locale.Language.getInstance().has("journal.somnium." + page.name() + ".name"), "sem nome: " + page.name());
         helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.PLACE).count() == 17, "não são 17 lugares");
         helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.CREATURE).count() == 14, "não são 14 criaturas");
+        helper.succeed();
+    }
+
+    /** Quem perde sai da arena, e ela descarrega: a dica não pode esperar o altar dar a luta por perdida. */
+    @GameTest
+    public void derrotaNaHora(GameTestHelper helper) {
+        var waker = Journal.page("waker");
+        ServerPlayer dead = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5)), woken = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5));
+        ServerPlayer gone = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5)), winner = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5));
+        try {
+            for (ServerPlayer player : new ServerPlayer[] {dead, woken, gone, winner}) {
+                Journal.fight(player, waker);
+                player.doTick();
+                helper.assertTrue(!Journal.lost(player.getStats(), waker), "perdeu ainda lutando");
+            }
+            Journal.won(helper.getLevel(), java.util.List.of(winner.getUUID()), "waker");
+            var plane = StructureSite.plane(helper);
+            for (ServerPlayer player : new ServerPlayer[] {woken, winner}) {
+                player.teleportTo(plane, 0.5, 200, 0.5, java.util.Set.of(), 0, 0, true);
+                player.doTick();
+            }
+            dead.setHealth(0);
+            dead.doTick();
+            gone.disconnect();
+            String got = Journal.lost(dead.getStats(), waker) + " " + Journal.lost(woken.getStats(), waker) + " " + Journal.lost(gone.getStats(), waker) + " " + Journal.lost(winner.getStats(), waker);
+            helper.assertTrue(got.equals("true true true false"), "morto, acordado, saiu, venceu: " + got);
+        } finally {
+            for (ServerPlayer player : new ServerPlayer[] {dead, woken, gone, winner}) TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    /** Perder sem que o altar tenha contado a luta ainda abre a página. */
+    @GameTest
+    public void perderTambemAbre(GameTestHelper helper) {
+        ServerPlayer player = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5));
+        Journal.lose(player, Journal.page("nightmare_weaver"));
+        helper.assertTrue(state(player, "nightmare_weaver") == State.SEEN, "a página ficou em branco");
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void morteAntigaNaoENovidade(GameTestHelper helper) {
+        var player = (TestPlayers.Listener) TestPlayers.join(helper, new Vec3(3.5, 1, 1.5));
+        player.getInventory().add(new ItemStack(SomniumItems.DREAM_JOURNAL));
+        player.getStats().setValue(player, net.minecraft.stats.Stats.ENTITY_KILLED.get(SomniumEntities.CUCKOO), 1);
+        Journal.saw(player, Journal.page("cuckoo"));
+        helper.assertTrue(notes(player) == 0 && Journal.latest(player.getStats()) == null, "avisou de uma página que já estava completa");
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void rebanhoNaoAtrapalha(GameTestHelper helper) {
+        var one = helper.spawn(SomniumEntities.MIST_RAM, new Vec3(1.5, 1, 6.5));
+        var two = helper.spawn(SomniumEntities.MIST_RAM, new Vec3(5.5, 1, 6.5));
+        two.setNoAi(true);
+        ServerPlayer player = facing(helper, one);
+        for (Mob ram : new Mob[] {one, two, one}) {
+            player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, ram.getBoundingBox().getCenter());
+            look(player, 1);
+        }
+        helper.assertTrue(state(player, "mist_ram") == State.SEEN, "o segundo Carneiro zerou o olhar");
+        TestPlayers.leave(player);
         helper.succeed();
     }
 }

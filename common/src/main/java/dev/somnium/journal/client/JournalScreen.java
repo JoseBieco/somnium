@@ -56,7 +56,7 @@ public class JournalScreen extends Screen {
     private static final int PARTS_SIZE = 64;
 
     /** Asas, galhos e anéis que passam da caixa de colisão. */
-    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.92F);
+    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F);
 
     /** Onde o livro foi fechado. */
     private static int chapter;
@@ -70,6 +70,7 @@ public class JournalScreen extends Screen {
     private float spin = START_SPIN;
     private @Nullable Entity model;
     private @Nullable Page modelOf;
+    private @Nullable Component told;
 
     /** O que está escrito nas duas páginas abertas. */
     private record Spread(int chapter, int index) {}
@@ -183,10 +184,7 @@ public class JournalScreen extends Screen {
     protected void init() {
         left = (width - WIDTH) / 2;
         top = (height - HEIGHT) / 2;
-        if (shown == null) {
-            shown = before = new Spread(chapter, remembered(chapter));
-            minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
-        }
+        if (shown == null) shown = before = new Spread(chapter, remembered(chapter));
         marks.clear();
         for (int i = 0; i < CHAPTERS; i++) marks.add(addRenderableWidget(new Mark(left + 294, top + 34 + i * 40, 22, 30, i)));
         marks.add(addRenderableWidget(new Mark(left + 28, top + 191, 16, 16, Mark.BACK)));
@@ -201,7 +199,8 @@ public class JournalScreen extends Screen {
 
     @Override
     public void tick() {
-        age++;
+        // Só agora: a tela abre antes de o uso do item sair para o servidor, e a resposta viria sem o que ele acabou de guardar.
+        if (age++ == 0) minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
         if (turning > 0) turning--;
         if (model != null) model.tickCount++;
         // As estatísticas chegam pouco depois de abrir: se há página nova, o livro se abre nela.
@@ -210,6 +209,11 @@ public class JournalScreen extends Screen {
             newest = latest;
             go(latest.kind().ordinal(), pages(latest.kind().ordinal()).indexOf(latest), false);
         }
+        if (age > 40) return;
+        // O Narrador leu a página antes de o progresso chegar.
+        Component now = getNarrationMessage();
+        if (told != null && !now.equals(told)) triggerImmediateNarration(true);
+        told = now;
     }
 
     private void goChapter(int to) { go(to, remembered(to), true); }
@@ -236,6 +240,7 @@ public class JournalScreen extends Screen {
         spin = START_SPIN;
         refresh();
         if (!turn) return;
+        told = null;
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1, 1));
         triggerImmediateNarration(true);
     }
@@ -355,8 +360,8 @@ public class JournalScreen extends Screen {
 
     /** O desenho de um lugar, ou o vulto do que ainda não se conhece. */
     private void drawPicture(GuiGraphicsExtractor graphics, Page page, boolean known) {
-        Identifier picture = Somnium.id("textures/gui/journal/" + (known ? "" : "shadow/") + page.name() + ".png");
-        if (minecraft.getResourceManager().getResource(picture).isPresent()) graphics.blit(GuiPipeline.TEXTURED, picture, left + 36, top + 55, 0, 0, 104, 102, 104, 102);
+        // De um lugar desconhecido não há nem o vulto.
+        if (known || page.kind() != Kind.PLACE) graphics.blit(GuiPipeline.TEXTURED, Somnium.id("textures/gui/journal/" + (known ? "" : "shadow/") + page.name() + ".png"), left + 36, top + 55, 0, 0, 104, 102, 104, 102);
         if (!known) centered(graphics, Component.literal("?"), 102, page.kind() == Kind.PLACE ? SOFT : PAPER);
     }
 
@@ -394,10 +399,10 @@ public class JournalScreen extends Screen {
 
     /** Cada parágrafo começa numa linha do papel, com uma linha livre entre eles se couber. */
     private void write(GuiGraphicsExtractor graphics, List<Line> lines, int x, int row) {
-        int used = lines.stream().mapToInt(line -> font.split(line.text, TEXT_WIDTH).size()).sum();
-        boolean airy = used + lines.size() - 1 <= LINES;
-        for (Line line : lines) {
-            for (var part : font.split(line.text, TEXT_WIDTH)) graphics.text(font, part, left + x, top + FIRST_LINE + row++ * LINE, line.color, false);
+        var parts = lines.stream().map(line -> font.split(line.text, TEXT_WIDTH)).toList();
+        boolean airy = parts.stream().mapToInt(List::size).sum() + lines.size() - 1 <= LINES;
+        for (int i = 0; i < parts.size(); i++) {
+            for (var part : parts.get(i)) graphics.text(font, part, left + x, top + FIRST_LINE + row++ * LINE, lines.get(i).color, false);
             if (airy) row++;
         }
     }
