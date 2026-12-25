@@ -59,6 +59,9 @@
     "somnium:brass_grate",
     "somnium:brass_trim",
     "somnium:brass_lamp",
-    "somnium:dawn_glass"
+    "somnium:dawn_glass",
+    "somnium:dawn_chest",
+    "somnium:alarm_clock",
+    "somnium:waker_plush"
   ]
 }

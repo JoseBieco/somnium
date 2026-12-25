@@ -209,7 +209,7 @@ def main():
 
     solid = ('dawn_bricks', 'dawn_brick_stairs', 'dawn_brick_slab', 'dawn_brick_wall', 'chiseled_dawn_bricks', 'dawn_pillar', 'enamel_block', 'clock_face', 'brass_block', 'brass_grate', 'brass_trim', 'brass_lamp')
     add_tag('block/mineable/pickaxe', *solid)
-    add_tag('block/blocks_motion_no_leaves', *solid, 'dawn_glass', 'dawn_hub')
+    add_tag('block/blocks_motion_no_leaves', *solid, 'dawn_glass', 'dawn_hub', 'dawn_chest', 'alarm_clock', 'waker_plush')
     for kind, name in (('stairs', 'dawn_brick_stairs'), ('slabs', 'dawn_brick_slab'), ('walls', 'dawn_brick_wall')): add_tag('block/' + kind, name); add_tag('item/' + kind, name)
 
 
