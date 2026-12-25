@@ -14,7 +14,7 @@
 | Coruja no ombro: sair, morrer e trocar de dimensão não a duplicam nem a perdem | Guarda do próprio jogo, conferida na revisão. `PillowOwlGameTest.ombro` prova pousar, cair, ser gravada e descer. Morrer e viajar não têm teste |
 | Revisão independente | Feita, abaixo |
 | Shaders; dois computadores | **Não provado** |
-| Partida aprovada | Movimento do Carneiro aprovado. O resto **espera o autor** |
+| Partida aprovada | Aprovada pelo autor em 25/12/2026 |
 
 ## Revisão independente
 
