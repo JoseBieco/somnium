@@ -487,5 +487,9 @@
   "subtitles.somnium.waker.hurt": "Waker hurts",
   "subtitles.somnium.winding_key.use": "Key winds",
   "subtitles.somnium.alarm_clock.ring": "Alarm clock rings",
-  "subtitles.somnium.dawn_chest.open": "Dawn chest opens"
+  "subtitles.somnium.dawn_chest.open": "Dawn chest opens",
+  "item.somnium.cloud_saddle": "Cloud Saddle",
+  "item.somnium.cloud_saddle.desc.1": "For a Mist Ram that trusts you",
+  "somnium.mist_ram.stays": "The ram will wait here",
+  "somnium.mist_ram.wanders": "The ram wanders again"
 }

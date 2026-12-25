@@ -136,7 +136,7 @@ public final class SomniumEntities {
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 
-        MIST_RAM = entity(registrar, "mist_ram", EntityType.Builder.of(MistRam::new, MobCategory.CREATURE).sized(0.9F, 1.3F).eyeHeight(1.2F).clientTrackingRange(10));
+        MIST_RAM = entity(registrar, "mist_ram", EntityType.Builder.of(MistRam::new, MobCategory.CREATURE).sized(0.9F, 1.3F).eyeHeight(1.2F).passengerAttachments(1.2F).clientTrackingRange(10));
         registrar.attributes(MIST_RAM, MistRam.createAttributes());
         registrar.spawnPlacement(MIST_RAM, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
         spawnEgg(registrar, "mist_ram", MIST_RAM);

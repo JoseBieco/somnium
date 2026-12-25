@@ -487,5 +487,9 @@
   "subtitles.somnium.waker.hurt": "Despertador se fere",
   "subtitles.somnium.winding_key.use": "Corda é dada",
   "subtitles.somnium.alarm_clock.ring": "Despertador de Mesa toca",
-  "subtitles.somnium.dawn_chest.open": "Baú da Alvorada se abre"
+  "subtitles.somnium.dawn_chest.open": "Baú da Alvorada se abre",
+  "item.somnium.cloud_saddle": "Sela de Nuvem",
+  "item.somnium.cloud_saddle.desc.1": "Para um Carneiro de Névoa que confia em você",
+  "somnium.mist_ram.stays": "O Carneiro espera aqui",
+  "somnium.mist_ram.wanders": "O Carneiro volta a passear"
 }

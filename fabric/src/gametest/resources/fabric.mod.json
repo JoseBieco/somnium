@@ -6,7 +6,7 @@
     "environment": "*",
     "entrypoints": {
         "fabric-client-gametest": [
-            "dev.somnium.test.TowerClientTest"
+            "dev.somnium.test.RamClientTest"
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
@@ -84,7 +84,8 @@
             "dev.somnium.test.DawnTowerGameTest",
             "dev.somnium.test.WakerGameTest",
             "dev.somnium.test.WakerAttackGameTest",
-            "dev.somnium.test.DawnRewardGameTest"
+            "dev.somnium.test.DawnRewardGameTest",
+            "dev.somnium.test.RamRidingGameTest"
         ]
     },
     "depends": {

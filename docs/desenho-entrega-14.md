@@ -1,6 +1,6 @@
 # Entrega 14: o Carneiro montado, a Coruja e as pelúcias (desenho)
 
-À espera do sim do autor. Recorte de `somnium-2.0-especificacao.md` (seções 7, 8.2 e 9.3). Onde divergirem, vale este. Versão: `2.0.0-alpha.5`.
+Aprovado pelo autor em 25/12/2026, com a Coruja A. Recorte de `somnium-2.0-especificacao.md` (seções 7, 8.2 e 9.3). Onde divergirem, vale este. Versão: `2.0.0-alpha.5`.
 
 **Por quê:** o Sonho tem chefe e torre, mas atravessá-lo ainda é a pé. O Carneiro montado dá um jeito próprio de cruzar as ilhas, e a Coruja dá vida aos galhos do Bosque.
 

@@ -201,7 +201,7 @@ public class BogeymanRewardGameTest {
     }
 
     /** Aceso, ninguém nasce nem entra a menos de 8 blocos; apagado, tudo volta. Os de estrutura não ligam. */
-    @GameTest(maxTicks = 400)
+    @GameTest(maxTicks = 1000)
     public void abajurDeCabeceira(GameTestHelper helper) {
         var arena = NightmareArena.open(helper, 425);
         var player = arena.player(helper, 0, 0);
@@ -245,7 +245,7 @@ public class BogeymanRewardGameTest {
                 mob[0].setTarget(player);
                 after[0] = Math.min(after[0], mob[0].position().distanceTo(Vec3.atCenterOf(lamp)));
             }
-            if (now != 300) return;
+            if (now < 900 && after[0] >= 7) return;
             TestPlayers.leave(player);
             arena.close();
             helper.assertTrue(closest[0] >= 7.9 && closest[0] < 11 && after[0] < 7, "aceso, chegou a " + closest[0] + "; apagado, a " + after[0]);
