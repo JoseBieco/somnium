@@ -13,7 +13,7 @@
 | Servidor dedicado, sem pacote próprio | Os GameTests rodam no servidor dedicado; a revisão não achou classe de cliente no código comum. Não foi jogado com cliente e servidor separados |
 | Revisão independente | Feita, abaixo |
 | Shaders; dois computadores | **Não provado** |
-| Partida aprovada | **Espera o autor** |
+| Partida aprovada | Aprovada pelo autor em 25/12/2026 |
 
 ## Revisão independente
 
