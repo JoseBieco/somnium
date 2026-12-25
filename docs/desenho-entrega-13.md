@@ -1,6 +1,6 @@
 # Entrega 13: o Despertador e a Torre da Alvorada (desenho)
 
-À espera do sim do autor. Recorte de `somnium-2.0-especificacao.md` (seções 4, 9.1, 9.2 e 10). Onde divergirem, vale este. Versão: `2.0.0-alpha.4`.
+Aprovado pelo autor, com a silhueta A e a torre A. Recorte de `somnium-2.0-especificacao.md` (seções 4, 9.1, 9.2 e 10). Onde divergirem, vale este. Versão: `2.0.0-alpha.4`.
 
 **Por quê:** o Pesadelo já tem um chefe com casa própria. O Sonho ainda não tem nenhum, e o segundo chefe precisa ser outra luta, não um Bicho-Papão claro.
 
