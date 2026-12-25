@@ -17,7 +17,7 @@
 | Mapa em metade dos baús do Labirinto | 21 de 40 baús, todos marcando uma Torre |
 | Servidor dedicado | Os GameTests rodam num servidor sem tela. Não houve partida com cliente ligado a um servidor separado |
 | Shaders; dois computadores | **Não provado** |
-| Fotos e partida aprovadas | **Espera o autor** |
+| Fotos e partida aprovadas | Aprovadas pelo autor em 25/12/2026 |
 
 ## Revisão independente
 
