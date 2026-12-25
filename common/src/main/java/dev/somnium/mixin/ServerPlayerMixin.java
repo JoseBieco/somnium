@@ -54,6 +54,15 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     @Shadow
     public abstract CompoundTag getShoulderEntityRight();
 
+    @Shadow
+    protected abstract void setShoulderEntityLeft(CompoundTag tag);
+
+    @Shadow
+    protected abstract void setShoulderEntityRight(CompoundTag tag);
+
+    @Shadow
+    private void respawnEntityOnShoulder(CompoundTag tag) { throw new AssertionError(); }
+
     @Unique
     private static final TagKey<Item> SOMNIUM$RITUAL_FOCUS = TagKey.create(Registries.ITEM, Somnium.id("ritual_focus"));
 
@@ -85,6 +94,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     @Inject(method = "setLastClientInput", at = @At("HEAD"))
     private void somnium$beatWings(Input input, CallbackInfo ci) {
         ServerPlayer self = (ServerPlayer) (Object) this;
+        if (input.jump() && !self.getLastClientInput().jump()) OwlWatch.onJump(self, input.shift());
         if (!input.jump() || self.getLastClientInput().jump() || self.tickCount - somnium$beatAge < TwilightWings.BEAT_TICKS - 5 || !TwilightWings.canBeat(self, 2)) return;
         somnium$beatAge = self.tickCount;
         TwilightWings.onBeat(self);
@@ -118,7 +128,22 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
 
     /** O papagaio larga o ombro a cada queda. Entre ilhas, a Coruja não vigiaria nunca: ela só sai na água e ao dormir. */
     @WrapOperation(method = "handleShoulderEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;removeEntitiesOnShoulder()V"))
-    private void somnium$owlHoldsOn(ServerPlayer self, Operation<Void> original) { if (somnium$owls() == 0 || isInWater() || isSleeping()) original.call(self); }
+    private void somnium$owlHoldsOn(ServerPlayer self, Operation<Void> original) {
+        if (somnium$owls() == 0 || isInWater() || isSleeping()) {
+            original.call(self);
+            return;
+        }
+        // Um papagaio no outro ombro desce como sempre.
+        if (timeEntitySatOnShoulder + 20 >= level().getGameTime()) return;
+        if (!somnium$isOwl(getShoulderEntityLeft()) && !getShoulderEntityLeft().isEmpty()) {
+            respawnEntityOnShoulder(getShoulderEntityLeft());
+            setShoulderEntityLeft(new CompoundTag());
+        }
+        if (!somnium$isOwl(getShoulderEntityRight()) && !getShoulderEntityRight().isEmpty()) {
+            respawnEntityOnShoulder(getShoulderEntityRight());
+            setShoulderEntityRight(new CompoundTag());
+        }
+    }
 
     @Override
     public void somnium$release() {

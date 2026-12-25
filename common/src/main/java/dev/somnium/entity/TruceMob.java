@@ -33,6 +33,9 @@ public abstract class TruceMob extends NightmareMonster {
 
     protected boolean isPrey(Player player) { return !player.isCreative() && canAttack(player); }
 
+    /** Se está em paz com ele. O cliente só sabe da armadura: a trégua quebrada fica no servidor. */
+    boolean isCalmFor(Player player) { return level().isClientSide() ? truce.gear().pieces(player) > 0 : truce.calms(player); }
+
     /** Ele, ou um dos seus, apanhou deste jogador. */
     protected void provoked(ServerPlayer player) { setTarget(player); }
 

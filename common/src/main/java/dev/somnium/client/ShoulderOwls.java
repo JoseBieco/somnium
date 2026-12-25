@@ -2,9 +2,7 @@ package dev.somnium.client;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
-import com.google.common.collect.MapMaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.somnium.entity.OwlPerch;
 import dev.somnium.entity.OwlWatch;
@@ -22,7 +20,6 @@ import net.minecraft.world.entity.player.Player;
 public final class ShoulderOwls {
     private static final float SIZE = 0.62F, ASIDE = 0.4F, CROUCH = 0.2F;
     private static final int LOOK_EVERY = 5;
-    private static final Map<Player, Dolls> DOLLS = new MapMaker().weakKeys().makeMap();
 
     /** Uma Coruja pronta para desenhar, e de que lado. */
     public record Seat(EntityRenderState owl, boolean left) {}
@@ -34,7 +31,12 @@ public final class ShoulderOwls {
         void somnium$owls(List<Seat> owls);
     }
 
-    private static final class Dolls {
+    /** Ficam no próprio jogador e somem com ele: num mapa à parte, cada mundo visitado ficaria na memória. */
+    public interface Host {
+        Dolls somnium$dolls();
+    }
+
+    public static final class Dolls {
         final PillowOwl[] owls = new PillowOwl[2];
         int looked = -LOOK_EVERY, warned = -1;
         float turn;
@@ -45,7 +47,7 @@ public final class ShoulderOwls {
     public static List<Seat> extract(Player player, float bodyYaw, float partialTick) {
         int perched = ((OwlPerch) player).somnium$owls();
         if (perched == 0) return List.of();
-        Dolls dolls = DOLLS.computeIfAbsent(player, key -> new Dolls());
+        Dolls dolls = ((Host) player).somnium$dolls();
         if (player.tickCount - dolls.looked >= LOOK_EVERY || player.tickCount < dolls.looked) {
             dolls.looked = player.tickCount;
             Mob threat = OwlWatch.threat(player);

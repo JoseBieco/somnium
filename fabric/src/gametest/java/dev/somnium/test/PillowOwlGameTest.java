@@ -161,4 +161,65 @@ public class PillowOwlGameTest {
     }
 
     private static boolean posed(NightmareArena arena, BlockPos pos) { return arena.level().getBlockState(pos).getValue(PosedPlushBlock.POSED); }
+
+    /** O dono sai do jogo com ela a caminho: o servidor segue, e ela fica. */
+    @GameTest(maxTicks = 220)
+    public void donoSome(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 566);
+        var owls = new java.util.ArrayList<PillowOwl>();
+        ServerPlayer[] players = new ServerPlayer[4];
+        for (int i = 0; i < 4; i++) {
+            players[i] = arena.player(helper, -12 + i * 8, -10);
+            PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, -12 + i * 8, 1, 2);
+            owl.tame(players[i]);
+            owls.add(owl);
+        }
+        WeaverGameTest.ticks(helper, now -> {
+            for (int i = 0; i < 4; i++) if (now == 104 + i) TestPlayers.leave(players[i]);
+            if (now != 118) return;
+            long left = owls.stream().filter(PillowOwl::isAlive).count();
+            arena.close();
+            helper.assertTrue(left == 4, "sobraram " + left);
+            helper.succeed();
+        });
+    }
+
+    private static void press(ServerPlayer player, boolean jump, boolean shift) {
+        player.setShiftKeyDown(shift);
+        player.setLastClientInput(new net.minecraft.world.entity.player.Input(false, false, false, false, jump, shift, false));
+    }
+
+    /** Só desce em chão firme e sem as Asas, que decolam com o mesmo gesto. */
+    @GameTest(maxTicks = 260)
+    public void soDesceNoChao(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 567);
+        var player = arena.player(helper, 0, 0);
+        var perch = (OwlPerch) player;
+        PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, 1, 1, 0);
+        owl.tame(player);
+        var log = new StringBuilder();
+        int[] step = {0};
+        WeaverGameTest.ticks(helper, now -> {
+            if (step[0] == 0) {
+                player.setOnGround(true);
+                if (perch.somnium$owls() == 0) return;
+                step[0] = now + 30;
+            }
+            int at = now - step[0];
+            if (at == 0 || at == 10 || at == 20) {
+                player.setOnGround(at != 0);
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, at == 10 ? new ItemStack(SomniumItems.TWILIGHT_WINGS) : ItemStack.EMPTY);
+                press(player, true, true);
+            }
+            if (at == 3 || at == 13 || at == 23) {
+                log.append(perch.somnium$owls() != 0).append(' ');
+                press(player, false, false);
+            }
+            if (at != 24) return;
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(log.toString().equals("true true false "), log.toString());
+            helper.succeed();
+        });
+    }
 }

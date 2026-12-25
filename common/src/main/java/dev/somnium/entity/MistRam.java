@@ -83,6 +83,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     /** Só na dimensão das ilhas: abaixo disto não há mais chão. */
     public static final double LOWEST = 60;
     public static final int TAMED_HEALTH = 20, TRUST_ODDS = 3, RETURN_COOLDOWN = 1200, GLIDE_TICKS = 60;
+    private static final int FIRM_EVERY = 5, WIDEST = 24;
     private static final float RIDDEN_SPEED = 0.165F, FULL_CHARGE = 80, BACKWARDS = 0.25F, SIDEWAYS = 0.5F;
     private static final double JUMP_SPEED = 0.62, GLIDE_FALL = 0.08, AIR_SPEED = 0.38, AIR_TURN = 0.5, CALL_NEAR = 6, CALL_REACH = 4, RIDER_ROOM = 1.2;
     private static final EntityDataAccessor<Boolean> TRUSTING = SynchedEntityData.defineId(MistRam.class, EntityDataSerializers.BOOLEAN), GLIDING = SynchedEntityData.defineId(MistRam.class, EntityDataSerializers.BOOLEAN);
@@ -114,6 +115,11 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
             public boolean canUse() { return !staying && super.canUse(); }
         });
         goalSelector.addGoal(1, new StayGoal());
+        // Parado por ordem, ainda pasta onde está: sem isto, nunca mais teria lã.
+        goalSelector.addGoal(0, new EatDreamGrassGoal(this) {
+            @Override
+            public boolean canUse() { return staying && !isVehicle() && super.canUse(); }
+        });
         goalSelector.addGoal(2, new BreedGoal(this, 1));
         goalSelector.addGoal(3, new TemptGoal(this, 1.1, stack -> stack.is(FOOD), false));
         goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
@@ -188,9 +194,9 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
         if (canAgeUp()) ageUp(60);
     }
 
-    /** Morto sem lã, não dá lã. */
+    /** Morto sem lã, não dá lã. A sela cai do mesmo jeito. */
     @Override
-    protected boolean shouldDropLoot(ServerLevel level) { return !isSheared() && super.shouldDropLoot(level); }
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean byPlayer) { if (!isSheared()) super.dropFromLootTable(level, source, byPlayer); }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -276,7 +282,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
         StayGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP)); }
 
         @Override
-        public boolean canUse() { return staying && !isVehicle() && !isInWater(); }
+        public boolean canUse() { return staying && !isVehicle() && !isInWater() && !isInLove(); }
 
         @Override
         public void start() { getNavigation().stop(); }
@@ -367,16 +373,20 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     private void watchGround(ServerLevel level) {
         boolean carried = getControllingPassenger() != null, standing = !level.noCollision(this, getBoundingBox().move(0, -0.2, 0));
         entityData.set(GLIDING, carried && !standing && getY() < yo);
-        if (!carried) return;
-        if (standing && fits(level, position())) firm = position();
-        else if (getY() < LOWEST && level.dimension() == Somnium.INSOMNIA_PLANE && firm != null && level.getGameTime() >= nextReturn) comeBack(level);
+        // Também sozinho: quem salta fora no meio do vão não pode perder o Carneiro.
+        if (!isTrusting()) return;
+        if (standing) {
+            if (tickCount % FIRM_EVERY == 0 && fits(level, position())) firm = position();
+        } else if (getY() < LOWEST && level.dimension() == Somnium.INSOMNIA_PLANE && firm != null && level.getGameTime() >= nextReturn) comeBack(level);
     }
 
     /** Os dois se desfazem e voltam ao último chão. */
     private void comeBack(ServerLevel level) {
-        Vec3 spot = fits(level, firm) ? firm : around(level, firm, 0, 6);
+        Vec3 spot = fits(level, firm) ? firm : null;
+        for (int reach = 6; reach <= WIDEST && spot == null; reach *= 2) spot = around(level, firm, 0, reach);
+        if (spot == null) return; // nunca dentro de um bloco: tenta de novo no tick seguinte
         nextReturn = level.getGameTime() + RETURN_COOLDOWN;
-        appear(level, spot == null ? firm : spot);
+        appear(level, spot);
         for (var passenger : getPassengers()) passenger.resetFallDistance();
     }
 

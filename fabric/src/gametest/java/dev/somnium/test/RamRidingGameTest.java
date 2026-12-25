@@ -193,4 +193,99 @@ public class RamRidingGameTest {
             helper.succeed();
         });
     }
+
+    /** Tosado, ele não dá lã ao morrer, mas a sela é do jogador. */
+    @GameTest
+    public void selaDoTosado(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 557);
+        var player = arena.player(helper, 0, 0);
+        MistRam ram = arena.spawn(SomniumEntities.MIST_RAM, 2, 1, 2);
+        ram.trust(player);
+        use(player, ram, new ItemStack(Items.SHEARS));
+        arena.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(10)).forEach(net.minecraft.world.entity.Entity::discard);
+        use(player, ram, new ItemStack(SomniumItems.CLOUD_SADDLE));
+        ram.kill(arena.level());
+        var left = arena.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(10)).stream().map(item -> item.getItem().getItem().toString()).toList();
+        TestPlayers.leave(player);
+        arena.close();
+        helper.assertTrue(left.equals(java.util.List.of("somnium:cloud_saddle")), "ficou " + left);
+        helper.succeed();
+    }
+
+    /** Quem salta fora no meio do vão não perde o Carneiro. */
+    @GameTest(maxTicks = 100)
+    public void voltaSozinho(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 558);
+        var player = arena.player(helper, 0, 0);
+        MistRam ram = mount(arena, player);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) use(player, ram, ItemStack.EMPTY);
+            if (now == 15) player.stopRiding();
+            if (now == 16) ram.teleportTo(ram.getX(), MistRam.LOWEST - 5, ram.getZ());
+            if (now != 30) return;
+            double y = ram.getY();
+            boolean alive = ram.isAlive();
+            TestPlayers.leave(player);
+            ram.discard();
+            arena.close();
+            helper.assertTrue(alive && y > 190, "ficou em " + y);
+            helper.succeed();
+        });
+    }
+
+    /** Mandado ficar, ele ainda come a relva e recupera a lã. */
+    @GameTest(maxTicks = 3000)
+    public void paradoAindaDaLa(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 559);
+        for (BlockPos pos : BlockPos.betweenClosed(arena.floor().offset(-9, 0, -9), arena.floor().offset(9, 0, 9))) arena.level().setBlockAndUpdate(pos, SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState());
+        var player = arena.player(helper, 0, 0);
+        var flock = new java.util.ArrayList<MistRam>();
+        for (int i = 0; i < 12; i++) {
+            MistRam ram = arena.spawn(SomniumEntities.MIST_RAM, i % 4 * 4 - 6, 1, i / 4 * 4 - 4);
+            ram.trust(player);
+            ram.shear(arena.level(), net.minecraft.sounds.SoundSource.PLAYERS, new ItemStack(Items.SHEARS));
+            player.setShiftKeyDown(true);
+            player.setPos(ram.position().add(1, 0, 0));
+            use(player, ram, ItemStack.EMPTY);
+            flock.add(ram);
+        }
+        player.setShiftKeyDown(false);
+        var spots = flock.stream().map(MistRam::position).toList();
+        WeaverGameTest.ticks(helper, now -> {
+            boolean grown = flock.stream().anyMatch(ram -> !ram.isSheared());
+            if (!grown && now < 2900) return;
+            double walked = 0;
+            for (int i = 0; i < flock.size(); i++) walked = Math.max(walked, flock.get(i).position().distanceTo(spots.get(i)));
+            boolean all = flock.stream().allMatch(MistRam::isStaying);
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(grown && all && walked < 1.5, "recuperou " + grown + ", todos parados " + all + ", andou " + walked);
+            helper.succeed();
+        });
+    }
+
+    /** Quem dá a Lavanda e vai embora não deixa um Insone manso para sempre. */
+    @GameTest(maxTicks = 900)
+    public void insoneCansaDeEsperar(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 565);
+        var player = arena.player(helper, 0, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumBlocks.GIANT_SPECTRAL_LAVENDER));
+        SleeplessRam ram = arena.spawn(SomniumEntities.SLEEPLESS_RAM, 0, 1, 0);
+        ram.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        boolean[] soon = {false};
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            if (now == 10) {
+                player.interactOn(ram, InteractionHand.MAIN_HAND, Vec3.ZERO);
+                player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            }
+            if (now == 300) soon[0] = ram.isRevealed();
+            if (now < 800 && !(now > 300 && ram.isRevealed())) return;
+            boolean late = ram.isRevealed();
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(!soon[0] && late, "cedo " + soon[0] + ", depois " + late);
+            helper.succeed();
+        });
+    }
 }

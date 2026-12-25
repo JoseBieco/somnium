@@ -5,7 +5,9 @@ import java.util.Map;
 
 import com.google.common.collect.MapMaker;
 import dev.somnium.Somnium;
+import dev.somnium.item.TwilightWings;
 import dev.somnium.registry.SomniumSounds;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -29,11 +31,6 @@ public final class OwlWatch {
 
     public static void tick(ServerPlayer player) {
         if (((OwlPerch) player).somnium$owls() == 0) return;
-        // Agachar e pular a solta: sozinho, agachar é o que se faz para não ser ouvido.
-        if (player.isShiftKeyDown() && player.getLastClientInput().jump()) {
-            ((OwlPerch) player).somnium$release();
-            return;
-        }
         if (player.tickCount % EVERY != 0) return;
         Mob threat = threat(player);
         if (threat == null) return;
@@ -45,9 +42,15 @@ public final class OwlWatch {
         player.level().playSound(null, from.x, from.y, from.z, SomniumSounds.of("entity.pillow_owl.warn"), SoundSource.NEUTRAL, 1, 1);
     }
 
+    /** Agachar e pular a solta: sozinho, agachar é o que se faz para não ser ouvido. Só em chão firme, e não com as Asas, que decolam com o mesmo gesto. */
+    public static void onJump(ServerPlayer player, boolean crouching) {
+        if (crouching && ((OwlPerch) player).somnium$owls() != 0 && player.onGround() && !player.isPassenger() && !TwilightWings.isWorn(player)) ((OwlPerch) player).somnium$release();
+    }
+
     /** O hostil do mod mais próximo que ainda não está em paz com ele. */
     public static @Nullable Mob threat(Player player) {
-        return player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(REACH), mob -> mob.isAlive() && mob.is(ONEIRIC) && mob.getType().getCategory() == MobCategory.MONSTER
-            && mob.distanceTo(player) <= REACH && !(mob instanceof TruceMob truce && player instanceof ServerPlayer && !truce.isPrey(player))).stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
+        if (player.isCreative() || player.isSpectator()) return null;
+        return player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(REACH), mob -> mob.isAlive() && mob.is(ONEIRIC) && BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getNamespace().equals(Somnium.MOD_ID) && mob.getType().getCategory() == MobCategory.MONSTER
+            && mob.distanceTo(player) <= REACH && !(mob instanceof TruceMob truce && truce.isCalmFor(player))).stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
     }
 }

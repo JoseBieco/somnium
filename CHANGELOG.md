@@ -1,5 +1,16 @@
 # Histórico
 
+## 2.0.0-alpha.5
+
+O Carneiro de Névoa vira montaria, e uma Coruja mora no Bosque. As Corujas nascem também em mundos já começados.
+
+- **Montar o Carneiro:** Lavanda Gigante até ele confiar em você, e a Sela de Nuvem. Corre a 7 blocos por segundo, pula 2,5 blocos e plana sobre vãos de 12. Nenhum dos dois se fere em quedas; abaixo das ilhas, voltam em névoa ao último chão firme, uma vez por minuto.
+- **Sino de Mão** chama o seu Carneiro a até 64 blocos.
+- **Carneiro Insone:** aceita a Lavanda, deixa chegar perto e se revela para quem tenta montar.
+- **Coruja-Travesseiro:** dorme nos galhos, troca de lugar com barulho e solta Penas-de-sono. Com Frutas Brilhantes, vira amiga: vai no seu ombro e pia quando um hostil do mod chega a até 12 blocos, mesmo escondido. Agache e pule para ela descer.
+- **Quatro pelúcias:** Carneiro, que pisca; Sentinela, que cobre o rosto quando a olham; Coruja, que abre um olho ao toque; e Tecelão, de fios acesos, na próxima vitória contra ele. Todas as pelúcias fazem um som ao toque.
+- **Despertador:** o primeiro Toque de cada luta avisa "Acerte os dois sinos!", e o sino que falta calar brilha.
+
 ## 2.0.0-alpha.4
 
 A Torre da Alvorada e o Despertador, o chefe do Sonho. A Torre nasce sozinha nos Campos de Lavanda, a 300 blocos ou mais do centro, só em áreas novas do mundo.

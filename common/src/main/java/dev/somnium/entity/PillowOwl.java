@@ -247,7 +247,7 @@ public class PillowOwl extends ShoulderRidingEntity implements GeoEntity {
 
         @Override
         public boolean canUse() {
-            return getOwner() instanceof ServerPlayer owner && !isOrderedToSit() && !isLeashed() && canSitOnShoulder() && !owner.isSpectator() && !owner.isInWater() && !owner.isSleeping() && !owner.isPassenger()
+            return getOwner() instanceof ServerPlayer owner && owner.level() == level() && !isOrderedToSit() && !isLeashed() && canSitOnShoulder() && !owner.isSpectator() && !owner.isInWater() && !owner.isSleeping() && !owner.isPassenger()
                 && ((OwlPerch) owner).somnium$owls() != (OwlPerch.LEFT | OwlPerch.RIGHT) && distanceTo(owner) < SIGHT;
         }
 
@@ -256,7 +256,8 @@ public class PillowOwl extends ShoulderRidingEntity implements GeoEntity {
 
         @Override
         public void tick() {
-            var owner = (ServerPlayer) getOwner();
+            // Entre uma conferência e outra o dono pode ter saído do jogo.
+            if (!(getOwner() instanceof ServerPlayer owner) || owner.level() != level()) return;
             if (distanceTo(owner) < TOUCH) setEntityOnShoulder(owner);
             else if (tickCount % REPLAN == 0) getNavigation().moveTo(owner, 1.2);
         }
