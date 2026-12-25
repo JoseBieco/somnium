@@ -48,6 +48,13 @@
 - **Dar Corda** acelera os ataques, não o compasso. Ponteiros e Badaladas saem sempre do meio do mirante.
 - **Torreão** acrescentado nos fundos, para a última escada e o elevador.
 - **O cuco** reaproveita o modelo do pássaro do Cuco que já existe.
+- **Latão na bancada**, não na fornalha: a fornalha só recebe um ingrediente. Dois Blocos de Cobre e dois Pós de Glowstone dão dois Blocos de Latão.
+- **O olho na tela** viaja num efeito curto, sem ícone, renovado pela luta: some sozinho para quem sai.
+- **Relógios da Torre:** cada um olha, no cliente, se o Despertador está acordado. Os ponteiros dos quatro grandes são do Mostrador do meio, ampliados.
+- **Avisos forçados:** as partículas que avisam golpes aparecem mesmo com as partículas do jogo no mínimo.
+- **O prêmio** saiu da caixa de música para uma classe comum aos dois chefes (`VictoryRewards`).
+- **Relva de volta:** no terreno cortado em volta da Torre, a pedra à mostra vira relva.
+- **Conquistas** ficam na Entrega 17, como as do Bicho-Papão; os gatilhos já existem.
 
 ## O que o revisor deve conferir
 

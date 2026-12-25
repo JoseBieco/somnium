@@ -235,4 +235,65 @@ public class WakerGameTest {
             helper.succeed();
         });
     }
+
+    /** Sair pela porta no último instante não livra do Toque. */
+    @GameTest(maxTicks = 200)
+    public void toqueAlcancaQuemSaiPelaPorta(GameTestHelper helper) {
+        var arena = mirante(helper, 544);
+        var player = arena.player(helper, 0, 6);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 25) boss(arena).startRing();
+            if (now == 115) player.teleportTo(arena.at(0, 1, -14).x, arena.at(0, 1, -14).y, arena.at(0, 1, -14).z);
+            if (now != 130) return;
+            int marks = hub(arena).marks(player.getUUID());
+            close(arena, player);
+            helper.assertTrue(marks == 1, "marcas de quem estava na escada: " + marks);
+            helper.succeed();
+        });
+    }
+
+    /** Vara de pescar, carga de vento e Levitação não o tiram do lugar. De fora do mirante, ninguém o acorda. */
+    @GameTest(maxTicks = 100)
+    public void ninguemOArrasta(GameTestHelper helper) {
+        var arena = mirante(helper, 545);
+        var player = arena.player(helper, 0, 15);
+        var from = new Vec3[1];
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) from[0] = boss(arena).position();
+            if (now >= 5 && now < 30) boss(arena).setDeltaMovement(0.4, 0.4, 0);
+            wake(arena, player, now);
+            if (now != 40) return;
+            double moved = boss(arena).position().distanceTo(from[0]);
+            var state = hub(arena).state();
+            close(arena, player);
+            helper.assertTrue(moved < 0.01 && state == DawnHubBlockEntity.State.READY, "andou " + moved + ", " + state);
+            helper.succeed();
+        });
+    }
+
+    /** O cuco de volta no meio do Toque o cala de vez, e não encurta um atordoamento maior. */
+    @GameTest(maxTicks = 200)
+    public void cucoCalaOToque(GameTestHelper helper) {
+        var arena = mirante(helper, 546);
+        var player = arena.player(helper, 0, 8);
+        boolean[] again = {false};
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 25) boss(arena).startRing();
+            if (now == 40) boss(arena).stun(20);
+            if (now > 41 && now < 100) again[0] |= boss(arena).isRinging();
+            if (now == 100) {
+                boss(arena).stun(60);
+                boss(arena).stun(10);
+            }
+            if (now != 130) return;
+            boolean dazed = boss(arena).isStunned();
+            close(arena, player);
+            helper.assertTrue(!again[0] && dazed, "tocou de novo " + again[0] + ", ainda tonto " + dazed);
+            helper.succeed();
+        });
+    }
 }

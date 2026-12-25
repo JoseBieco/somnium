@@ -41,7 +41,7 @@ public class Hours implements WakerAttack {
             level.playSound(null, boss.blockPosition(), SomniumSounds.of("entity.waker.strike"), SoundSource.HOSTILE, 1.5F, 1);
             for (var player : boss.targets()) {
                 Vec3 out = player.position().subtract(boss.center());
-                if (WakerRules.hour(out.x, out.z) == hour && out.y < 3) boss.strike(level, player, Attack.HOURS);
+                if (WakerRules.hour(out.x, out.z) == hour && (out.y < 3 || player.onGround())) boss.strike(level, player, Attack.HOURS);
             }
         }
         return tick + 1 < STRIKE_EVERY * HOURS;

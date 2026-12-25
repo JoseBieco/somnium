@@ -38,7 +38,7 @@ public class RollingGear extends WakerProp {
 
     @Override
     protected void act(ServerLevel level, Waker boss) {
-        if (tickCount > LIFE_TICKS) {
+        if (tickCount > LIFE_TICKS || !boss.isFighting()) {
             discard();
             return;
         }

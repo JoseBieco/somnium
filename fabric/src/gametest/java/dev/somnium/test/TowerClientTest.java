@@ -80,6 +80,7 @@ public class TowerClientTest implements FabricClientGameTest {
                 boss.startRing();
             });
             act("tela", null, 85);
+            if (!client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(dev.somnium.client.BossMusic.WAKER))) throw new AssertionError("a luta não tem a música dela");
             client.waitTicks(40);
             world.getServer().runOnServer(server -> {
                 ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);

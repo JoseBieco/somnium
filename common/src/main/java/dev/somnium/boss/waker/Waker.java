@@ -88,6 +88,7 @@ public class Waker extends NightmareMonster {
         super(type, level);
         noPhysics = true;
         setNoGravity(true);
+        bar.setPlayBossMusic(true);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -200,8 +201,8 @@ public class Waker extends NightmareMonster {
 
     public void stun(int ticks) {
         endAttack();
-        ringTick = -1;
-        stunTicks = ticks;
+        if (isRinging()) endRing();
+        stunTicks = Math.max(stunTicks, ticks);
         land();
         playSound(SomniumSounds.of("entity.waker.stun"), 1.5F, 1);
     }
@@ -408,6 +409,13 @@ public class Waker extends NightmareMonster {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.waker.hurt"); }
+
+    /** Só se move por conta própria: vara de pescar, explosão e Levitação não o tiram do lugar. */
+    @Override
+    public void travel(Vec3 input) {}
+
+    /** Acordado e em luta: só então as peças dele ferem. */
+    boolean isFighting() { return hub != null && hub.isFighting(); }
 
     @Override
     public boolean isPushable() { return false; }

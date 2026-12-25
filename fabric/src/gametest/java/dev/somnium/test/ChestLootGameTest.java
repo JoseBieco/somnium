@@ -142,6 +142,15 @@ public class ChestLootGameTest {
     }
 
     @GameTest
+    public void alvorada(GameTestHelper helper) {
+        Item lunarite = OreGear.LUNARITE.ingot, brass = SomniumBlocks.BRASS_BLOCK.asItem(), lamp = SomniumBlocks.BRASS_LAMP.asItem(), lavender = SomniumBlocks.SPECTRAL_LAVENDER.asItem();
+        roll(helper, "dawn_tower_common").only(brass, lavender, Items.HONEY_BOTTLE, Items.BREAD, Items.CLOCK, lunarite).amount(brass, 2, 5).amount(Items.BREAD, 2, 4).chance(0.5, "Relógio", stack -> stack.is(Items.CLOCK));
+        roll(helper, "dawn_tower_rare").only(lunarite, SomniumItems.SPECTRAL_GEAR, lamp, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(lunarite, 2, 5).amount(SomniumItems.SPECTRAL_GEAR, 1, 2).levels("cloud_step", 1, 1)
+            .chance(0.35, "Passo de Nuvem", stack -> level(stack, "cloud_step") > 0);
+        helper.succeed();
+    }
+
+    @GameTest
     public void casarao(GameTestHelper helper) {
         Item umbrite = OreGear.UMBRITE.raw, lunarite = OreGear.LUNARITE.raw, wool = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("white_wool"));
         helper.assertTrue(wool != Items.AIR, "lã branca não existe");

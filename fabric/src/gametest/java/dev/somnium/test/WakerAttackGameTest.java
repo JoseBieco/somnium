@@ -226,4 +226,41 @@ public class WakerAttackGameTest {
             helper.succeed();
         });
     }
+
+    /** Em cima de três blocos: pular livra dos golpes no chão, morar no alto não. */
+    private static void perch(GameTestHelper helper, int slot, Attack attack, int until) {
+        play(helper, slot, attack, (arena, player, now) -> {
+            BlockPos top = arena.floor().offset(0, 3, 6);
+            if (now == 0) for (int y = 0; y < 3; y++) arena.level().setBlockAndUpdate(top.below(y), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            player.teleportTo(top.getX() + 0.5, top.getY() + 1, top.getZ() + 0.5);
+            player.setOnGround(true);
+            if (now < until && player.getHealth() == 20) return true;
+            float left = player.getHealth();
+            for (int y = 0; y < 3; y++) arena.level().removeBlock(top.below(y), false);
+            done(helper, left < 20, "no alto, " + attack + " não o alcança");
+            return false;
+        });
+    }
+
+    @GameTest(maxTicks = 150)
+    public void molaAlcancaPoleiro(GameTestHelper helper) { perch(helper, 541, Attack.SPRING, 60); }
+
+    @GameTest(maxTicks = 250)
+    public void badaladasAlcancamPoleiro(GameTestHelper helper) { perch(helper, 542, Attack.HOURS, 180); }
+
+    /** Vencido, as engrenagens que ainda rolavam somem. */
+    @GameTest(maxTicks = 150)
+    public void nadaFereDepoisDaVitoria(GameTestHelper helper) {
+        play(helper, 543, Attack.GEARS, (arena, player, now) -> {
+            player.setHealth(20);
+            if (now == 40) {
+                WakerGameTest.boss(arena).setHealth(1);
+                WakerGameTest.boss(arena).setInvulnerableTime(0);
+                WakerGameTest.hit(arena, player, WakerPart.Kind.KEY);
+            }
+            if (now < 43) return true;
+            done(helper, !WakerGameTest.hub(arena).isFighting() && all(arena, RollingGear.class).isEmpty(), "engrenagens depois da vitória: " + all(arena, RollingGear.class).size());
+            return false;
+        });
+    }
 }

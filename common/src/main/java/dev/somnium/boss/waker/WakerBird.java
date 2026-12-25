@@ -44,6 +44,10 @@ public class WakerBird extends WakerProp {
 
     @Override
     protected void act(ServerLevel level, Waker boss) {
+        if (!boss.isFighting()) {
+            discard();
+            return;
+        }
         if (returned) {
             head(boss.getBoundingBox().getCenter());
             if (getBoundingBox().inflate(0.3).intersects(boss.getBoundingBox())) {

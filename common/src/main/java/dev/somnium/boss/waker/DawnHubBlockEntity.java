@@ -60,6 +60,7 @@ public class DawnHubBlockEntity extends BlockEntity {
     /** De onde sai cada coluna de ar do torreão, a partir do fundo. */
     private static final int[] DRAFTS = {1, 23, 29};
     private static final int NEAR = 16;
+    private static final double HEARING = 32;
 
     private State state = State.READY;
     private long restUntil, poked = -LATEST;
@@ -93,8 +94,14 @@ public class DawnHubBlockEntity extends BlockEntity {
 
     public List<ServerPlayer> fighters() { return players().stream().filter(player -> !player.isCreative()).toList(); }
 
+    /** Quem ouve o Toque: todos os desta luta que ainda estão por perto, também na escada ou num buraco do piso. */
+    private List<ServerPlayer> hearers(ServerLevel level) {
+        return level.getPlayers(player -> fighters.contains(player.getUUID()) && player.isAlive() && !player.isCreative() && !player.isSpectator() && player.position().closerThan(center(), HEARING));
+    }
+
     /** Um golpe num sino enquanto ele dorme: o primeiro pergunta, o segundo acorda. */
     void poke(ServerLevel level, ServerPlayer player) {
+        if (!TowerLayout.isInside(worldPosition, player.position())) return; // a vida dele conta quem está no mirante
         if (state == State.RESTING) {
             player.sendOverlayMessage(Component.translatable("somnium.waker.resting"));
             return;
@@ -122,7 +129,7 @@ public class DawnHubBlockEntity extends BlockEntity {
 
     /** Ninguém calou o Toque: cada olho abre um pouco, e no terceiro a pessoa acorda. */
     void mark(ServerLevel level) {
-        for (ServerPlayer player : fighters()) {
+        for (ServerPlayer player : hearers(level)) {
             int heard = marks.merge(player.getUUID(), 1, Integer::sum);
             if (heard < WakerRules.MARKS) {
                 player.sendOverlayMessage(Component.translatable("somnium.waker.mark", heard, WakerRules.MARKS));
@@ -143,9 +150,9 @@ public class DawnHubBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SomniumSounds.of("entity.waker.yawn"), SoundSource.HOSTILE, 2, 0.8F);
         boolean first = false;
         for (UUID id : fighters) first |= reward(level, id);
-        fighters.clear();
         ExperienceOrb.award(level, center().add(0, 1, 0), first ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);
+        fighters.clear();
     }
 
     /** @return se é a primeira vitória dele */
@@ -182,7 +189,7 @@ public class DawnHubBlockEntity extends BlockEntity {
 
     private void reset(State next) {
         state = next;
-        for (ServerPlayer player : players()) player.removeEffect(SomniumEffects.WAKING);
+        if (level instanceof ServerLevel server) hearers(server).forEach(player -> player.removeEffect(SomniumEffects.WAKING));
         marks.clear();
         poked = -LATEST;
         if (boss != null && !boss.isRemoved()) boss.sleep();
@@ -208,10 +215,8 @@ public class DawnHubBlockEntity extends BlockEntity {
         }
         tendChest(level);
         if (!isFighting()) return;
-        for (ServerPlayer player : fighters()) {
-            fighters.add(player.getUUID());
-            showMarks(player);
-        }
+        for (ServerPlayer player : fighters()) fighters.add(player.getUUID());
+        hearers(level).forEach(this::showMarks);
         away = fighters().isEmpty() ? away + 1 : 0;
         if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL) reset(State.READY);
     }

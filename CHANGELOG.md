@@ -1,5 +1,17 @@
 # Histórico
 
+## 2.0.0-alpha.4
+
+A Torre da Alvorada e o Despertador, o chefe do Sonho. A Torre nasce sozinha nos Campos de Lavanda, a 300 blocos ou mais do centro, só em áreas novas do mundo.
+
+- **A Torre:** jardim com relógio de sol, Relojoaria, poço com um pêndulo que empurra sem ferir, Casa de máquinas e mirante. Um Sino chama os Allays do jardim, que levam até a sacada. Depois da primeira chegada ao mirante, uma coluna de ar sobe do térreo ao alto.
+- **O Despertador:** dois golpes nos sinos o acordam. São oito ataques, nenhum duas vezes seguidas, e golpear no compasso causa 50% mais dano.
+- **O Toque:** acerte os dois sinos a tempo para calá-lo. No terceiro Toque ouvido, você acorda na Superfície sem perder nada, e na próxima vez chega direto na Torre. Um olho na tela mostra quantos faltam.
+- **Prêmio no baú do mirante, guardado para cada jogador:** Corda do Despertador, que zera a recarga da Ampulheta, do Pêndulo, do Sino de Mão, das Asas e do Relógio Astral; Despertador de Mesa; Pelúcia; Lunarita; Engrenagens. 800 de experiência na primeira vitória e 250 nas seguintes.
+- **Treze blocos:** Tijolos da Alvorada com escada, laje e muro, talhados, Pilar, Vidro, Esmalte e Mostrador, que se junta em 3×3 e marca a hora; Bloco, Grade, Moldura e Luminária de Latão.
+- **Mapa da Torre** em metade dos baús do Labirinto de Lavanda.
+- **Sons e música próprios**, com legendas: um tema para a Torre e outro para a luta.
+
 ## 2.0.0-alpha.3
 
 O Casarão dos Armários inteiro, em volta do Quarto. Ele nasce sozinho na Floresta da Paralisia, a 800 blocos ou mais do centro, só em áreas novas do mundo.

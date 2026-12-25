@@ -45,7 +45,7 @@ public class Spring implements WakerAttack {
             if (tick + 1 < FLIGHT) return true;
             boss.playSound(SomniumSounds.of("entity.waker.land"), 2, 1);
             level.sendParticles(ParticleTypes.CLOUD, spot.x, boss.floor() + 0.2, spot.z, 40, REACH / 2, 0.1, REACH / 2, 0.05);
-            for (var player : boss.targets()) if (player.position().subtract(spot).horizontalDistance() <= REACH && player.getY() < boss.floor() + 2) boss.strike(level, player, Attack.SPRING);
+            for (var player : boss.targets()) if (player.position().subtract(spot).horizontalDistance() <= REACH && (player.getY() < boss.floor() + 2 || player.onGround())) boss.strike(level, player, Attack.SPRING);
         }
         return tick < FLIGHT + REST;
     }
