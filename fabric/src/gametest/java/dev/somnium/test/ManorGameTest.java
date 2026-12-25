@@ -75,6 +75,7 @@ public class ManorGameTest {
             }
         }
         var box = net.minecraft.world.phys.AABB.encapsulatingFullBlocks(at(start, 0, 0, 0), at(start, 47, 45, 67));
+        NightmareArena.await(plane, StructureSite.chunks(start).stream().map(ChunkPos::getWorldPosition).toArray(BlockPos[]::new));
         var mobs = plane.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box).stream().map(mob -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath()).sorted().toList();
         plane.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box).forEach(net.minecraft.world.entity.Entity::discard);
         StructureSite.release(plane, start);
