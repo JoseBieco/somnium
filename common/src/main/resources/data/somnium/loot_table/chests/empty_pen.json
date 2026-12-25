@@ -57,6 +57,23 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium:loose_page",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "somnium:loose_page": 4
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "somnium:chests/empty_pen"

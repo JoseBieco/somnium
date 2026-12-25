@@ -48,6 +48,9 @@ public class ChestLootGameTest {
             return this;
         }
 
+        /** Cada lugar tem a sua página solta, sempre. */
+        Chests loose(int number) { return chance(1, "página solta " + number, stack -> stack.is(SomniumItems.LOOSE_PAGE) && Integer.valueOf(number).equals(stack.get(SomniumItems.LOOSE_PAGE_NUMBER))); }
+
         Chests only(Item... items) {
             var allowed = Set.of(items);
             all.forEach(chest -> chest.forEach(stack -> helper.assertTrue(allowed.contains(stack.getItem()), name + " tem " + stack)));
@@ -80,7 +83,7 @@ public class ChestLootGameTest {
 
     @GameTest
     public void gazebo(GameTestHelper helper) {
-        roll(helper, "allay_gazebo").only(SomniumBlocks.DREAM_WOOL.asItem(), Items.AMETHYST_SHARD, Items.GLOW_BERRIES, Items.CLOCK)
+        roll(helper, "allay_gazebo").loose(3).only(SomniumItems.LOOSE_PAGE, SomniumBlocks.DREAM_WOOL.asItem(), Items.AMETHYST_SHARD, Items.GLOW_BERRIES, Items.CLOCK)
             .amount(SomniumBlocks.DREAM_WOOL.asItem(), 2, 5).amount(Items.AMETHYST_SHARD, 1, 4).amount(Items.GLOW_BERRIES, 3, 6).amount(Items.CLOCK, 0, 1)
             .chance(0.25, "Relógio", stack -> stack.is(Items.CLOCK));
         helper.succeed();
@@ -108,7 +111,7 @@ public class ChestLootGameTest {
         roll(helper, "inverted_tower_floor").only(SomniumItems.SPECTRAL_GEAR, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK)
             .amount(SomniumItems.SPECTRAL_GEAR, 1, 2).amount(SomniumItems.STELLAR_MEMBRANE, 0, 2).levels("temporal_anchor", 1, 2)
             .chance(0.2, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
-        roll(helper, "inverted_tower_final").only(SomniumItems.DREAM_HOURGLASS, Items.ENCHANTED_BOOK).levels("temporal_anchor", 1, 3)
+        roll(helper, "inverted_tower_final").loose(7).only(SomniumItems.LOOSE_PAGE, SomniumItems.DREAM_HOURGLASS, Items.ENCHANTED_BOOK).levels("temporal_anchor", 1, 3)
             .chance(0.5, "Ampulheta", stack -> stack.is(SomniumItems.DREAM_HOURGLASS)).chance(1, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
         helper.succeed();
     }
@@ -119,7 +122,7 @@ public class ChestLootGameTest {
         roll(helper, "forgotten_bed").only(Items.PAPER, lunarite, Items.COBWEB, Items.CLOCK, SomniumItems.DREAM_JOURNAL).amount(lunarite, 1, 3).amount(Items.COBWEB, 1, 2).amount(Items.PAPER, 1, 1)
             .chance(1, "bilhete", stack -> stack.is(Items.PAPER) && stack.get(DataComponents.LORE).lines().size() == 2 && stack.has(DataComponents.ITEM_NAME))
             .chance(0.2, "Relógio", stack -> stack.is(Items.CLOCK)).chance(0.35, "Diário", stack -> stack.is(SomniumItems.DREAM_JOURNAL));
-        roll(helper, "empty_pen").only(wool, Items.SHEARS, lunarite).amount(wool, 2, 5).amount(lunarite, 1, 2)
+        roll(helper, "empty_pen").loose(4).only(SomniumItems.LOOSE_PAGE, wool, Items.SHEARS, lunarite).amount(wool, 2, 5).amount(lunarite, 1, 2)
             .chance(1, "tesoura gasta", stack -> stack.is(Items.SHEARS) && stack.getDamageValue() >= stack.getMaxDamage() * 0.39 && stack.getDamageValue() <= stack.getMaxDamage() * 0.81);
         roll(helper, "statue_circle").only(umbrite, SomniumItems.WAKEFULNESS_ESSENCE, Items.ENCHANTED_BOOK).amount(umbrite, 1, 3).amount(SomniumItems.WAKEFULNESS_ESSENCE, 1, 1)
             .levels("awakening", 1, 2).chance(0.25, "Despertar", stack -> level(stack, "awakening") > 0);
@@ -132,11 +135,11 @@ public class ChestLootGameTest {
         Item lunarite = OreGear.LUNARITE.ingot, umbrite = OreGear.UMBRITE.ingot, wool = SomniumBlocks.DREAM_WOOL.asItem();
         roll(helper, "cloud_nursery").only(wool, lunarite, Items.ENCHANTED_BOOK).amount(wool, 2, 4).amount(lunarite, 1, 3).levels("cloud_step", 1, 1)
             .chance(0.3, "Passo de Nuvem", stack -> level(stack, "cloud_step") > 0);
-        roll(helper, "lavender_maze").only(lunarite, Items.POTION, Items.ENCHANTED_BOOK).amount(lunarite, 2, 4).amount(Items.POTION, 1, 1).levels("lucidity", 1, 1)
+        roll(helper, "lavender_maze").loose(2).only(SomniumItems.LOOSE_PAGE, lunarite, Items.POTION, Items.ENCHANTED_BOOK).amount(lunarite, 2, 4).amount(Items.POTION, 1, 1).levels("lucidity", 1, 1)
             .chance(1, "Queda Lenta", stack -> stack.is(Items.POTION) && stack.get(DataComponents.POTION_CONTENTS).is(Potions.SLOW_FALLING)).chance(0.4, "Lucidez", stack -> level(stack, "lucidity") > 0);
-        roll(helper, "locked_room").only(umbrite, SomniumItems.WAKEFULNESS_CRYSTAL, Items.ENCHANTED_BOOK).amount(umbrite, 2, 4).amount(SomniumItems.WAKEFULNESS_CRYSTAL, 1, 2).levels("lucidity", 1, 2)
+        roll(helper, "locked_room").loose(5).only(SomniumItems.LOOSE_PAGE, umbrite, SomniumItems.WAKEFULNESS_CRYSTAL, Items.ENCHANTED_BOOK).amount(umbrite, 2, 4).amount(SomniumItems.WAKEFULNESS_CRYSTAL, 1, 2).levels("lucidity", 1, 2)
             .chance(0.3, "Lucidez", stack -> level(stack, "lucidity") > 0);
-        roll(helper, "watchmaker_workshop").only(SomniumItems.SPECTRAL_GEAR, umbrite, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(SomniumItems.SPECTRAL_GEAR, 1, 3).amount(umbrite, 1, 3)
+        roll(helper, "watchmaker_workshop").loose(1).only(SomniumItems.LOOSE_PAGE, SomniumItems.SPECTRAL_GEAR, umbrite, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(SomniumItems.SPECTRAL_GEAR, 1, 3).amount(umbrite, 1, 3)
             .amount(SomniumItems.STELLAR_MEMBRANE, 1, 2).levels("temporal_anchor", 1, 1).chance(0.3, "Âncora", stack -> level(stack, "temporal_anchor") > 0);
         helper.succeed();
     }
@@ -145,7 +148,7 @@ public class ChestLootGameTest {
     public void alvorada(GameTestHelper helper) {
         Item lunarite = OreGear.LUNARITE.ingot, brass = SomniumBlocks.BRASS_BLOCK.asItem(), lamp = SomniumBlocks.BRASS_LAMP.asItem(), lavender = SomniumBlocks.SPECTRAL_LAVENDER.asItem();
         roll(helper, "dawn_tower_common").only(brass, lavender, Items.HONEY_BOTTLE, Items.BREAD, Items.CLOCK, lunarite).amount(brass, 2, 5).amount(Items.BREAD, 2, 4).chance(0.5, "Relógio", stack -> stack.is(Items.CLOCK));
-        roll(helper, "dawn_tower_rare").only(lunarite, SomniumItems.SPECTRAL_GEAR, lamp, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(lunarite, 2, 5).amount(SomniumItems.SPECTRAL_GEAR, 1, 2).levels("cloud_step", 1, 1)
+        roll(helper, "dawn_tower_rare").loose(6).only(SomniumItems.LOOSE_PAGE, lunarite, SomniumItems.SPECTRAL_GEAR, lamp, SomniumItems.STELLAR_MEMBRANE, Items.ENCHANTED_BOOK).amount(lunarite, 2, 5).amount(SomniumItems.SPECTRAL_GEAR, 1, 2).levels("cloud_step", 1, 1)
             .chance(0.35, "Passo de Nuvem", stack -> level(stack, "cloud_step") > 0);
         helper.succeed();
     }
@@ -155,7 +158,7 @@ public class ChestLootGameTest {
         Item umbrite = OreGear.UMBRITE.raw, lunarite = OreGear.LUNARITE.raw, wool = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("white_wool"));
         helper.assertTrue(wool != Items.AIR, "lã branca não existe");
         roll(helper, "manor_common").only(Items.BREAD, Items.CANDLE, Items.STRING, Items.PAPER, lunarite).amount(lunarite, 1, 3);
-        roll(helper, "manor_library").only(Items.BOOK, Items.PAPER, Items.ENCHANTED_BOOK, Items.EXPERIENCE_BOTTLE).amount(Items.PAPER, 2, 6).levels("lucidity", 1, 2).chance(0.4, "Lucidez", stack -> level(stack, "lucidity") > 0)
+        roll(helper, "manor_library").loose(8).only(SomniumItems.LOOSE_PAGE, Items.BOOK, Items.PAPER, Items.ENCHANTED_BOOK, Items.EXPERIENCE_BOTTLE).amount(Items.PAPER, 2, 6).levels("lucidity", 1, 2).chance(0.4, "Lucidez", stack -> level(stack, "lucidity") > 0)
             .chance(0.5, "frasco", stack -> stack.is(Items.EXPERIENCE_BOTTLE));
         roll(helper, "manor_wardrobe").only(Items.LEATHER, wool, Items.LEATHER_BOOTS, SomniumBlocks.PATCHWORK.asItem(), umbrite).amount(umbrite, 0, 2).chance(0.35, "Umbrita", stack -> stack.is(umbrite));
         roll(helper, "manor_attic").only(OreGear.UMBRITE.ingot, SomniumItems.WAKEFULNESS_CRYSTAL, SomniumBlocks.LETTER_BLOCK.asItem(), Items.ENCHANTED_BOOK, SomniumItems.MUSIC_DISC_INSOMNIA).amount(OreGear.UMBRITE.ingot, 2, 4)

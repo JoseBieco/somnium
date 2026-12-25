@@ -78,6 +78,23 @@
         "type": "minecraft:random_chance",
         "chance": 0.3
       }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium:loose_page",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "somnium:loose_page": 1
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "somnium:chests/watchmaker_workshop"

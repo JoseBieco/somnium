@@ -82,6 +82,25 @@ public class JournalClientTest implements FabricClientGameTest {
             press(InputConstants.KEY_E);
             check(context.computeOnClient(mc -> mc.gui.screen() == null), "a tecla do inventário não fechou");
 
+            // Uma página solta abre o livro nela, e as que faltam não contam nada.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getInventory().add(new ItemStack(SomniumItems.DREAM_JOURNAL));
+                var page = new ItemStack(SomniumItems.LOOSE_PAGE);
+                page.set(SomniumItems.LOOSE_PAGE_NUMBER, 4);
+                player.setItemInHand(InteractionHand.MAIN_HAND, page);
+            });
+            context.waitTicks(10);
+            open();
+            String loose = narration();
+            check(loose.contains("Dei nome aos carneiros") && !loose.contains("Volto de propósito"), "a página solta 4 mostra: " + loose);
+            photo("solta");
+            press(InputConstants.KEY_LEFT);
+            photo("solta_1");
+            close();
+            world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.DREAM_JOURNAL)));
+            context.waitTicks(10);
+
             // Tudo descoberto, nos dois idiomas: nenhum texto passa da página, e cada criatura se desenha.
             for (Journal.Page page : Journal.PAGES) progress(world, page.name(), "study");
             for (String language : new String[] {"pt_br", "en_us"}) {
@@ -94,12 +113,59 @@ public class JournalClientTest implements FabricClientGameTest {
             open();
             // As fotos de que saem os vultos.
             for (Journal.Page page : Journal.PAGES) {
-                if (page.kind() == Journal.Kind.PLACE) continue;
                 int index = Journal.PAGES.stream().filter(other -> other.kind() == page.kind()).toList().indexOf(page);
                 context.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(page.kind().ordinal(), index));
                 context.waitTicks(3);
-                context.takeScreenshot("vulto_" + page.name());
+                context.takeScreenshot((page.kind() == Journal.Kind.PLACE ? "lugar_" : "vulto_") + page.name());
             }
+            close();
+            weight();
+        }
+        oldWorld(context);
+    }
+
+    /** Quadros por segundo com o livro aberto na página mais pesada, contra o jogo e contra uma tela do próprio jogo. */
+    private void weight() {
+        client.runOnClient(mc -> {
+            mc.options.framerateLimit().set(260);
+            mc.options.enableVsync().set(false);
+        });
+        double[] sum = new double[3];
+        for (int round = 0; round < 3; round++) for (int what = 0; what < 3; what++) {
+            int kind = what;
+            client.runOnClient(mc -> mc.gui.setScreen(kind == 0 ? null : kind == 1 ? new net.minecraft.client.gui.screens.PauseScreen(true) : new JournalScreen(true)));
+            if (kind == 2) client.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(2, 2));
+            client.waitTicks(30);
+            for (int i = 0; i < 3; i++) {
+                client.waitTicks(20);
+                sum[what] += client.computeOnClient(mc -> mc.getFps()) / 9.0;
+            }
+        }
+        close();
+        System.out.printf("MEDE quadros: jogo %.0f, menu do jogo %.0f, Diário %.0f%n", sum[0], sum[1], sum[2]);
+    }
+
+    /** Um mundo de antes do Diário tem só as mortes que o jogo contava: elas aparecem estudadas, e nada mais. */
+    private void oldWorld(ClientGameTestContext context) {
+        language("pt_br");
+        var world = context.worldBuilder().create();
+        var save = world.getWorldSave();
+        world.close();
+        try (var files = java.nio.file.Files.walk(save.getSaveDirectory())) {
+            var stats = files.filter(file -> file.toString().endsWith(".json") && file.getParent().getFileName().toString().equals("stats")).findFirst().orElseThrow();
+            String text = java.nio.file.Files.readString(stats);
+            check(!text.contains("somnium"), "mundo novo já traz algo do Diário: " + text);
+            java.nio.file.Files.writeString(stats, text.replaceFirst("\"stats\"\\s*:\\s*\\{", "\"stats\":{\"minecraft:killed\":{\"somnium:cuckoo\":3}" + (text.contains("minecraft:") ? "," : "")));
+        } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+        try (var old = save.open()) {
+            old.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.DREAM_JOURNAL)));
+            context.waitTicks(20);
+            open();
+            press(InputConstants.KEY_PAGEDOWN);
+            context.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(0, 8));
+            check(narration().contains("Cuco") && narration().contains("Vida: 20"), "o Cuco já derrotado: " + narration());
+            context.runOnClient(mc -> ((JournalScreen) mc.gui.screen()).show(0, 9));
+            check(narration().contains("desconhecida"), "a Sentinela, nunca vista: " + narration());
             close();
         }
     }

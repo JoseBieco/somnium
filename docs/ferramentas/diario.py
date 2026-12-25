@@ -5,7 +5,7 @@
 Os desenhos saem de fotos do jogo, <lugar>.png, reduzidas e passadas a tinta sépia. Sem a pasta, ficam os que já existem.
 """
 import json, math, os, random, sys
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = 'common/src/main/resources/'
 ASSETS, DATA = ROOT + 'assets/somnium/', ROOT + 'data/somnium/'
@@ -13,6 +13,10 @@ GUI = ASSETS + 'textures/gui/journal/'
 W, H = 320, 240
 COVER, EDGE, PAGE, LINE = (86, 64, 120), (56, 40, 84), (240, 228, 206), (218, 203, 182)
 TABS = [(143, 176, 230), (224, 138, 156), (240, 204, 132), (158, 196, 160)]
+
+
+# Onde cada página solta espera, da primeira à última.
+LOOSE = ['watchmaker_workshop', 'lavender_maze', 'allay_gazebo', 'empty_pen', 'locked_room', 'dawn_tower_rare', 'inverted_tower_final', 'manor_library']
 
 
 def mix(a, b, t): return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
@@ -103,17 +107,33 @@ def item():
     im.save(ASSETS + 'textures/item/dream_journal.png')
 
 
+def loose():
+    """Uma folha rasgada, com linhas de escrita e um ponteiro de relógio."""
+    im = Image.new('RGBA', (16, 16))
+    rows = ['................', '...ppppppppp....', '...pPPPPPPPpp...', '...pPiiiiPPPpp..', '...pPPPPPPPPPp..', '...pPiiiiiiPPp..', '...pPPPPPPPPPp..', '...pPiiiPPmPPp..',
+            '...pPPPPPmPPPp..', '...pPiiPPmmmPp..', '...pPPPPPPPPPp..', '...pPiiiiiPPPp..', '...pPPPPPPPPpp..', '...ppPPppPPp....', '....pp..ppp.....', '................']
+    ink = dict(p=(196, 178, 156), P=PAGE, i=(122, 102, 128), m=(178, 70, 96))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != '.': im.putpixel((x, y), ink[c] + (255,))
+    im.save(ASSETS + 'textures/item/loose_page.png')
+
+
 def place(photo, name):
     """Nanquim e aguada: poucos tons de sépia, e o contorno escuro."""
     im = ImageOps.fit(Image.open(photo).convert('RGB'), (104, 102), Image.LANCZOS)
     gray = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=2)
+    far = gray.filter(ImageFilter.GaussianBlur(14))
+    # Metade do contraste vem da vizinhança: abre o detalhe das casas escuras sem mudar as claras.
+    gray = ImageOps.autocontrast(ImageChops.add(ImageChops.subtract(gray, far, 1, 128), gray, 2, -10), cutoff=1)
     edge = ImageOps.grayscale(im).filter(ImageFilter.FIND_EDGES)
-    tones = [(66, 50, 84), (122, 96, 118), (176, 146, 140), (218, 196, 172), (248, 238, 220)]
+    base = [(66, 50, 84), (122, 96, 118), (176, 146, 140), (218, 196, 172), (248, 238, 220)]
+    tones = [mix(base[k // 2], base[min(4, k // 2 + 1)], k % 2 / 2) for k in range(9)]
     out = Image.new('RGBA', im.size)
     for y in range(im.height):
         for x in range(im.width):
-            v = gray.getpixel((x, y)) + ((x + y) % 2) * 14 - 7
-            c = tones[max(0, min(4, int(v / 256 * 5)))]
+            v = gray.getpixel((x, y)) + ((x + y) % 2) * 8 - 4
+            c = tones[max(0, min(8, int(v / 256 * 9)))]
             inner = 0 < x < im.width - 1 and 0 < y < im.height - 1
             if inner and edge.getpixel((x, y)) > 70: c = mix(c, tones[0], .55)
             border = min(x, y, im.width - 1 - x, im.height - 1 - y)
@@ -144,8 +164,14 @@ def write(path, data):
 
 
 def data():
-    write(ASSETS + 'items/dream_journal.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:item/dream_journal'}})
-    write(ASSETS + 'models/item/dream_journal.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium:item/dream_journal'}})
+    for name in ('dream_journal', 'loose_page'):
+        write(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'somnium:item/{name}'}})
+        write(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'somnium:item/{name}'}})
+    for number, chest in enumerate(LOOSE, 1):
+        def page(loot):
+            loot['pools'] = [p for p in loot['pools'] if p['entries'][0].get('name') != 'somnium:loose_page']
+            loot['pools'].append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:loose_page', 'modifier': [{'type': 'minecraft:set_components', 'components': {'somnium:loose_page': number}}]}]})
+        edit(DATA + f'loot_table/chests/{chest}.json', page)
     write(DATA + 'recipe/dream_journal.json', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': ['minecraft:book', 'somnium:spectral_lavender', 'somnium:slumber_feather'], 'result': {'id': 'somnium:dream_journal'}})
     with open(DATA + 'advancement/recipes/owl_plush.json', encoding='utf8') as f: write(DATA + 'advancement/recipes/dream_journal.json', json.loads(f.read().replace('owl_plush', 'dream_journal')))
     def bed(loot):
@@ -164,7 +190,7 @@ def words():
 
 
 os.makedirs(GUI, exist_ok=True)
-book(); photo(); tabs(); item(); data(); words()
+book(); photo(); tabs(); item(); loose(); data(); words()
 if len(sys.argv) > 1:
     for file in sorted(os.listdir(sys.argv[1])): place(os.path.join(sys.argv[1], file), file[:-4])
 if len(sys.argv) > 2:

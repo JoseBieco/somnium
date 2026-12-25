@@ -27,6 +27,7 @@ import net.minecraft.stats.StatType;
 import net.minecraft.stats.Stats;
 import net.minecraft.stats.StatsCounter;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
 
 /** O que cada jogador já descobriu. Fica nas estatísticas do jogo, que são dele e não do livro, e o cliente as pede ao abrir. */
@@ -48,6 +49,9 @@ public final class Journal {
             "paralysis_crypt", "locked_room", "wardrobe_manor", "fallen_hand", "inverted_pendulum_tower", "broken_dial"),
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver")).flatMap(Function.identity()).toList();
 
+    /** As páginas soltas, de 1 a este número. */
+    public static final int LOOSE = 8;
+
     private static final Map<String, Page> BY_NAME = PAGES.stream().collect(Collectors.toMap(Page::name, Function.identity()));
     private static final String SEEN = "seen", STUDIED = "studied", FOUGHT = "fought", LOST = "lost";
     /** O registro do jogo só reconhece o mesmo objeto que recebeu, não outro igual. */
@@ -64,6 +68,10 @@ public final class Journal {
     public static void register(Registrar registrar) {
         type = registrar.register(BuiltInRegistries.STAT_TYPE, Somnium.id("journal"), () -> new StatType<>(BuiltInRegistries.CUSTOM_STAT, Component.translatable("stat_type.somnium.journal")));
         registrar.register(BuiltInRegistries.CUSTOM_STAT, LATEST, () -> LATEST);
+        for (int i = 1; i <= LOOSE; i++) {
+            Identifier id = loose(i);
+            registrar.register(BuiltInRegistries.CUSTOM_STAT, id, () -> id);
+        }
         for (Page page : PAGES) for (String mark : page.kind() == Kind.BOSS ? new String[] {SEEN, STUDIED, FOUGHT, LOST} : new String[] {SEEN, STUDIED}) {
             Identifier id = id(page, mark);
             registrar.register(BuiltInRegistries.CUSTOM_STAT, id, () -> id);
@@ -71,6 +79,20 @@ public final class Journal {
     }
 
     private static Identifier id(Page page, String mark) { return IDS.computeIfAbsent(page.name() + "/" + mark, path -> Somnium.id("journal/" + path)); }
+
+    private static Identifier loose(int number) { return IDS.computeIfAbsent("loose_" + number, path -> Somnium.id("journal/" + path)); }
+
+    public static boolean hasLoose(StatsCounter stats, int number) { return stats.getValue(type.get(loose(number))) > 0; }
+
+    /** @return a primeira página solta que falta, ou a última se não falta nenhuma */
+    public static int missingLoose(StatsCounter stats) {
+        for (int i = 1; i <= LOOSE; i++) if (!hasLoose(stats, i)) return i;
+        return LOOSE;
+    }
+
+    static void keepLoose(ServerPlayer player, int number) { if (!hasLoose(player.getStats(), number)) player.awardStat(type.get(loose(number))); }
+
+    static boolean carried(Player player) { return player.getInventory().hasAnyMatching(stack -> stack.is(SomniumItems.DREAM_JOURNAL)); }
 
     /** @return nulo se o nome não tem página */
     public static @Nullable Page page(String name) { return BY_NAME.get(name); }
@@ -123,7 +145,7 @@ public final class Journal {
         player.awardStat(type.get(id(page, mark)));
         if (!news) return;
         player.getStats().setValue(player, type.get(LATEST), PAGES.indexOf(page) + 1);
-        if (!player.getInventory().hasAnyMatching(stack -> stack.is(SomniumItems.DREAM_JOURNAL))) return;
+        if (!carried(player)) return;
         player.sendOverlayMessage(Component.translatable("somnium.journal.new"));
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.4F, 1.3F);
     }

@@ -64,6 +64,7 @@ public class JournalScreen extends Screen {
     private static @Nullable Page newest;
 
     private final List<Mark> marks = new ArrayList<>();
+    private final boolean stay;
     private int left, top, age, turning, direction;
     private Spread shown, before;
     private float spin = START_SPIN;
@@ -76,15 +77,29 @@ public class JournalScreen extends Screen {
     /** Um pedaço de texto da página direita. */
     private record Line(Component text, int color) {}
 
-    public JournalScreen() { super(Component.translatable("item.somnium.dream_journal")); }
+    /** @param stay fica na página pedida, mesmo havendo outra mais nova */
+    public JournalScreen(boolean stay) {
+        super(Component.translatable("item.somnium.dream_journal"));
+        this.stay = stay;
+    }
 
-    public static void open() { Minecraft.getInstance().gui.setScreen(new JournalScreen()); }
+    /** @param loose como em {@link dev.somnium.journal.JournalItem#screen} */
+    public static void open(int loose) {
+        if (loose != 0) {
+            chapter = CLUES;
+            INDEX[CLUES] = ((loose > 0 ? loose : Journal.missingLoose(Minecraft.getInstance().player.getStats())) + 1) / 2;
+        }
+        Minecraft.getInstance().gui.setScreen(new JournalScreen(loose != 0));
+    }
 
     // As páginas
 
     private static List<Page> pages(int chapter) { return chapter == CLUES ? List.of() : Journal.PAGES.stream().filter(page -> page.kind().ordinal() == chapter).toList(); }
 
     private static @Nullable Page page(Spread at) { return at.chapter == CLUES ? null : pages(at.chapter).get(at.index); }
+
+    /** Nas pistas, o próximo passo e depois as soltas, duas a duas. */
+    private static int size(int chapter) { return chapter == CLUES ? 1 + Journal.LOOSE / 2 : pages(chapter).size(); }
 
     private StatsCounter stats() { return minecraft.player.getStats(); }
 
@@ -106,13 +121,10 @@ public class JournalScreen extends Screen {
             lines.add(new Line(Component.translatable("journal.somnium.blank"), SOFT));
             return lines;
         }
-        if (!written(key(page, "quote"))) {
-            lines.add(new Line(Component.translatable("journal.somnium.unwritten"), SOFT));
-            return lines;
-        }
         boolean all = state == State.STUDIED;
         lines.add(new Line(Component.translatable(key(page, "quote")), INK));
-        if (page.type() != null && (all || Journal.fought(stats, page))) lines.add(new Line(numbers(page), ACCENT));
+        // O bando tem 1 de vida só porque o jogo exige alguma: nada o fere.
+        if (page.type() != null && !page.name().equals("memory_firefly") && (all || Journal.fought(stats, page))) lines.add(new Line(numbers(page), ACCENT));
         if (page.kind() == Kind.BOSS && (all || Journal.lost(stats, page))) lines.add(new Line(Component.translatable(key(page, "rule")), INK));
         if (all) {
             if (written(key(page, "drops"))) lines.add(new Line(Component.translatable("journal.somnium.drops", Component.translatable(key(page, "drops"))), INK));
@@ -147,6 +159,18 @@ public class JournalScreen extends Screen {
         return Component.translatable("journal.somnium.clue.end");
     }
 
+    private static Component looseTitle(int number) { return Component.translatable("journal.somnium.loose", number); }
+
+    private Line loose(int number) { return Journal.hasLoose(stats(), number) ? new Line(Component.translatable("journal.somnium.loose." + number), INK) : new Line(Component.translatable("journal.somnium.loose.missing"), SOFT); }
+
+    private List<Line> tallies() {
+        var lines = new ArrayList<Line>();
+        for (int i = 0; i < CLUES; i++) lines.add(new Line(tally(i), INK));
+        long found = java.util.stream.IntStream.rangeClosed(1, Journal.LOOSE).filter(number -> Journal.hasLoose(stats(), number)).count();
+        lines.add(new Line(Component.translatable("journal.somnium.loose.tally", found, Journal.LOOSE), INK));
+        return lines;
+    }
+
     private Component tally(int chapter) {
         var pages = pages(chapter);
         long known = pages.stream().filter(page -> Journal.state(stats(), page) != State.UNKNOWN).count();
@@ -171,8 +195,8 @@ public class JournalScreen extends Screen {
     }
 
     private void refresh() {
-        marks.get(Mark.BACK).show(shown.chapter != CLUES && shown.index > 0);
-        marks.get(Mark.NEXT).show(shown.chapter != CLUES && shown.index < pages(shown.chapter).size() - 1);
+        marks.get(Mark.BACK).show(shown.index > 0);
+        marks.get(Mark.NEXT).show(shown.index < size(shown.chapter) - 1);
     }
 
     @Override
@@ -182,7 +206,7 @@ public class JournalScreen extends Screen {
         if (model != null) model.tickCount++;
         // As estatísticas chegam pouco depois de abrir: se há página nova, o livro se abre nela.
         Page latest = Journal.latest(stats());
-        if (age <= 40 && latest != null && latest != newest) {
+        if (!stay && age <= 40 && latest != null && latest != newest) {
             newest = latest;
             go(latest.kind().ordinal(), pages(latest.kind().ordinal()).indexOf(latest), false);
         }
@@ -199,7 +223,7 @@ public class JournalScreen extends Screen {
     }
 
     private void go(int toChapter, int toIndex, boolean turn) {
-        int last = Math.max(0, pages(toChapter).size() - 1);
+        int last = size(toChapter) - 1;
         Spread next = new Spread(toChapter, Math.clamp(toIndex, 0, last));
         if (next.equals(shown)) return;
         direction = next.chapter != shown.chapter ? Integer.signum(next.chapter - shown.chapter) : Integer.signum(next.index - shown.index);
@@ -246,22 +270,32 @@ public class JournalScreen extends Screen {
     public Component getNarrationMessage() {
         MutableComponent message = Component.empty().append(title).append(CommonComponents.NARRATION_SEPARATOR).append(chapterName(shown.chapter));
         Page page = page(shown);
-        if (page == null) return message.append(CommonComponents.NARRATION_SEPARATOR).append(clue());
         message.append(CommonComponents.NARRATION_SEPARATOR).append(pageNumber(shown)).append(CommonComponents.NARRATION_SEPARATOR);
+        if (page == null) {
+            if (shown.index == 0) {
+                message.append(clue());
+                for (Line line : tallies()) message.append(CommonComponents.NARRATION_SEPARATOR).append(line.text);
+            } else for (int number = shown.index * 2 - 1; number <= shown.index * 2; number++)
+                message.append(looseTitle(number)).append(CommonComponents.NARRATION_SEPARATOR).append(loose(number).text).append(CommonComponents.NARRATION_SEPARATOR);
+            return message;
+        }
         if (Journal.state(stats(), page) != State.UNKNOWN) message.append(name(page)).append(CommonComponents.NARRATION_SEPARATOR);
         message.append(caption(page));
         for (Component line : text(stats(), page)) message.append(CommonComponents.NARRATION_SEPARATOR).append(line);
         return message;
     }
 
-    private static Component pageNumber(Spread at) { return Component.translatable("journal.somnium.page", at.index + 1, pages(at.chapter).size()); }
+    private static Component pageNumber(Spread at) { return Component.translatable("journal.somnium.page", at.index + 1, size(at.chapter)); }
 
     /** Para os testes: abre numa página sem a virada. */
     public void show(int chapter, int index) { go(chapter, index, false); }
 
     /** @return as páginas cujo texto passa do papel com o que estas estatísticas liberam */
     public static String overflow(Font font, StatsCounter stats) {
-        return Journal.PAGES.stream().filter(page -> text(stats, page).stream().mapToInt(line -> font.split(line, TEXT_WIDTH).size()).sum() > LINES).map(Page::name).collect(java.util.stream.Collectors.joining(", "));
+        // A solta perde uma linha para o título.
+        var loose = java.util.stream.IntStream.rangeClosed(1, Journal.LOOSE).filter(number -> font.split(Component.translatable("journal.somnium.loose." + number), TEXT_WIDTH).size() > LINES - 1).mapToObj(number -> "solta " + number);
+        var pages = Journal.PAGES.stream().filter(page -> text(stats, page).stream().mapToInt(line -> font.split(line, TEXT_WIDTH).size()).sum() > LINES).map(Page::name);
+        return java.util.stream.Stream.concat(pages, loose).collect(java.util.stream.Collectors.joining(", "));
     }
 
     // Desenho
@@ -289,11 +323,13 @@ public class JournalScreen extends Screen {
         graphics.pose().popMatrix();
     }
 
-    private void centered(GuiGraphicsExtractor graphics, Component text, int y, int color) {
+    private void centered(GuiGraphicsExtractor graphics, Component text, int y, int color) { centered(graphics, text, MIDDLE, y, color); }
+
+    private void centered(GuiGraphicsExtractor graphics, Component text, int x, int y, int color) {
         int wide = font.width(text);
         float scale = Math.min(1, (float) TEXT_WIDTH / wide);
         graphics.pose().pushMatrix();
-        graphics.pose().translate(left + MIDDLE - wide * scale / 2, top + y);
+        graphics.pose().translate(left + x - wide * scale / 2, top + y);
         graphics.pose().scale(scale, scale);
         graphics.text(font, text, 0, 0, color, false);
         graphics.pose().popMatrix();
@@ -302,8 +338,10 @@ public class JournalScreen extends Screen {
     private void drawLeft(GuiGraphicsExtractor graphics, Spread at) {
         Page page = page(at);
         if (page == null) {
-            centered(graphics, Component.translatable("journal.somnium.next_step"), 38, INK);
-            write(graphics, List.of(new Line(clue(), INK)), LEFT);
+            int number = at.index * 2 - 1;
+            centered(graphics, number < 0 ? Component.translatable("journal.somnium.next_step") : looseTitle(number), 37, ACCENT);
+            write(graphics, List.of(number < 0 ? new Line(clue(), INK) : loose(number)), LEFT, 1);
+            centered(graphics, pageNumber(at), 195, SOFT);
             return;
         }
         boolean known = Journal.state(stats(), page) != State.UNKNOWN;
@@ -319,7 +357,7 @@ public class JournalScreen extends Screen {
     private void drawPicture(GuiGraphicsExtractor graphics, Page page, boolean known) {
         Identifier picture = Somnium.id("textures/gui/journal/" + (known ? "" : "shadow/") + page.name() + ".png");
         if (minecraft.getResourceManager().getResource(picture).isPresent()) graphics.blit(GuiPipeline.TEXTURED, picture, left + 36, top + 55, 0, 0, 104, 102, 104, 102);
-        if (!known || !written(key(page, "quote"))) centered(graphics, Component.literal("?"), 102, known || page.kind() == Kind.PLACE ? SOFT : PAPER);
+        if (!known) centered(graphics, Component.literal("?"), 102, page.kind() == Kind.PLACE ? SOFT : PAPER);
     }
 
     private void drawModel(GuiGraphicsExtractor graphics, Page page) {
@@ -343,19 +381,21 @@ public class JournalScreen extends Screen {
     private void drawRight(GuiGraphicsExtractor graphics, Spread at) {
         Page page = page(at);
         if (page != null) {
-            write(graphics, lines(stats(), page), RIGHT);
+            write(graphics, lines(stats(), page), RIGHT, 0);
             return;
         }
-        var lines = new ArrayList<Line>();
-        for (int i = 0; i < CLUES; i++) lines.add(new Line(tally(i), INK));
-        write(graphics, lines, RIGHT);
+        if (at.index == 0) {
+            write(graphics, tallies(), RIGHT, 0);
+            return;
+        }
+        centered(graphics, looseTitle(at.index * 2), RIGHT + TEXT_WIDTH / 2, 37, ACCENT);
+        write(graphics, List.of(loose(at.index * 2)), RIGHT, 1);
     }
 
     /** Cada parágrafo começa numa linha do papel, com uma linha livre entre eles se couber. */
-    private void write(GuiGraphicsExtractor graphics, List<Line> lines, int x) {
+    private void write(GuiGraphicsExtractor graphics, List<Line> lines, int x, int row) {
         int used = lines.stream().mapToInt(line -> font.split(line.text, TEXT_WIDTH).size()).sum();
         boolean airy = used + lines.size() - 1 <= LINES;
-        int row = x == LEFT ? 1 : 0;
         for (Line line : lines) {
             for (var part : font.split(line.text, TEXT_WIDTH)) graphics.text(font, part, left + x, top + FIRST_LINE + row++ * LINE, line.color, false);
             if (airy) row++;

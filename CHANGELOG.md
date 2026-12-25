@@ -1,9 +1,14 @@
 # Histórico
 
-## 2.0.0-alpha.6 (em andamento)
+## 2.0.0-alpha.6
 
-- **Diário de Sonhos:** Livro, Lavanda Espectral e Pena-de-sono, ou às vezes no baú da Cama Esquecida. Quatro abas: Criaturas, Lugares, Chefes e Pistas. As páginas se abrem conforme você vê e estuda cada coisa, e o progresso é do jogador, não do livro.
-- Por enquanto, só a Sentinela, a Torre da Alvorada e o Despertador têm a página completa.
+O Diário de Sonhos, que conta o que você já descobriu sem estragar o que falta. Vale também em mundos já começados.
+
+- **Diário de Sonhos:** Livro, Lavanda Espectral e Pena-de-sono, ou às vezes no barril da Cama Esquecida. Quatro abas: 14 criaturas, 17 lugares, três chefes e as pistas. Cada página começa como um vulto, ganha o desenho e uma frase quando você vê, e os números e uma dica quando você estuda.
+- **O progresso é do jogador, não do livro.** Perder o Diário não apaga nada, e as criaturas que você já derrotou aparecem estudadas.
+- **Chefes aos poucos:** lutar mostra a vida, perder ensina a regra, vencer revela tudo.
+- **Oito páginas soltas,** cada uma no baú de um lugar diferente, contam quem escreveu o Diário. Use a página com o livro na mochila: ela é copiada e continua com você, para mostrar a outro jogador.
+- **Pistas:** o próximo passo da aventura, em uma frase.
 
 ## 2.0.0-alpha.5
 

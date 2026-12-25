@@ -183,6 +183,37 @@ public class JournalGameTest {
         helper.succeed();
     }
 
+    /** Só quem leva o Diário guarda a página, e ela não se gasta. */
+    @GameTest
+    public void paginaSolta(GameTestHelper helper) {
+        ServerPlayer with = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5)), without = TestPlayers.join(helper, new Vec3(3.5, 1, 1.5));
+        try {
+            with.getInventory().add(new ItemStack(SomniumItems.DREAM_JOURNAL));
+            var page = new ItemStack(SomniumItems.LOOSE_PAGE);
+            page.set(SomniumItems.LOOSE_PAGE_NUMBER, 5);
+            for (ServerPlayer reader : new ServerPlayer[] {with, without}) {
+                reader.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, page.copy());
+                SomniumItems.LOOSE_PAGE.use(reader.level(), reader, net.minecraft.world.InteractionHand.OFF_HAND);
+            }
+            helper.assertTrue(Journal.hasLoose(with.getStats(), 5) && !Journal.hasLoose(with.getStats(), 1), "a página 5 não foi guardada, ou outra foi");
+            helper.assertTrue(with.getOffhandItem().is(SomniumItems.LOOSE_PAGE), "a página se gastou");
+            helper.assertTrue(!Journal.hasLoose(without.getStats(), 5), "guardou sem Diário");
+            helper.assertTrue(Journal.missingLoose(with.getStats()) == 1, "a primeira que falta é " + Journal.missingLoose(with.getStats()));
+        } finally {
+            TestPlayers.leave(with);
+            TestPlayers.leave(without);
+        }
+        helper.succeed();
+    }
+
+    /** O golpe da página vem do atributo: tem de ser o que a areia fere. */
+    @GameTest
+    public void golpeDoAbissal(GameTestHelper helper) {
+        double hit = net.minecraft.world.entity.ai.attributes.DefaultAttributes.getSupplier(dev.somnium.registry.SomniumEntities.ABYSSAL_PHANTOM).getBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        helper.assertTrue(hit == 5, "o Diário diria " + hit);
+        helper.succeed();
+    }
+
     /** Cada lugar do Diário existe no mundo, e cada lugar do mundo está no Diário. */
     @GameTest
     public void todosOsLugares(GameTestHelper helper) {

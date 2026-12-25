@@ -63,10 +63,6 @@
     "Esta página ainda está em branco.",
     "This page is still blank."
   ],
-  "journal.somnium.unwritten": [
-    "(página ainda por escrever)",
-    "(page not written yet)"
-  ],
   "journal.somnium.life": [
     "Vida: %s",
     "Health: %s"
@@ -164,7 +160,7 @@
     "Cloud Nursery"
   ],
   "journal.somnium.empty_pen.name": [
-    "Curral Vazio",
+    "Cercado Vazio",
     "Empty Pen"
   ],
   "journal.somnium.forgotten_bed.name": [
@@ -214,5 +210,357 @@
   "journal.somnium.broken_dial.name": [
     "Mostrador Partido",
     "Broken Dial"
+  ],
+  "journal.somnium.mist_ram.quote": [
+    "\"Dei nome a todos. Eles somem no ar quando se assustam, e voltam.\"",
+    "\"I named them all. They vanish when startled, and come back.\""
+  ],
+  "journal.somnium.mist_ram.drops": [
+    "Lã Onírica",
+    "Dream Wool"
+  ],
+  "journal.somnium.mist_ram.tip": [
+    "Lavanda Gigante o faz confiar em você. Com a Sela de Nuvem, corre, pula e plana.",
+    "Giant Lavender earns its trust. With a Cloud Saddle it runs, leaps and glides."
+  ],
+  "journal.somnium.cloud_allay.quote": [
+    "\"Toquei o sino por tédio. Quando vi, estava no alto.\"",
+    "\"I rang the bell out of boredom. Next thing, I was up high.\""
+  ],
+  "journal.somnium.cloud_allay.tip": [
+    "Toque um sino por perto: ele abre uma corrente de ar que leva você para cima.",
+    "Ring a bell nearby: it opens an updraft that carries you up."
+  ],
+  "journal.somnium.memory_firefly.quote": [
+    "\"Lembram o caminho melhor do que eu.\"",
+    "\"They remember the way better than I do.\""
+  ],
+  "journal.somnium.memory_firefly.tip": [
+    "Leve um Relógio na outra mão e siga-o até o portal. Perto do portal, ele mostra outros lugares.",
+    "Hold a Clock in your off hand and follow it to the portal. Near it, it shows other places."
+  ],
+  "journal.somnium.pillow_owl.quote": [
+    "\"Confundi uma com o meu travesseiro. Ela não gostou.\"",
+    "\"I mistook one for my pillow. It was not pleased.\""
+  ],
+  "journal.somnium.pillow_owl.drops": [
+    "Pena-de-sono",
+    "Slumber Feather"
+  ],
+  "journal.somnium.pillow_owl.tip": [
+    "Com Frutas Brilhantes, vira amiga. No seu ombro, pia quando um hostil chega perto.",
+    "Glow Berries make it a friend. On your shoulder, it hoots when a hostile comes near."
+  ],
+  "journal.somnium.patched_bear.quote": [
+    "\"Costurei-o duas vezes. Ele nunca reclamou.\"",
+    "\"I sewed it up twice. It never complained.\""
+  ],
+  "journal.somnium.patched_bear.tip": [
+    "Conserte o braço com Lã Onírica. Na luta do Quarto, ele acende abajures e aponta o perigo.",
+    "Mend its arm with Dream Wool. In the Room fight, it lights lamps and points at danger."
+  ],
+  "journal.somnium.sleepless_ram.quote": [
+    "\"Um deles nunca piscava. Achei graça. Depois, não.\"",
+    "\"One of them never blinked. I found it funny. Then I did not.\""
+  ],
+  "journal.somnium.sleepless_ram.drops": [
+    "Lã Onírica",
+    "Dream Wool"
+  ],
+  "journal.somnium.sleepless_ram.tip": [
+    "Investe em linha reta: saia da frente. Quem veste Lunarita ele deixa em paz.",
+    "It charges in a straight line: step aside. It leaves Lunarite wearers alone."
+  ],
+  "journal.somnium.sleepwalker.quote": [
+    "\"Passei ao lado dele prendendo a respiração.\"",
+    "\"I walked right past it, holding my breath.\""
+  ],
+  "journal.somnium.sleepwalker.drops": [
+    "Lunarita Bruta",
+    "Raw Lunarite"
+  ],
+  "journal.somnium.sleepwalker.tip": [
+    "Não vê, só ouve. Agachado, você não faz barulho. Quem veste Lunarita ele ignora.",
+    "It cannot see, only hear. Crouching is silent. It ignores Lunarite wearers."
+  ],
+  "journal.somnium.bark_eye.quote": [
+    "\"As árvores daqui olham de volta.\"",
+    "\"The trees here look back.\""
+  ],
+  "journal.somnium.bark_eye.drops": [
+    "Umbrita Bruta",
+    "Raw Umbrite"
+  ],
+  "journal.somnium.bark_eye.tip": [
+    "Aberto, atira lágrimas e chama outros. Ataque pelo lado. Umbrita vestida o acalma.",
+    "Open, it shoots tears and calls others. Strike from the side. Worn Umbrite calms it."
+  ],
+  "journal.somnium.cuckoo.quote": [
+    "\"A hora certa, sempre. Pena que seja a minha.\"",
+    "\"Always on time. A pity the time is mine.\""
+  ],
+  "journal.somnium.cuckoo.drops": [
+    "Engrenagem Espectral",
+    "Spectral Gear"
+  ],
+  "journal.somnium.cuckoo.tip": [
+    "Bata quando o pássaro estiver fora: na casa, quase não sente. Umbrita vestida o acalma.",
+    "Hit it while the bird is out: inside, it barely feels it. Worn Umbrite calms it."
+  ],
+  "journal.somnium.crawling_phantom.quote": [
+    "\"O chão se mexeu. Era o que eu queria acreditar.\"",
+    "\"The floor moved. That is what I wanted to believe.\""
+  ],
+  "journal.somnium.crawling_phantom.drops": [
+    "Membrana de Phantom",
+    "Phantom Membrane"
+  ],
+  "journal.somnium.crawling_phantom.tip": [
+    "Parado, quase some. Passe agachado. Não entra perto de Lavanda Espectral.",
+    "Still, it nearly vanishes. Crouch past it. It stays away from Spectral Lavender."
+  ],
+  "journal.somnium.abyssal_phantom.quote": [
+    "\"Não mergulha. Só dá voltas, como quem espera.\"",
+    "\"It does not dive. It just circles, as if waiting.\""
+  ],
+  "journal.somnium.abyssal_phantom.drops": [
+    "Membrana Estelar",
+    "Stellar Membrane"
+  ],
+  "journal.somnium.abyssal_phantom.tip": [
+    "A areia dele deixa você lento. Não chega perto de Lavanda Espectral.",
+    "Its sand slows you down. It stays away from Spectral Lavender."
+  ],
+  "journal.somnium.distorted_vex.quote": [
+    "\"Tranquei a porta. Ele entrou pela parede.\"",
+    "\"I locked the door. It came in through the wall.\""
+  ],
+  "journal.somnium.distorted_vex.drops": [
+    "Fragmento de Ametista",
+    "Amethyst Shard"
+  ],
+  "journal.somnium.distorted_vex.tip": [
+    "Um sino ou um Fragmento de Ametista o derruba por três segundos.",
+    "A bell or an Amethyst Shard knocks it down for three seconds."
+  ],
+  "journal.somnium.pendulum_specter.quote": [
+    "\"Perto dele, meu coração bate fora de hora.\"",
+    "\"Near it, my heart beats out of time.\""
+  ],
+  "journal.somnium.pendulum_specter.drops": [
+    "Engrenagem Espectral e Areia do Tempo",
+    "Spectral Gear and Time Sand"
+  ],
+  "journal.somnium.pendulum_specter.tip": [
+    "O anel no chão fere cada vez que muda de cor. Saia quando ele clarear.",
+    "The ring on the floor hurts each time it changes colour. Leave when it brightens."
+  ],
+  "journal.somnium.clearing.quote": [
+    "\"Aqui o silêncio é bom. É o único lugar em que é bom.\"",
+    "\"The quiet is kind here. It is the only place where it is.\""
+  ],
+  "journal.somnium.clearing.tip": [
+    "Nenhum hostil nasce por perto. O portal leva de volta à Superfície.",
+    "No hostile spawns nearby. The portal takes you back to the Overworld."
+  ],
+  "journal.somnium.allay_gazebo.quote": [
+    "\"Alguém construiu isto para esperar visita. Esperei também.\"",
+    "\"Someone built this to wait for guests. I waited too.\""
+  ],
+  "journal.somnium.allay_gazebo.tip": [
+    "Toque o sino: os Allays levantam uma corrente que alcança as ilhas altas.",
+    "Ring the bell: the Allays raise an updraft that reaches the high islands."
+  ],
+  "journal.somnium.cloud_nursery.quote": [
+    "\"Berços demais para tão pouca gente.\"",
+    "\"So many cradles for so few people.\""
+  ],
+  "journal.somnium.cloud_nursery.tip": [
+    "O baú fica no berço mais alto. Suba de um berço ao outro.",
+    "The chest is in the highest cradle. Climb from one to the next."
+  ],
+  "journal.somnium.empty_pen.quote": [
+    "\"A porteira estava aberta. Ninguém quis sair.\"",
+    "\"The gate was open. No one wanted to leave.\""
+  ],
+  "journal.somnium.empty_pen.tip": [
+    "São quatro carneiros. Observe: um deles não pisca nem come.",
+    "There are four rams. Watch them: one never blinks or eats."
+  ],
+  "journal.somnium.forgotten_bed.quote": [
+    "\"Ainda estava morna.\"",
+    "\"It was still warm.\""
+  ],
+  "journal.somnium.forgotten_bed.tip": [
+    "O bilhete no barril fala de uma trégua. Vale a pena ler.",
+    "The note in the barrel speaks of a truce. It is worth reading."
+  ],
+  "journal.somnium.statue_circle.quote": [
+    "\"Seis estátuas, uma roda. Falta alguém no meio.\"",
+    "\"Six statues in a ring. Someone is missing from the middle.\""
+  ],
+  "journal.somnium.statue_circle.tip": [
+    "Uma é de verdade. Ela acorda se você passar perto sem olhar, ou se bater nela.",
+    "One is real. It wakes if you pass close without looking, or if you hit it."
+  ],
+  "journal.somnium.hanging_windmill.quote": [
+    "\"Mói vento. Não achei o que faz com a farinha.\"",
+    "\"It grinds wind. I never found out what becomes of the flour.\""
+  ],
+  "journal.somnium.hanging_windmill.tip": [
+    "O baú fica no topo e traz Queda Lenta para a descida.",
+    "The chest is at the top and holds Slow Falling for the way down."
+  ],
+  "journal.somnium.lavender_maze.quote": [
+    "\"Entrei para me perder. Funcionou.\"",
+    "\"I went in to get lost. It worked.\""
+  ],
+  "journal.somnium.lavender_maze.tip": [
+    "Sempre há caminho até o centro. Metade dos baús tem um Mapa da Torre.",
+    "There is always a way to the middle. Half the chests hold a Tower map."
+  ],
+  "journal.somnium.watchmaker_workshop.quote": [
+    "\"Conheço estas ferramentas. Conheço esta letra.\"",
+    "\"I know these tools. I know this handwriting.\""
+  ],
+  "journal.somnium.watchmaker_workshop.tip": [
+    "Três dos relógios da parede são Cucos.",
+    "Three of the clocks on the wall are Cuckoos."
+  ],
+  "journal.somnium.forgotten_observatory.quote": [
+    "\"Quem olhou por esta luneta parou de olhar para cima.\"",
+    "\"Whoever used this telescope stopped looking up.\""
+  ],
+  "journal.somnium.forgotten_observatory.tip": [
+    "O baú sempre tem um mapa até o Mostrador Partido mais próximo.",
+    "The chest always holds a map to the nearest Broken Dial."
+  ],
+  "journal.somnium.paralysis_crypt.quote": [
+    "\"Contei os passos. Os que não eram meus também.\"",
+    "\"I counted the footsteps. Also the ones that were not mine.\""
+  ],
+  "journal.somnium.paralysis_crypt.tip": [
+    "São quatro baús, com Cristais de Vigília. Quem vive aqui, morto, não volta.",
+    "Four chests, with Wakefulness Crystals. What lives here stays dead once killed."
+  ],
+  "journal.somnium.locked_room.quote": [
+    "\"Um quarto sem porta. Trancado para quem?\"",
+    "\"A room with no door. Locked for whom?\""
+  ],
+  "journal.somnium.locked_room.tip": [
+    "Entre pela parede ou pelo telhado. Algo rasteja embaixo da cama.",
+    "Get in through the wall or the roof. Something crawls under the bed."
+  ],
+  "journal.somnium.wardrobe_manor.quote": [
+    "\"Todos os armários têm fundo. Menos um.\"",
+    "\"Every wardrobe has a back. Except one.\""
+  ],
+  "journal.somnium.wardrobe_manor.tip": [
+    "Um abajur aceso segura os armários. O Quarto fica no alto, depois da varanda.",
+    "A lit lamp holds the wardrobes shut. The Room is at the top, past the balcony."
+  ],
+  "journal.somnium.fallen_hand.quote": [
+    "\"Um ponteiro deste tamanho marcava que hora?\"",
+    "\"What hour did a hand this size point to?\""
+  ],
+  "journal.somnium.fallen_hand.tip": [
+    "Vê-se de longe: use-o como marco. O barril fica no pé.",
+    "You can see it from afar: use it as a landmark. The barrel is at its foot."
+  ],
+  "journal.somnium.inverted_pendulum_tower.quote": [
+    "\"Desci cinco andares para chegar ao último de cima.\"",
+    "\"I went down five floors to reach the top one.\""
+  ],
+  "journal.somnium.inverted_pendulum_tower.tip": [
+    "Desce-se por escadas de mão, em cantos alternados. O melhor baú é o último.",
+    "Ladders lead down, in alternating corners. The best chest is the last."
+  ],
+  "journal.somnium.broken_dial.quote": [
+    "\"O tempo parou aqui. Eu pedi que parasse.\"",
+    "\"Time stopped here. I asked it to.\""
+  ],
+  "journal.somnium.broken_dial.tip": [
+    "Quebre uma Ampulheta Onírica no altar. Se perder, tentar de novo é de graça.",
+    "Break a Dream Hourglass on the altar. If you lose, trying again is free."
+  ],
+  "journal.somnium.bogeyman.quote": [
+    "\"Ouvi alguém no armário e ri.\"",
+    "\"I heard someone in the wardrobe and laughed.\""
+  ],
+  "journal.somnium.bogeyman.rule": [
+    "No escuro, quase nada o fere. Traga-o para perto dos abajures acesos.",
+    "In the dark, little hurts it. Lure it near the lit lamps."
+  ],
+  "journal.somnium.bogeyman.tip": [
+    "Com os seis acesos, você bate mais forte. Entre vários olhos, o dele são botões de tamanhos diferentes.",
+    "With all six lit, you hit harder. Among many eyes, its own are buttons of two sizes."
+  ],
+  "journal.somnium.nightmare_weaver.quote": [
+    "\"Os fios são horas que ninguém dormiu. Algumas são minhas.\"",
+    "\"The threads are hours no one slept. Some are mine.\""
+  ],
+  "journal.somnium.nightmare_weaver.rule": [
+    "Se o mergulho dele erra, ele pousa. É a hora de bater.",
+    "When its dive misses, it lands. That is the time to strike."
+  ],
+  "journal.somnium.nightmare_weaver.tip": [
+    "Só o verdadeiro faz tique-taque grave. O Sino de Mão desfaz as cópias.",
+    "Only the real one ticks deeply. The Hand Bell breaks the copies."
+  ],
+  "journal.somnium.loose.1": [
+    "Conserto relógios. Desta vez era uma encomenda grande, com prazo curto. Achei que três noites sem dormir bastariam.",
+    "I mend clocks. This time it was a large order, due soon. I thought three nights without sleep would be enough."
+  ],
+  "journal.somnium.loose.2": [
+    "Na terceira noite, pisquei e a oficina sumiu. Acordei num campo de lavanda. Não tive medo. Achei bonito.",
+    "On the third night I blinked and the workshop was gone. I woke in a field of lavender. I was not afraid. I thought it was beautiful."
+  ],
+  "journal.somnium.loose.3": [
+    "Volto de propósito agora. Desenho tudo: as ilhas, os sinos, os bichos. Aqui o relógio não anda, e o trabalho não atrasa.",
+    "I come back on purpose now. I draw it all: the islands, the bells, the animals. No clock moves here, and no work is ever late."
+  ],
+  "journal.somnium.loose.4": [
+    "Dei nome aos carneiros. Doze nomes. O décimo terceiro nunca pisca. Fica me olhando enquanto desenho os outros.",
+    "I named the rams. Twelve names. The thirteenth never blinks. It watches me while I draw the others."
+  ],
+  "journal.somnium.loose.5": [
+    "Ouvi alguém no armário e ri: era só um sonho. Na noite seguinte ouvi de novo. Dessa vez, eu não ri.",
+    "I heard someone in the wardrobe and laughed: it was only a dream. The next night I heard it again. This time I did not laugh."
+  ],
+  "journal.somnium.loose.6": [
+    "O despertador tocou e tocou. Queria me tirar daqui. Fui até ele e o desliguei. Fui eu quem parou os relógios.",
+    "The alarm clock rang and rang. It wanted me out of here. I went over and switched it off. It was I who stopped the clocks."
+  ],
+  "journal.somnium.loose.7": [
+    "No fundo do Abismo, algo tece. Cheguei perto dos fios. São horas. Horas que ninguém dormiu. Reconheci as minhas.",
+    "At the bottom of the Abyss, something weaves. I got close to the threads. They are hours. Hours no one slept. I recognised mine."
+  ],
+  "journal.somnium.loose.8": [
+    "Ele não é mau. Tece porque alguém pediu mais tempo. Fui eu. Se você leu até aqui, desfaça o que pedi. E depois vá dormir.",
+    "It is not evil. It weaves because someone asked for more time. That was me. If you have read this far, undo what I asked for. Then go to sleep."
+  ],
+  "journal.somnium.loose": [
+    "Página solta %s",
+    "Loose page %s"
+  ],
+  "journal.somnium.loose.missing": [
+    "Falta uma página aqui.",
+    "A page is missing here."
+  ],
+  "journal.somnium.loose.tally": [
+    "Páginas soltas: %s de %s",
+    "Loose pages: %s of %s"
+  ],
+  "item.somnium.loose_page": [
+    "Página Solta",
+    "Loose Page"
+  ],
+  "item.somnium.loose_page.desc.1": [
+    "Use com o Diário de Sonhos na mochila",
+    "Use with the Dream Journal in your inventory"
+  ],
+  "somnium.journal.no_book": [
+    "Falta um Diário de Sonhos para guardar esta página",
+    "You need a Dream Journal to keep this page"
   ]
 }

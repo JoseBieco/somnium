@@ -54,7 +54,8 @@ public final class SomniumItems {
     public static Item MUSIC_DISC_INSOMNIA;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
-    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL;
+    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE;
+    public static DataComponentType<Integer> LOOSE_PAGE_NUMBER;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -88,6 +89,8 @@ public final class SomniumItems {
         WINDING_KEY = item(registrar, "winding_key", dev.somnium.item.WindingKey::new, described("item.somnium.winding_key", 2).durability(dev.somnium.item.WindingKey.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
         SLUMBER_FEATHER = item(registrar, "slumber_feather", Item::new, new Item.Properties());
         DREAM_JOURNAL = item(registrar, "dream_journal", dev.somnium.journal.JournalItem::new, described("item.somnium.dream_journal", 1).stacksTo(1));
+        LOOSE_PAGE_NUMBER = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("loose_page"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, dev.somnium.journal.Journal.LOOSE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        LOOSE_PAGE = item(registrar, "loose_page", dev.somnium.journal.LoosePageItem::new, described("item.somnium.loose_page", 1));
         CLOUD_SADDLE = item(registrar, "cloud_saddle", Item::new, described("item.somnium.cloud_saddle", 1).stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.SADDLE).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
             .setAllowedEntities(SomniumEntities.MIST_RAM).setEquipOnInteract(true).setCanBeSheared(true).build()));
         PATCHED_BEAR = item(registrar, "patched_bear", dev.somnium.item.PatchedBearItem::new, described("item.somnium.patched_bear", 2).stacksTo(1).fireResistant());
