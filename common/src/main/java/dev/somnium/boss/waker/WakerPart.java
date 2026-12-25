@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 public class WakerPart extends WakerProp {
     /** Para o lado, para a frente e para cima, com ele em pé e agachado. */
     public enum Kind {
-        LEFT_BELL(-0.75, 0, 3.1, 1.75), RIGHT_BELL(0.75, 0, 3.1, 1.75), KEY(0, -1.2, 1.8, 0.7);
+        LEFT_BELL(-0.95, 0, 3.4, 2.2), RIGHT_BELL(0.95, 0, 3.4, 2.2), KEY(0, -1.2, 2.1, 0.9);
 
         private final double side, front, high, low;
 

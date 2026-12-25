@@ -88,7 +88,7 @@ public class Waker extends NightmareMonster {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, WakerRules.maxHealth(1)).add(Attributes.ARMOR, 6).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.FOLLOW_RANGE, 32);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, WakerRules.maxHealth(1)).add(Attributes.ARMOR, 16).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.FOLLOW_RANGE, 32);
     }
 
     static Waker asleep(ServerLevel level, DawnHubBlockEntity hub) {
@@ -411,6 +411,10 @@ public class Waker extends NightmareMonster {
         super.onRemoval(reason);
         bar.removeAllPlayers();
     }
+
+    /** Curta: a pancada na tela tem de cair junto com a do servidor. */
+    @Override
+    protected int transitionTicks() { return 1; }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(this.<Waker>movement(boss -> boss.act().animation())); }

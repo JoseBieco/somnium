@@ -81,7 +81,7 @@ Empurrões nunca jogam alguém para fora do parapeito.
 
 | Atributo | Ponto de partida |
 |---|---|
-| Vida | 300, +50% por jogador extra, até 1.024. Ajustada pela medida |
+| Vida e armadura | 600, +50% por jogador extra, até 1.024; armadura 16. Com 300 e 6, as dez lutas duravam 35 s; assim, 2 min 5 s |
 | Meta de duração | 2 a 3,5 minutos, em dez lutas automáticas |
 | Fim sem vencedor | Arena vazia por 200 ticks: volta a dormir, com vida cheia |
 | Volta | 24.000 ticks depois de vencido |

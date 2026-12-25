@@ -15,7 +15,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /** Uma peça da luta: segue o que o chefe manda e some com ele. */
-abstract class WakerProp extends Entity implements GeoEntity {
+public abstract class WakerProp extends Entity implements GeoEntity {
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     protected @Nullable Waker boss;
 

@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class WakerRulesTest {
     @Test
     void vida() {
-        assertEquals(300, WakerRules.maxHealth(0));
-        assertEquals(300, WakerRules.maxHealth(1));
-        assertEquals(450, WakerRules.maxHealth(2));
+        assertEquals(600, WakerRules.maxHealth(0));
+        assertEquals(600, WakerRules.maxHealth(1));
+        assertEquals(900, WakerRules.maxHealth(2));
         assertEquals(1024, WakerRules.maxHealth(40));
     }
 

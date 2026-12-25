@@ -47,6 +47,12 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.HIDEOUT, dev.somnium.boss.client.HideoutRenderer::new);
         registrar.renderer(SomniumEntities.GRABBING_ARM, dev.somnium.boss.client.GrabbingArmRenderer::new);
         registrar.renderer(SomniumEntities.THROWN_HANGER, dev.somnium.boss.client.ThrownHangerRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER, dev.somnium.boss.client.WakerRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER_PART, NoopRenderer::new);
+        registrar.renderer(SomniumEntities.CLOCK_HAND, dev.somnium.boss.client.ClockHandRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER_BIRD, context -> new dev.somnium.boss.client.WakerPropRenderer<>(context, "cuckoo_bird"));
+        registrar.renderer(SomniumEntities.ROLLING_GEAR, context -> new dev.somnium.boss.client.WakerPropRenderer<>(context, "rolling_gear"));
+        registrar.renderer(SomniumEntities.TOWER_PENDULUM, dev.somnium.entity.client.TowerPendulumRenderer::new);
         registrar.renderer(SomniumEntities.SHADOW_HAND, dev.somnium.boss.client.ShadowHandRenderer::new);
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);
     }

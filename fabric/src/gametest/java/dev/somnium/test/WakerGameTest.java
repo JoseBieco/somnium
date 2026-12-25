@@ -41,8 +41,9 @@ public class WakerGameTest {
 
     static boolean hit(NightmareArena arena, ServerPlayer player, WakerPart.Kind kind) { return part(arena, kind).hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 7); }
 
-    /** Chamar em todo tick: acorda-o com os dois golpes, em 5 e 20. A luta começa em 20. */
+    /** Chamar em todo tick: acorda-o com os dois golpes, em 5 e 20. A luta começa em 20. O piso de teste pode cair no Abismo, onde nascem fantasmas; a Torre, não. */
     static void wake(NightmareArena arena, ServerPlayer player, int now) {
+        arena.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(40), mob -> !(mob instanceof Waker)).forEach(net.minecraft.world.entity.Entity::discard);
         if (now == 5 || now == 20) hit(arena, player, WakerPart.Kind.LEFT_BELL);
     }
 
@@ -69,7 +70,7 @@ public class WakerGameTest {
             hit(arena, player, WakerPart.Kind.RIGHT_BELL);
             seen.append(' ').append(hub(arena).state()).append(' ').append(boss(arena).getHealth());
             close(arena, player);
-            helper.assertTrue(seen.toString().equals("READY READY FIGHTING 300.0"), seen.toString());
+            helper.assertTrue(seen.toString().equals("READY READY FIGHTING 600.0"), seen.toString());
             helper.succeed();
         });
     }
@@ -156,7 +157,7 @@ public class WakerGameTest {
             if (now != 240) return;
             log.append(' ').append(hub(arena).state()).append(' ').append(boss(arena).getHealth()).append(' ').append(boss(arena).act());
             close(arena, player);
-            helper.assertTrue(log.toString().equals("FIGHTING READY 300.0 SLEEP"), log.toString());
+            helper.assertTrue(log.toString().equals("FIGHTING READY 600.0 SLEEP"), log.toString());
             helper.succeed();
         });
     }
@@ -200,17 +201,17 @@ public class WakerGameTest {
             Waker boss = boss(arena);
             int which = now >= 60 ? 2 : boss.isOnBeat() ? 0 : 1;
             if (lost[which] == 0) {
-                boss.setHealth(300);
+                boss.setHealth(600);
                 boss.setInvulnerableTime(0);
                 if (which == 2 && boss.isOnBeat()) return;
                 if (which == 2) hit(arena, player, WakerPart.Kind.KEY);
                 else boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 10);
-                lost[which] = (300 - boss.getHealth()) / (which == 2 ? 0.7F : 1);
+                lost[which] = (600 - boss.getHealth()) / (which == 2 ? 0.7F : 1);
             }
             if (lost[2] == 0) return;
             close(arena, player);
             // Um golpe mais fraco também passa menos pela armadura: por isso a folga.
-            helper.assertTrue(lost[0] / lost[1] > 1.45 && lost[0] / lost[1] < 1.75 && lost[2] / lost[1] > 1.3, "no pulso " + lost[0] + ", fora " + lost[1] + ", na chave " + lost[2]);
+            helper.assertTrue(lost[0] / lost[1] > 1.45 && lost[0] / lost[1] < 1.85 && lost[2] / lost[1] > 1.3, "no pulso " + lost[0] + ", fora " + lost[1] + ", na chave " + lost[2]);
             helper.succeed();
         });
     }

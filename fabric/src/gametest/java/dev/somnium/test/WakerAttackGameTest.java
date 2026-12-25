@@ -186,7 +186,7 @@ public class WakerAttackGameTest {
                 seen[1] = boss.isStunned() ? 1 : 0;
             }
             if (now < 85) return true;
-            done(helper, seen[0] >= 112 && seen[0] <= 121 && seen[1] == 1 && boss.attack() == null, "vida " + seen[0] + ", acordou " + seen[1]);
+            done(helper, seen[0] >= 124 && seen[0] <= 142 && seen[1] == 1 && boss.attack() == null, "vida " + seen[0] + ", acordou " + seen[1]);
             return false;
         });
     }

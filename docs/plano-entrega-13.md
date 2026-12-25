@@ -39,6 +39,16 @@
 10. **Prêmio e mapa.** Baú por jogador, Corda, Despertador de Mesa, Pelúcia, XP, mapa no Labirinto.
 11. **Prova.** Medida final, fotos, suíte inteira, servidor dedicado, revisão independente e aceite.
 
+## Decisões tomadas na construção
+
+- **Vida 600 e armadura 16**, em vez de 300 e 6: a luta simulada durava 35 s, e a meta é de 2 a 3,5 min.
+- **Espaçamento 14, separação 6**: com 22 e 8, a mediana até a Torre era 1.194; ficou em 681, e a meta é 700.
+- **Sinos à vista:** no Toque, ele se vira de frente ao agachar, e a caixa do corpo fica baixa; antes, um sino e o corpo tapavam o outro sino.
+- **Elevador:** abre para todos daquela Torre depois que o primeiro chega ao mirante.
+- **Dar Corda** acelera os ataques, não o compasso. Ponteiros e Badaladas saem sempre do meio do mirante.
+- **Torreão** acrescentado nos fundos, para a última escada e o elevador.
+- **O cuco** reaproveita o modelo do pássaro do Cuco que já existe.
+
 ## O que o revisor deve conferir
 
 - Sair do jogo, morrer ou trocar de dimensão durante o Toque: nenhuma marca sobra para a luta seguinte.

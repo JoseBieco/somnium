@@ -3,6 +3,9 @@ package dev.somnium.boss.waker;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
 import dev.somnium.boss.waker.WakerRules.Attack;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +21,8 @@ import net.minecraft.world.phys.Vec3;
 public class RollingGear extends WakerProp {
     private static final double SPEED = 0.38, EDGE = 11.5;
     private static final int LIFE_TICKS = 140, AGAIN = 20;
+
+    private static final RawAnimation ROLL = RawAnimation.begin().thenLoop("roll");
 
     private final Map<Entity, Integer> struck = new HashMap<>();
 
@@ -52,6 +57,9 @@ public class RollingGear extends WakerProp {
                 boss.strike(level, player, Attack.GEARS);
             }
     }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<RollingGear>("roll", 0, test -> test.setAndContinue(ROLL))); }
 
     @Override
     public boolean isPickable() { return true; }

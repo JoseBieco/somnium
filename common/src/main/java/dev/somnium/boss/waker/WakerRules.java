@@ -16,7 +16,7 @@ public final class WakerRules {
     public static final int STUN_TICKS = 80, HASTE_TICKS = 100;
     /** De quantas em quantas horas batem as Badaladas: cada passo destes passa pelas doze. */
     public static final int[] STEPS = {1, 5, 7, 11};
-    private static final float BASE_HEALTH = 300, PER_EXTRA_PLAYER = 0.5F, HEALTH_CAP = 1024, BONUS = 1.5F;
+    private static final float BASE_HEALTH = 600, PER_EXTRA_PLAYER = 0.5F, HEALTH_CAP = 1024, BONUS = 1.5F;
     /** Entre quantos dos que esperam há mais tempo se sorteia o próximo. */
     private static final int CHOICES = 3;
 
