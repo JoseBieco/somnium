@@ -28,7 +28,11 @@ public final class VictoryRewards {
     public boolean isEmpty() { return waiting.isEmpty(); }
 
     public void add(ServerLevel level, UUID player, ResourceKey<LootTable> table) {
-        waiting.computeIfAbsent(player, id -> new ArrayList<>()).addAll(level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)));
+        waiting.computeIfAbsent(player, id -> new ArrayList<>()).addAll(roll(level, table));
+    }
+
+    public static List<ItemStack> roll(ServerLevel level, ResourceKey<LootTable> table) {
+        return level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
     }
 
     /** @return se havia algo para este jogador; vai tudo para ele */

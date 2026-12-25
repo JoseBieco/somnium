@@ -1602,6 +1602,62 @@ def plush_owl(rng, i): return toy(rng, hoot(rng, ((66, .16, .06), (62, .34, 0)))
 def plush_sentinel(rng, i): return toy(rng, crack(rng, 420, .3), high=420, low=300)
 
 
+# ---- Falso Despertar: sons de casa, sem nada do Sonho à vista.
+
+@sound('block/false_awakening/wake')
+def false_wake(rng, i):
+    """O fôlego de quem acorda de susto, e um tique."""
+    out = silence(1.7)
+    put(out, 0, shaped(noise(rng, .7, 500, 3200), .62, 14)[:int(.7 * RATE)], .8)
+    put(out, .8, cloth(rng, .5, 200, 1800, 14), .5)
+    put(out, 1.35, struck(1500, WOOD, .06, rng), .5)
+    return out
+
+
+@sound('block/false_awakening/fix')
+def false_fix(rng, i):
+    out = silence(1.6)
+    put(out, 0, struck(300, WOOD, .12, rng), .6)
+    for k, n in enumerate((67, 72, 76)): put(out, .07 + .09 * k, struck(freq(n), BOX, 1.1, soft=.003), .55)
+    return room(out, .8, .15, 4200)
+
+
+@sound('block/false_awakening/miss')
+def false_miss(rng, i):
+    """A lâmpada falha três vezes, com o zumbido junto."""
+    out = silence(1.5)
+    for at, long in ((0, .1), (.22, .07), (.5, .3)):
+        n = times(long)
+        put(out, at, np.sign(np.sin(2 * np.pi * 100 * n)) * np.exp(-n * 3), .28)
+        put(out, at, noise(rng, .03, 1500, 6000), .5)
+    put(out, .5, struck(freq(43), ((1, 1, 5), (2, .3, 7)), .9, soft=.01), .8)
+    return band(out, 60, 5000)
+
+
+@sound('block/false_awakening/open')
+def false_open(rng, i):
+    out = silence(1.7)
+    put(out, 0, struck(620, METAL, .08, rng), .5)
+    put(out, .1, band(bowed(rng, [(0, 190), (.5, 330), (1, 240)], 1.1, 17, .05, 1800), 160, 1800), .7)
+    put(out, 1.2, struck(140, WOOD, .2, rng), .5)
+    return room(out, .7, .15, 3800)
+
+
+@sound('block/false_awakening/locked')
+def false_locked(rng, i):
+    out = silence(.6)
+    for k, at in enumerate((0, .09, .2, .28)): put(out, at, struck((210, 260)[k % 2], WOOD, .1, rng), .8)
+    put(out, .02, struck(900, METAL, .08, rng), .3)
+    return out
+
+
+@sound('block/false_awakening/tick1', 'block/false_awakening/tick2')
+def false_tick(rng, i):
+    out = silence(.2)
+    put(out, 0, struck((1700, 1350)[i], WOOD, .05, rng), 1)
+    return out
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

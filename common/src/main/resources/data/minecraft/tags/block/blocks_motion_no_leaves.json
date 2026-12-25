@@ -71,6 +71,7 @@
     "somnium:false_heart",
     "somnium:false_window",
     "somnium:false_bed",
-    "somnium:false_door"
+    "somnium:false_door",
+    "somnium:false_chest"
   ]
 }

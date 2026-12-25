@@ -159,6 +159,49 @@ public class FalseClearingGameTest {
         helper.succeed();
     }
 
+    /** O baú do fim paga uma vez a cada um, só depois do terceiro quarto, e o de um quarto não estuda o lugar. */
+    @GameTest(maxTicks = 200)
+    public void premio(GameTestHelper helper) {
+        var site = Site.open(helper, 9, Rotation.COUNTERCLOCKWISE_90);
+        var heart = site.heart;
+        ServerPlayer second = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        try {
+            heart.fall(site.player);
+            BlockPos chest = heart.at(4, -13, -18);
+            helper.assertTrue(site.plane.getBlockState(chest).is(SomniumBlocks.FALSE_CHEST), "sem baú: " + site.plane.getBlockState(chest));
+            Journal.Page page = Journal.page(ID);
+            dev.somnium.journal.JournalWatch.onOpen(site.player, (net.minecraft.world.MenuProvider) site.plane.getBlockEntity(heart.in(0, new BlockPos(-4, 1, 4))));
+            open(site.player, chest);
+            helper.assertTrue(site.player.getInventory().isEmpty() && Journal.state(site.player.getStats(), page) == Journal.State.SEEN, "pagou ou estudou antes da hora");
+            for (int room = 0; room < 3; room++) site.solve(room);
+            open(site.player, chest);
+            helper.assertTrue(prize(site.player), "prêmio: " + items(site.player));
+            helper.assertTrue(Journal.state(site.player.getStats(), page) == Journal.State.STUDIED, "o baú não completou a página");
+            site.player.getInventory().clearContent();
+            heart.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, site.plane.registryAccess(), heart.saveWithoutMetadata(site.plane.registryAccess())));
+            open(site.player, chest);
+            helper.assertTrue(site.player.getInventory().isEmpty(), "pagou duas vezes");
+            second.teleportTo(site.plane, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, Set.of(), 0, 0, true);
+            open(second, chest);
+            helper.assertTrue(prize(second), "o segundo ficou sem: " + items(second));
+        } finally {
+            TestPlayers.leave(second);
+            site.close();
+        }
+        helper.succeed();
+    }
+
+    private static void open(ServerPlayer player, BlockPos chest) {
+        player.level().getBlockState(chest).useWithoutItem(player.level(), player, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(chest), net.minecraft.core.Direction.UP, chest, false));
+    }
+
+    private static java.util.List<net.minecraft.world.item.ItemStack> items(ServerPlayer player) { return player.getInventory().getNonEquipmentItems().stream().filter(stack -> !stack.isEmpty()).toList(); }
+
+    private static boolean prize(ServerPlayer player) {
+        int crystals = player.getInventory().countItem(dev.somnium.registry.SomniumItems.WAKEFULNESS_CRYSTAL);
+        return crystals >= 2 && crystals <= 4 && items(player).stream().anyMatch(stack -> Integer.valueOf(9).equals(stack.get(dev.somnium.registry.SomniumItems.LOOSE_PAGE_NUMBER)));
+    }
+
     /** O arco falso leva ao quarto e não toca no destino de volta nem na última Cama; o do fim acorda de verdade. */
     @GameTest(maxTicks = 200)
     public void travessia(GameTestHelper helper) {

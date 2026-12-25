@@ -1,9 +1,9 @@
 package dev.somnium.falseawakening;
 
+import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +21,7 @@ public class FalseDoorBlock extends DoorBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer dreamer && !state.getValue(OPEN)) {
             dreamer.sendOverlayMessage(Component.translatable("somnium.false_awakening.locked"));
-            level.playSound(null, pos, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 0.6F, 1.5F);
+            level.playSound(null, pos, SomniumSounds.of("block.false_awakening.locked"), SoundSource.BLOCKS, 0.8F, 1);
         }
         return InteractionResult.SUCCESS;
     }

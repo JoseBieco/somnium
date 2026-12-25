@@ -51,7 +51,7 @@ public final class Journal {
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
-    public static final int LOOSE = 8;
+    public static final int LOOSE = 9;
 
     private static final Map<String, Page> BY_NAME = PAGES.stream().collect(Collectors.toMap(Page::name, Function.identity()));
     private static final String SEEN = "seen", STUDIED = "studied", FOUGHT = "fought", LOST = "lost";

@@ -551,6 +551,10 @@
     "Ele não é mau. Tece porque alguém pediu mais tempo. Fui eu. Se você leu até aqui, desfaça o que pedi. E depois vá dormir.",
     "It is not evil. It weaves because someone asked for more time. That was me. If you have read this far, undo what I asked for. Then go to sleep."
   ],
+  "journal.somnium.loose.9": [
+    "Acordei. O café ainda estava quente. Escrevi isto antes de reparar que o relógio andava para trás.",
+    "I woke up. The coffee was still warm. I wrote this before I noticed the clock was running backwards."
+  ],
   "journal.somnium.loose": [
     "Página solta %s",
     "Loose page %s"

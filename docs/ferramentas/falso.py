@@ -1,5 +1,7 @@
 """Gera a Clareira falsa: texturas, modelos, estados, textos e os dois modelos .nbt. Rodar da raiz do projeto: python docs/ferramentas/falso.py
 Nos .nbt, x e z contam do arco, com o sul do lado de quem chega, e y do gramado. Os objetos, as portas e a tampa da escada quem põe é o FalseHeartBlockEntity."""
+import base64
+import io
 import json
 import math
 import os
@@ -107,21 +109,6 @@ def shadow():
     im.crop((0, 16, 16, 32)).save(TEX + 'false_shadow_0.png'); im.crop((0, 0, 16, 16)).save(TEX + 'false_shadow_1.png')
 
 
-def plant():
-    im = Image.new('RGBA', (16, 16)); px = im.load(); leaf, dark = (92, 152, 62, 255), (66, 116, 48, 255)
-    for y in range(6, 16): px[7, y] = leaf; px[8, y] = dark
-    for x, y in ((6, 12), (5, 11), (4, 10), (4, 9), (9, 13), (10, 12), (11, 11), (11, 10)): px[x, y] = leaf; px[x, y + 1] = dark
-    for x in range(5, 11):
-        for y in range(1, 6): px[x, y] = (214, 56, 60, 255) if x < 8 else (178, 38, 48, 255)
-    for x in (6, 9): px[x, 1] = (0, 0, 0, 0)
-    px[5, 5] = px[10, 5] = (0, 0, 0, 0)
-    im.save(TEX + 'false_plant.png')
-    pot = Image.new('RGBA', (16, 16), (150, 82, 60, 255)); p = pot.load(); r = random.Random(2)
-    for x in range(16):
-        for y in range(16): k = r.randrange(-8, 9); p[x, y] = (150 + k, 82 + k, 60 + k, 255) if y > 2 else (172 + k, 98 + k, 74 + k, 255)
-    pot.save(TEX + 'false_pot.png')
-
-
 HOURS = (((140, 196, 250), (190, 224, 252), (112, 168, 78), (255, 240, 150)), ((226, 150, 96), (250, 206, 140), (104, 112, 62), (255, 214, 120)), ((22, 26, 58), (40, 48, 92), (28, 44, 44), (232, 236, 246)))
 
 
@@ -162,16 +149,6 @@ def flame_cup():
             for x in range(x0, x1): px[x + (sway if y < 13 else 0), y] = (255, 236, 150, 255) if 7 <= x <= 8 and y > 11 else (255, 172, 56, 255)
         frames.append(im)
     animated('false_flame', frames, 4)
-    wax = Image.new('RGBA', (16, 16), (238, 228, 200, 255)); p = wax.load(); r = random.Random(3)
-    for x in range(16):
-        for y in range(16): k = r.randrange(-6, 5); p[x, y] = (238 + k, 226 + k, 198 + k, 255)
-    wax.save(TEX + 'false_wax.png')
-    china = Image.new('RGBA', (16, 16)); p = china.load()
-    for x in range(16):
-        for y in range(16): p[x, y] = (244, 242, 236, 255) if (x + y) % 7 else (226, 224, 220, 255)
-    for x in range(16): p[x, 13] = (92, 124, 176, 255)
-    china.save(TEX + 'false_china.png')
-    coffee = Image.new('RGBA', (16, 16), (88, 52, 34, 255)); coffee.save(TEX + 'false_coffee.png')
     steam, drops = [], []
     for f in range(8):
         a, b = Image.new('RGBA', (16, 16)), Image.new('RGBA', (16, 16)); p, q = a.load(), b.load()
@@ -187,24 +164,24 @@ def flame_cup():
 def box(a, b, tex, faces='north south east west up down', **extra): return {'from': a, 'to': b, 'faces': {f: {'texture': tex} for f in faces.split()}, **extra}
 
 
-def cross(y0, y1, tex, flip=False, size=16, glow=0):
-    """Duas folhas cruzadas no meio do bloco."""
-    half, uv, out = size / 2, [0, 16, 16, 0] if flip else [0, 0, 16, 16], []
-    for angle in (45, -45): out.append({'from': [8 - half, y0, 8], 'to': [8 + half, y1, 8], 'rotation': {'origin': [8, 8, 8], 'axis': 'y', 'angle': angle}, 'shade': False,
-        **({'light_emission': glow} if glow else {}), 'faces': {f: {'uv': uv, 'texture': tex} for f in ('north', 'south')}})
-    return out
-
-
 def model(name, textures, elements): dump(MODELS + name + '.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {k: v if ':' in v else 'somnium:block/' + v for k, v in textures.items()}, 'elements': elements})
 
 
-def moved(elements, dz):
-    """Leva para junto da parede de trás."""
-    out = json.loads(json.dumps(elements))
-    for e in out:
-        for k in ('from', 'to'): e[k][2] += dz
-        if 'rotation' in e: e['rotation']['origin'][2] += dz
-    return out
+def brought(source, name=None, **drawn):
+    """Um modelo feito no Blockbench. A folha dele vira textura; o que se mexe (@face, @fire...) mora em arquivo próprio."""
+    with open(f'docs/modelos/{source}.bbmodel', encoding='utf8') as f: project = json.load(f)
+    sheets = project['textures']
+    Image.open(io.BytesIO(base64.b64decode(sheets[0]['source'].split(',')[1]))).convert('RGBA').save(TEX + source + '_body.png')
+    elements = []
+    for e in project['elements']:
+        faces = {}
+        for side, face in e['faces'].items():
+            if face['texture'] is None: continue
+            sheet = sheets[face['texture']]['name']
+            faces[side] = {'uv': face['uv'] if sheet[0] == '@' else [v / 4 for v in face['uv']], 'texture': '#' + (sheet[1:] if sheet[0] == '@' else 'body')}
+        turn = (e.get('rotation') or [0, 0, 0])[1]
+        elements.append({'from': e['from'], 'to': e['to'], **({'rotation': {'origin': e['origin'], 'axis': 'y', 'angle': turn}} if turn else {}), **({'shade': False} if not e.get('shade', True) else {}), **({'light_emission': e['light_emission']} if e.get('light_emission') else {}), 'faces': faces})
+    model(name or source, {'particle': source + '_body', 'body': source + '_body', **drawn}, elements)
 
 
 def variants(name, pick):
@@ -218,49 +195,25 @@ def variants(name, pick):
 
 
 def models():
-    for wrong, name in ((False, 'false_clock'), (True, 'false_clock_wrong')):
-        model(name, {'particle': 'minecraft:block/gold_block', 'face': name, 'rim': 'minecraft:block/gold_block'},
-              [box([2, 4, 14.5], [14, 12, 16], '#rim', 'east west'), box([4, 2, 14.5], [12, 14, 16], '#rim', 'up down'), {'from': [0, 0, 14.5], 'to': [16, 16, 14.5], 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#face'}}}])
-    variants('false_clock', lambda w, f, p: 'somnium:block/false_clock' + '_wrong' * w)
-    for name in ('false_portrait', *(f'false_portrait_wrong_{i}' for i in range(3))):
-        model(name, {'particle': 'minecraft:block/spruce_planks', 'face': name, 'wood': 'minecraft:block/spruce_planks'},
-              [{**box([1, 0, 14], [15, 16, 16], '#wood', 'east west up down'), }, {'from': [1, 0, 14], 'to': [15, 16, 14], 'faces': {'north': {'uv': [1, 0, 15, 16], 'texture': '#face'}}}])
+    for wrong in ('', '_wrong'):
+        brought('false_clock', 'false_clock' + wrong, face='false_clock' + wrong)
+        brought('false_plant' + wrong)
+        brought('false_candle' + wrong, fire='false_flame')
+        brought('false_coffee' + wrong, air='false_drops' if wrong else 'false_steam')
+    for name in ('false_portrait', *(f'false_portrait_wrong_{i}' for i in range(3))): brought('false_portrait', name, face=name)
+    for name in ('clock', 'plant', 'candle', 'coffee'): variants('false_' + name, lambda w, f, p, name=name: f'somnium:block/false_{name}' + '_wrong' * w)
     variants('false_portrait', lambda w, f, p: f'somnium:block/false_portrait_wrong_{min(f, 2)}' if w else 'somnium:block/false_portrait')
     dump(MODELS + 'false_nothing.json', {'textures': {'particle': 'minecraft:block/oak_planks'}})
     for i in range(2): model(f'false_shadow_{i}', {'particle': f'false_shadow_{i}', 'all': f'false_shadow_{i}'}, [{'from': [0, 0, 15.9], 'to': [16, 16, 15.9], 'shade': False, 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#all'}}}])
     variants('false_shadow', lambda w, f, p: f'somnium:block/false_shadow_{p % 2}' if w else 'somnium:block/false_nothing')
-    shelf = [box([4, 5, 7], [12, 6, 16], '#wood'), box([7, 2, 13], [9, 5, 16], '#wood')]
-    pot = [box([5, 6, 8], [11, 11, 14], '#pot'), {'from': [6, 11, 9], 'to': [10, 11.02, 13], 'faces': {'up': {'texture': '#dirt'}}}]
-    tex = {'particle': 'false_pot', 'pot': 'false_pot', 'wood': 'minecraft:block/oak_planks', 'dirt': 'minecraft:block/dirt', 'plant': 'false_plant'}
-    model('false_plant', tex, shelf + pot + moved(cross(11, 23, '#plant', size=12), 3))
-    # A flor sai pelo fundo do vaso e cresce até a cama do chão.
-    model('false_plant_wrong', tex, shelf[:1] + pot + moved(cross(-9, 5, '#plant', flip=True, size=12), 3))
-    variants('false_plant', lambda w, f, p: 'somnium:block/false_plant' + '_wrong' * w)
-    wall = {'particle': 'minecraft:block/oak_planks', 'wall': 'minecraft:block/oak_planks'}
     for hour in range(3):
         for part in range(4):
-            for tail in ('', '_wrong') if part % 2 else ('',):
-                name = f'false_window_{hour}_{part}{tail}'
-                model(name, {**wall, 'view': name}, [box([0, 0, 0], [16, 16, 16], '#wall', 'south east west up down'), {'from': [0, 0, 0], 'to': [16, 16, 0], 'shade': False, 'light_emission': 15 if hour < 2 else 9, 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#view'}}}])
+            for tail in ('', '_wrong') if part % 2 else ('',): brought(f'false_window_frame_{part}', f'false_window_{hour}_{part}{tail}', view=f'false_window_{hour}_{part}{tail}')
     variants('false_window', lambda w, f, p: f'somnium:block/false_window_{min(f, 2)}_{p}' + ('_wrong' if w and p % 2 else ''))
-    tex = {'particle': 'false_wax', 'wax': 'false_wax', 'fire': 'false_flame', 'wick': 'minecraft:block/black_wool'}
-    model('false_candle', tex, [box([6, 0, 6], [10, 7, 10], '#wax'), box([7.5, 7, 7.5], [8.5, 8, 8.5], '#wick')] + cross(7.5, 19.5, '#fire', size=12, glow=15))
-    model('false_candle_wrong', tex, [box([6, 7, 6], [10, 14, 10], '#wax'), box([7.5, 6, 7.5], [8.5, 7, 8.5], '#wick')] + cross(-5.5, 6.5, '#fire', flip=True, size=12, glow=15))
-    variants('false_candle', lambda w, f, p: 'somnium:block/false_candle' + '_wrong' * w)
     variants('false_plush', lambda w, f, p: 'somnium:block/mist_ram_plush')
-    cup = [box([5, 0, 5], [11, 6, 6], '#china'), box([5, 0, 10], [11, 6, 11], '#china'), box([5, 0, 6], [6, 6, 10], '#china'), box([10, 0, 6], [11, 6, 10], '#china'), box([6, 0, 6], [10, 1, 10], '#china'),
-           {'from': [6, 5, 6], 'to': [10, 5, 10], 'faces': {'up': {'texture': '#coffee'}}}, box([11, 1, 7.5], [13, 2, 8.5], '#china'), box([11, 4, 7.5], [13, 5, 8.5], '#china'), box([12, 2, 7.5], [13, 4, 8.5], '#china')]
-    tex = {'particle': 'false_china', 'china': 'false_china', 'coffee': 'false_coffee'}
-    model('false_coffee', {**tex, 'air': 'false_steam'}, cup + cross(5, 15, '#air', size=8))
-    model('false_coffee_wrong', {**tex, 'air': 'false_drops'}, cup + cross(5, 19, '#air', size=10))
-    variants('false_coffee', lambda w, f, p: 'somnium:block/false_coffee' + '_wrong' * w)
     # A cama é a do jogo; o que respira é um volume por cima da coberta.
-    for part, (z0, z1) in enumerate(((0, 12), (9, 16))):
-        for phase in range(4):
-            h = 1.5 + phase * 1.3
-            low = box([2, 9, z0 + (0 if part == 0 else 1)], [14, 9 + h * .6, z1], '#wool', 'north south east west up')
-            top = box([4, 9 + h * .6, z0 + (0 if part == 0 else 3)], [12, 9 + h, z1 - (3 if part == 0 else 0)], '#wool', 'north south east west up')
-            model(f'false_bulge_{part}_{phase}', {'particle': 'minecraft:block/red_wool', 'wool': 'minecraft:block/red_wool'}, [low, top])
+    for part in range(2):
+        for phase in range(4): brought(f'false_bulge_{part}_{phase}')
     parts = []
     for side, turn in TURN.items():
         for part, half in enumerate(('foot', 'head')):
@@ -288,6 +241,14 @@ WORDS = {
     'block.somnium.false_coffee': ('Café', 'Coffee'),
     'block.somnium.false_bed': ('Cama', 'Bed'),
     'effect.somnium.hush': ('Silêncio', 'Hush'),
+    'block.somnium.false_chest': ('Baú da Alvorada', 'Dawn Chest'),
+    'somnium.false_awakening.empty': ('Não há mais nada aqui para você.', 'There is nothing more here for you.'),
+    'subtitles.somnium.false_awakening.wake': ('Alguém acorda', 'Someone wakes'),
+    'subtitles.somnium.false_awakening.fix': ('Algo volta ao lugar', 'Something falls into place'),
+    'subtitles.somnium.false_awakening.miss': ('Luzes piscam', 'Lights flicker'),
+    'subtitles.somnium.false_awakening.open': ('Porta range', 'Door creaks'),
+    'subtitles.somnium.false_awakening.locked': ('Porta trancada', 'Door rattles'),
+    'subtitles.somnium.false_awakening.tick': ('Relógio anda', 'Clock ticks'),
     'somnium.false_awakening.locked': ('A porta não abre. Alguma coisa neste quarto está errada.', 'The door will not open. Something in this room is wrong.'),
     'somnium.false_awakening.lie_down': ('Deitar de novo? Toque outra vez.', 'Lie back down? Touch again.'),
 }
@@ -299,6 +260,25 @@ def words():
         with open(path, encoding='utf8') as f: data = json.load(f)
         data.update({k: v[i] for k, v in WORDS.items()})
         dump(path, data)
+
+
+def sounds():
+    path = ASSETS + 'sounds.json'
+    with open(path, encoding='utf8') as f: data = json.load(f)
+    for name in ('wake', 'fix', 'miss', 'open', 'locked', 'tick'):
+        files = ['tick1', 'tick2'] if name == 'tick' else [name]
+        data['block.false_awakening.' + name] = {'subtitle': 'subtitles.somnium.false_awakening.' + name, 'sounds': ['somnium:block/false_awakening/' + n for n in files]}
+    dump(path, data)
+
+
+def prize():
+    def pool(name, *modifier, **more): return {**more, 'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': name, 'modifier': list(modifier)}]}
+    span = lambda a, b: {'type': 'minecraft:uniform', 'min': a, 'max': b}
+    dump('common/src/main/resources/data/somnium/loot_table/gameplay/false_clearing.json', {'type': 'minecraft:empty', 'pools': [
+        pool('somnium:wakefulness_crystal', {'type': 'minecraft:set_count', 'count': span(2, 4)}),
+        pool('minecraft:book', {'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:awakening': span(2, 3)}}, condition={'type': 'minecraft:random_chance', 'chance': 0.5}),
+        pool('somnium:loose_page', {'type': 'minecraft:set_components', 'components': {'somnium:loose_page': 9}})], 'random_sequence': 'somnium:gameplay/false_clearing'})
+    with open(STATES + 'dawn_chest.json', encoding='utf8') as f: dump(STATES + 'false_chest.json', json.load(f))
 
 
 # ---------- estruturas ----------
@@ -382,6 +362,7 @@ def rooms():
     m.box(-4, FLOOR + 1, -19, 4, FLOOR + 4, -16, 'air')
     for x in range(-2, 3):
         for y in range(1, 5): m.put(x, FLOOR + y, -20, 'awakening_frame' if abs(x) == 2 or y == 4 else 'awakening_portal')
+    m.put(4, FLOOR + 1, -18, 'false_chest[facing=west,open=false]')
     m.box(-8, FLOOR, -18, -5, FLOOR, -17, brick)
     m.box(-8, FLOOR + 1, -18, -5, FLOOR + 3, -17, 'air')
     for k in range(1, 14):
@@ -393,4 +374,4 @@ def rooms():
 
 
 if __name__ == '__main__':
-    arch(); clock(); portrait(); shadow(); plant(); window(); flame_cup(); models(); words(); lawn(); rooms()
+    arch(); clock(); portrait(); shadow(); window(); flame_cup(); models(); words(); sounds(); prize(); lawn(); rooms()

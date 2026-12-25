@@ -105,7 +105,8 @@ public final class JournalWatch {
     public static void onOpen(ServerPlayer player, @Nullable MenuProvider menu) {
         if (player.isSpectator() || !(menu instanceof RandomizableContainerBlockEntity chest)) return;
         Journal.Page place = place(player, chest.getBlockPos());
-        if (place != null) Journal.study(player, place);
+        // Os baús dos quartos falsos são cenário; quem estuda aquele lugar é o do fim.
+        if (place != null && !place.name().equals("false_clearing")) Journal.study(player, place);
     }
 
     public static void onTouch(ServerPlayer player, Entity entity) {

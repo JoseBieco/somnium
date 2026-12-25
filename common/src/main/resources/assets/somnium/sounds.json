@@ -1103,5 +1103,42 @@
     "sounds": [
       "somnium:block/plush/sentinel"
     ]
+  },
+  "block.false_awakening.wake": {
+    "subtitle": "subtitles.somnium.false_awakening.wake",
+    "sounds": [
+      "somnium:block/false_awakening/wake"
+    ]
+  },
+  "block.false_awakening.fix": {
+    "subtitle": "subtitles.somnium.false_awakening.fix",
+    "sounds": [
+      "somnium:block/false_awakening/fix"
+    ]
+  },
+  "block.false_awakening.miss": {
+    "subtitle": "subtitles.somnium.false_awakening.miss",
+    "sounds": [
+      "somnium:block/false_awakening/miss"
+    ]
+  },
+  "block.false_awakening.open": {
+    "subtitle": "subtitles.somnium.false_awakening.open",
+    "sounds": [
+      "somnium:block/false_awakening/open"
+    ]
+  },
+  "block.false_awakening.locked": {
+    "subtitle": "subtitles.somnium.false_awakening.locked",
+    "sounds": [
+      "somnium:block/false_awakening/locked"
+    ]
+  },
+  "block.false_awakening.tick": {
+    "subtitle": "subtitles.somnium.false_awakening.tick",
+    "sounds": [
+      "somnium:block/false_awakening/tick1",
+      "somnium:block/false_awakening/tick2"
+    ]
   }
 }

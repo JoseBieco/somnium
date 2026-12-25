@@ -259,7 +259,7 @@ public class RamRidingGameTest {
             boolean all = flock.stream().allMatch(MistRam::isStaying);
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(grown && all && walked < 1.5, "recuperou " + grown + ", todos parados " + all + ", andou " + walked);
+            helper.assertTrue(grown && all && walked < 1.5, "recuperou " + grown + ", todos parados " + all + ", andou " + walked + ": de " + spots + " para " + flock.stream().map(MistRam::position).toList());
             helper.succeed();
         });
     }

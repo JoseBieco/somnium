@@ -144,7 +144,7 @@ public final class SomniumBlocks {
     public static Block BOGEYMAN_HOOD, BOGEYMAN_PLUSH, NIGHT_LIGHT;
 
     /** Clareira falsa. */
-    public static Block FALSE_AWAKENING_FRAME, FALSE_AWAKENING_PORTAL, FALSE_HEART, FALSE_DOOR;
+    public static Block FALSE_AWAKENING_FRAME, FALSE_AWAKENING_PORTAL, FALSE_HEART, FALSE_DOOR, FALSE_CHEST;
     public static BlockEntityType<dev.somnium.falseawakening.FalseHeartBlockEntity> FALSE_HEART_ENTITY;
     public static final java.util.Map<dev.somnium.falseawakening.Odd, Block> ODD = new java.util.EnumMap<>(dev.somnium.falseawakening.Odd.class);
 
@@ -213,6 +213,7 @@ public final class SomniumBlocks {
         FALSE_HEART = block(registrar, "false_heart", dev.somnium.falseawakening.FalseHeartBlock::new, arena());
         FALSE_HEART_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("false_heart"), () -> new BlockEntityType<>(dev.somnium.falseawakening.FalseHeartBlockEntity::new, Set.of(FALSE_HEART)));
         FALSE_DOOR = block(registrar, "false_door", dev.somnium.falseawakening.FalseDoorBlock::new, arena().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        FALSE_CHEST = block(registrar, "false_chest", dev.somnium.falseawakening.FalseChestBlock::new, arena().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
         for (var odd : dev.somnium.falseawakening.Odd.values()) ODD.put(odd, block(registrar, "false_" + odd.id, p -> new dev.somnium.falseawakening.OddBlock(odd, p), odd(odd)));
 
         STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
@@ -394,7 +395,7 @@ public final class SomniumBlocks {
     private static BlockBehaviour.Properties odd(dev.somnium.falseawakening.Odd odd) {
         var properties = arena().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.IMMOVEABLE);
         return switch (odd) {
-            case WINDOW -> properties.lightLevel(state -> new int[] {13, 10, 4, 4}[state.getValue(dev.somnium.falseawakening.OddBlock.PHASE)]);
+            case WINDOW -> properties.lightLevel(state -> new int[] {15, 11, 3, 3}[state.getValue(dev.somnium.falseawakening.OddBlock.PHASE)]);
             case BED -> properties.noOcclusion();
             case CANDLE -> properties.noOcclusion().noCollision().lightLevel(state -> 9);
             default -> properties.noOcclusion().noCollision();

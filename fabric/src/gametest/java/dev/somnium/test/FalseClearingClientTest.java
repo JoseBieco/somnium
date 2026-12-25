@@ -50,6 +50,9 @@ public class FalseClearingClientTest implements FabricClientGameTest {
                 room("norte" + tail, 0, 0, 3, 0, 2.6, -4);
                 room("oeste" + tail, 0, 2, 0, -4, 2, -2);
                 room("leste" + tail, 0, -2.5, 0, 4, 1.6, 1);
+                room("mesa" + tail, 0, -2.2, -3.5, -4, 2.3, -3.5);
+                room("parede" + tail, 0, 0.6, -1.4, 0.4, 2.8, -4);
+                room("cama" + tail, 0, 1.6, 1.4, 4, 1.4, 2.8);
                 room("sul" + tail, 0, 1, -2, -2, 1.8, 4);
             }
             room("tarde", 1, 3, 3, -4, 2, -2);

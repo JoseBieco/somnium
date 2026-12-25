@@ -100,7 +100,7 @@ public class JournalScreen extends Screen {
     private static @Nullable Page page(Spread at) { return at.chapter == CLUES ? null : pages(at.chapter).get(at.index); }
 
     /** Nas pistas, o próximo passo e depois as soltas, duas a duas. */
-    private static int size(int chapter) { return chapter == CLUES ? 1 + Journal.LOOSE / 2 : pages(chapter).size(); }
+    private static int size(int chapter) { return chapter == CLUES ? 1 + (Journal.LOOSE + 1) / 2 : pages(chapter).size(); }
 
     private StatsCounter stats() { return minecraft.player.getStats(); }
 
@@ -280,7 +280,7 @@ public class JournalScreen extends Screen {
             if (shown.index == 0) {
                 message.append(clue());
                 for (Line line : tallies()) message.append(CommonComponents.NARRATION_SEPARATOR).append(line.text);
-            } else for (int number = shown.index * 2 - 1; number <= shown.index * 2; number++)
+            } else for (int number = shown.index * 2 - 1; number <= Math.min(Journal.LOOSE, shown.index * 2); number++)
                 message.append(looseTitle(number)).append(CommonComponents.NARRATION_SEPARATOR).append(loose(number).text).append(CommonComponents.NARRATION_SEPARATOR);
             return message;
         }
@@ -393,6 +393,7 @@ public class JournalScreen extends Screen {
             write(graphics, tallies(), RIGHT, 0);
             return;
         }
+        if (at.index * 2 > Journal.LOOSE) return; // a última fica sozinha
         centered(graphics, looseTitle(at.index * 2), RIGHT + TEXT_WIDTH / 2, 37, ACCENT);
         write(graphics, List.of(loose(at.index * 2)), RIGHT, 1);
     }
