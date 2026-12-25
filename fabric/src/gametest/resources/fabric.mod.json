@@ -85,7 +85,8 @@
             "dev.somnium.test.WakerGameTest",
             "dev.somnium.test.WakerAttackGameTest",
             "dev.somnium.test.DawnRewardGameTest",
-            "dev.somnium.test.RamRidingGameTest"
+            "dev.somnium.test.RamRidingGameTest",
+            "dev.somnium.test.PillowOwlGameTest"
         ]
     },
     "depends": {

@@ -1,0 +1,164 @@
+package dev.somnium.test;
+
+import dev.somnium.block.PosedPlushBlock;
+import dev.somnium.entity.OwlPerch;
+import dev.somnium.entity.OwlWatch;
+import dev.somnium.entity.PillowOwl;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEntities;
+import dev.somnium.registry.SomniumItems;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+public class PillowOwlGameTest {
+    private static void give(ServerPlayer player, PillowOwl owl, ItemStack stack) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        player.interactOn(owl, InteractionHand.MAIN_HAND, Vec3.ZERO);
+    }
+
+    private static java.util.List<PillowOwl> owls(NightmareArena arena) { return arena.level().getEntitiesOfClass(PillowOwl.class, new AABB(arena.floor()).inflate(40)); }
+
+    private static void leaves(NightmareArena arena, int x, int z) { for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) arena.level().setBlockAndUpdate(arena.floor().offset(x + dx, 4, z + dz), SomniumBlocks.DREAM_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true)); }
+
+    /** Dorme no galho; agachado ninguém a acorda, e correndo, sim: ela troca de galho e volta a dormir. */
+    @GameTest(maxTicks = 700)
+    public void acordaETrocaDeGalho(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 560);
+        leaves(arena, 0, 0);
+        leaves(arena, 7, 0);
+        PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, 0, 5, 0);
+        var player = arena.player(helper, -16, -16);
+        boolean[] seen = new boolean[3];
+        double[] moved = {0};
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 60) seen[0] = owl.isAsleep();
+            if (now == 61) owl.startle(player.position());
+            if (now == 62) seen[1] = !owl.isAsleep();
+            if (now > 62) moved[0] = Math.max(moved[0], owl.position().subtract(arena.at(0, 5, 0)).horizontalDistance());
+            if (now < 300 || !owl.isAsleep() && now < 690) return;
+            seen[2] = owl.isAsleep() && arena.level().getBlockState(owl.getOnPos()).is(SomniumBlocks.DREAM_LEAVES);
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(seen[0] && seen[1] && seen[2] && moved[0] > 2, "dormia " + seen[0] + ", acordou " + seen[1] + ", dormiu em outro galho " + seen[2] + ", andou " + moved[0]);
+            helper.succeed();
+        });
+    }
+
+    /** Vai ao ombro, sobrevive a cair e a desligar, e desce onde se agacha e pula. Nunca há duas. */
+    @GameTest(maxTicks = 500)
+    public void ombro(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 561);
+        var player = arena.player(helper, 0, 0);
+        PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, 2, 1, 0);
+        var log = new StringBuilder();
+        int[] step = {0};
+        WeaverGameTest.ticks(helper, now -> {
+            var perch = (OwlPerch) player;
+            if (now == 5) give(player, owl, new ItemStack(Items.GLOW_BERRIES));
+            if (now == 6) log.append(owl.isTame()).append(' ');
+            if (now > 6 && step[0] == 0 && perch.somnium$owls() != 0) {
+                step[0] = now;
+                log.append("ombro ").append(owls(arena).size()).append(' ');
+                player.fallDistance = 6;
+            }
+            if (step[0] == 0) return;
+            if (now == step[0] + 40) {
+                log.append(perch.somnium$owls() != 0).append(' ');
+                player.fallDistance = 0;
+                var output = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, arena.level().registryAccess());
+                player.saveWithoutId(output);
+                log.append(output.buildResult().toString().contains("pillow_owl")).append(' ');
+                perch.somnium$release();
+            }
+            if (now != step[0] + 45) return;
+            var left = owls(arena);
+            log.append(perch.somnium$owls()).append(' ').append(left.size()).append(' ').append(!left.isEmpty() && left.getFirst().isOrderedToSit() && left.getFirst().isOwnedBy(player));
+            TestPlayers.leave(player);
+            arena.close();
+            helper.assertTrue(log.toString().equals("true ombro 0 true true 0 1 true"), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** Vê o Rastejante escondido e o Insone disfarçado; não se importa com bicho manso nem com quem está longe. */
+    @GameTest
+    public void vigia(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 562);
+        var player = arena.player(helper, 0, 0);
+        arena.spawn(SomniumEntities.MIST_RAM, 2, 1, 0);
+        var far = arena.spawn(SomniumEntities.SLEEPLESS_RAM, 14, 1, 0);
+        boolean calm = OwlWatch.threat(player) == null;
+        var ram = arena.spawn(SomniumEntities.SLEEPLESS_RAM, 9, 1, 0);
+        boolean fake = OwlWatch.threat(player) == ram;
+        var crawler = arena.spawn(SomniumEntities.CRAWLING_PHANTOM, 0, 1, 5);
+        boolean hidden = OwlWatch.threat(player) == crawler;
+        far.discard();
+        TestPlayers.leave(player);
+        arena.close();
+        helper.assertTrue(calm && fake && hidden, "calma " + calm + ", Insone " + fake + ", Rastejante " + hidden);
+        helper.succeed();
+    }
+
+    /** Uma pena no tempo certo, uma ao morrer, e só nasce sobre copa ou galho. */
+    @GameTest(maxTicks = 60)
+    public void penaENascimento(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 563);
+        PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, 0, 1, 0);
+        var output = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, arena.level().registryAccess());
+        owl.saveWithoutId(output);
+        var saved = output.buildResult();
+        int wait = saved.getIntOr("FeatherTime", 0);
+        saved.putInt("FeatherTime", 3);
+        owl.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, arena.level().registryAccess(), saved));
+        leaves(arena, 8, 8);
+        boolean leaf = spawns(arena, arena.floor().offset(8, 5, 8)), floor = spawns(arena, arena.floor().offset(-8, 1, -8));
+        helper.runAfterDelay(20, () -> {
+            int one = feathers(arena);
+            owl.kill(arena.level());
+            int two = feathers(arena);
+            arena.close();
+            helper.assertTrue(wait >= PillowOwl.FEATHER_MIN && wait < PillowOwl.FEATHER_MAX && one == 1 && two == 2 && leaf && !floor, "espera " + wait + ", penas " + one + " e " + two + ", na copa " + leaf + ", no chão " + floor);
+            helper.succeed();
+        });
+    }
+
+    private static boolean spawns(NightmareArena arena, BlockPos pos) { return SpawnPlacements.checkSpawnRules(SomniumEntities.PILLOW_OWL, arena.level(), EntitySpawnReason.NATURAL, pos, arena.level().getRandom()); }
+
+    private static int feathers(NightmareArena arena) { return arena.level().getEntitiesOfClass(ItemEntity.class, new AABB(arena.floor()).inflate(12), item -> item.getItem().is(SomniumItems.SLUMBER_FEATHER)).stream().mapToInt(item -> item.getItem().getCount()).sum(); }
+
+    /** A Sentinela de pano cobre o rosto só enquanto a olham; a Coruja de pano abre um olho ao toque e o fecha. */
+    @GameTest(maxTicks = 120)
+    public void pelucias(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 564);
+        var player = arena.player(helper, 0, 0);
+        BlockPos shy = arena.floor().offset(0, 1, 4), sleepy = arena.floor().offset(-4, 1, 0);
+        arena.level().setBlockAndUpdate(shy, SomniumBlocks.SENTINEL_PLUSH.defaultBlockState());
+        arena.level().setBlockAndUpdate(sleepy, SomniumBlocks.OWL_PLUSH.defaultBlockState());
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setYRot(now < 30 ? 0 : 180);
+            player.setYHeadRot(now < 30 ? 0 : 180);
+            if (now == 25 || now == 50) log.append(posed(arena, shy)).append(' ');
+            if (now == 50) arena.level().getBlockState(sleepy).useWithoutItem(arena.level(), player, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(sleepy), net.minecraft.core.Direction.UP, sleepy, false));
+            if (now == 60 || now == 100) log.append(posed(arena, sleepy)).append(' ');
+            if (now != 101) return;
+            TestPlayers.leave(player);
+            for (BlockPos pos : new BlockPos[] {shy, sleepy}) arena.level().removeBlock(pos, false);
+            arena.close();
+            helper.assertTrue(log.toString().equals("true false true false "), log.toString());
+            helper.succeed();
+        });
+    }
+
+    private static boolean posed(NightmareArena arena, BlockPos pos) { return arena.level().getBlockState(pos).getValue(PosedPlushBlock.POSED); }
+}

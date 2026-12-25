@@ -61,6 +61,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     public static final int LEAVE_TICKS = 200, REFORM_TICKS = 1200;
     private static final float HEAL_PER_TICK = 0.0025F; // 5% por segundo
     private static final int PULSE_TICKS = 50, GLITTER_TICKS = 10;
+    private static final float PLUSH_AGAIN = 0.25F;
     public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_again"));
     private static final Codec<Map<UUID, List<ItemStack>>> REWARDS = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ItemStack.CODEC.listOf());
 
@@ -187,7 +188,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private void reward(ServerLevel level, UUID id) {
         var table = SomniumSavedData.get(level.getServer()).markVictory(id) ? FIRST_VICTORY : NEXT_VICTORY;
         var loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
-        rewards.computeIfAbsent(id, player -> new ArrayList<>()).addAll(loot);
+        var mine = rewards.computeIfAbsent(id, player -> new ArrayList<>());
+        mine.addAll(loot);
+        if (SomniumSavedData.get(level.getServer()).markWeaverPlush(id) || level.getRandom().nextFloat() < PLUSH_AGAIN) mine.add(new ItemStack(SomniumBlocks.WEAVER_PLUSH));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
         player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));

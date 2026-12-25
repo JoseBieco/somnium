@@ -1,5 +1,13 @@
 package dev.somnium.mixin;
 
+import org.spongepowered.asm.mixin.Shadow;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.nbt.CompoundTag;
+import dev.somnium.registry.SomniumEntities;
+import dev.somnium.entity.OwlWatch;
+import dev.somnium.entity.OwlPerch;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.authlib.GameProfile;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.util.Either;
@@ -34,7 +42,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerPlayer.class)
-abstract class ServerPlayerMixin {
+abstract class ServerPlayerMixin extends Player implements OwlPerch {
+    private ServerPlayerMixin(Level level, GameProfile profile) { super(level, profile); }
+
+    @Shadow
+    private long timeEntitySatOnShoulder;
+
+    @Shadow
+    public abstract CompoundTag getShoulderEntityLeft();
+
+    @Shadow
+    public abstract CompoundTag getShoulderEntityRight();
+
     @Unique
     private static final TagKey<Item> SOMNIUM$RITUAL_FOCUS = TagKey.create(Registries.ITEM, Somnium.id("ritual_focus"));
 
@@ -85,5 +104,26 @@ abstract class ServerPlayerMixin {
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
         InsomniaHint.tick(self);
+        OwlWatch.tick(self);
+    }
+
+    @Unique
+    private static boolean somnium$isOwl(CompoundTag tag) { return tag.read("id", EntityType.CODEC).orElse(null) == SomniumEntities.PILLOW_OWL; }
+
+    @Inject(method = "setShoulderEntityLeft", at = @At("TAIL"))
+    private void somnium$owlLeft(CompoundTag tag, CallbackInfo ci) { somnium$perch(LEFT, somnium$isOwl(tag)); }
+
+    @Inject(method = "setShoulderEntityRight", at = @At("TAIL"))
+    private void somnium$owlRight(CompoundTag tag, CallbackInfo ci) { somnium$perch(RIGHT, somnium$isOwl(tag)); }
+
+    /** O papagaio larga o ombro a cada queda. Entre ilhas, a Coruja não vigiaria nunca: ela só sai na água e ao dormir. */
+    @WrapOperation(method = "handleShoulderEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;removeEntitiesOnShoulder()V"))
+    private void somnium$owlHoldsOn(ServerPlayer self, Operation<Void> original) { if (somnium$owls() == 0 || isInWater() || isSleeping()) original.call(self); }
+
+    @Override
+    public void somnium$release() {
+        for (CompoundTag tag : new CompoundTag[] {getShoulderEntityLeft(), getShoulderEntityRight()}) if (somnium$isOwl(tag)) tag.putBoolean("Sitting", true);
+        timeEntitySatOnShoulder = 0;
+        removeEntitiesOnShoulder();
     }
 }

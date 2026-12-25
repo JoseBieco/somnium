@@ -1504,6 +1504,104 @@ def dawn_chest_open(rng, i):
     return room(out, 1.4, .3, 5200)
 
 
+# ---- Coruja-Travesseiro: abafada, como quem pia com o rosto no travesseiro.
+
+def hoot(rng, notes, soft=.3):
+    """Cada nota desce um pouco no fim; quase sem harmônicos e com ar de pano."""
+    out, at = silence(sum(d + g for _, d, g in notes) + .2), 0
+    for note, length, gap in notes:
+        t = times(length)
+        hz = freq(note) * (1 + .03 * np.minimum(1, t / .05) - .05 * (t / length) ** 3)
+        put(out, at, (osc(hz, ((1, 1), (2, .16), (3, .05))) + soft * noise(rng, length, freq(note) * .8, freq(note) * 2)) * arc(len(t), .18), .8)
+        at += length + gap
+    return out
+
+
+@sound('entity/pillow_owl/ambient1', 'entity/pillow_owl/ambient2', 'entity/pillow_owl/ambient3')
+def owl_ambient(rng, i): return room(hoot(rng, (((62, .28, .1), (59, .5, 0)), ((59, .22, .08), (62, .22, .08), (57, .55, 0)), ((60, .6, 0),))[i]), 1.1, .25, 3200)
+
+
+@sound('entity/pillow_owl/snore1', 'entity/pillow_owl/snore2')
+def owl_snore(rng, i):
+    out = silence(2.2)
+    put(out, 0, shaped(noise(rng, .9, 140, 700 - 90 * i), .6), .7)
+    put(out, 1.05, hoot(rng, ((52 - i, .7, 0),), .6), .3)
+    return out
+
+
+@sound('entity/pillow_owl/warn')
+def owl_warn(rng, i):
+    """Três pios curtos que sobem: perigo por perto."""
+    return room(hoot(rng, ((64, .13, .06), (67, .13, .06), (71, .3, 0)), .2), .9, .2, 4500)
+
+
+@sound('entity/pillow_owl/flap1', 'entity/pillow_owl/flap2')
+def owl_flap(rng, i): return cloth(rng, .32 + .05 * i, 260, 2600, 18)
+
+
+@sound('entity/pillow_owl/hurt1', 'entity/pillow_owl/hurt2')
+def owl_hurt(rng, i): return hoot(rng, ((70 - 3 * i, .1, .03), (65 - 3 * i, .2, 0)), .5)
+
+
+@sound('entity/pillow_owl/death')
+def owl_death(rng, i):
+    out = silence(1.8)
+    put(out, 0, hoot(rng, ((64, .2, .05), (59, .3, .05), (52, .6, 0)), .5), .9)
+    put(out, .9, cloth(rng, .7, 200, 2000, 14), .5)
+    return out
+
+
+# ---- Pelúcias ao toque: um apito de borracha dentro do pano e um traço de quem é.
+
+def squeeze(rng, high, low, length=.22):
+    t = times(length)
+    out = silence(length + .15)
+    put(out, 0, osc(glide(((0, low), (length * .4, high), (length, low * 1.1)), length), ((1, 1), (2, .5), (3, .3))) * arc(len(t), .2), .5)
+    put(out, 0, cloth(rng, length, 300, 2600, 20), .5)
+    return out
+
+
+def toy(rng, extra, at=.16, high=900, low=520):
+    out = silence(at + len(extra) / RATE + .1)
+    put(out, 0, squeeze(rng, high, low), .7)
+    put(out, at, extra, .6)
+    return out
+
+
+@sound('block/plush/squeak')
+def plush_squeak(rng, i): return squeeze(rng, 980, 560)
+
+
+@sound('block/plush/bogeyman')
+def plush_bogeyman(rng, i): return toy(rng, throat(rng, ((0, 130), (.3, 105), (.6, 82)), .6, ((380, 1), (760, .4)), .25, .3) * arc(int(.6 * RATE), .2)[:int(.6 * RATE)], high=560, low=330)
+
+
+@sound('block/plush/waker')
+def plush_waker(rng, i):
+    out = silence(.9)
+    for k in range(7): put(out, k * .06, struck(freq((88, 91)[k % 2]), BOX, .35, soft=.001), .5)
+    return toy(rng, out)
+
+
+@sound('block/plush/weaver')
+def plush_weaver(rng, i):
+    out = silence(1.1)
+    for k, n in enumerate((69, 65, 62)): put(out, .1 * k, struck(freq(n), BOX, .8, soft=.002), .6)
+    return toy(rng, out, high=700, low=400)
+
+
+@sound('block/plush/ram')
+def plush_ram(rng, i): return toy(rng, ram_ambient(rng, 0)[:int(1.1 * RATE)] * np.linspace(1, 0, int(1.1 * RATE))[:len(ram_ambient(rng, 0)[:int(1.1 * RATE)])])
+
+
+@sound('block/plush/owl')
+def plush_owl(rng, i): return toy(rng, hoot(rng, ((66, .16, .06), (62, .34, 0))))
+
+
+@sound('block/plush/sentinel')
+def plush_sentinel(rng, i): return toy(rng, crack(rng, 420, .3), high=420, low=300)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

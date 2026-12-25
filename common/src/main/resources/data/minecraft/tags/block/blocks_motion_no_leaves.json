@@ -62,6 +62,10 @@
     "somnium:dawn_glass",
     "somnium:dawn_chest",
     "somnium:alarm_clock",
-    "somnium:waker_plush"
+    "somnium:waker_plush",
+    "somnium:mist_ram_plush",
+    "somnium:sentinel_plush",
+    "somnium:owl_plush",
+    "somnium:weaver_plush"
   ]
 }

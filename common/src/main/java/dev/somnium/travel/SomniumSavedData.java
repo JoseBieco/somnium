@@ -38,7 +38,8 @@ public class SomniumSavedData extends SavedData {
         Codec.BOOL.optionalFieldOf("clearing_placed", false).forGetter(d -> d.clearingPlaced),
         UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors),
         UUIDUtil.CODEC_SET.optionalFieldOf("bogeyman_victors", Set.of()).forGetter(d -> d.bogeymanVictors),
-        UUIDUtil.CODEC_SET.optionalFieldOf("waker_victors", Set.of()).forGetter(d -> d.wakerVictors)
+        UUIDUtil.CODEC_SET.optionalFieldOf("waker_victors", Set.of()).forGetter(d -> d.wakerVictors),
+        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_plushes", Set.of()).forGetter(d -> d.weaverPlushes)
     ).apply(i, SomniumSavedData::new));
 
     // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
@@ -50,10 +51,12 @@ public class SomniumSavedData extends SavedData {
     private boolean clearingPlaced;
     /** Quem já venceu cada chefe. */
     private final Set<UUID> weaverVictors, bogeymanVictors, wakerVictors;
+    /** Quem já ganhou a pelúcia do Tecelão: quem o venceu antes de ela existir ganha na próxima. */
+    private final Set<UUID> weaverPlushes;
 
-    public SomniumSavedData() { this(Map.of(), Map.of(), Map.of(), false, Set.of(), Set.of(), Set.of()); }
+    public SomniumSavedData() { this(Map.of(), Map.of(), Map.of(), false, Set.of(), Set.of(), Set.of(), Set.of()); }
 
-    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, Map<UUID, BlockPos> wakeBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors, Set<UUID> wakerVictors) {
+    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, Map<UUID, BlockPos> wakeBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors, Set<UUID> wakerVictors, Set<UUID> weaverPlushes) {
         this.returnPoints = new HashMap<>(returnPoints);
         this.lastBeds = new HashMap<>(lastBeds);
         this.wakeBeds = new HashMap<>(wakeBeds);
@@ -61,6 +64,7 @@ public class SomniumSavedData extends SavedData {
         this.weaverVictors = new HashSet<>(weaverVictors);
         this.bogeymanVictors = new HashSet<>(bogeymanVictors);
         this.wakerVictors = new HashSet<>(wakerVictors);
+        this.weaverPlushes = new HashSet<>(weaverPlushes);
     }
 
     public static SomniumSavedData get(MinecraftServer server) {
@@ -100,6 +104,12 @@ public class SomniumSavedData extends SavedData {
     public boolean markVictory(UUID player) {
         setDirty();
         return weaverVictors.add(player);
+    }
+
+    /** @return se é a primeira pelúcia dele */
+    public boolean markWeaverPlush(UUID player) {
+        setDirty();
+        return weaverPlushes.add(player);
     }
 
     public boolean hasBeatenBogeyman(UUID player) { return bogeymanVictors.contains(player); }

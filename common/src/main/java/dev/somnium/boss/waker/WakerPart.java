@@ -1,6 +1,9 @@
 package dev.somnium.boss.waker;
 
 import dev.somnium.registry.SomniumEntities;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -30,7 +33,19 @@ public class WakerPart extends WakerProp {
         }
     }
 
+    private static final EntityDataAccessor<Boolean> RINGING = SynchedEntityData.defineId(WakerPart.class, EntityDataSerializers.BOOLEAN);
+
     private Kind kind = Kind.KEY;
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder data) {
+        super.defineSynchedData(data);
+        data.define(RINGING, false);
+    }
+
+    /** Se é um sino que ainda falta calar neste Toque. */
+    public boolean isRinging() { return entityData.get(RINGING); }
+
 
     public WakerPart(EntityType<? extends WakerPart> type, Level level) { super(type, level); }
 
@@ -46,7 +61,10 @@ public class WakerPart extends WakerProp {
     public Kind kind() { return kind; }
 
     @Override
-    protected void act(ServerLevel level, Waker boss) { setPos(kind.at(boss)); }
+    protected void act(ServerLevel level, Waker boss) {
+        setPos(kind.at(boss));
+        entityData.set(RINGING, boss.isStillRinging(kind));
+    }
 
     @Override
     public boolean isPickable() { return true; }

@@ -10,7 +10,6 @@ import com.geckolib.animation.object.PlayState;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -32,23 +31,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
-import net.minecraft.world.level.gameevent.EntityPositionSource;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gameevent.GameEventListener;
-import net.minecraft.world.level.gameevent.PositionSource;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Dorme andando. Acorda com barulho e vai até onde ouviu: não sabe onde o jogador está, só onde ele fez barulho. */
 public class Sleepwalker extends TruceMob {
     private static final int AWAKE_TICKS = 200, HIT_INTERVAL = 20;
-    /** Subida por tick acima da qual é um pulo, e não um degrau. */
-    private static final double JUMP = 0.2;
     private static final EntityDataAccessor<Boolean> AWAKE = SynchedEntityData.defineId(Sleepwalker.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation SLEEPWALK = RawAnimation.begin().thenLoop("sleepwalk"), STAND = RawAnimation.begin().thenLoop("stand"),
         RUN = RawAnimation.begin().thenLoop("run"), SEARCH = RawAnimation.begin().thenLoop("search");
 
-    private final DynamicGameEventListener<Ear> ear = new DynamicGameEventListener<>(new Ear());
+    private final DynamicGameEventListener<NoiseEar> ear = new DynamicGameEventListener<>(new NoiseEar(this, NoiseRules.LOUD, this::isPrey, this::hear));
     private Vec3 noise = Vec3.ZERO;
     private int awakeFor, nextHit;
 
@@ -95,8 +88,7 @@ public class Sleepwalker extends TruceMob {
         if (nextHit > 0) nextHit--;
         if (awakeFor > 0 && --awakeFor == 0) entityData.set(AWAKE, false);
         for (Player player : level.players()) {
-            Vec3 step = player.getKnownMovement();
-            double radius = NoiseRules.radius(player.isShiftKeyDown(), step.lengthSqr() > 1.0E-4, player.isSprinting() && step.lengthSqr() > 1.0E-4 || step.y > JUMP && !player.onGround());
+            double radius = NoiseRules.radius(player);
             if (radius > 0 && distanceToSqr(player) <= radius * radius && isPrey(player)) hear(player.position());
         }
         if (!isAwake() || nextHit > 0) return;
@@ -143,24 +135,6 @@ public class Sleepwalker extends TruceMob {
             boolean moving = mob.walkAnimation.speed() > 0.05F;
             return mob.isAwake() ? moving ? RUN : SEARCH : moving ? SLEEPWALK : STAND;
         }), new AnimationController<Sleepwalker>("action", 2, test -> PlayState.STOP).triggerableAnim("attack", RawAnimation.begin().thenPlay("attack")));
-    }
-
-    /** Ouve bloco quebrado e colocado por jogador. Agachar não abafa isso. */
-    private class Ear implements GameEventListener {
-        private final PositionSource source = new EntityPositionSource(Sleepwalker.this, getEyeHeight());
-
-        @Override
-        public PositionSource getListenerSource() { return source; }
-
-        @Override
-        public int getListenerRadius() { return (int) NoiseRules.LOUD; }
-
-        @Override
-        public boolean handleGameEvent(ServerLevel level, Holder<GameEvent> event, GameEvent.Context context, Vec3 where) {
-            if (!event.is(GameEvent.BLOCK_PLACE) && !event.is(GameEvent.BLOCK_DESTROY) || !(context.sourceEntity() instanceof Player player) || !isPrey(player)) return false;
-            hear(where);
-            return true;
-        }
     }
 
     private class InvestigateGoal extends Goal {

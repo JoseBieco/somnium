@@ -82,7 +82,7 @@ public class Waker extends NightmareMonster {
     private @Nullable Attack kind;
     private @Nullable WakerAttack attack;
     private int attackTick, sinceAttack, sincePulse, sinceRing, ringTick = -1, stunTicks, hasteTicks, snoozes, lastPulse, actSince;
-    private boolean delayed;
+    private boolean delayed, explained;
 
     public Waker(EntityType<? extends Waker> type, Level level) {
         super(type, level);
@@ -138,6 +138,8 @@ public class Waker extends NightmareMonster {
 
     public int ringTick() { return ringTick; }
 
+    boolean isStillRinging(WakerPart.Kind part) { return part.isBell() && isRinging() && !silenced.contains(part); }
+
     public boolean isOnBeat() { return WakerRules.onBeat(sincePulse, period()); }
 
     private int period() { return WakerRules.pulse(getHealth(), getMaxHealth()); }
@@ -182,6 +184,7 @@ public class Waker extends NightmareMonster {
         setHealth(health);
         attackTick = sinceAttack = sincePulse = sinceRing = stunTicks = hasteTicks = snoozes = 0;
         ringTick = -1;
+        explained = false;
         show(Act.IDLE);
         playSound(SomniumSounds.of("entity.waker.wake"), 2, 1);
     }
@@ -311,6 +314,8 @@ public class Waker extends NightmareMonster {
         ringTick = 0;
         delayed = false;
         silenced.clear();
+        if (!explained && level() instanceof ServerLevel level) hub.explainRing(level);
+        explained = true;
     }
 
     private void ring(ServerLevel level) {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "somnium:slumber_feather",
+    "W": "somnium:dream_wool",
+    "I": "somnium:spectral_lavender"
+  },
+  "pattern": [
+    " F ",
+    "WIW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium:mist_ram_plush"
+  }
+}

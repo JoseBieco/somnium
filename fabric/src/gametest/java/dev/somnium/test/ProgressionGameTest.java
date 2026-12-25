@@ -66,7 +66,7 @@ public class ProgressionGameTest {
         gather("baús", table -> table.startsWith("chests/"));
 
         gather("Tecelão", table -> table.startsWith("gameplay/weaver") || table.equals("entities/nightmare_weaver"));
-        have.addAll(List.of(SomniumItems.WEAVER_SPINDLE, SomniumItems.MUSIC_DISC_INSOMNIA, SomniumBlocks.WEAVER_HEAD.asItem())); // o altar entrega na primeira vitória: WeaverRewardGameTest
+        have.addAll(List.of(SomniumItems.WEAVER_SPINDLE, SomniumItems.MUSIC_DISC_INSOMNIA, SomniumBlocks.WEAVER_HEAD.asItem(), SomniumBlocks.WEAVER_PLUSH.asItem())); // o altar entrega na primeira vitória: WeaverRewardGameTest
         gather("Bicho-Papão", table -> table.startsWith("gameplay/bogeyman"));
         gather("Despertador", table -> table.startsWith("gameplay/waker"));
         have.add(SomniumItems.PATCHED_BEAR); // mora no Hall do Casarão: ManorGameTest e PatchedBearGameTest

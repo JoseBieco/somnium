@@ -25,7 +25,7 @@ public class AlarmClockBlock extends PlushBlock implements EntityBlock {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public AlarmClockBlock(Properties properties) {
-        super(Block.box(2, 0, 5, 14, 15, 11), properties);
+        super(Block.box(2, 0, 5, 14, 15, 11), "waker", properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 

@@ -1020,5 +1020,88 @@
         "stream": true
       }
     ]
+  },
+  "entity.pillow_owl.ambient": {
+    "subtitle": "subtitles.somnium.pillow_owl.ambient",
+    "sounds": [
+      "somnium:entity/pillow_owl/ambient1",
+      "somnium:entity/pillow_owl/ambient2",
+      "somnium:entity/pillow_owl/ambient3"
+    ]
+  },
+  "entity.pillow_owl.snore": {
+    "subtitle": "subtitles.somnium.pillow_owl.snore",
+    "sounds": [
+      "somnium:entity/pillow_owl/snore1",
+      "somnium:entity/pillow_owl/snore2"
+    ]
+  },
+  "entity.pillow_owl.warn": {
+    "subtitle": "subtitles.somnium.pillow_owl.warn",
+    "sounds": [
+      "somnium:entity/pillow_owl/warn"
+    ]
+  },
+  "entity.pillow_owl.flap": {
+    "subtitle": "subtitles.somnium.pillow_owl.flap",
+    "sounds": [
+      "somnium:entity/pillow_owl/flap1",
+      "somnium:entity/pillow_owl/flap2"
+    ]
+  },
+  "entity.pillow_owl.hurt": {
+    "subtitle": "subtitles.somnium.pillow_owl.hurt",
+    "sounds": [
+      "somnium:entity/pillow_owl/hurt1",
+      "somnium:entity/pillow_owl/hurt2"
+    ]
+  },
+  "entity.pillow_owl.death": {
+    "subtitle": "subtitles.somnium.pillow_owl.death",
+    "sounds": [
+      "somnium:entity/pillow_owl/death"
+    ]
+  },
+  "block.plush.squeak": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/squeak"
+    ]
+  },
+  "block.plush.bogeyman": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/bogeyman"
+    ]
+  },
+  "block.plush.waker": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/waker"
+    ]
+  },
+  "block.plush.weaver": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/weaver"
+    ]
+  },
+  "block.plush.ram": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/ram"
+    ]
+  },
+  "block.plush.owl": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/owl"
+    ]
+  },
+  "block.plush.sentinel": {
+    "subtitle": "subtitles.somnium.plush",
+    "sounds": [
+      "somnium:block/plush/sentinel"
+    ]
   }
 }

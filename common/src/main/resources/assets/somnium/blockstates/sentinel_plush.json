@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,posed=false": {
+      "model": "somnium:block/sentinel_plush"
+    },
+    "facing=north,posed=true": {
+      "model": "somnium:block/sentinel_plush_hiding"
+    },
+    "facing=east,posed=false": {
+      "model": "somnium:block/sentinel_plush",
+      "y": 90
+    },
+    "facing=east,posed=true": {
+      "model": "somnium:block/sentinel_plush_hiding",
+      "y": 90
+    },
+    "facing=south,posed=false": {
+      "model": "somnium:block/sentinel_plush",
+      "y": 180
+    },
+    "facing=south,posed=true": {
+      "model": "somnium:block/sentinel_plush_hiding",
+      "y": 180
+    },
+    "facing=west,posed=false": {
+      "model": "somnium:block/sentinel_plush",
+      "y": 270
+    },
+    "facing=west,posed=true": {
+      "model": "somnium:block/sentinel_plush_hiding",
+      "y": 270
+    }
+  }
+}

@@ -491,5 +491,22 @@
   "item.somnium.cloud_saddle": "Cloud Saddle",
   "item.somnium.cloud_saddle.desc.1": "For a Mist Ram that trusts you",
   "somnium.mist_ram.stays": "The ram will wait here",
-  "somnium.mist_ram.wanders": "The ram wanders again"
+  "somnium.mist_ram.wanders": "The ram wanders again",
+  "entity.somnium.pillow_owl": "Pillow Owl",
+  "item.somnium.pillow_owl_spawn_egg": "Pillow Owl Spawn Egg",
+  "item.somnium.slumber_feather": "Slumber Feather",
+  "somnium.pillow_owl.stays": "The owl stays on this perch",
+  "somnium.pillow_owl.follows": "The owl comes with you",
+  "block.somnium.mist_ram_plush": "Mist Ram Plush",
+  "block.somnium.sentinel_plush": "Sentinel Plush",
+  "block.somnium.owl_plush": "Owl Plush",
+  "block.somnium.weaver_plush": "Weaver Plush",
+  "somnium.waker.both_bells": "Hit both bells!",
+  "subtitles.somnium.pillow_owl.ambient": "Pillow Owl hoots",
+  "subtitles.somnium.pillow_owl.snore": "Pillow Owl snores",
+  "subtitles.somnium.pillow_owl.warn": "Pillow Owl warns: danger nearby",
+  "subtitles.somnium.pillow_owl.flap": "Cloth wings flap",
+  "subtitles.somnium.pillow_owl.hurt": "Pillow Owl hurts",
+  "subtitles.somnium.pillow_owl.death": "Pillow Owl dies",
+  "subtitles.somnium.plush": "Plush squeaks"
 }

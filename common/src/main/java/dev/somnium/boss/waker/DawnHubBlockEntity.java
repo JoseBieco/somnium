@@ -127,6 +127,9 @@ public class DawnHubBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /** O primeiro Toque de cada luta diz o que fazer. */
+    void explainRing(ServerLevel level) { for (ServerPlayer player : hearers(level)) player.sendOverlayMessage(Component.translatable("somnium.waker.both_bells")); }
+
     /** Ninguém calou o Toque: cada olho abre um pouco, e no terceiro a pessoa acorda. */
     void mark(ServerLevel level) {
         for (ServerPlayer player : hearers(level)) {

@@ -172,6 +172,8 @@ public final class SomniumBlocks {
     public static Block DAWN_BRICKS, DAWN_BRICK_STAIRS, DAWN_BRICK_SLAB, DAWN_BRICK_WALL, CHISELED_DAWN_BRICKS, DAWN_PILLAR, DAWN_GLASS, ENAMEL_BLOCK, CLOCK_FACE, BRASS_BLOCK, BRASS_GRATE, BRASS_TRIM, BRASS_LAMP, ALARM_CLOCK, WAKER_PLUSH, DAWN_CHEST;
     public static BlockEntityType<dev.somnium.block.ClockBlockEntity> CLOCK_ENTITY;
 
+    public static Block MIST_RAM_PLUSH, SENTINEL_PLUSH, OWL_PLUSH, WEAVER_PLUSH;
+
     /** Casarão dos Armários. */
     public static Block TORN_WALLPAPER, CHECKERED_TILES, PORCELAIN_TILES, PICTURE_FRAME, WARDROBE, BEDSIDE_TABLE, SMALL_MUSIC_BOX;
     public static BlockEntityType<FurnitureBlockEntity> FURNITURE_ENTITY;
@@ -283,8 +285,8 @@ public final class SomniumBlocks {
         FADED_WALLPAPER = withItem(registrar, "faded_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(2.0F, 3.0F));
         LETTER_BLOCK = withItem(registrar, "letter_block", Block::new, wood().mapColor(MapColor.WOOD).strength(2.0F, 3.0F));
         LIT_WINDOW = withItem(registrar, "lit_window", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
-        BOGEYMAN_HOOD = withItem(registrar, "bogeyman_hood", properties -> new PlushBlock(PlushBlock.HOOD, properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
-        BOGEYMAN_PLUSH = withItem(registrar, "bogeyman_plush", properties -> new PlushBlock(PlushBlock.PLUSH, properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        BOGEYMAN_HOOD = withItem(registrar, "bogeyman_hood", properties -> new PlushBlock(PlushBlock.HOOD, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+        BOGEYMAN_PLUSH = withItem(registrar, "bogeyman_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
         NIGHT_LIGHT = withItem(registrar, "night_light", NightLightBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(NightLightBlock.LIT) ? 12 : 0),
             SomniumItems.described("block.somnium.night_light", 2).rarity(net.minecraft.world.item.Rarity.RARE));
         registrar.pointOfInterest(NightLightBlock.POI, NIGHT_LIGHT);
@@ -312,8 +314,13 @@ public final class SomniumBlocks {
         BRASS_TRIM = withItem(registrar, "brass_trim", Block::new, brass());
         BRASS_LAMP = withItem(registrar, "brass_lamp", Block::new, brass().lightLevel(state -> 15));
         ALARM_CLOCK = withItem(registrar, "alarm_clock", dev.somnium.block.AlarmClockBlock::new, brass().strength(0.5F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium.alarm_clock", 2).rarity(net.minecraft.world.item.Rarity.EPIC));
-        WAKER_PLUSH = withItem(registrar, "waker_plush", properties -> new PlushBlock(PlushBlock.PLUSH, properties), BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        WAKER_PLUSH = withItem(registrar, "waker_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "waker", properties), BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
         CLOCK_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("clock"), () -> new BlockEntityType<>(dev.somnium.block.ClockBlockEntity::new, Set.of(CLOCK_FACE, ALARM_CLOCK)));
+
+        MIST_RAM_PLUSH = withItem(registrar, "mist_ram_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "ram", properties), plush(MapColor.SNOW));
+        SENTINEL_PLUSH = withItem(registrar, "sentinel_plush", properties -> new dev.somnium.block.PosedPlushBlock(true, "sentinel", properties), plush(MapColor.STONE));
+        OWL_PLUSH = withItem(registrar, "owl_plush", properties -> new dev.somnium.block.PosedPlushBlock(false, "owl", properties), plush(MapColor.SNOW));
+        WEAVER_PLUSH = withItem(registrar, "weaver_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "weaver", properties), plush(MapColor.COLOR_PURPLE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
 
         TORN_WALLPAPER = withItem(registrar, "torn_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
         CHECKERED_TILES = withItem(registrar, "checkered_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
@@ -351,6 +358,8 @@ public final class SomniumBlocks {
     private static BlockBehaviour.Properties insomnia() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
     }
+
+    private static BlockBehaviour.Properties plush(MapColor color) { return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED); }
 
     private static BlockBehaviour.Properties dawn() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE);

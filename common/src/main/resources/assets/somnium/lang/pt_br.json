@@ -491,5 +491,22 @@
   "item.somnium.cloud_saddle": "Sela de Nuvem",
   "item.somnium.cloud_saddle.desc.1": "Para um Carneiro de Névoa que confia em você",
   "somnium.mist_ram.stays": "O Carneiro espera aqui",
-  "somnium.mist_ram.wanders": "O Carneiro volta a passear"
+  "somnium.mist_ram.wanders": "O Carneiro volta a passear",
+  "entity.somnium.pillow_owl": "Coruja-Travesseiro",
+  "item.somnium.pillow_owl_spawn_egg": "Ovo Gerador de Coruja-Travesseiro",
+  "item.somnium.slumber_feather": "Pena-de-sono",
+  "somnium.pillow_owl.stays": "A Coruja fica neste poleiro",
+  "somnium.pillow_owl.follows": "A Coruja vem com você",
+  "block.somnium.mist_ram_plush": "Pelúcia de Carneiro de Névoa",
+  "block.somnium.sentinel_plush": "Pelúcia de Sentinela",
+  "block.somnium.owl_plush": "Pelúcia de Coruja",
+  "block.somnium.weaver_plush": "Pelúcia do Tecelão",
+  "somnium.waker.both_bells": "Acerte os dois sinos!",
+  "subtitles.somnium.pillow_owl.ambient": "Coruja-Travesseiro pia",
+  "subtitles.somnium.pillow_owl.snore": "Coruja-Travesseiro ronca",
+  "subtitles.somnium.pillow_owl.warn": "Coruja-Travesseiro avisa: perigo por perto",
+  "subtitles.somnium.pillow_owl.flap": "Asas de pano batem",
+  "subtitles.somnium.pillow_owl.hurt": "Coruja-Travesseiro se fere",
+  "subtitles.somnium.pillow_owl.death": "Coruja-Travesseiro morre",
+  "subtitles.somnium.plush": "Pelúcia apita"
 }

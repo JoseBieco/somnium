@@ -1,5 +1,5 @@
-"""Leva o Carneiro de Névoa do Blockbench para o jogo: a geometria exportada, a textura e as animações do projeto.
-Rodar da raiz do projeto: python docs/ferramentas/carneiro.py <pasta com mist_ram.geo.json>"""
+"""Leva o Carneiro de Névoa ou a Coruja do Blockbench para o jogo: a geometria exportada, a textura e as animações do projeto.
+Rodar da raiz do projeto: python docs/ferramentas/carneiro.py <pasta com nome.geo.json> [mist_ram ou pillow_owl]"""
 import base64
 import io
 import json
@@ -25,8 +25,9 @@ def animations(project):
     return {'format_version': '1.8.0', 'animations': out}
 
 
-project = json.load(open('docs/modelos/mist_ram.bbmodel', encoding='utf8'))
-new, path = animations(project), OUT + 'geckolib/animations/entity/mist_ram.animation.json'
+NAME = sys.argv[2] if len(sys.argv) > 2 else 'mist_ram'
+project = json.load(open(f'docs/modelos/{NAME}.bbmodel', encoding='utf8'))
+new, path = animations(project), OUT + f'geckolib/animations/entity/{NAME}.animation.json'
 if '--conferir' in sys.argv:  # o que já existia tem de sair igual
     old = json.load(open(path, encoding='utf8'))['animations']
     for name, a in old.items():
@@ -36,5 +37,5 @@ if '--conferir' in sys.argv:  # o que já existia tem de sair igual
                 if any(abs(x - y) > 1e-3 for t in keys for x, y in zip(keys[t]['vector'], mine[f'{float(t):.3f}']['vector'])): print('diferente:', name, bone, channel)
     sys.exit()
 with open(path, 'w', encoding='utf8', newline='\n') as f: f.write(json.dumps(new, separators=(',', ':')) + '\n')
-shutil.copy(sys.argv[1] + '/mist_ram.geo.json', OUT + 'geckolib/models/entity/mist_ram.geo.json')
-Image.open(io.BytesIO(base64.b64decode(project['textures'][0]['source'].split(',')[1]))).convert('RGBA').save(OUT + 'textures/entity/mist_ram.png')
+shutil.copy(f'{sys.argv[1]}/{NAME}.geo.json', OUT + f'geckolib/models/entity/{NAME}.geo.json')
+Image.open(io.BytesIO(base64.b64decode(project['textures'][0]['source'].split(',')[1]))).convert('RGBA').save(OUT + f'textures/entity/{NAME}.png')
