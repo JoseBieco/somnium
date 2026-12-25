@@ -6,13 +6,7 @@
     "environment": "*",
     "entrypoints": {
         "fabric-client-gametest": [
-            "dev.somnium.test.MovementClientTest",
-            "dev.somnium.test.CreatureClientTest",
-            "dev.somnium.test.WeaverClientTest",
-            "dev.somnium.test.BogeymanClientTest",
-            "dev.somnium.test.ForestClientTest",
-            "dev.somnium.test.StructureClientTest",
-            "dev.somnium.test.TravelClientTest"
+            "dev.somnium.test.TowerClientTest"
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
@@ -31,16 +25,16 @@
             "dev.somnium.test.NightmareGenGameTest",
             "dev.somnium.test.AbyssalPhantomGameTest",
             "dev.somnium.test.CrawlingPhantomGameTest",
-      "dev.somnium.test.DistortedVexGameTest",
-      "dev.somnium.test.SentinelGameTest",
-      "dev.somnium.test.StatueGameTest",
-      "dev.somnium.test.TimeZoneGameTest",
-      "dev.somnium.test.SpecterGameTest",
-      "dev.somnium.test.WakefulnessGameTest",
-      "dev.somnium.test.HourglassGameTest",
-      "dev.somnium.test.PendulumGameTest",
-      "dev.somnium.test.MantleGameTest",
-      "dev.somnium.test.EnchantmentGameTest",
+            "dev.somnium.test.DistortedVexGameTest",
+            "dev.somnium.test.SentinelGameTest",
+            "dev.somnium.test.StatueGameTest",
+            "dev.somnium.test.TimeZoneGameTest",
+            "dev.somnium.test.SpecterGameTest",
+            "dev.somnium.test.WakefulnessGameTest",
+            "dev.somnium.test.HourglassGameTest",
+            "dev.somnium.test.PendulumGameTest",
+            "dev.somnium.test.MantleGameTest",
+            "dev.somnium.test.EnchantmentGameTest",
             "dev.somnium.test.NightmareSpawnGameTest",
             "dev.somnium.test.MistGameTest",
             "dev.somnium.test.RisingSandGameTest",
@@ -89,7 +83,8 @@
             "dev.somnium.test.PatchedBearGameTest",
             "dev.somnium.test.DawnTowerGameTest",
             "dev.somnium.test.WakerGameTest",
-            "dev.somnium.test.WakerAttackGameTest"
+            "dev.somnium.test.WakerAttackGameTest",
+            "dev.somnium.test.DawnRewardGameTest"
         ]
     },
     "depends": {

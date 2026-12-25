@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "somnium:block/clock_face_1",
+    "side": "somnium:block/enamel_block",
+    "top": "somnium:block/enamel_block"
+  }
+}

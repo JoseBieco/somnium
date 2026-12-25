@@ -1,9 +1,12 @@
 package dev.somnium.boss.waker;
 
+import dev.somnium.registry.SomniumSounds;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
@@ -12,12 +15,22 @@ import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.SomniumSavedData;
+import dev.somnium.Somnium;
+import dev.somnium.block.DawnChestBlock;
+import dev.somnium.boss.VictoryRewards;
+import dev.somnium.registry.SomniumEffects;
+import dev.somnium.registry.SomniumTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Difficulty;
@@ -39,7 +52,9 @@ public class DawnHubBlockEntity extends BlockEntity {
         public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
-    public static final int LEAVE_TICKS = 200, REST_TICKS = 24_000;
+    public static final int LEAVE_TICKS = 200, REST_TICKS = 24_000, FIRST_EXPERIENCE = 800, NEXT_EXPERIENCE = 250;
+    public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/waker_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/waker_again"));
+    private static final int WAKING_TICKS = 60, GLITTER_TICKS = 10;
     /** Entre o aviso e o golpe que o acorda: nem o mesmo golpe, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
     /** De onde sai cada coluna de ar do torreão, a partir do fundo. */
@@ -53,6 +68,9 @@ public class DawnHubBlockEntity extends BlockEntity {
     private @Nullable Waker boss;
     /** Quantos Toques cada um já ouviu nesta luta. */
     private final Map<UUID, Integer> marks = new HashMap<>();
+    /** Quem pisou no mirante durante esta luta. */
+    private final Set<UUID> fighters = new HashSet<>();
+    private final VictoryRewards rewards = new VictoryRewards();
 
     public DawnHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.DAWN_HUB_ENTITY, pos, blockState); }
 
@@ -87,7 +105,7 @@ public class DawnHubBlockEntity extends BlockEntity {
         }
         long since = level.getGameTime() - poked;
         if (since < SOONEST) return;
-        level.playSound(null, worldPosition, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.5F, since < LATEST ? 1.4F : 0.8F);
+        if (since >= LATEST) level.playSound(null, worldPosition, SomniumSounds.of("entity.waker.mute"), SoundSource.HOSTILE, 1.5F, 1.2F);
         if (since >= LATEST) {
             poked = level.getGameTime();
             player.sendOverlayMessage(Component.translatable("somnium.waker.sure"));
@@ -97,6 +115,7 @@ public class DawnHubBlockEntity extends BlockEntity {
         state = State.FIGHTING;
         away = 0;
         marks.clear();
+        fighters.clear();
         boss.wake(WakerRules.maxHealth(fighters().size()));
         setChanged();
     }
@@ -110,6 +129,8 @@ public class DawnHubBlockEntity extends BlockEntity {
                 continue;
             }
             marks.remove(player.getUUID());
+            player.removeEffect(SomniumEffects.WAKING);
+            SomniumTriggers.WOKEN.trigger(player);
             SomniumSavedData.get(level.getServer()).setWakeBed(player.getUUID(), TowerLayout.at(worldPosition, facing(), TowerLayout.BED));
             DreamTransitions.leave(player);
             player.sendOverlayMessage(Component.translatable("somnium.waker.woken"));
@@ -119,11 +140,49 @@ public class DawnHubBlockEntity extends BlockEntity {
     void onDefeated(ServerLevel level) {
         restUntil = level.getGameTime() + REST_TICKS;
         for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium.waker.defeated"));
+        level.playSound(null, worldPosition, SomniumSounds.of("entity.waker.yawn"), SoundSource.HOSTILE, 2, 0.8F);
+        boolean first = false;
+        for (UUID id : fighters) first |= reward(level, id);
+        fighters.clear();
+        ExperienceOrb.award(level, center().add(0, 1, 0), first ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);
+    }
+
+    /** @return se é a primeira vitória dele */
+    private boolean reward(ServerLevel level, UUID id) {
+        boolean first = SomniumSavedData.get(level.getServer()).markWakerVictory(id);
+        rewards.add(level, id, first ? FIRST_VICTORY : NEXT_VICTORY);
+        ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
+        if (player == null) return first;
+        player.sendSystemMessage(Component.translatable("somnium.waker.reward"));
+        SomniumTriggers.WAKER_DEFEATED.trigger(player);
+        return first;
+    }
+
+    /** @return se havia no baú algo para este jogador */
+    public boolean claim(ServerPlayer player) {
+        if (isFighting() || !rewards.give(player)) return false;
+        level.playSound(null, chest(), SomniumSounds.of("block.dawn_chest.open"), SoundSource.BLOCKS, 1.5F, 1);
+        SomniumTriggers.WAKER_DEFEATED.trigger(player); // quem estava fora na vitória ganha aqui
+        setChanged();
+        return true;
+    }
+
+    private BlockPos chest() { return TowerLayout.at(worldPosition, facing(), TowerLayout.CHEST); }
+
+    /** A tampa fica aberta enquanto alguém não veio buscar a parte dele. */
+    private void tendChest(ServerLevel level) {
+        BlockPos chest = chest();
+        BlockState state = level.getBlockState(chest);
+        if (!state.is(SomniumBlocks.DAWN_CHEST)) return;
+        boolean open = !rewards.isEmpty() && !isFighting();
+        if (state.getValue(DawnChestBlock.OPEN) != open) level.setBlockAndUpdate(chest, state.setValue(DawnChestBlock.OPEN, open));
+        if (open && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, 4, 0.3, 0.2, 0.3, 0);
     }
 
     private void reset(State next) {
         state = next;
+        for (ServerPlayer player : players()) player.removeEffect(SomniumEffects.WAKING);
         marks.clear();
         poked = -LATEST;
         if (boss != null && !boss.isRemoved()) boss.sleep();
@@ -147,9 +206,22 @@ public class DawnHubBlockEntity extends BlockEntity {
             state = State.READY;
             setChanged();
         }
+        tendChest(level);
         if (!isFighting()) return;
+        for (ServerPlayer player : fighters()) {
+            fighters.add(player.getUUID());
+            showMarks(player);
+        }
         away = fighters().isEmpty() ? away + 1 : 0;
         if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL) reset(State.READY);
+    }
+
+    /** O olho na tela segue um efeito curto, renovado aqui: some sozinho para quem sai. */
+    private void showMarks(ServerPlayer player) {
+        int heard = marks(player.getUUID());
+        if (heard == 0) return;
+        var now = player.getEffect(SomniumEffects.WAKING);
+        if (now == null || now.getAmplifier() != heard - 1 || now.endsWithin(WAKING_TICKS / 2)) player.addEffect(new MobEffectInstance(SomniumEffects.WAKING, WAKING_TICKS, heard - 1, true, false, false));
     }
 
     @Override
@@ -158,6 +230,7 @@ public class DawnHubBlockEntity extends BlockEntity {
         output.store("state", State.CODEC, isFighting() ? State.READY : state);
         output.putLong("rest_until", restUntil);
         output.putBoolean("reached", reached);
+        rewards.save(output);
     }
 
     @Override
@@ -166,5 +239,6 @@ public class DawnHubBlockEntity extends BlockEntity {
         state = input.read("state", State.CODEC).orElse(State.READY);
         restUntil = input.getLongOr("rest_until", 0);
         reached = input.getBooleanOr("reached", false);
+        rewards.load(input);
     }
 }

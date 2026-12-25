@@ -849,5 +849,176 @@
         "stream": true
       }
     ]
+  },
+  "entity.waker.snore": {
+    "subtitle": "subtitles.somnium.waker.snore",
+    "sounds": [
+      "somnium:entity/waker/snore1",
+      "somnium:entity/waker/snore2"
+    ]
+  },
+  "entity.waker.wake": {
+    "subtitle": "subtitles.somnium.waker.wake",
+    "sounds": [
+      "somnium:entity/waker/wake"
+    ]
+  },
+  "entity.waker.pulse": {
+    "subtitle": "subtitles.somnium.waker.pulse",
+    "sounds": [
+      "somnium:entity/waker/pulse1",
+      "somnium:entity/waker/pulse2"
+    ]
+  },
+  "entity.waker.raise": {
+    "subtitle": "subtitles.somnium.waker.raise",
+    "sounds": [
+      "somnium:entity/waker/raise"
+    ]
+  },
+  "entity.waker.hammer": {
+    "subtitle": "subtitles.somnium.waker.hammer",
+    "sounds": [
+      "somnium:entity/waker/hammer"
+    ]
+  },
+  "entity.waker.coil": {
+    "subtitle": "subtitles.somnium.waker.coil",
+    "sounds": [
+      "somnium:entity/waker/coil"
+    ]
+  },
+  "entity.waker.jump": {
+    "subtitle": "subtitles.somnium.waker.jump",
+    "sounds": [
+      "somnium:entity/waker/jump"
+    ]
+  },
+  "entity.waker.land": {
+    "subtitle": "subtitles.somnium.waker.land",
+    "sounds": [
+      "somnium:entity/waker/land"
+    ]
+  },
+  "entity.waker.cuckoo": {
+    "subtitle": "subtitles.somnium.waker.cuckoo",
+    "sounds": [
+      "somnium:entity/waker/cuckoo"
+    ]
+  },
+  "entity.waker.hands": {
+    "subtitle": "subtitles.somnium.waker.hands",
+    "sounds": [
+      "somnium:entity/waker/hands"
+    ]
+  },
+  "entity.waker.gears": {
+    "subtitle": "subtitles.somnium.waker.gears",
+    "sounds": [
+      "somnium:entity/waker/gears"
+    ]
+  },
+  "entity.waker.clank": {
+    "subtitle": "subtitles.somnium.waker.clank",
+    "sounds": [
+      "somnium:entity/waker/clank1",
+      "somnium:entity/waker/clank2"
+    ]
+  },
+  "entity.waker.hour": {
+    "subtitle": "subtitles.somnium.waker.hour",
+    "sounds": [
+      "somnium:entity/waker/hour"
+    ]
+  },
+  "entity.waker.strike": {
+    "subtitle": "subtitles.somnium.waker.strike",
+    "sounds": [
+      "somnium:entity/waker/strike"
+    ]
+  },
+  "entity.waker.crank": {
+    "subtitle": "subtitles.somnium.waker.crank",
+    "sounds": [
+      "somnium:entity/waker/crank"
+    ]
+  },
+  "entity.waker.yawn": {
+    "subtitle": "subtitles.somnium.waker.yawn",
+    "sounds": [
+      "somnium:entity/waker/yawn"
+    ]
+  },
+  "entity.waker.ring": {
+    "subtitle": "subtitles.somnium.waker.ring",
+    "sounds": [
+      "somnium:entity/waker/ring"
+    ]
+  },
+  "entity.waker.alarm": {
+    "subtitle": "subtitles.somnium.waker.alarm",
+    "sounds": [
+      "somnium:entity/waker/alarm"
+    ]
+  },
+  "entity.waker.mute": {
+    "subtitle": "subtitles.somnium.waker.mute",
+    "sounds": [
+      "somnium:entity/waker/mute"
+    ]
+  },
+  "entity.waker.stun": {
+    "subtitle": "subtitles.somnium.waker.stun",
+    "sounds": [
+      "somnium:entity/waker/stun"
+    ]
+  },
+  "entity.waker.beat": {
+    "subtitle": "subtitles.somnium.waker.beat",
+    "sounds": [
+      "somnium:entity/waker/beat"
+    ]
+  },
+  "entity.waker.hurt": {
+    "subtitle": "subtitles.somnium.waker.hurt",
+    "sounds": [
+      "somnium:entity/waker/hurt1",
+      "somnium:entity/waker/hurt2",
+      "somnium:entity/waker/hurt3"
+    ]
+  },
+  "item.winding_key.use": {
+    "subtitle": "subtitles.somnium.winding_key.use",
+    "sounds": [
+      "somnium:item/winding_key/use"
+    ]
+  },
+  "block.alarm_clock.ring": {
+    "subtitle": "subtitles.somnium.alarm_clock.ring",
+    "sounds": [
+      "somnium:block/alarm_clock/ring"
+    ]
+  },
+  "block.dawn_chest.open": {
+    "subtitle": "subtitles.somnium.dawn_chest.open",
+    "sounds": [
+      "somnium:block/dawn_chest/open"
+    ]
+  },
+  "music.waker": {
+    "sounds": [
+      {
+        "name": "somnium:music/waker",
+        "stream": true
+      }
+    ]
+  },
+  "music.dawn_tower": {
+    "sounds": [
+      {
+        "name": "somnium:music/dawn_tower",
+        "stream": true
+      }
+    ]
   }
 }

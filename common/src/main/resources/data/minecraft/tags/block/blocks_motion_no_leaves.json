@@ -46,6 +46,19 @@
     "somnium:wardrobe",
     "somnium:bedside_table",
     "somnium:small_music_box",
-    "somnium:dawn_hub"
+    "somnium:dawn_hub",
+    "somnium:dawn_bricks",
+    "somnium:dawn_brick_stairs",
+    "somnium:dawn_brick_slab",
+    "somnium:dawn_brick_wall",
+    "somnium:chiseled_dawn_bricks",
+    "somnium:dawn_pillar",
+    "somnium:enamel_block",
+    "somnium:clock_face",
+    "somnium:brass_block",
+    "somnium:brass_grate",
+    "somnium:brass_trim",
+    "somnium:brass_lamp",
+    "somnium:dawn_glass"
   ]
 }

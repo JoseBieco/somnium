@@ -7,6 +7,7 @@ import dev.somnium.boss.waker.WakerRules.Attack;
 import java.util.Set;
 
 import dev.somnium.Somnium;
+import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.worldgen.structure.ManorIslandPiece;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -44,8 +45,11 @@ public class TowerClientTest implements FabricClientGameTest {
             shot("longe", 28, 30, 62, 0, 34, 0);
             shot("frente", 8, 6, 34, 0, 26, 0);
             shot("relojoaria", 7, 4, 8, -5, 2, -5);
+            shot("cafe", 2, 4, 1, -7, 2, 5);
+            shot("jardim", 18, 5, 21, 6, 2, 12);
             shot("ponte", 0, 22, 8, 0, 23, 0);
-            shot("maquinas", 7, 43, 7, -4, 40, -4);
+            shot("maquinas", 5, 43, -4, -4, 43, 7);
+            shot("bau", 0, 53, 6, 0, 51, 13);
             shot("dormindo", 4, 53, 8, 0, 52, 0);
             world.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
@@ -68,6 +72,29 @@ public class TowerClientTest implements FabricClientGameTest {
             act("badaladas", Attack.HOURS, 36);
             world.getServer().runOnServer(server -> boss(server.getLevel(Somnium.INSOMNIA_PLANE)).startRing());
             act("toque", null, 30);
+            client.getInput().pressKey(options -> options.keyToggleGui);
+            client.waitTicks(105);
+            world.getServer().runOnServer(server -> {
+                Waker boss = boss(server.getLevel(Somnium.INSOMNIA_PLANE));
+                boss.setHealth(boss.getMaxHealth() * 0.3F);
+                boss.startRing();
+            });
+            act("tela", null, 85);
+            client.waitTicks(40);
+            world.getServer().runOnServer(server -> {
+                ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+                var player = server.getPlayerList().getPlayers().getFirst();
+                Waker boss = boss(plane);
+                boss.setHealth(1);
+                boss.setInvulnerableTime(0);
+                boss.parts().getLast().hurtServer(plane, player.damageSources().playerAttack(player), 7);
+                var blocks = new net.minecraft.world.level.block.state.BlockState[] {SomniumBlocks.ALARM_CLOCK.defaultBlockState(), SomniumBlocks.WAKER_PLUSH.defaultBlockState(), SomniumBlocks.CLOCK_FACE.defaultBlockState()};
+                for (int i = 0; i < 3; i++) plane.setBlockAndUpdate(at(-3 + i, 51, 11), blocks[i].setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, tower.door().rotate(net.minecraft.core.Direction.NORTH)));
+                look(player, Vec3.atBottomCenterOf(at(-1, 51, 7)), Vec3.atCenterOf(at(-1, 51, 12)));
+            });
+            client.waitTicks(20);
+            client.takeScreenshot("torre_premio");
+            client.getInput().pressKey(options -> options.keyToggleGui);
         } finally {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();

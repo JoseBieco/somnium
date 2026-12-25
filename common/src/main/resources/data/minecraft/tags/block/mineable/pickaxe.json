@@ -16,6 +16,18 @@
     "somnium:raw_umbrite_block",
     "somnium:umbrite_block",
     "somnium:checkered_tiles",
-    "somnium:porcelain_tiles"
+    "somnium:porcelain_tiles",
+    "somnium:dawn_bricks",
+    "somnium:dawn_brick_stairs",
+    "somnium:dawn_brick_slab",
+    "somnium:dawn_brick_wall",
+    "somnium:chiseled_dawn_bricks",
+    "somnium:dawn_pillar",
+    "somnium:enamel_block",
+    "somnium:clock_face",
+    "somnium:brass_block",
+    "somnium:brass_grate",
+    "somnium:brass_trim",
+    "somnium:brass_lamp"
   ]
 }

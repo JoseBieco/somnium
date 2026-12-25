@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "somnium:brass_block",
+  "result": {
+    "count": 4,
+    "id": "somnium:brass_grate"
+  }
+}

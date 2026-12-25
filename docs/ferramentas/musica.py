@@ -352,7 +352,68 @@ def insomnia_box():
     return music_box(THEME, [(38, 57, 62), (34, 53, 62), (31, 55, 58), (33, 52, 61)], BEAT, 34, 22)
 
 
-TRACKS = {'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+# A manhã em ré maior, a quatro tempos: (tempo, nota, duração).
+MORNING = [[(0, 74, 1), (1, 78, 1), (2, 81, 1.5), (3.5, 79, .5)], [(0, 78, 2), (2, 76, 1), (3, 74, 1)], [(0, 76, 1), (1, 79, 1), (2, 83, 1.5), (3.5, 81, .5)], [(0, 78, 3)],
+           [(0, 81, 1), (1, 78, 1), (2, 86, 1.5), (3.5, 85, .5)], [(0, 83, 2), (2, 81, 1), (3, 79, 1)], [(0, 78, 1), (1, 76, .5), (1.5, 74, .5), (2, 73, 1), (3, 76, 1)], [(0, 74, 3)]]
+DAYBREAK = [(38, 57, 62, 66), (43, 59, 62, 67), (45, 57, 61, 64), (38, 57, 62, 66), (35, 54, 59, 62), (43, 55, 59, 62), (45, 57, 61, 64), (38, 57, 62, 66)]
+
+
+def waker():
+    """O compasso da luta: um tique por segundo e um mecanismo que não atrasa. A segunda metade aperta. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(31), 60 / 120, 72
+    mix = Mix(bars * 4 * beat, circular=True)
+    tock, high, thump = struck(640, WOOD, .12, rng), struck(2100, METAL, .05, rng), struck(56, ((1, 1, 8), (1.6, .4, 13)), .6)
+
+    def reed(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)), HOLLOW), 60, 2400) * np.minimum(1, t / .02) * np.minimum(1, (n - t) / .06)
+
+    def pluck(note, length=.3):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 2300) * np.minimum(1, t / .003) * np.exp(-t * 12)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 4 * beat, DAYBREAK[bar % 8], MORNING[bar % 8]
+        quiet, hot = 32 <= bar < 40, bar >= 40
+        for k in range(4): mix.add(at + k * beat, tock if k % 2 else high, .2 if k % 2 else .13, .3 if k % 2 else -.3, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b, c), 5 * beat, rng, 1000), .3, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2.2), .24, .1, .6)
+            continue
+        for k in (0, 1.5, 2, 3.5) if hot else (0, 2): mix.add(at + k * beat, pluck(root, .45), .42, 0, .12)
+        mix.add(at, thump, .5, 0, .15); mix.add(at + 2 * beat, thump, .38, 0, .15)
+        if bar >= 4:
+            for k in range(8): mix.add(at + k * beat / 2, pluck((a, b, c, b)[k % 4] + (12 if hot else 0), .2), .1, -.45 + .12 * (k % 4), .25)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, reed(note - 12, length), .11, .2, .35)
+                if bar >= 16: mix.add(at + start * beat, box(note + 12, 1.2), .15, .35, .45)
+                if bar >= 56: mix.add(at + start * beat, reed(note - 24, length), .1, -.25, .3)
+        if bar % 8 == 7:
+            for k in range(6): mix.add(at + (2.5 + k / 4) * beat, high, .08 + .02 * k, -.5 + .2 * k, .3)
+    return master(mix.finish(1.6, 4200), -22.5)
+
+
+def dawn_tower():
+    """A Torre antes da luta: a mesma manhã, devagar, com relógios que dormem."""
+    rng, beat, bars = np.random.default_rng(32), 60 / 66, 32
+    length = bars * 4 * beat + 6
+    mix = Mix(length)
+    tock = struck(520, WOOD, .14, rng)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 4 * beat, DAYBREAK[bar % 8], MORNING[bar % 8]
+        mix.add(at, pad((root + 12, a, b), 5.2 * beat, rng, 850), .3, -.15, .6)
+        if bar % 2 == 0: mix.add(at, felt(root + 12), .2, -.1, .5)
+        if bar >= 2 and bar % 16 < 14:
+            for start, note, _ in phrase: mix.add(at + start * beat + rng.uniform(0, .02), felt(note - 12) if bar < 16 else box(note, 3), .24, .15, .55)
+        if bar >= 16 and bar % 4 == 2: mix.add(at, breath(phrase[0][1], 3 * beat, rng), .07, .3, .6)
+        if bar >= 4:
+            for k in (0, 2): mix.add(at + k * beat, tock, .05, .5 if k else -.5, .5)
+    return master(mix.finish(2.4, 3600), -24)
+
+
+TRACKS = {'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

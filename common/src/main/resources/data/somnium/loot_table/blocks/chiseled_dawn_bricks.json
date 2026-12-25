@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium:chiseled_dawn_bricks"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "somnium:blocks/chiseled_dawn_bricks"
+}

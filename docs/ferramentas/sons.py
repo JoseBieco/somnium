@@ -1281,6 +1281,229 @@ def music_box_wind(rng, i):
     return room(out[:int((at + 1.2) * RATE)], 1.8, .3, 5000)
 
 
+# ---- Despertador: latão, corda e sinos. Quente, sem agudo que fira.
+
+def brass(hz, seconds, soft=.004): return struck(hz, ((1, 1, 3.2), (2.01, .5, 4.5), (2.76, .3, 7), (4.07, .12, 11)), seconds, soft=soft)
+
+
+def ratchet(rng, count, start, end, hz=1700):
+    """Dentes da corda: cliques que mudam de passo."""
+    out, at = silence(count * max(start, end) + .3), 0
+    for k in range(count):
+        put(out, at, struck(hz * rng.uniform(.96, 1.05), METAL, .05, rng, .0005), .45)
+        put(out, at, struck(hz * .23, WOOD, .06, rng), .35)
+        at += start + (end - start) * k / max(1, count - 1)
+    return out
+
+
+def spring(seconds, low, high, wobble=17):
+    """Mola: um tom que balança e assenta."""
+    t = times(seconds)
+    hz = low + (high - low) * t / seconds + 60 * np.exp(-t * 3) * np.sin(2 * np.pi * wobble * t)
+    return osc(hz, ((1, 1), (2, .4), (3, .2))) * np.exp(-t * 3.5) * np.minimum(1, t / .006)
+
+
+@sound('entity/waker/snore1', 'entity/waker/snore2')
+def waker_snore(rng, i):
+    """Ronco de engrenagem: a corda puxa o ar em dentes e solta num sopro."""
+    out = silence(2.6)
+    put(out, 0, ratchet(rng, 13, .075, .06, 620 - 60 * i) * .8, .5)
+    put(out, .1, shaped(noise(rng, 1, 120, 620), .5), .5)
+    put(out, 1.25, shaped(noise(rng, 1.1, 300, 1500), .2), .3)
+    put(out, 1.3, brass(freq(50 - 2 * i), 1, .15), .3)
+    return room(out, 1.2, .2, 3500)
+
+
+@sound('entity/waker/wake')
+def waker_wake(rng, i):
+    out = silence(3)
+    put(out, 0, ratchet(rng, 16, .07, .022), .8)
+    for k, n in enumerate((62, 69, 74, 78)): put(out, .75 + .11 * k, brass(freq(n), 1.8), .7)
+    return room(out, 1.8, .3, 5000)
+
+
+@sound('entity/waker/pulse1', 'entity/waker/pulse2')
+def waker_pulse(rng, i):
+    """O tique e o taque."""
+    out = silence(.22)
+    put(out, 0, struck((880, 660)[i], WOOD, .12, rng), .9)
+    put(out, 0, struck((2300, 1800)[i], METAL, .04, rng, .0005), .3)
+    return out
+
+
+@sound('entity/waker/raise')
+def waker_raise(rng, i): return ratchet(rng, 12, .085, .055, 1100)
+
+
+@sound('entity/waker/hammer')
+def waker_hammer(rng, i):
+    out = silence(1.6)
+    put(out, 0, struck(62, ((1, 1, 7), (1.6, .5, 11)), .8), 1)
+    put(out, 0, noise(rng, .25, 150, 2400) * np.exp(-times(.25) * 18), .6)
+    put(out, .01, brass(freq(45), 1.4), .5)
+    return room(out, 1.1, .2, 3800)
+
+
+@sound('entity/waker/coil')
+def waker_coil(rng, i): return shaped(osc(glide(((0, 240), (1.1, 95)), 1.1), ((1, 1), (2, .5), (3, .25))) * (.6 + .4 * np.sin(2 * np.pi * 13 * times(1.1))), .4)
+
+
+@sound('entity/waker/jump')
+def waker_jump(rng, i):
+    out = silence(1.1)
+    put(out, 0, spring(1, 170, 420), 1)
+    put(out, 0, shaped(noise(rng, .5, 300, 2200), .1), .3)
+    return out
+
+
+@sound('entity/waker/land')
+def waker_land(rng, i):
+    out = silence(1.5)
+    put(out, 0, struck(54, ((1, 1, 6), (1.5, .5, 10)), .9), 1)
+    put(out, .02, spring(.9, 130, 90, 11), .4)
+    put(out, 0, noise(rng, .3, 120, 1800) * np.exp(-times(.3) * 14), .6)
+    return room(out, 1, .2, 3200)
+
+
+@sound('entity/waker/cuckoo')
+def waker_cuckoo(rng, i):
+    out = silence(1)
+    put(out, 0, struck(500, WOOD, .15, rng), .7)
+    for at, n in ((.06, 79), (.3, 75)):
+        t = times(.3)
+        put(out, at, (osc(np.full(len(t), freq(n)), ((1, 1), (2, .15), (3, .08))) + .15 * noise(rng, .3, freq(n), freq(n) * 2)) * arc(len(t), .15), .7)
+    return room(out, .9, .2, 5000)
+
+
+@sound('entity/waker/hands')
+def waker_hands(rng, i):
+    """Dois ponteiros se soltam do rosto e deitam no chão."""
+    out = silence(1.9)
+    put(out, 0, ratchet(rng, 8, .06, .08, 900), .5)
+    put(out, .55, brass(freq(57), 1), .6)
+    put(out, .8, brass(freq(50), 1), .8)
+    put(out, .8, struck(120, WOOD, .3, rng), .6)
+    return room(out, 1, .2, 4200)
+
+
+@sound('entity/waker/gears')
+def waker_gears(rng, i):
+    out = silence(1.3)
+    for k in range(3): put(out, .1 * k, struck(300 + 70 * k, METAL, .5, rng), .6)
+    put(out, .1, ratchet(rng, 14, .05, .075, 1300), .5)
+    return out
+
+
+@sound('entity/waker/clank1', 'entity/waker/clank2')
+def waker_clank(rng, i):
+    out = silence(.6)
+    put(out, 0, struck(420 - 60 * i, METAL, .5, rng), .9)
+    put(out, 0, struck(150, WOOD, .15, rng), .5)
+    return out
+
+
+@sound('entity/waker/hour')
+def waker_hour(rng, i): return room(brass(freq(74), 1.1), .9, .25, 5000)
+
+
+@sound('entity/waker/strike')
+def waker_strike(rng, i):
+    out = silence(1.7)
+    put(out, 0, brass(freq(50), 1.6), 1)
+    put(out, 0, struck(70, ((1, 1, 9),), .5), .7)
+    return room(out, 1.2, .25, 3800)
+
+
+@sound('entity/waker/crank')
+def waker_crank(rng, i): return ratchet(rng, 4, .05, .05, 1500)
+
+
+@sound('entity/waker/yawn')
+def waker_yawn(rng, i):
+    """A corda acaba: um bocejo de latão, que desce e assenta."""
+    n = 2.1
+    out = silence(3)
+    put(out, 0, throat(rng, ((0, 150), (.5, 215), (n, 88)), n, ((420, 1), (850, .5), (2300, .12)), .15, .3) * arc(int(n * RATE), .35)[:int(n * RATE)], .7)
+    put(out, 1.5, ratchet(rng, 8, .08, .2, 700), .35)
+    return room(out, 1.4, .25, 3600)
+
+
+@sound('entity/waker/ring')
+def waker_ring(rng, i):
+    """Uma batida do martelo entre os dois sinos."""
+    out = silence(.5)
+    put(out, 0, brass(freq(76), .45, .001), .8)
+    put(out, .05, brass(freq(79), .42, .001), .7)
+    return out
+
+
+@sound('entity/waker/alarm')
+def waker_alarm(rng, i):
+    """O Toque inteiro: os dois sinos disparados e o acorde que abre o olho."""
+    out = silence(3.4)
+    for k in range(22): put(out, k * .055, brass(freq((76, 79)[k % 2]), .6, .001), .5)
+    for k, n in enumerate((50, 57, 62, 66, 69)): put(out, 1.2 + .03 * k, brass(freq(n), 2, .02), .6)
+    return room(out, 2.2, .35, 4800)
+
+
+@sound('entity/waker/mute')
+def waker_mute(rng, i):
+    """Um sino abafado com a mão."""
+    out = silence(.6)
+    put(out, 0, brass(freq(64), .5) * np.exp(-times(.5) * 9), 1)
+    put(out, 0, struck(240, WOOD, .15, rng), .6)
+    return out
+
+
+@sound('entity/waker/stun')
+def waker_stun(rng, i):
+    out = silence(1.9)
+    put(out, 0, spring(1.1, 330, 120, 9), .9)
+    for k in range(5): put(out, .12 + .19 * k, struck(900 - 130 * k, METAL, .3, rng), .4)
+    return room(out, 1, .2, 4500)
+
+
+@sound('entity/waker/beat')
+def waker_beat(rng, i):
+    """O golpe no compasso: um sininho claro."""
+    out = silence(1)
+    put(out, 0, struck(freq(81), BOX, .8, soft=.001), .8)
+    put(out, .03, struck(freq(88), BOX, .7, soft=.001), .5)
+    return out
+
+
+@sound('entity/waker/hurt1', 'entity/waker/hurt2', 'entity/waker/hurt3')
+def waker_hurt(rng, i):
+    out = silence(.5)
+    put(out, 0, struck((260, 300, 230)[i], METAL, .4, rng), .8)
+    put(out, 0, struck(180, WOOD, .12, rng), .5)
+    return out
+
+
+@sound('item/winding_key/use')
+def winding_key_use(rng, i):
+    out = silence(1.8)
+    put(out, 0, ratchet(rng, 15, .05, .02, 2000), .7)
+    put(out, .62, struck(freq(86), BOX, 1), .7)
+    put(out, .7, struck(freq(90), BOX, 1), .5)
+    return room(out, 1, .2, 5200)
+
+
+@sound('block/alarm_clock/ring')
+def alarm_clock_ring(rng, i):
+    out = silence(2)
+    for k in range(18): put(out, k * .06, struck(freq((88, 91)[k % 2]), BOX, .5, soft=.001), .5)
+    return out
+
+
+@sound('block/dawn_chest/open')
+def dawn_chest_open(rng, i):
+    out = silence(2)
+    put(out, 0, struck(400, WOOD, .2, rng), .5)
+    for k, n in enumerate((74, 78, 81, 86)): put(out, .1 + .08 * k, struck(freq(n), BOX, 1.5, soft=.002), .6)
+    return room(out, 1.4, .3, 5200)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

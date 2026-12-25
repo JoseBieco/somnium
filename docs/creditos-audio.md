@@ -50,9 +50,15 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **block/music_box:** `block/music_box/wind`
 
+**block/alarm_clock:** `block/alarm_clock/ring`
+
+**block/dawn_chest:** `block/dawn_chest/open`
+
 **entity/bogeyman:** `entity/bogeyman/blow`, `entity/bogeyman/breath`, `entity/bogeyman/ceiling`, `entity/bogeyman/climb`, `entity/bogeyman/death`, `entity/bogeyman/fall`, `entity/bogeyman/giggle`, `entity/bogeyman/grab`, `entity/bogeyman/grab_warn`, `entity/bogeyman/hands`, `entity/bogeyman/hangers`, `entity/bogeyman/hurt1`, `entity/bogeyman/hurt2`, `entity/bogeyman/hurt3`, `entity/bogeyman/jack`, `entity/bogeyman/jingle`, `entity/bogeyman/leap`, `entity/bogeyman/lunge`, `entity/bogeyman/peek`, `entity/bogeyman/reach`, `entity/bogeyman/seek`, `entity/bogeyman/slip`, `entity/bogeyman/step1`, `entity/bogeyman/step2`, `entity/bogeyman/step3`, `entity/bogeyman/sweep`, `entity/bogeyman/swipe`, `entity/bogeyman/throw`, `entity/bogeyman/trapped`
 
 **entity/hideout:** `entity/hideout/creak1`, `entity/hideout/creak2`, `entity/hideout/hold1`, `entity/hideout/hold2`, `entity/hideout/lid`, `entity/hideout/open`, `entity/hideout/shut`
+
+**entity/waker:** `entity/waker/alarm`, `entity/waker/beat`, `entity/waker/clank1`, `entity/waker/clank2`, `entity/waker/coil`, `entity/waker/crank`, `entity/waker/cuckoo`, `entity/waker/gears`, `entity/waker/hammer`, `entity/waker/hands`, `entity/waker/hour`, `entity/waker/hurt1`, `entity/waker/hurt2`, `entity/waker/hurt3`, `entity/waker/jump`, `entity/waker/land`, `entity/waker/mute`, `entity/waker/pulse1`, `entity/waker/pulse2`, `entity/waker/raise`, `entity/waker/ring`, `entity/waker/snore1`, `entity/waker/snore2`, `entity/waker/strike`, `entity/waker/stun`, `entity/waker/wake`, `entity/waker/yawn`
 
 **entity/updraft:** `entity/updraft/start`
 
@@ -70,6 +76,8 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **item/twilight_wings:** `item/twilight_wings/launch`
 
-**music:** `music/bogeyman`, `music/boss`, `music/dream`, `music/nightmare`
+**item/winding_key:** `item/winding_key/use`
+
+**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/waker`
 
 **records:** `records/insomnia`, `records/insomnia_box`, `records/manor`

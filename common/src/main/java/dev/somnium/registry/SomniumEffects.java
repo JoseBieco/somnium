@@ -11,10 +11,15 @@ public final class SomniumEffects {
     /** Só age contra o Bicho-Papão; a conta está em {@link dev.somnium.boss.bogeyman.BogeymanRules}. */
     public static Holder<MobEffect> COURAGE;
 
+    /** Não faz nada: leva até a tela quantos Toques do Despertador a pessoa já ouviu. */
+    public static Holder<MobEffect> WAKING;
+
     private SomniumEffects() {}
 
     public static void register(Registrar registrar) {
         var courage = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("courage"), () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFFC24D) {});
         COURAGE = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(courage);
+        var waking = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("waking"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xFFC9B8) {});
+        WAKING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(waking);
     }
 }

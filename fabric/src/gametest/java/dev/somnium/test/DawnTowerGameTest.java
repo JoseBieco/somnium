@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 public class DawnTowerGameTest {
     private static final String ID = "dawn_tower";
     private static final int ARENA = 50;
-    private static final List<Spot> PATH = List.of(new Spot("Relojoaria", 0, 1, 9), new Spot("fundo do poço", 3, 13, 3), new Spot("ponte", 0, 21, 0), new Spot("sacada", 12, 24, 0), new Spot("Casa de máquinas", 0, 39, 0), new Spot("mirante", 0, 51, 5), new Spot("fundo do torreão", 0, 1, -15));
+    private static final List<Spot> PATH = List.of(new Spot("Relojoaria", 0, 1, 9), new Spot("fundo do poço", 3, 13, 3), new Spot("ponte", 0, 21, 0), new Spot("sacada", 12, 24, 0), new Spot("Casa de máquinas", -4, 39, 0), new Spot("mirante", 0, 51, 5), new Spot("fundo do torreão", 0, 1, -15));
 
     private record Spot(String name, int x, int y, int z) {}
 
@@ -53,7 +53,11 @@ public class DawnTowerGameTest {
             boolean owner = hub.equals(List.of(at(start, 0, ARENA, 0))) && plane.getBlockEntity(hub.getFirst()) instanceof DawnHubBlockEntity box
                 && plane.getBlockState(TowerLayout.at(hub.getFirst(), box.facing(), TowerLayout.BED)).is(SomniumBlocks.NIGHTMARE_BED) && TowerLayout.at(hub.getFirst(), box.facing(), TowerLayout.SHAFT).equals(at(start, 0, 0, -15));
             var pendulums = StructureSite.entities(plane, start, TowerPendulum.class);
+            int gears = StructureSite.entities(plane, start, dev.somnium.entity.TowerGear.class).size(), allays = StructureSite.entities(plane, start, dev.somnium.entity.CloudAllay.class).size(), clocks = StructureSite.find(plane, start, SomniumBlocks.CLOCK_FACE).size();
+            BlockPos chest = at(start, 0, ARENA + 1, 13);
+            boolean prize = plane.getBlockState(chest).is(SomniumBlocks.DAWN_CHEST) && chest.relative(plane.getBlockState(chest).getValue(dev.somnium.block.DawnChestBlock.FACING), 13).below().equals(at(start, 0, ARENA, 0));
             StructureSite.release(plane, start);
+            helper.assertTrue(gears >= 7 && allays == 2 && clocks >= 9 && prize, Rotation.values()[i] + ": engrenagens " + gears + ", Allays " + allays + ", mostradores " + clocks + ", baú virado para o miolo " + prize);
             helper.assertTrue(missed.isEmpty(), Rotation.values()[i] + ": não se chega a " + missed + ", de " + walked.size() + " lugares");
             helper.assertTrue(owner, Rotation.values()[i] + ": miolo em " + hub + ", ou a Cama e o torreão fora do lugar");
             helper.assertTrue(pendulums.size() == 1 && Math.abs(pendulums.getFirst().side().dot(Vec3.atLowerCornerOf(at(start, 1, 0, 0).subtract(at(start, 0, 0, 0))))) > 0.9, Rotation.values()[i] + ": pêndulo " + pendulums.size() + ", para o lado errado");

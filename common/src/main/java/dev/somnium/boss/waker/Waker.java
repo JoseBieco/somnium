@@ -1,5 +1,6 @@
 package dev.somnium.boss.waker;
 
+import dev.somnium.registry.SomniumSounds;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -21,6 +22,7 @@ import dev.somnium.boss.waker.attack.Spring;
 import dev.somnium.boss.waker.attack.Wind;
 import dev.somnium.entity.NightmareMonster;
 import dev.somnium.registry.SomniumEntities;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -28,7 +30,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -64,6 +66,7 @@ public class Waker extends NightmareMonster {
         boolean isLow() { return this == SLEEP || this == SNOOZE || this == RING || this == STUN; }
     }
 
+    public static final int SNORE_EVERY = 80;
     private static final byte PULSE_EVENT = 70;
     private static final EntityDimensions STANDING = EntityDimensions.scalable(1.9F, 3.2F), LOW = EntityDimensions.scalable(1.9F, 1.5F); // baixa, para o corpo não tapar os sinos
     private static final double CLOSE = 3, STRIDE = 0.24;
@@ -78,7 +81,7 @@ public class Waker extends NightmareMonster {
     private @Nullable DawnHubBlockEntity hub;
     private @Nullable Attack kind;
     private @Nullable WakerAttack attack;
-    private int attackTick, sinceAttack, sincePulse, sinceRing, ringTick = -1, stunTicks, hasteTicks, snoozes, lastPulse;
+    private int attackTick, sinceAttack, sincePulse, sinceRing, ringTick = -1, stunTicks, hasteTicks, snoozes, lastPulse, actSince;
     private boolean delayed;
 
     public Waker(EntityType<? extends Waker> type, Level level) {
@@ -109,7 +112,9 @@ public class Waker extends NightmareMonster {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> data) {
         super.onSyncedDataUpdated(data);
-        if (ACT.equals(data)) refreshDimensions();
+        if (!ACT.equals(data)) return;
+        actSince = tickCount;
+        refreshDimensions();
     }
 
     @Override
@@ -177,6 +182,7 @@ public class Waker extends NightmareMonster {
         attackTick = sinceAttack = sincePulse = sinceRing = stunTicks = hasteTicks = snoozes = 0;
         ringTick = -1;
         show(Act.IDLE);
+        playSound(SomniumSounds.of("entity.waker.wake"), 2, 1);
     }
 
     /** Volta para o meio e dorme. */
@@ -197,7 +203,7 @@ public class Waker extends NightmareMonster {
         ringTick = -1;
         stunTicks = ticks;
         land();
-        playSound(SoundEvents.ANVIL_LAND, 1, 1.6F);
+        playSound(SomniumSounds.of("entity.waker.stun"), 1.5F, 1);
     }
 
     public void haste(int ticks) { hasteTicks = ticks; }
@@ -218,13 +224,14 @@ public class Waker extends NightmareMonster {
         }
         if (!hub.isFighting()) {
             show(Act.SLEEP);
+            if (level.getGameTime() % SNORE_EVERY == 0) playSound(SomniumSounds.of("entity.waker.snore"), 1, 1);
             return;
         }
         updateBar();
         if (++sincePulse >= period()) {
             sincePulse = 0;
             level.broadcastEntityEvent(this, PULSE_EVENT);
-            playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 1.5F, 0.8F);
+            playSound(SomniumSounds.of("entity.waker.pulse"), 1.5F, 1);
         }
         if (stunTicks > 0) {
             stunTicks--;
@@ -309,11 +316,11 @@ public class Waker extends NightmareMonster {
         show(Act.RING);
         if (ringTick < 20) faceTarget(); // de lado, um sino taparia o outro
         int left = WakerRules.RING_TICKS - ringTick;
-        if (ringTick % (left > 60 ? 10 : left > 25 ? 5 : 2) == 0) playSound(SoundEvents.BELL_BLOCK, 3, 1.8F - left * 0.006F);
-        for (var part : parts) if (part.kind().isBell()) level.sendParticles(silenced.contains(part.kind()) ? ParticleTypes.SMOKE : ParticleTypes.NOTE, part.getX(), part.getY() + 0.9, part.getZ(), 1, 0.2, 0.1, 0.2, 1);
+        if (ringTick % (left > 60 ? 10 : left > 25 ? 5 : 2) == 0) playSound(SomniumSounds.of("entity.waker.ring"), 3, 1.2F - left * 0.003F);
+        for (var part : parts) if (part.kind().isBell()) signal(level, silenced.contains(part.kind()) ? ParticleTypes.SMOKE : ParticleTypes.NOTE, part.getX(), part.getY() + 0.9, part.getZ(), 1, 0.2, 0.1, 0.2, 1);
         if (++ringTick < WakerRules.RING_TICKS) return;
         endRing();
-        playSound(SoundEvents.BELL_RESONATE, 3, 1);
+        playSound(SomniumSounds.of("entity.waker.alarm"), 3, 1);
         hub.mark(level);
     }
 
@@ -353,7 +360,7 @@ public class Waker extends NightmareMonster {
         // De fora do parapeito ele não pode revidar.
         if (!TowerLayout.isInside(hub.getBlockPos(), attacker.position())) return false;
         if (bell && isRinging() && silenced.add(part)) {
-            playSound(SoundEvents.BELL_BLOCK, 2, 0.5F);
+            playSound(SomniumSounds.of("entity.waker.mute"), 2, 1);
             if (silenced.contains(WakerPart.Kind.LEFT_BELL) && silenced.contains(WakerPart.Kind.RIGHT_BELL)) {
                 endRing();
                 stun(WakerRules.STUN_TICKS);
@@ -365,7 +372,7 @@ public class Waker extends NightmareMonster {
         float health = getHealth();
         boolean hurt = super.hurtServer(level, source, WakerRules.dealt(damage, beat, key));
         if (hurt && (beat || key) && getHealth() < health) {
-            playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 2, 1.2F);
+            playSound(SomniumSounds.of("entity.waker.beat"), 2, 1);
             level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2, getZ(), 12, 0.6, 0.6, 0.6, 0.2);
         }
         return hurt || bell;
@@ -382,6 +389,14 @@ public class Waker extends NightmareMonster {
         if (level() instanceof ServerLevel level) hub.onDefeated(level);
     }
 
+    /** Partícula que é aviso, não enfeite: aparece mesmo com as partículas do jogo no mínimo. */
+    public static void signal(ServerLevel level, ParticleOptions particle, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
+        level.sendParticles(particle, true, true, x, y, z, count, dx, dy, dz, speed);
+    }
+
+    /** Há quantos ticks o corpo mostra o que mostra agora, no cliente. */
+    public float actAge(float partialTick) { return tickCount - actSince + partialTick; }
+
     /** Ticks desde o último pulso, no cliente. */
     public float pulseAge(float partialTick) { return tickCount - lastPulse + partialTick; }
 
@@ -390,6 +405,9 @@ public class Waker extends NightmareMonster {
         if (event == PULSE_EVENT) lastPulse = tickCount;
         else super.handleEntityEvent(event);
     }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.waker.hurt"); }
 
     @Override
     public boolean isPushable() { return false; }

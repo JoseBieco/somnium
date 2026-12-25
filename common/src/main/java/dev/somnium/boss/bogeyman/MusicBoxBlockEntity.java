@@ -2,15 +2,14 @@ package dev.somnium.boss.bogeyman;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
 import dev.somnium.Somnium;
+import dev.somnium.boss.VictoryRewards;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.MusicBoxBlock;
 import dev.somnium.entity.PatchedBear;
@@ -19,7 +18,6 @@ import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundSource;
@@ -30,7 +28,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -44,9 +41,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -65,7 +60,6 @@ public class MusicBoxBlockEntity extends BlockEntity {
     public static final int LEAVE_TICKS = 200, REST_TICKS = 24_000, LAMPS_LEFT = 2, COURAGE_TICKS = 100;
     private static final int GLITTER_TICKS = 10;
     public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/bogeyman_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/bogeyman_again"));
-    private static final Codec<Map<UUID, List<ItemStack>>> REWARDS = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ItemStack.CODEC.listOf());
 
     private State state = State.READY;
     private long restUntil;
@@ -77,8 +71,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
     private boolean tidy, golden;
     /** Quem pisou no quarto durante esta luta. */
     private final Set<UUID> fighters = new HashSet<>();
-    /** O que cada um ainda não tirou do baú. */
-    private final Map<UUID, List<ItemStack>> rewards = new HashMap<>();
+    private final VictoryRewards rewards = new VictoryRewards();
 
     public MusicBoxBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.MUSIC_BOX_ENTITY, pos, blockState); }
 
@@ -233,9 +226,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
     }
 
     private void reward(ServerLevel level, UUID id) {
-        var table = SomniumSavedData.get(level.getServer()).markBogeymanVictory(id) ? FIRST_VICTORY : NEXT_VICTORY;
-        var loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
-        rewards.computeIfAbsent(id, player -> new ArrayList<>()).addAll(loot);
+        rewards.add(level, id, SomniumSavedData.get(level.getServer()).markBogeymanVictory(id) ? FIRST_VICTORY : NEXT_VICTORY);
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
         player.sendSystemMessage(Component.translatable("somnium.music_box.reward"));
@@ -247,10 +238,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
 
     /** @return se havia no baú algo para este jogador; vai tudo para ele */
     boolean claim(ServerPlayer player) {
-        if (state == State.FIGHTING || !(level instanceof ServerLevel server)) return false;
-        List<ItemStack> waiting = rewards.remove(player.getUUID());
-        if (waiting == null) return false;
-        for (ItemStack stack : waiting) player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
+        if (state == State.FIGHTING || !(level instanceof ServerLevel server) || !rewards.give(player)) return false;
         hideouts.getFirst().show(Hideout.Mood.BURST);
         server.playSound(null, hideouts.getFirst().blockPosition(), SomniumSounds.of("entity.hideout.lid"), SoundSource.BLOCKS, 1.5F, 1);
         SomniumTriggers.BOGEYMAN_DEFEATED.trigger(player); // quem estava fora na vitória ganha aqui
@@ -263,7 +251,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("state", State.CODEC, state == State.FIGHTING ? State.READY : state);
         output.putLong("rest_until", restUntil);
-        output.store("rewards", REWARDS, rewards);
+        rewards.save(output);
     }
 
     @Override
@@ -271,7 +259,6 @@ public class MusicBoxBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         state = input.read("state", State.CODEC).orElse(State.READY);
         restUntil = input.getLongOr("rest_until", 0);
-        rewards.clear();
-        input.read("rewards", REWARDS).orElse(Map.of()).forEach((id, items) -> rewards.put(id, new ArrayList<>(items)));
+        rewards.load(input);
     }
 }

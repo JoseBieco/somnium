@@ -1,5 +1,6 @@
 package dev.somnium.boss.waker.attack;
 
+import dev.somnium.registry.SomniumSounds;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -28,6 +29,7 @@ public class Hands implements WakerAttack {
         boss.show(Waker.Act.HANDS);
         boss.glide(boss.center(), WakerRules.warning(Attack.HANDS) - tick);
         if (tick > 0) return;
+        boss.playSound(SomniumSounds.of("entity.waker.hands"), 1.5F, 1);
         way = boss.getRandom().nextBoolean() ? 1 : -1;
         var target = boss.target();
         double at = target == null ? 0 : angle(target.position().subtract(boss.center()));

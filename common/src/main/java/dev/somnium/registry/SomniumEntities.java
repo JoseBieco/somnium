@@ -89,6 +89,7 @@ public final class SomniumEntities {
     public static EntityType<WakerBird> WAKER_BIRD;
     public static EntityType<RollingGear> ROLLING_GEAR;
     public static EntityType<TowerPendulum> TOWER_PENDULUM;
+    public static EntityType<dev.somnium.entity.TowerGear> TOWER_GEAR;
     public static SoundEvent SENTINEL_STEP;
     /** Perto da chegada, o Sonho não traz hostis. */
     public static final int DREAM_SAFE_RADIUS = 200;
@@ -130,6 +131,7 @@ public final class SomniumEntities {
         CLOCK_HAND = prop(registrar, "clock_hand", ClockHand::new, 1, 1);
         WAKER_BIRD = prop(registrar, "waker_bird", WakerBird::new, 0.7F, 0.7F);
         ROLLING_GEAR = prop(registrar, "rolling_gear", RollingGear::new, 1.3F, 1.5F);
+        TOWER_GEAR = entity(registrar, "tower_gear", EntityType.Builder.<dev.somnium.entity.TowerGear>of(dev.somnium.entity.TowerGear::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(8).updateInterval(Integer.MAX_VALUE));
         TOWER_PENDULUM = entity(registrar, "tower_pendulum", EntityType.Builder.<TowerPendulum>of(TowerPendulum::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(8).updateInterval(Integer.MAX_VALUE));
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "somnium:block/dawn_pillar_top",
+    "side": "somnium:block/dawn_pillar"
+  }
+}

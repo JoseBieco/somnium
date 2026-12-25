@@ -1,5 +1,6 @@
 package dev.somnium.boss.waker.attack;
 
+import dev.somnium.registry.SomniumSounds;
 import dev.somnium.boss.waker.Waker;
 import dev.somnium.boss.waker.WakerAttack;
 import dev.somnium.boss.waker.WakerRules;
@@ -7,7 +8,6 @@ import dev.somnium.boss.waker.WakerRules.Attack;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,8 +27,8 @@ public class Hours implements WakerAttack {
         }
         if (tick % LIGHT_EVERY == 0 && tick / LIGHT_EVERY < HOURS) {
             int hour = WakerRules.hourAt(first, step, tick / LIGHT_EVERY);
-            fill(boss, level, hour, ParticleTypes.END_ROD, 3);
-            level.playSound(null, boss.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.HOSTILE, 1.5F, 0.6F + tick * 0.03F);
+            fill(boss, level, hour, ParticleTypes.END_ROD, 6);
+            level.playSound(null, boss.blockPosition(), SomniumSounds.of("entity.waker.hour"), SoundSource.HOSTILE, 1.5F, 0.6F + tick * 0.03F);
         }
     }
 
@@ -38,7 +38,7 @@ public class Hours implements WakerAttack {
         if (tick % STRIKE_EVERY == 0) fill(boss, level, hour, ParticleTypes.WAX_ON, 6); // a próxima, um instante antes
         if (tick % STRIKE_EVERY == STRIKE_EVERY - 1) {
             fill(boss, level, hour, ParticleTypes.CLOUD, 5);
-            level.playSound(null, boss.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.5F, 0.8F);
+            level.playSound(null, boss.blockPosition(), SomniumSounds.of("entity.waker.strike"), SoundSource.HOSTILE, 1.5F, 1);
             for (var player : boss.targets()) {
                 Vec3 out = player.position().subtract(boss.center());
                 if (WakerRules.hour(out.x, out.z) == hour && out.y < 3) boss.strike(level, player, Attack.HOURS);
@@ -49,6 +49,6 @@ public class Hours implements WakerAttack {
 
     private static void fill(Waker boss, ServerLevel level, int hour, ParticleOptions particle, int each) {
         double angle = Math.toRadians(hour * 30);
-        for (int far = 2; far <= 12; far += 2) level.sendParticles(particle, boss.center().x + Math.sin(angle) * far, boss.floor() + 0.2, boss.center().z - Math.cos(angle) * far, each, far * 0.12, 0.1, far * 0.12, 0);
+        for (int far = 2; far <= 12; far += 2) Waker.signal(level, particle, boss.center().x + Math.sin(angle) * far, boss.floor() + 0.2, boss.center().z - Math.cos(angle) * far, each, far * 0.12, 0.1, far * 0.12, 0);
     }
 }

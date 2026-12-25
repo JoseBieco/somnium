@@ -75,6 +75,16 @@ public class ManorIslandPiece extends StructurePiece {
 
     public Rotation door() { return door; }
 
+    /** Onde o corte deixou pedra à mostra, a relva volta. */
+    private void turf(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int slope) {
+        for (int y = slope; y >= -slope; y--) {
+            BlockState top = level.getBlockState(pos.set(x, center.getY() + y, z));
+            if (IslandTemplatePiece.soft(top)) continue;
+            if (top.is(SomniumBlocks.DREAM_STONE) || top.is(SomniumBlocks.DREAM_DIRT)) level.setBlock(pos, SomniumBlocks.DREAM_GRASS_BLOCK.defaultBlockState(), 2);
+            return;
+        }
+    }
+
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox chunkBox, ChunkPos chunk, BlockPos reference) {
         var pos = new BlockPos.MutableBlockPos();
@@ -88,6 +98,7 @@ public class ManorIslandPiece extends StructurePiece {
                 int slope = edge <= 1 ? 0 : (int) Math.ceil((edge - 1) * shape.wide);
                 if (slope > RAMP) continue;
                 for (int y = slope + 1; y <= shape.clear; y++) if (!level.getBlockState(pos.set(x, center.getY() + y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                if (shape == Shape.TOWER) turf(level, pos, x, z, slope);
                 int depth = slope == 0 ? Math.min(DEEPEST, 3 + (int) (22 * (1 - edge * edge) + noise(x >> 1, z >> 1) * 5)) : ground(level, pos, x, z, slope);
                 for (int y = slope; y <= depth; y++)
                     if (IslandTemplatePiece.soft(level.getBlockState(pos.set(x, center.getY() - y, z)))) level.setBlock(pos, shape.ground(y - Math.max(0, slope)), 2);

@@ -16,6 +16,9 @@ public final class TowerLayout {
     /** O fundo do torreão. */
     public static final Vec3i SHAFT = new Vec3i(0, GROUND, -15);
 
+    /** O baú do mirante, no parapeito do lado da porta. */
+    public static final Vec3i CHEST = new Vec3i(0, 1, 13);
+
     private TowerLayout() {}
 
     public static BlockPos at(BlockPos hub, Direction facing, Vec3i offset) { return RoomLayout.at(hub, facing, offset); }

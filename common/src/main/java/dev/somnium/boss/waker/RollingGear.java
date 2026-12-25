@@ -1,5 +1,6 @@
 package dev.somnium.boss.waker;
 
+import dev.somnium.registry.SomniumSounds;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,7 +10,6 @@ import com.geckolib.animation.RawAnimation;
 import dev.somnium.boss.waker.WakerRules.Attack;
 import dev.somnium.registry.SomniumEntities;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -48,7 +48,7 @@ public class RollingGear extends WakerProp {
             if (way.dot(wall) > 0) way = way.subtract(wall.scale(2 * way.dot(wall)));
             setYRot((float) (Mth.atan2(way.z, way.x) * Mth.RAD_TO_DEG) - 90);
             next = boss.center().add(wall.scale(EDGE));
-            playSound(SoundEvents.ARMOR_EQUIP_CHAIN.value(), 1, 0.8F);
+            playSound(SomniumSounds.of("entity.waker.clank"), 1, 0.9F);
         }
         setPos(next.x, boss.floor(), next.z);
         for (var player : boss.targets())
@@ -69,7 +69,7 @@ public class RollingGear extends WakerProp {
         if (source.getEntity() == null || source.getEntity() == boss) return false;
         setYRot(source.getEntity().getYRot());
         struck.put(source.getEntity(), tickCount); // quem a rebate não leva dela na mesma hora
-        playSound(SoundEvents.ARMOR_EQUIP_CHAIN.value(), 1, 1.3F);
+        playSound(SomniumSounds.of("entity.waker.clank"), 1, 1.2F);
         return true;
     }
 }
