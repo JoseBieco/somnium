@@ -1,5 +1,11 @@
 package dev.somnium.mixin;
 
+import java.util.OptionalInt;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.stats.Stat;
+import dev.somnium.journal.JournalWatch;
+import dev.somnium.journal.Journal;
 import org.spongepowered.asm.mixin.Shadow;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.nbt.CompoundTag;
@@ -115,7 +121,14 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         DreamTransitions.tick(self);
         InsomniaHint.tick(self);
         OwlWatch.tick(self);
+        JournalWatch.tick(self);
     }
+
+    @Inject(method = "awardStat", at = @At("TAIL"))
+    private void somnium$journalKill(Stat<?> stat, int amount, CallbackInfo ci) { Journal.onStat((ServerPlayer) (Object) this, stat); }
+
+    @Inject(method = "openMenu", at = @At("HEAD"))
+    private void somnium$journalPlace(MenuProvider menu, CallbackInfoReturnable<OptionalInt> cir) { JournalWatch.onOpen((ServerPlayer) (Object) this, menu); }
 
     @Unique
     private static boolean somnium$isOwl(CompoundTag tag) { return tag.read("id", EntityType.CODEC).orElse(null) == SomniumEntities.PILLOW_OWL; }

@@ -46,6 +46,7 @@ public final class Somnium {
         SomniumSounds.register(registrar);
         SomniumEffects.register(registrar);
         SomniumItems.register(registrar);
+        dev.somnium.journal.Journal.register(registrar);
         SomniumTriggers.register(registrar);
         registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("radial_zone"), () -> RadialZoneFunction.CODEC);
         registrar.register(BuiltInRegistries.FEATURE_TYPE, id("shallow_pond"), () -> ShallowPondFeature.CODEC);

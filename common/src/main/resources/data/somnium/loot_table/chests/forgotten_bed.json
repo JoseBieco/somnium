@@ -84,6 +84,19 @@
         "type": "minecraft:random_chance",
         "chance": 0.2
       }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium:dream_journal"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.35
+      }
     }
   ],
   "random_sequence": "somnium:chests/forgotten_bed"

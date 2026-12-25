@@ -1,5 +1,6 @@
 package dev.somnium.boss.waker;
 
+import dev.somnium.journal.Journal;
 import dev.somnium.registry.SomniumSounds;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -154,6 +155,7 @@ public class DawnHubBlockEntity extends BlockEntity {
         boolean first = false;
         for (UUID id : fighters) first |= reward(level, id);
         ExperienceOrb.award(level, center().add(0, 1, 0), first ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
+        Journal.won(level, fighters, "waker");
         reset(State.RESTING);
         fighters.clear();
     }
@@ -191,6 +193,7 @@ public class DawnHubBlockEntity extends BlockEntity {
     }
 
     private void reset(State next) {
+        if (isFighting() && next == State.READY && level instanceof ServerLevel server) Journal.lost(server, fighters, "waker");
         state = next;
         if (level instanceof ServerLevel server) hearers(server).forEach(player -> player.removeEffect(SomniumEffects.WAKING));
         marks.clear();
@@ -218,7 +221,7 @@ public class DawnHubBlockEntity extends BlockEntity {
         }
         tendChest(level);
         if (!isFighting()) return;
-        for (ServerPlayer player : fighters()) fighters.add(player.getUUID());
+        for (ServerPlayer player : fighters()) if (fighters.add(player.getUUID())) Journal.fight(player, Journal.page("waker"));
         hearers(level).forEach(this::showMarks);
         away = fighters().isEmpty() ? away + 1 : 0;
         if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL) reset(State.READY);

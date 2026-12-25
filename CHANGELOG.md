@@ -1,5 +1,10 @@
 # Histórico
 
+## 2.0.0-alpha.6 (em andamento)
+
+- **Diário de Sonhos:** Livro, Lavanda Espectral e Pena-de-sono, ou às vezes no baú da Cama Esquecida. Quatro abas: Criaturas, Lugares, Chefes e Pistas. As páginas se abrem conforme você vê e estuda cada coisa, e o progresso é do jogador, não do livro.
+- Por enquanto, só a Sentinela, a Torre da Alvorada e o Despertador têm a página completa.
+
 ## 2.0.0-alpha.5
 
 O Carneiro de Névoa vira montaria, e uma Coruja mora no Bosque. As Corujas nascem também em mundos já começados.

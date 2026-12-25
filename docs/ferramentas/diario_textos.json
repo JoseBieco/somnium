@@ -1,0 +1,218 @@
+{
+  "item.somnium.dream_journal": [
+    "Diário de Sonhos",
+    "Dream Journal"
+  ],
+  "item.somnium.dream_journal.desc.1": [
+    "Guarda o que você já viu nos sonhos",
+    "Keeps what you have seen in dreams"
+  ],
+  "stat_type.somnium.journal": [
+    "Diário de Sonhos",
+    "Dream Journal"
+  ],
+  "somnium.journal.new": [
+    "✎ Nova página no Diário",
+    "✎ New page in the Journal"
+  ],
+  "journal.somnium.chapter.0": [
+    "Criaturas",
+    "Creatures"
+  ],
+  "journal.somnium.chapter.1": [
+    "Lugares",
+    "Places"
+  ],
+  "journal.somnium.chapter.2": [
+    "Chefes",
+    "Bosses"
+  ],
+  "journal.somnium.chapter.3": [
+    "Pistas",
+    "Clues"
+  ],
+  "journal.somnium.back": [
+    "Página anterior",
+    "Previous page"
+  ],
+  "journal.somnium.next": [
+    "Próxima página",
+    "Next page"
+  ],
+  "journal.somnium.page": [
+    "%s de %s",
+    "%s of %s"
+  ],
+  "journal.somnium.count": [
+    "vista %s× · %s",
+    "seen %s× · %s"
+  ],
+  "journal.somnium.state.unknown": [
+    "desconhecida",
+    "unknown"
+  ],
+  "journal.somnium.state.seen": [
+    "por estudar",
+    "not studied yet"
+  ],
+  "journal.somnium.state.studied": [
+    "estudada",
+    "studied"
+  ],
+  "journal.somnium.blank": [
+    "Esta página ainda está em branco.",
+    "This page is still blank."
+  ],
+  "journal.somnium.unwritten": [
+    "(página ainda por escrever)",
+    "(page not written yet)"
+  ],
+  "journal.somnium.life": [
+    "Vida: %s",
+    "Health: %s"
+  ],
+  "journal.somnium.life_and_damage": [
+    "Vida: %s   Golpe: %s",
+    "Health: %s   Hit: %s"
+  ],
+  "journal.somnium.drops": [
+    "Deixa: %s",
+    "Drops: %s"
+  ],
+  "journal.somnium.next_step": [
+    "O próximo passo",
+    "The next step"
+  ],
+  "journal.somnium.tally": [
+    "%s: %s de %s",
+    "%s: %s of %s"
+  ],
+  "journal.somnium.clue.0": [
+    "Fique três noites sem dormir e deite com um Relógio na mão.",
+    "Stay awake for three nights, then lie down with a Clock in hand."
+  ],
+  "journal.somnium.clue.1": [
+    "Há um gazebo e moinhos no céu do Sonho. Alguém deixou coisas úteis lá.",
+    "There is a gazebo, and windmills, in the Dream sky. Someone left useful things there."
+  ],
+  "journal.somnium.clue.2": [
+    "Na fronteira do Sonho há um Observatório. Ele guarda um mapa.",
+    "An Observatory stands at the edge of the Dream. It keeps a map."
+  ],
+  "journal.somnium.clue.3": [
+    "Derrote uma Sentinela da Paralisia: ela deixa Essência de Vigília.",
+    "Defeat a Paralysis Sentinel: it drops Wakefulness Essence."
+  ],
+  "journal.somnium.clue.4": [
+    "Siga o mapa do Observatório até o Mostrador Partido.",
+    "Follow the Observatory map to the Broken Dial."
+  ],
+  "journal.somnium.clue.5": [
+    "Quebre uma Ampulheta Onírica no altar do Mostrador.",
+    "Break a Dream Hourglass on the altar of the Dial."
+  ],
+  "journal.somnium.clue.end": [
+    "O sono voltou. O que falta é só curiosidade.",
+    "Sleep has returned. All that is left is curiosity."
+  ],
+  "journal.somnium.paralysis_sentinel.quote": [
+    "\"Contei as estátuas do bosque. Hoje havia uma a mais, e mais perto.\"",
+    "\"I counted the statues in the woods. Today there was one more, and closer.\""
+  ],
+  "journal.somnium.paralysis_sentinel.drops": [
+    "Essência de Vigília",
+    "Wakefulness Essence"
+  ],
+  "journal.somnium.paralysis_sentinel.tip": [
+    "Só anda quando ninguém a olha. Bata sem desviar os olhos.",
+    "It only moves unwatched. Strike without looking away."
+  ],
+  "journal.somnium.dawn_tower.name": [
+    "Torre da Alvorada",
+    "Dawn Tower"
+  ],
+  "journal.somnium.dawn_tower.quote": [
+    "\"Os relógios daqui estão todos parados. O café, porém, ainda está quente.\"",
+    "\"Every clock here has stopped. The coffee, though, is still warm.\""
+  ],
+  "journal.somnium.dawn_tower.tip": [
+    "O pêndulo só empurra. O Sino de Mão chama ajuda até a sacada. Quem chega ao topo abre um atalho.",
+    "The pendulum only pushes. The Hand Bell calls help up to the balcony. The top opens a shortcut."
+  ],
+  "journal.somnium.waker.quote": [
+    "\"Ele não me odeia. Só quer que eu me levante.\"",
+    "\"It does not hate me. It only wants me to get up.\""
+  ],
+  "journal.somnium.waker.rule": [
+    "Quando tocar, acerte os DOIS sinos. No terceiro, você acorda.",
+    "When it rings, hit BOTH bells. The third Ring wakes you."
+  ],
+  "journal.somnium.waker.tip": [
+    "Calado, fica tonto. No compasso dele, seu golpe dói mais.",
+    "Silenced, it is dazed. Strike on its beat to hurt more."
+  ],
+  "journal.somnium.clearing.name": [
+    "Clareira",
+    "Clearing"
+  ],
+  "journal.somnium.allay_gazebo.name": [
+    "Gazebo dos Allays",
+    "Allay Gazebo"
+  ],
+  "journal.somnium.cloud_nursery.name": [
+    "Berçário de Nuvens",
+    "Cloud Nursery"
+  ],
+  "journal.somnium.empty_pen.name": [
+    "Curral Vazio",
+    "Empty Pen"
+  ],
+  "journal.somnium.forgotten_bed.name": [
+    "Cama Esquecida",
+    "Forgotten Bed"
+  ],
+  "journal.somnium.statue_circle.name": [
+    "Círculo de Estátuas",
+    "Statue Circle"
+  ],
+  "journal.somnium.hanging_windmill.name": [
+    "Moinho Suspenso",
+    "Hanging Windmill"
+  ],
+  "journal.somnium.lavender_maze.name": [
+    "Labirinto de Lavanda",
+    "Lavender Maze"
+  ],
+  "journal.somnium.watchmaker_workshop.name": [
+    "Oficina do Relojoeiro",
+    "Watchmaker's Workshop"
+  ],
+  "journal.somnium.forgotten_observatory.name": [
+    "Observatório Esquecido",
+    "Forgotten Observatory"
+  ],
+  "journal.somnium.paralysis_crypt.name": [
+    "Cripta da Paralisia",
+    "Paralysis Crypt"
+  ],
+  "journal.somnium.locked_room.name": [
+    "Quarto Trancado",
+    "Locked Room"
+  ],
+  "journal.somnium.wardrobe_manor.name": [
+    "Casarão dos Armários",
+    "Wardrobe Manor"
+  ],
+  "journal.somnium.fallen_hand.name": [
+    "Ponteiro Caído",
+    "Fallen Hand"
+  ],
+  "journal.somnium.inverted_pendulum_tower.name": [
+    "Torre do Pêndulo Invertida",
+    "Inverted Pendulum Tower"
+  ],
+  "journal.somnium.broken_dial.name": [
+    "Mostrador Partido",
+    "Broken Dial"
+  ]
+}

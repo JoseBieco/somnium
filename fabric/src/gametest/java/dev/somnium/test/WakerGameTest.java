@@ -155,9 +155,9 @@ public class WakerGameTest {
             if (now == 30) player.setPos(arena.at(18, 1, 0));
             if (now == 220) log.append(hub(arena).state());
             if (now != 240) return;
-            log.append(' ').append(hub(arena).state()).append(' ').append(boss(arena).getHealth()).append(' ').append(boss(arena).act());
+            log.append(' ').append(hub(arena).state()).append(' ').append(boss(arena).getHealth()).append(' ').append(boss(arena).act()).append(' ').append(JournalGameTest.boss(player, "waker"));
             close(arena, player);
-            helper.assertTrue(log.toString().equals("FIGHTING READY 600.0 SLEEP"), log.toString());
+            helper.assertTrue(log.toString().equals("FIGHTING READY 600.0 SLEEP lutou, perdeu, SEEN"), log.toString());
             helper.succeed();
         });
     }
@@ -182,9 +182,9 @@ public class WakerGameTest {
             }
             if (now != 60) return;
             int bosses = arena.level().getEntitiesOfClass(Waker.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(20)).size();
-            log.append(' ').append(hub(arena).state()).append(' ').append(bosses);
+            log.append(' ').append(hub(arena).state()).append(' ').append(bosses).append(' ').append(JournalGameTest.boss(player, "waker"));
             close(arena, player);
-            helper.assertTrue(log.toString().equals("RESTING true SLEEP READY 1"), log.toString());
+            helper.assertTrue(log.toString().equals("RESTING true SLEEP READY 1 lutou, STUDIED"), log.toString());
             helper.succeed();
         });
     }

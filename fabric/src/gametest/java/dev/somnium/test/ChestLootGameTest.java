@@ -116,9 +116,9 @@ public class ChestLootGameTest {
     @GameTest
     public void pequenasDaUmPontoUm(GameTestHelper helper) {
         Item lunarite = OreGear.LUNARITE.raw, umbrite = OreGear.UMBRITE.raw, wool = SomniumBlocks.DREAM_WOOL.asItem(), sand = SomniumBlocks.TIME_SAND.asItem();
-        roll(helper, "forgotten_bed").only(Items.PAPER, lunarite, Items.COBWEB, Items.CLOCK).amount(lunarite, 1, 3).amount(Items.COBWEB, 1, 2).amount(Items.PAPER, 1, 1)
+        roll(helper, "forgotten_bed").only(Items.PAPER, lunarite, Items.COBWEB, Items.CLOCK, SomniumItems.DREAM_JOURNAL).amount(lunarite, 1, 3).amount(Items.COBWEB, 1, 2).amount(Items.PAPER, 1, 1)
             .chance(1, "bilhete", stack -> stack.is(Items.PAPER) && stack.get(DataComponents.LORE).lines().size() == 2 && stack.has(DataComponents.ITEM_NAME))
-            .chance(0.2, "Relógio", stack -> stack.is(Items.CLOCK));
+            .chance(0.2, "Relógio", stack -> stack.is(Items.CLOCK)).chance(0.35, "Diário", stack -> stack.is(SomniumItems.DREAM_JOURNAL));
         roll(helper, "empty_pen").only(wool, Items.SHEARS, lunarite).amount(wool, 2, 5).amount(lunarite, 1, 2)
             .chance(1, "tesoura gasta", stack -> stack.is(Items.SHEARS) && stack.getDamageValue() >= stack.getMaxDamage() * 0.39 && stack.getDamageValue() <= stack.getMaxDamage() * 0.81);
         roll(helper, "statue_circle").only(umbrite, SomniumItems.WAKEFULNESS_ESSENCE, Items.ENCHANTED_BOOK).amount(umbrite, 1, 3).amount(SomniumItems.WAKEFULNESS_ESSENCE, 1, 1)

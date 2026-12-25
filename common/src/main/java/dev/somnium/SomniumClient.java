@@ -21,6 +21,7 @@ public final class SomniumClient {
     private SomniumClient() {}
 
     public static void init(ClientRegistrar registrar) {
+        dev.somnium.journal.JournalItem.screen = dev.somnium.journal.client.JournalScreen::open;
         registrar.renderer(SomniumEntities.MIST_RAM, MistRamRenderer::new);
         registrar.renderer(SomniumEntities.CLOUD_ALLAY, CloudAllayRenderer::new);
         registrar.renderer(SomniumEntities.PILLOW_OWL, context -> new dev.somnium.entity.client.PillowOwlRenderer(context));

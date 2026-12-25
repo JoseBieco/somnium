@@ -1,5 +1,11 @@
 package dev.somnium.mixin;
 
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.server.level.ServerPlayer;
+import dev.somnium.journal.JournalWatch;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.Unique;
@@ -30,6 +36,11 @@ abstract class PlayerMixin implements OwlPerch {
 
     @Override
     public void somnium$perch(int side, boolean owl) { ((Player) (Object) this).getEntityData().set(SOMNIUM$OWLS, (byte) (owl ? somnium$owls() | side : somnium$owls() & ~side)); }
+
+    @Inject(method = "interactOn", at = @At("HEAD"))
+    private void somnium$journalTouch(Entity entity, InteractionHand hand, Vec3 at, CallbackInfoReturnable<InteractionResult> cir) {
+        if ((Object) this instanceof ServerPlayer player) JournalWatch.onTouch(player, entity);
+    }
 
     /** A lança não pergunta o bônus do item, como os outros golpes do jogador perguntam. */
     @ModifyArg(method = "stabAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurtOrSimulate(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), index = 1)

@@ -10,6 +10,7 @@
         ],
         "fabric-gametest": [
             "dev.somnium.test.NightmareBlocksGameTest",
+            "dev.somnium.test.JournalGameTest",
             "dev.somnium.test.OreGearGameTest",
             "dev.somnium.test.OreGenGameTest",
             "dev.somnium.test.OreStrengthGameTest",

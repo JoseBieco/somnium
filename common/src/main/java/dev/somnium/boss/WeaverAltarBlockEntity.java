@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
+import dev.somnium.journal.Journal;
 import dev.somnium.Somnium;
 import dev.somnium.block.DialStoneBlock;
 import dev.somnium.registry.SomniumBlocks;
@@ -155,6 +156,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     }
 
     private void sleep() {
+        if (state == State.FIGHTING && level instanceof ServerLevel server) Journal.lost(server, participants, "nightmare_weaver");
         if (boss != null) boss.discard();
         boss = null;
         state = State.SLEEPING;
@@ -166,6 +168,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (state != State.FIGHTING) return;
         participants.addAll(dead.attackers());
         for (UUID id : participants) reward(level, id);
+        Journal.won(level, participants, "nightmare_weaver");
         state = State.REFORMING;
         charged = false;
         health = maxHealth = 0;
@@ -244,7 +247,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (boss == null || boss.isRemoved()) create(level);
         health = boss.getHealth();
         participants.addAll(boss.attackers());
-        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) participants.add(player.getUUID());
+        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) if (participants.add(player.getUUID())) Journal.fight(player, Journal.page("nightmare_weaver"));
         away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + missed + 1 : 0;
         setChanged();
         if (away >= LEAVE_TICKS) sleep();

@@ -236,12 +236,12 @@ public class BogeymanGameTest {
             if (now == 7) player.setPos(arena.at(8, 1, 17));
             if (now == 200) helper.assertTrue(box(arena).state() == State.FIGHTING && bosses(arena).size() == 1, "desistiu cedo");
             if (now != 212) return;
-            String got = box(arena).state() + ", " + bosses(arena).size() + ", " + lit(arena);
+            String got = box(arena).state() + ", " + bosses(arena).size() + ", " + lit(arena) + ", " + JournalGameTest.boss(player, "bogeyman");
             player.setPos(arena.at(5, 1, 5));
             wind(arena, player);
             float health = bosses(arena).getFirst().getHealth();
             close(arena, player);
-            helper.assertTrue(got.equals("READY, 0, 6") && health == 440, got + ", nova luta com " + health);
+            helper.assertTrue(got.equals("READY, 0, 6, lutou, perdeu, SEEN") && health == 440, got + ", nova luta com " + health);
             helper.succeed();
         });
     }
@@ -271,8 +271,10 @@ public class BogeymanGameTest {
             if (now != 125) return;
             wind(arena, player);
             int count = bosses(arena).size();
+            String pages = JournalGameTest.boss(player, "bogeyman");
             close(arena, player);
             helper.assertTrue(count == 1, "não aceitou depois do descanso");
+            helper.assertTrue(pages.equals("lutou, STUDIED"), "Diário: " + pages);
             helper.succeed();
         });
     }

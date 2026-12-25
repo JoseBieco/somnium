@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
+import dev.somnium.journal.Journal;
 import dev.somnium.Somnium;
 import dev.somnium.boss.VictoryRewards;
 import dev.somnium.block.GiantLampBlock;
@@ -165,6 +166,7 @@ public class MusicBoxBlockEntity extends BlockEntity {
         if (state != State.FIGHTING) return;
         boss = null; // a animação de morte termina sozinha
         for (UUID id : fighters) reward(level, id);
+        Journal.won(level, fighters, "bogeyman");
         fighters.clear();
         restUntil = level.getGameTime() + REST_TICKS;
         reset(level, State.RESTING);
@@ -201,13 +203,16 @@ public class MusicBoxBlockEntity extends BlockEntity {
             level.sendParticles(ParticleTypes.WAX_ON, lid.x, lid.y, lid.z, 6, 1.2, 0.3, 0.7, 0);
         }
         if (state != State.FIGHTING) return;
-        for (ServerPlayer player : players()) if (!player.isCreative()) fighters.add(player.getUUID());
+        for (ServerPlayer player : players()) if (!player.isCreative() && fighters.add(player.getUUID())) Journal.fight(player, Journal.page("bogeyman"));
         encourage(level);
         // Um só ajuda, por mais que tragam.
         level.getEntitiesOfClass(PatchedBear.class, new AABB(center).inflate(RoomLayout.HALF, RoomLayout.HEIGHT, RoomLayout.HALF), bear -> bear.isMended() && RoomLayout.isInside(center, bear.position()))
             .stream().min(java.util.Comparator.comparingInt(PatchedBear::getId)).ifPresent(bear -> bear.join(this));
         away = players().isEmpty() ? away + 1 : 0;
-        if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL || boss == null || boss.isRemoved()) reset(level, State.READY);
+        if (away >= LEAVE_TICKS || level.getDifficulty() == Difficulty.PEACEFUL || boss == null || boss.isRemoved()) {
+            Journal.lost(level, fighters, "bogeyman");
+            reset(level, State.READY);
+        }
     }
 
     /** Com os seis abajures acesos, ninguém no quarto tem medo. Passa um pouco depois do primeiro que se apagar. */

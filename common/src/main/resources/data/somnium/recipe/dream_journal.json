@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "somnium:spectral_lavender",
+    "somnium:slumber_feather"
+  ],
+  "result": {
+    "id": "somnium:dream_journal"
+  }
+}
