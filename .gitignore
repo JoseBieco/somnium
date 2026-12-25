@@ -23,3 +23,13 @@ eclipse
 run
 runs
 __pycache__/
+
+# claude code
+.claude/
+.claude.json
+.claude.json.*
+.claudeignore
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.superpowers/
