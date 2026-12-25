@@ -422,5 +422,19 @@
   "advancements.somnium.no_monsters.description": "Defeat the Bogeyman in his own bedroom",
   "subtitles.somnium.bogeyman.hover": "Ceiling creaks",
   "subtitles.somnium.bogeyman.spring": "Bogeyman leaps from the chest",
-  "subtitles.somnium.bogeyman.seize": "Hand grabs"
+  "subtitles.somnium.bogeyman.seize": "Hand grabs",
+  "block.somnium.dawn_hub": "Dial Hub",
+  "entity.somnium.waker": "The Waker",
+  "entity.somnium.waker_part": "The Waker",
+  "entity.somnium.clock_hand": "Clock Hand",
+  "entity.somnium.waker_bird": "Cuckoo",
+  "entity.somnium.rolling_gear": "Gear",
+  "entity.somnium.tower_pendulum": "Tower Pendulum",
+  "somnium.waker.sure": "Are you sure? It has been asleep for a long time.",
+  "somnium.waker.resting": "It is fast asleep. Not yet.",
+  "somnium.waker.peaceful": "On Peaceful difficulty, it does not wake up",
+  "somnium.waker.mark": "Your eye opens a little: %s of %s",
+  "somnium.waker.woken": "You woke up.",
+  "somnium.waker.defeated": "The spring ran down. It went back to sleep.",
+  "filled_map.somnium.dawn_tower": "Tower Map"
 }

@@ -110,20 +110,21 @@ public final class DreamTransitions {
         if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0, darken(player) || current != null && current.darkened));
     }
 
-    /** Leva ao Plano: ao lado da última Cama usada lá para sair ou, sem ela, à Clareira. */
+    /** Leva ao Plano: ao lado da Cama que o Despertador lhe deixou ou da última usada lá para sair ou, sem ela, à Clareira. */
     public static void enter(ServerPlayer player, ReturnPoint from) {
         var server = player.level().getServer();
         ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
         var data = SomniumSavedData.get(server);
         data.setReturnPoint(player.getUUID(), from);
         Clearing.ensurePlaced(plane);
-        Vec3 arrival = data.lastBed(player.getUUID())
-            .filter(bed -> plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED))
-            .flatMap(bed -> SafeSpot.near(plane, bed))
+        Vec3 arrival = data.takeWakeBed(player.getUUID()).flatMap(bed -> beside(plane, bed))
+            .or(() -> data.lastBed(player.getUUID()).flatMap(bed -> beside(plane, bed)))
             .or(() -> SafeSpot.near(plane, BlockPos.containing(Clearing.ARRIVAL)))
             .orElseGet(() -> Clearing.restoreArrival(plane));
         teleport(player, to(player, plane, arrival));
     }
+
+    private static Optional<Vec3> beside(ServerLevel plane, BlockPos bed) { return plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED) ? SafeSpot.near(plane, bed) : Optional.empty(); }
 
     /** Volta para o lado da cama de entrada ou, se ela sumiu, para o ponto de renascimento. */
     public static void leave(ServerPlayer player) {

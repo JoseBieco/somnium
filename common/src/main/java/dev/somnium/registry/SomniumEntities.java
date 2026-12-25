@@ -6,6 +6,12 @@ import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.boss.TemporalWeb;
 import dev.somnium.boss.WeaverClone;
 import dev.somnium.boss.bogeyman.Bogeyman;
+import dev.somnium.boss.waker.ClockHand;
+import dev.somnium.boss.waker.RollingGear;
+import dev.somnium.boss.waker.Waker;
+import dev.somnium.boss.waker.WakerBird;
+import dev.somnium.boss.waker.WakerPart;
+import dev.somnium.entity.TowerPendulum;
 import dev.somnium.boss.bogeyman.GrabbingArm;
 import dev.somnium.boss.bogeyman.Hideout;
 import dev.somnium.boss.bogeyman.ShadowHand;
@@ -77,6 +83,12 @@ public final class SomniumEntities {
     public static EntityType<Bogeyman> BOGEYMAN;
     public static EntityType<Hideout> HIDEOUT;
     public static EntityType<ShadowHand> SHADOW_HAND;
+    public static EntityType<Waker> WAKER;
+    public static EntityType<WakerPart> WAKER_PART;
+    public static EntityType<ClockHand> CLOCK_HAND;
+    public static EntityType<WakerBird> WAKER_BIRD;
+    public static EntityType<RollingGear> ROLLING_GEAR;
+    public static EntityType<TowerPendulum> TOWER_PENDULUM;
     public static SoundEvent SENTINEL_STEP;
     /** Perto da chegada, o Sonho não traz hostis. */
     public static final int DREAM_SAFE_RADIUS = 200;
@@ -112,6 +124,13 @@ public final class SomniumEntities {
         SHADOW_HAND = entity(registrar, "shadow_hand", EntityType.Builder.<ShadowHand>of(ShadowHand::new, MobCategory.MISC).sized(1.2F, 0.8F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         GRABBING_ARM = entity(registrar, "grabbing_arm", EntityType.Builder.<GrabbingArm>of(GrabbingArm::new, MobCategory.MISC).sized(1.2F, 1).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
+        WAKER = entity(registrar, "waker", EntityType.Builder.of(Waker::new, MobCategory.MONSTER).sized(1.9F, 3.2F).eyeHeight(2.2F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(WAKER, Waker.createAttributes());
+        WAKER_PART = prop(registrar, "waker_part", WakerPart::new, 1, 1);
+        CLOCK_HAND = prop(registrar, "clock_hand", ClockHand::new, 1, 1);
+        WAKER_BIRD = prop(registrar, "waker_bird", WakerBird::new, 0.7F, 0.7F);
+        ROLLING_GEAR = prop(registrar, "rolling_gear", RollingGear::new, 1.3F, 1.5F);
+        TOWER_PENDULUM = entity(registrar, "tower_pendulum", EntityType.Builder.<TowerPendulum>of(TowerPendulum::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(8).updateInterval(Integer.MAX_VALUE));
         var step = Somnium.id("entity.paralysis_sentinel.step");
         SENTINEL_STEP = registrar.register(BuiltInRegistries.SOUND_EVENT, step, () -> SoundEvent.createVariableRangeEvent(step));
 
@@ -136,6 +155,11 @@ public final class SomniumEntities {
 
         UPDRAFT = entity(registrar, "updraft", EntityType.Builder.<Updraft>of(Updraft::new, MobCategory.MISC).sized((float) Updraft.RADIUS * 2, (float) Updraft.HEIGHT).fireImmune().clientTrackingRange(10).updateInterval(20));
         WINDMILL_SAILS = entity(registrar, "windmill_sails", EntityType.Builder.<WindmillSails>of(WindmillSails::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
+    }
+
+    /** Uma peça da luta com o Despertador. */
+    private static <T extends Entity> EntityType<T> prop(Registrar registrar, String name, EntityType.EntityFactory<T> factory, float width, float height) {
+        return entity(registrar, name, EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
     }
 
     private static <T extends Entity> EntityType<T> entity(Registrar registrar, String name, EntityType.Builder<T> builder) {

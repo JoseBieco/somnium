@@ -42,7 +42,7 @@ public class ManorStructure extends Structure {
         }
         if (best == null) return Optional.empty();
         Site site = best;
-        return Optional.of(new GenerationStub(site.center, builder -> pieces(context.structureTemplateManager(), site.center, site.door).forEach(builder::addPiece)));
+        return Optional.of(new GenerationStub(site.center, builder -> build(context.structureTemplateManager(), site.center, site.door).forEach(builder::addPiece)));
     }
 
     /** O piso fica perto do alto do relevo da borda: mais baixo, a casa nasceria num poço. */
@@ -55,9 +55,11 @@ public class ManorStructure extends Structure {
 
     private record Site(BlockPos center, Rotation door, int score) {}
 
+    protected List<StructurePiece> build(StructureTemplateManager templates, BlockPos center, Rotation door) { return pieces(templates, center, door); }
+
     /** A ilha vem primeiro: ela limpa o espaço que os modelos ocupam. */
     public static List<StructurePiece> pieces(StructureTemplateManager templates, BlockPos center, Rotation door) {
-        return List.of(new ManorIslandPiece(center, door),
+        return List.of(new ManorIslandPiece(center, door, ManorIslandPiece.Shape.MANOR),
             new IslandTemplatePiece(templates, Somnium.id("manor/lower"), center, door, false),
             new IslandTemplatePiece(templates, Somnium.id("manor/upper"), center.above(UPPER), door, false),
             new IslandTemplatePiece(templates, Somnium.id("manor/garden"), center.offset(new BlockPos(0, 0, GARDEN).rotate(door)), door, false));

@@ -422,5 +422,19 @@
   "advancements.somnium.no_monsters.description": "Vença o Bicho-Papão no quarto dele",
   "subtitles.somnium.bogeyman.hover": "Teto range",
   "subtitles.somnium.bogeyman.spring": "Bicho-Papão salta do baú",
-  "subtitles.somnium.bogeyman.seize": "Mão agarra"
+  "subtitles.somnium.bogeyman.seize": "Mão agarra",
+  "block.somnium.dawn_hub": "Miolo do Mostrador",
+  "entity.somnium.waker": "Despertador",
+  "entity.somnium.waker_part": "Despertador",
+  "entity.somnium.clock_hand": "Ponteiro",
+  "entity.somnium.waker_bird": "Cuco",
+  "entity.somnium.rolling_gear": "Engrenagem",
+  "entity.somnium.tower_pendulum": "Pêndulo da Torre",
+  "somnium.waker.sure": "Tem certeza? Ele dorme há muito tempo.",
+  "somnium.waker.resting": "Ele dorme pesado. Ainda não.",
+  "somnium.waker.peaceful": "Na dificuldade Pacífica, ele não acorda",
+  "somnium.waker.mark": "Seu olho se abre um pouco: %s de %s",
+  "somnium.waker.woken": "Você acordou.",
+  "somnium.waker.defeated": "A corda acabou. Ele voltou a dormir.",
+  "filled_map.somnium.dawn_tower": "Mapa da Torre"
 }

@@ -86,7 +86,10 @@
             "dev.somnium.test.BogeymanTricksGameTest",
             "dev.somnium.test.BogeymanRewardGameTest",
             "dev.somnium.test.FurnitureGameTest",
-            "dev.somnium.test.PatchedBearGameTest"
+            "dev.somnium.test.PatchedBearGameTest",
+            "dev.somnium.test.DawnTowerGameTest",
+            "dev.somnium.test.WakerGameTest",
+            "dev.somnium.test.WakerAttackGameTest"
         ]
     },
     "depends": {

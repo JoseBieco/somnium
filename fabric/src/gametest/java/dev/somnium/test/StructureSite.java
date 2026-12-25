@@ -94,6 +94,7 @@ final class StructureSite {
             case "watchmaker_workshop" -> 7600;
             case "lavender_maze" -> 8000;
             case "wardrobe_manor" -> 8600;
+            case "dawn_tower" -> 9400;
             default -> 0;
         };
     }

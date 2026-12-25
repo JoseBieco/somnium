@@ -35,6 +35,7 @@ public final class BellEffects {
         if (source == Source.NOTE_BLOCK) return;
         for (CrawlingPhantom phantom : near(level, pos, CrawlingPhantom.class)) phantom.addEffect(new MobEffectInstance(MobEffects.GLOWING, REVEAL_TICKS));
         for (DistortedVex vex : near(level, pos, DistortedVex.class)) vex.stun(level, DistortedVex.STUN_TICKS);
+        if (source == Source.HAND_BELL) near(level, pos, dev.somnium.boss.waker.Waker.class, WEAVER_RADIUS).forEach(dev.somnium.boss.waker.Waker::hearHandBell);
         if (source == Source.HAND_BELL) near(level, pos, NightmareWeaver.class, WEAVER_RADIUS).stream().findFirst().ifPresent(weaver -> {
             if (weaver.hearHandBell(level) && ringer != null) SomniumTriggers.BELL_CLONES.trigger(ringer);
         });

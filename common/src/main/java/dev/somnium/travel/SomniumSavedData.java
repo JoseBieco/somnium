@@ -34,6 +34,7 @@ public class SomniumSavedData extends SavedData {
     public static final Codec<SomniumSavedData> CODEC = RecordCodecBuilder.create(i -> i.group(
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, ReturnPoint.CODEC).optionalFieldOf("return_points", Map.of()).forGetter(d -> d.returnPoints),
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("last_beds", Map.of()).forGetter(d -> d.lastBeds),
+        Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("wake_beds", Map.of()).forGetter(d -> d.wakeBeds),
         Codec.BOOL.optionalFieldOf("clearing_placed", false).forGetter(d -> d.clearingPlaced),
         UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors),
         UUIDUtil.CODEC_SET.optionalFieldOf("bogeyman_victors", Set.of()).forGetter(d -> d.bogeymanVictors)
@@ -44,16 +45,17 @@ public class SomniumSavedData extends SavedData {
         new SavedDataType<>(Somnium.id("travel"), SomniumSavedData::new, CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
     private final Map<UUID, ReturnPoint> returnPoints;
-    private final Map<UUID, BlockPos> lastBeds;
+    private final Map<UUID, BlockPos> lastBeds, wakeBeds;
     private boolean clearingPlaced;
     /** Quem já venceu cada chefe. */
     private final Set<UUID> weaverVictors, bogeymanVictors;
 
-    public SomniumSavedData() { this(Map.of(), Map.of(), false, Set.of(), Set.of()); }
+    public SomniumSavedData() { this(Map.of(), Map.of(), Map.of(), false, Set.of(), Set.of()); }
 
-    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors) {
+    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, Map<UUID, BlockPos> wakeBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors) {
         this.returnPoints = new HashMap<>(returnPoints);
         this.lastBeds = new HashMap<>(lastBeds);
+        this.wakeBeds = new HashMap<>(wakeBeds);
         this.clearingPlaced = clearingPlaced;
         this.weaverVictors = new HashSet<>(weaverVictors);
         this.bogeymanVictors = new HashSet<>(bogeymanVictors);
@@ -75,6 +77,19 @@ public class SomniumSavedData extends SavedData {
     public void setLastBed(UUID player, BlockPos bed) {
         lastBeds.put(player, bed.immutable());
         setDirty();
+    }
+
+    /** A Cama em que ele chega na próxima vez, por ter sido acordado pelo Despertador. */
+    public void setWakeBed(UUID player, BlockPos bed) {
+        wakeBeds.put(player, bed.immutable());
+        setDirty();
+    }
+
+    /** Vale uma vez só. */
+    public Optional<BlockPos> takeWakeBed(UUID player) {
+        BlockPos bed = wakeBeds.remove(player);
+        if (bed != null) setDirty();
+        return Optional.ofNullable(bed);
     }
 
     public boolean hasBeatenWeaver(UUID player) { return weaverVictors.contains(player); }

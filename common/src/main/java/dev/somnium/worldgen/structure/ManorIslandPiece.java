@@ -10,34 +10,55 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
-/** O chão do Casarão: aterra e limpa o terreno da casa e do jardim, e desce em rampa até o relevo em volta. */
+/** O chão de um lugar com ilha própria: aterra e limpa o terreno, e desce em rampa até o relevo em volta. */
 public class ManorIslandPiece extends StructurePiece {
-    /** O meio da ilha fica entre a casa e o jardim, {@code SHIFT} blocos à frente do centro da casa. */
-    private static final int SHIFT = 10, WIDE = 29, LONG = 40, RAMP = 12, CLEAR = 64, DEEPEST = 32;
+    /** {@code shift} é quanto o meio da ilha fica à frente do centro da construção. A ordem vai para o disco. */
+    public enum Shape {
+        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78);
+
+        private final int shift, wide, length, clear;
+
+        Shape(int shift, int wide, int length, int clear) {
+            this.shift = shift;
+            this.wide = wide;
+            this.length = length;
+            this.clear = clear;
+        }
+
+        private BlockState ground(int depth) {
+            return (this == MANOR ? SomniumBlocks.INSOMNIA_STONE : depth == 0 ? SomniumBlocks.DREAM_GRASS_BLOCK : depth < 4 ? SomniumBlocks.DREAM_DIRT : SomniumBlocks.DREAM_STONE).defaultBlockState();
+        }
+    }
+
+    private static final int RAMP = 12, DEEPEST = 32;
 
     private final BlockPos center;
     private final Rotation door;
+    private final Shape shape;
 
-    public ManorIslandPiece(BlockPos center, Rotation door) {
-        super(SomniumStructures.MANOR_ISLAND_PIECE, 0, box(center, door));
+    public ManorIslandPiece(BlockPos center, Rotation door, Shape shape) {
+        super(SomniumStructures.MANOR_ISLAND_PIECE, 0, box(center, door, shape));
         this.center = center;
         this.door = door;
+        this.shape = shape;
     }
 
     public ManorIslandPiece(CompoundTag tag) {
         super(SomniumStructures.MANOR_ISLAND_PIECE, tag);
         center = new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
         door = Rotation.values()[tag.getIntOr("Turn", 0)];
+        shape = Shape.values()[tag.getIntOr("Shape", 0)];
     }
 
-    private static BoundingBox box(BlockPos center, Rotation door) {
-        BlockPos reach = new BlockPos(WIDE + RAMP, 0, LONG + RAMP);
-        return BoundingBox.fromCorners(center.offset(new BlockPos(-reach.getX(), -DEEPEST, SHIFT - reach.getZ()).rotate(door)), center.offset(new BlockPos(reach.getX(), CLEAR, SHIFT + reach.getZ()).rotate(door)));
+    private static BoundingBox box(BlockPos center, Rotation door, Shape shape) {
+        BlockPos reach = new BlockPos(shape.wide + RAMP, 0, shape.length + RAMP);
+        return BoundingBox.fromCorners(center.offset(new BlockPos(-reach.getX(), -DEEPEST, shape.shift - reach.getZ()).rotate(door)), center.offset(new BlockPos(reach.getX(), shape.clear, shape.shift + reach.getZ()).rotate(door)));
     }
 
     @Override
@@ -46,9 +67,10 @@ public class ManorIslandPiece extends StructurePiece {
         tag.putInt("Y", center.getY());
         tag.putInt("Z", center.getZ());
         tag.putInt("Turn", door.ordinal());
+        tag.putInt("Shape", shape.ordinal());
     }
 
-    /** O bloco do piso do térreo no meio da casa. */
+    /** O bloco do piso do térreo no meio da construção. */
     public BlockPos center() { return center; }
 
     public Rotation door() { return door; }
@@ -56,19 +78,19 @@ public class ManorIslandPiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox chunkBox, ChunkPos chunk, BlockPos reference) {
         var pos = new BlockPos.MutableBlockPos();
-        BlockPos middle = center.offset(new BlockPos(0, 0, SHIFT).rotate(door));
+        BlockPos middle = center.offset(new BlockPos(0, 0, shape.shift).rotate(door));
         boolean turned = door == Rotation.CLOCKWISE_90 || door == Rotation.COUNTERCLOCKWISE_90;
         for (int x = Math.max(boundingBox.minX(), chunkBox.minX()); x <= Math.min(boundingBox.maxX(), chunkBox.maxX()); x++)
             for (int z = Math.max(boundingBox.minZ(), chunkBox.minZ()); z <= Math.min(boundingBox.maxZ(), chunkBox.maxZ()); z++) {
-                double across = (turned ? z - middle.getZ() : x - middle.getX()) / (double) WIDE, along = (turned ? x - middle.getX() : z - middle.getZ()) / (double) LONG;
+                double across = (turned ? z - middle.getZ() : x - middle.getX()) / (double) shape.wide, along = (turned ? x - middle.getX() : z - middle.getZ()) / (double) shape.length;
                 double edge = Math.pow(Math.pow(across, 4) + Math.pow(along, 4), 0.25);
                 // Além da borda, um degrau por bloco.
-                int slope = edge <= 1 ? 0 : (int) Math.ceil((edge - 1) * WIDE);
+                int slope = edge <= 1 ? 0 : (int) Math.ceil((edge - 1) * shape.wide);
                 if (slope > RAMP) continue;
-                for (int y = slope + 1; y <= CLEAR; y++) if (!level.getBlockState(pos.set(x, center.getY() + y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                for (int y = slope + 1; y <= shape.clear; y++) if (!level.getBlockState(pos.set(x, center.getY() + y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
                 int depth = slope == 0 ? Math.min(DEEPEST, 3 + (int) (22 * (1 - edge * edge) + noise(x >> 1, z >> 1) * 5)) : ground(level, pos, x, z, slope);
                 for (int y = slope; y <= depth; y++)
-                    if (IslandTemplatePiece.soft(level.getBlockState(pos.set(x, center.getY() - y, z)))) level.setBlock(pos, SomniumBlocks.INSOMNIA_STONE.defaultBlockState(), 2);
+                    if (IslandTemplatePiece.soft(level.getBlockState(pos.set(x, center.getY() - y, z)))) level.setBlock(pos, shape.ground(y - Math.max(0, slope)), 2);
             }
     }
 

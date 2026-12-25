@@ -20,6 +20,7 @@ import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
 import dev.somnium.block.FurnitureBlock;
+import dev.somnium.block.DawnHubBlock;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.GiantLavenderBlock;
 import dev.somnium.block.MusicBoxBlock;
@@ -164,6 +165,8 @@ public final class SomniumBlocks {
     public static Block GIANT_LAMP;
     public static Block MUSIC_BOX;
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
+    public static Block DAWN_HUB;
+    public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
 
     /** Casarão dos Armários. */
     public static Block TORN_WALLPAPER, CHECKERED_TILES, PORCELAIN_TILES, PICTURE_FRAME, WARDROBE, BEDSIDE_TABLE, SMALL_MUSIC_BOX;
@@ -286,6 +289,8 @@ public final class SomniumBlocks {
             .lightLevel(state -> state.getValue(GiantLampBlock.LIT) && state.getValue(GiantLampBlock.PART) == 0 ? 15 : 0));
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
         MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
+        DAWN_HUB = block(registrar, "dawn_hub", DawnHubBlock::new, arena().mapColor(MapColor.GOLD));
+        DAWN_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("dawn_hub"), () -> new BlockEntityType<>(dev.somnium.boss.waker.DawnHubBlockEntity::new, Set.of(DAWN_HUB)));
 
         TORN_WALLPAPER = withItem(registrar, "torn_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
         CHECKERED_TILES = withItem(registrar, "checkered_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
