@@ -67,7 +67,7 @@ def owl():
     out(DATA + 'somnium/loot_table/entities/pillow_owl.json', {'type': 'minecraft:entity', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:slumber_feather'}]}], 'random_sequence': 'somnium:entities/pillow_owl'})
     def change(data):
         ambient = data['attributes']['minecraft:gameplay/natural_mob_spawns']['argument']['spawns_by_category']['ambient']
-        ambient[:] = [e for e in ambient if e['type'] != 'somnium:pillow_owl'] + [{'type': 'somnium:pillow_owl', 'count': 1, 'weight': 8}]
+        ambient[:] = [e for e in ambient if e['type'] != 'somnium:pillow_owl'] + [{'type': 'somnium:pillow_owl', 'count': 1, 'weight': 3}]
     edit(DATA + 'somnium/worldgen/biome/cloudgrove.json', change)
     for name in ('pillow_owl_spawn_egg', 'slumber_feather'):
         out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:item/' + name}}); out(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium:item/' + name}})

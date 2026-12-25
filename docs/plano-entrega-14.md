@@ -27,7 +27,7 @@
 - **Volta em névoa no tick**, não na inteligência: o jogo a desliga enquanto alguém conduz.
 - **Tesoura:** primeiro a lã, depois a sela.
 - **Ombro:** a Coruja usa a guarda do jogo, a mesma do papagaio, que já resolve sair, morrer e viajar. Só o desenho e o aviso ao cliente são do mod.
-- **Coruja não cai do ombro** em quedas, como o papagaio cairia: entre ilhas, ela nunca vigiaria. Sai na água, ao dormir ou quando se agacha e pula.
+- **Coruja não cai do ombro** em quedas, como o papagaio cairia: entre ilhas, ela nunca vigiaria. Sai na água, ao dormir ou quando se agacha e pula em chão firme. Com as Asas vestidas o gesto não vale: é o mesmo da decolagem.
 - **Coruja vai à Superfície** no ombro: o ombro acompanha o jogador, e é assim que ela chega ao poleiro de casa.
 - **Halo dos sinos** nas peças que já seguiam cada sino, e não na textura: os dois sinos dividem a mesma pintura.
 - **Pelúcia do Tecelão** contada por jogador, para quem já o venceu ganhar na próxima.

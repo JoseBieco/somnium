@@ -39,7 +39,7 @@ public class DreamSpawnGameTest {
 
     @GameTest
     public void listas(GameTestHelper helper) {
-        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1", "sleepwalker", "1-3"));
+        expect(helper, "cloudgrove", null, Map.of("cloud_allay", "1-2", "memory_firefly", "1-1", "pillow_owl", "1-1", "sleepwalker", "1-3"));
         expect(helper, "spectral_lavender_fields", null, Map.of("mist_ram", "2-4", "memory_firefly", "1-1"));
         helper.succeed();
     }

@@ -168,6 +168,7 @@ public class PillowOwlGameTest {
         var arena = NightmareArena.open(helper, 566);
         var owls = new java.util.ArrayList<PillowOwl>();
         ServerPlayer[] players = new ServerPlayer[4];
+        int[] settled = {0};
         for (int i = 0; i < 4; i++) {
             players[i] = arena.player(helper, -12 + i * 8, -10);
             PillowOwl owl = arena.spawn(SomniumEntities.PILLOW_OWL, -12 + i * 8, 1, 2);
@@ -175,11 +176,14 @@ public class PillowOwlGameTest {
             owls.add(owl);
         }
         WeaverGameTest.ticks(helper, now -> {
-            for (int i = 0; i < 4; i++) if (now == 104 + i) TestPlayers.leave(players[i]);
+            for (int i = 0; i < 4; i++) if (now == 104 + i) {
+                if (((OwlPerch) players[i]).somnium$owls() != 0) settled[0]++; // já no ombro: vai com ele
+                TestPlayers.leave(players[i]);
+            }
             if (now != 118) return;
             long left = owls.stream().filter(PillowOwl::isAlive).count();
             arena.close();
-            helper.assertTrue(left == 4, "sobraram " + left);
+            helper.assertTrue(left + settled[0] == 4 && left > 0, "sobraram " + left + ", no ombro " + settled[0]);
             helper.succeed();
         });
     }

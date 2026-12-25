@@ -133,7 +133,7 @@ public class PillowOwl extends ShoulderRidingEntity implements GeoEntity {
             double radius = Math.min(HEARING, NoiseRules.radius(player));
             if (radius > 0 && !isOwnedBy(player) && !player.isSpectator() && distanceToSqr(player) <= radius * radius) startle(player.position());
         }
-        entityData.set(ASLEEP, awakeFor == 0 && onGround() && !restless && (!isTame() || isOrderedToSit()));
+        entityData.set(ASLEEP, awakeFor == 0 && onGround() && !restless && (isTame() ? isOrderedToSit() : isPerch(level.getBlockState(getOnPos()))));
         if (--featherTime > 0) return;
         featherTime = nextFeather();
         spawnAtLocation(level, SomniumItems.SLUMBER_FEATHER);

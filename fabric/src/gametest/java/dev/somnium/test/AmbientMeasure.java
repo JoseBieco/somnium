@@ -22,6 +22,7 @@ public class AmbientMeasure implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         Map<String, Integer> seen = new TreeMap<>();
         try (var world = context.worldBuilder().adjustSettings(settings -> settings.setSeed("coruja")).create()) {
+            world.getServer().runCommand("gamerule spawn_mobs true");
             context.runOnClient(mc -> { mc.options.renderDistance().set(8); mc.options.broadcastOptions(); });
             world.getServer().runOnServer(server -> {
                 ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
