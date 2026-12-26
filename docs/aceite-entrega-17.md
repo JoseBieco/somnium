@@ -37,7 +37,7 @@ Na primeira de cinco rodadas da luta com o Despertador, um dos Toques não deixo
 
 ## Shader e JEI
 
-Sodium, Iris com o Complementary Reimagined e JEI, todos juntos, sem erro do mod. Fotos dos três chefes, dos lugares novos e dos companheiros. O Observatório com shader não saiu na foto, que foi tirada antes de o mundo carregar, e o Tecelão só foi fotografado sem ele. O Hall e o corredor do Casarão ficam bem mais escuros com esse pacote. O JEI mostra as 85 receitas de bancada e as 11 de ferraria.
+Sodium, Iris com o Complementary Reimagined e JEI, todos juntos, sem erro do mod. Fotos em `conceitos/fotos-com-shader.png`: os dois chefes novos, os lugares novos e os companheiros. Na do quarto falso a câmera estava dentro do teto, por isso se vê o lado de fora; com o jogador no chão ele é fechado. O Observatório com shader não saiu na foto, que foi tirada antes de o mundo carregar, e o Tecelão só foi fotografado sem ele. O Hall e o corredor do Casarão ficam bem mais escuros com esse pacote. O JEI mostra as 85 receitas de bancada e as 11 de ferraria.
 
 ## Revisão independente
 
