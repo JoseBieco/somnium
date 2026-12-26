@@ -38,4 +38,12 @@
 - `awakening_portal` ganhou `axis`: sem ele, a película some quando a ilha nasce girada. O arco da Clareira verdadeira usa o valor padrão.
 - O relevo que sobra sob o gramado vira relva e terra do Sonho até 4 blocos, mesmo onde havia pedra do Pesadelo.
 - Para o acabamento: as partículas do Pesadelo ainda aparecem dentro dos quartos; sons próprios; objetos no Blockbench; prêmio e página solta 9.
-- `paradoAindaDaLa` (Carneiro) falhou uma vez em quatro execuções, sem causa achada. Olhar de novo no fim da entrega.
+- `paradoAindaDaLa` (Carneiro) falhou uma vez em quatro execuções: ver o aceite.
+
+## Decisões do acabamento
+- Vinte modelos feitos no Blockbench (`docs/modelos/false_*.bbmodel`). `falso.py` os converte; o que se mexe (mostrador, rosto, chama, vapor, vista) continua em textura própria.
+- O relógio certo bate uma vez por segundo, e o errado, duas vezes e meia: dá para achá-lo de ouvido.
+- O baú do corredor é um bloco próprio: paga uma vez a cada um, só com a terceira porta aberta. Os baús dos quartos são cenário e não estudam a página.
+- Um toque a menos de 6 ticks do anterior não conta: com o botão preso, o jogo repete o toque e desfazia o conserto.
+- Quem está no corredor ou na escada sempre encontra a saída do gramado aberta, por onde quer que tenha entrado.
+- A página `false_clearing` fica no fim da lista do Diário: o registro da última página guarda a posição.

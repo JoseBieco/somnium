@@ -220,9 +220,10 @@ public class PillowOwlGameTest {
                 press(player, false, false);
             }
             if (at != 24) return;
+            String company = arena.company(player);
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(log.toString().equals("true true false "), log.toString());
+            helper.assertTrue(log.toString().equals("true true false "), log + company);
             helper.succeed();
         });
     }

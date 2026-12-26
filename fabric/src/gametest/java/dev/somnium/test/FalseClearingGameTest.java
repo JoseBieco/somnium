@@ -36,9 +36,12 @@ public class FalseClearingGameTest {
     private record Site(ServerLevel plane, StructureStart start, FalseHeartBlockEntity heart, ServerPlayer player) {
         static Site open(GameTestHelper helper, int slot, Rotation door) {
             ServerLevel plane = StructureSite.plane(helper);
-            BlockPos center = new BlockPos(16000 + slot * 160, 110, -3000);
+            BlockPos center = new BlockPos(16000 + slot * 160, 110, -12000);
             var start = new StructureStart(StructureSite.structure(plane, ID).value(), ChunkPos.containing(center), 0, new PiecesContainer(FalseClearingStructure.clearing(plane.getStructureTemplateManager(), center, door)));
+            for (var chunk : StructureSite.chunks(start)) plane.getChunk(chunk.x(), chunk.z());
+            long began = System.nanoTime();
             for (var chunk : StructureSite.chunks(start)) StructureSite.place(plane, start, chunk);
+            System.out.println("MEDE geração da Clareira falsa: " + (System.nanoTime() - began) / 1_000_000 + " ms em " + StructureSite.chunks(start).size() + " chunks");
             NightmareArena.await(plane, StructureSite.chunks(start).stream().map(ChunkPos::getWorldPosition).toArray(BlockPos[]::new));
             var heart = (FalseHeartBlockEntity) plane.getBlockEntity(center.below());
             heart.tick(plane);
@@ -188,6 +191,78 @@ public class FalseClearingGameTest {
             TestPlayers.leave(second);
             site.close();
         }
+        helper.succeed();
+    }
+
+    /** Segurar o botão repete o toque a cada 4 ticks: o segundo não pode desfazer o primeiro. */
+    @GameTest(maxTicks = 200)
+    public void botaoPreso(GameTestHelper helper) {
+        var site = Site.open(helper, 10, Rotation.NONE);
+        var heart = site.heart;
+        try {
+            heart.fall(site.player);
+            Odd first = heart.wrong(1).iterator().next();
+            var rest = heart.wrong(1);
+            rest.remove(first);
+            BlockPos pos = heart.in(1, first.spots.getFirst()), bed = heart.in(0, Odd.BED.spots.getFirst());
+            for (int i = 0; i < 3; i++) open(site.player, pos);
+            helper.assertTrue(heart.wrong(1).equals(rest), "segurar mexeu nos erros: de " + rest + " para " + heart.wrong(1));
+            BlockPos before = site.where();
+            for (int i = 0; i < 4; i++) open(site.player, bed);
+            helper.assertTrue(site.where().equals(before), "segurar na cama tirou do quarto: " + site.where());
+        } finally { site.close(); }
+        helper.succeed();
+    }
+
+    /** A porta não ouve redstone nem depende do chão, e um balde não apaga os objetos. */
+    @GameTest(maxTicks = 200)
+    public void quartoFirme(GameTestHelper helper) {
+        var site = Site.open(helper, 11, Rotation.NONE);
+        var heart = site.heart;
+        try {
+            BlockPos door = heart.door(2);
+            site.plane.setBlockAndUpdate(door.offset(1, 0, 0), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            helper.assertTrue(!heart.isOpen(2), "a redstone abriu a porta");
+            site.plane.setBlockAndUpdate(door.below(), Blocks.AIR.defaultBlockState());
+            helper.assertTrue(site.plane.getBlockState(door).is(SomniumBlocks.FALSE_DOOR), "sem o chão, a porta sumiu");
+            for (Odd odd : Odd.values()) helper.assertTrue(!site.plane.getBlockState(heart.in(0, odd.spots.getFirst())).canBeReplaced(net.minecraft.world.level.material.Fluids.WATER), "um balde apaga " + odd);
+        } finally { site.close(); }
+        helper.succeed();
+    }
+
+    /** Quem cai pelo arco nunca chega dentro de um bloco nem sobre um buraco. */
+    @GameTest(maxTicks = 200)
+    public void chegadaSegura(GameTestHelper helper) {
+        var site = Site.open(helper, 12, Rotation.NONE);
+        var heart = site.heart;
+        try {
+            BlockPos spot = heart.in(0, new BlockPos(2, 1, 3));
+            site.plane.setBlockAndUpdate(spot.above(), Blocks.STONE.defaultBlockState());
+            heart.fall(site.player);
+            helper.assertTrue(free(site), "chegou dentro da pedra em " + site.where());
+            for (BlockPos pos : BlockPos.betweenClosed(spot.offset(-2, -2, -2), spot.offset(2, 2, 2))) site.plane.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            heart.fall(site.player);
+            helper.assertTrue(free(site), "chegou sobre um buraco em " + site.where());
+        } finally { site.close(); }
+        helper.succeed();
+    }
+
+    private static boolean free(Site site) {
+        BlockPos feet = site.where();
+        return site.plane.noCollision(site.player) && site.plane.getBlockState(feet.below()).isFaceSturdy(site.plane, feet.below(), net.minecraft.core.Direction.UP);
+    }
+
+    /** Reiniciar os quartos não fecha o gramado sobre quem está na escada. */
+    @GameTest(maxTicks = 200)
+    public void escadaNaoSepulta(GameTestHelper helper) {
+        var site = Site.open(helper, 13, Rotation.NONE);
+        var heart = site.heart;
+        try {
+            for (int x = -8; x <= -7; x++) for (int z = -7; z <= -5; z++) site.plane.setBlockAndUpdate(heart.at(x, 0, z), Blocks.AIR.defaultBlockState());
+            site.stand(-7, -1, -6);
+            heart.tick(site.plane);
+            helper.assertTrue(site.plane.getBlockState(heart.at(-7, 0, -6)).isAir(), "o gramado fechou sobre o jogador");
+        } finally { site.close(); }
         helper.succeed();
     }
 

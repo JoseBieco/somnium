@@ -254,6 +254,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(TAMED_HEALTH);
         setHealth(TAMED_HEALTH);
         setPersistenceRequired();
+        setNoAi(false); // o da Clareira falsa é estátua até alguém fazer amizade
         getNavigation().stop();
         if (level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.4, getZ(), 7, 0.4, 0.2, 0.4, 0);
         playSound(SomniumSounds.of("entity.mist_ram.ambient"), 1, 1.3F);

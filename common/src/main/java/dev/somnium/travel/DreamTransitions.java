@@ -47,6 +47,7 @@ public final class DreamTransitions {
     private static void tickPortal(ServerPlayer player) {
         var inside = player.level().getBlockState(player.blockPosition());
         boolean lie = inside.is(SomniumBlocks.FALSE_AWAKENING_PORTAL);
+        if (lie && player.isSpectator()) return;
         if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
         else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) {
             if (!lie) leave(player);

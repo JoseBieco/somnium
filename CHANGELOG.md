@@ -1,5 +1,15 @@
 # Histórico
 
+## 2.0.0-alpha.7
+
+O Falso Despertar. Longe do centro, no Pesadelo, há uma Clareira quase igual à verdadeira, só em áreas novas do mundo.
+
+- **A Clareira falsa:** runas espelhadas, quatro árvores idênticas, um Carneiro que não se mexe, silêncio e passos que voltam meio segundo depois. O arco dela não acorda ninguém.
+- **Três quartos:** um, dois e três objetos errados, entre nove, sorteados a cada visita. Tocar no errado conserta; tocar no certo muda os erros de lugar. Nada fere.
+- **Sempre há saída:** a porta se abre sozinha depois de 2 minutos no quarto, e deitar na cama devolve ao gramado. No fim há uma escada e um arco de verdade.
+- **Prêmio, uma vez por jogador em cada Clareira falsa:** Cristais de Vigília, às vezes um livro de Despertar II ou III, e a página solta 9, que encerra a história do Diário.
+- **Diário:** a página do lugar só aparece para quem já caiu no truque.
+
 ## 2.0.0-alpha.6
 
 O Diário de Sonhos, que conta o que você já descobriu sem estragar o que falta. Vale também em mundos já começados.

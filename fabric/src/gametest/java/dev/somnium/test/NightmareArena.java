@@ -21,6 +21,11 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
     private static final int HALF = 20;
 
     /** Cada teste usa um {@code slot} só dele. */
+    /** Para a mensagem de uma falha: quem mais está na arena, e o que feriu o jogador. */
+    String company(ServerPlayer player) {
+        return "; por perto " + level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(floor).inflate(32)).stream().map(mob -> mob.getType().toShortString() + " " + mob.blockPosition().subtract(floor).toShortString()).toList() + ", dano " + player.getLastDamageSource() + ", vida " + player.getHealth();
+    }
+
     static NightmareArena open(GameTestHelper helper, int slot) {
         ServerLevel plane = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         return build(plane, new BlockPos(slot * 320, 200, -3000));
@@ -39,6 +44,8 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
     private static NightmareArena build(ServerLevel plane, BlockPos floor) {
         var arena = new NightmareArena(plane, floor);
         arena.force(true);
+        // Um hostil que nascesse por acaso feria quem está na arena, e o teste falhava uma vez em cinco.
+        plane.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS, false, plane.getServer());
         for (BlockPos pos : BlockPos.betweenClosed(arena.floor.offset(-HALF, 0, -HALF), arena.floor.offset(HALF, 0, HALF)))
             plane.setBlock(pos, SomniumBlocks.INSOMNIA_BRICKS.defaultBlockState(), 2 | 16);
         await(plane, floor.offset(-HALF, 0, -HALF), floor.offset(HALF, 0, -HALF), floor.offset(-HALF, 0, HALF), floor.offset(HALF, 0, HALF));

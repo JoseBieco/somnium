@@ -246,9 +246,10 @@ public class BogeymanRewardGameTest {
                 after[0] = Math.min(after[0], mob[0].position().distanceTo(Vec3.atCenterOf(lamp)));
             }
             if (now < 900 && after[0] >= 7) return;
+            String company = arena.company(player) + ", fantasma em " + mob[0].position().subtract(Vec3.atLowerCornerOf(arena.floor())) + ", vivo " + mob[0].isAlive();
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(closest[0] >= 7.9 && closest[0] < 11 && after[0] < 7, "aceso, chegou a " + closest[0] + "; apagado, a " + after[0]);
+            helper.assertTrue(closest[0] >= 7.9 && closest[0] < 11 && after[0] < 7, "aceso, chegou a " + closest[0] + "; apagado, a " + after[0] + company);
             helper.succeed();
         });
     }

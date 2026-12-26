@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import dev.somnium.travel.SafeSpot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
@@ -48,7 +49,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
     public static final int ROOMS = 3, DOOR_TICKS = 2400, EMPTY_TICKS = 200;
     /** O piso dos quartos, contado do gramado, e a distância de um quarto ao outro. */
     public static final int FLOOR = -14, STEP = 10;
-    private static final int FLICKER_TICKS = 30, ASK_TICKS = 200, DARK_TICKS = 50, HUSH_TICKS = 60, REACH = 24, HUSH_REACH = 26, HUSH_TOP = 30;
+    private static final int FLICKER_TICKS = 30, ASK_TICKS = 200, HELD_TICKS = 6, DARK_TICKS = 50, HUSH_TICKS = 60, REACH = 24, HUSH_REACH = 26, HUSH_TOP = 30;
     private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     /** Consertados nesta visita: não voltam a errar nos quartos seguintes. */
@@ -56,6 +57,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
     private final int[] waited = new int[ROOMS];
     private final int[] flicker = new int[ROOMS];
     private final Map<UUID, Long> asked = new HashMap<>();
+    private final Map<UUID, Long> touched = new HashMap<>();
     /** Quem já tirou o prêmio desta Clareira. */
     private final Set<UUID> paid = new HashSet<>();
     private boolean built, visited;
@@ -107,8 +109,10 @@ public class FalseHeartBlockEntity extends BlockEntity {
     /** @return -1 fora dos três quartos */
     private int room(BlockPos pos) {
         if (!isInside(pos)) return -1;
-        int z = local(pos).getZ();
-        return z < -15 ? -1 : Math.min(ROOMS - 1, (15 - z) / STEP);
+        BlockPos at = local(pos);
+        int z = at.getZ();
+        // A escada sobe por trás da parede do terceiro quarto.
+        return z < -15 || at.getX() < -5 ? -1 : Math.min(ROOMS - 1, (15 - z) / STEP);
     }
 
     private List<ServerPlayer> dreamers(ServerLevel level) { return level.getPlayers(player -> player.isAlive() && !player.isSpectator() && isInside(player.blockPosition())); }
@@ -143,9 +147,18 @@ public class FalseHeartBlockEntity extends BlockEntity {
     private void move(ServerPlayer player, BlockPos to, float yaw) {
         player.stopRiding();
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DARK_TICKS, 0, false, false, false));
-        Vec3 feet = Vec3.atBottomCenterOf(to);
+        Vec3 feet = SafeSpot.near(player.level(), to).orElseGet(() -> clear(player.level(), to));
         player.teleportTo(player.level(), feet.x, feet.y, feet.z, Set.of(), yaw + turn().ordinal() * 90, 0, true);
         player.resetFallDistance();
+    }
+
+    /** O que se construiu ali fica, a menos que não sobre onde pôr os pés. */
+    private Vec3 clear(ServerLevel level, BlockPos feet) {
+        level.destroyBlock(feet, true);
+        level.destroyBlock(feet.above(), true);
+        BlockPos floor = feet.below();
+        if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)) level.setBlockAndUpdate(floor, (floor.getY() < worldPosition.getY() ? Blocks.OAK_PLANKS : SomniumBlocks.DREAM_GRASS_BLOCK).defaultBlockState());
+        return Vec3.atBottomCenterOf(feet);
     }
 
     /** Um erro no primeiro quarto, dois no segundo, três no terceiro, sem repetir. */
@@ -199,6 +212,13 @@ public class FalseHeartBlockEntity extends BlockEntity {
             BlockState state = level.getBlockState(pos);
             if (open ? state.is(SomniumBlocks.DREAM_GRASS_BLOCK) || state.is(SomniumBlocks.DREAM_DIRT) : state.isAir()) level.setBlockAndUpdate(pos, (open ? Blocks.AIR : SomniumBlocks.DREAM_GRASS_BLOCK).defaultBlockState());
         }
+    }
+
+    /** Com o botão preso, o jogo repete o toque a cada 4 ticks, e o segundo desfaria o primeiro. */
+    boolean isHeld(ServerPlayer player) {
+        long now = player.level().getGameTime();
+        Long before = touched.put(player.getUUID(), now);
+        return before != null && now - before < HELD_TICKS;
     }
 
     public void touch(ServerPlayer player, BlockPos pos) {
@@ -276,6 +296,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
         }
         empty = 0;
         if (!visited) begin(level); // entrou cavando
+        // Quem está no corredor ou na escada, por onde quer que tenha entrado, sempre pode subir.
+        if (dreamers.stream().anyMatch(player -> room(player.blockPosition()) < 0)) lid(level, true);
         for (int room = 0; room < ROOMS; room++) {
             int here = room;
             var inside = dreamers.stream().filter(player -> room(player.blockPosition()) == here).toList();

@@ -257,9 +257,10 @@ public class RamRidingGameTest {
             double walked = 0;
             for (int i = 0; i < flock.size(); i++) walked = Math.max(walked, flock.get(i).position().distanceTo(spots.get(i)));
             boolean all = flock.stream().allMatch(MistRam::isStaying);
+            String company = arena.company(player);
             TestPlayers.leave(player);
             arena.close();
-            helper.assertTrue(grown && all && walked < 1.5, "recuperou " + grown + ", todos parados " + all + ", andou " + walked + ": de " + spots + " para " + flock.stream().map(MistRam::position).toList());
+            helper.assertTrue(grown && all && walked < 1.5, "recuperou " + grown + ", todos parados " + all + ", andou " + walked + ": de " + spots + " para " + flock.stream().map(MistRam::position).toList() + ", vidas " + flock.stream().map(MistRam::getHealth).toList() + company);
             helper.succeed();
         });
     }

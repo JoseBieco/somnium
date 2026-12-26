@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -66,9 +67,13 @@ public class OddBlock extends HorizontalDirectionalBlock {
         };
     }
 
+    /** Sem colisão, o jogo deixaria um balde apagar o objeto. */
+    @Override
+    protected boolean canBeReplaced(BlockState state, Fluid fluid) { return false; }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server && player instanceof ServerPlayer dreamer) FalseHeartBlockEntity.near(server, pos).ifPresent(heart -> heart.touch(dreamer, pos));
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer dreamer) FalseHeartBlockEntity.near(server, pos).filter(heart -> !heart.isHeld(dreamer)).ifPresent(heart -> heart.touch(dreamer, pos));
         return InteractionResult.SUCCESS;
     }
 }

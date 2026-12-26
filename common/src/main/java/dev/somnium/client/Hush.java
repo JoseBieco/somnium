@@ -3,6 +3,7 @@ package dev.somnium.client;
 import dev.somnium.registry.SomniumEffects;
 import java.util.ArrayDeque;
 import java.util.Queue;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
@@ -15,6 +16,7 @@ public final class Hush {
     private static final int LATE = 10;
     private static final Queue<Step> STEPS = new ArrayDeque<>();
     private static int walked;
+    private static boolean hushed;
 
     private record Step(int tick, Vec3 at, BlockSoundSet sound) {}
 
@@ -26,7 +28,14 @@ public final class Hush {
         int now = (int) player.moveDist;
         boolean stepped = now != walked;
         walked = now;
-        if (!on(player)) {
+        boolean begins = on(player) && !hushed;
+        hushed = on(player);
+        // A música que já tocava não para sozinha; e, ao voltar ao mundo, a contagem dos passos recomeça.
+        if (begins) {
+            Minecraft.getInstance().getMusicManager().stopPlaying();
+            STEPS.clear();
+        }
+        if (!hushed) {
             STEPS.clear();
             return;
         }
