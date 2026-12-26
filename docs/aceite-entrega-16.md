@@ -8,7 +8,7 @@
 | Vagalumes não guiam até ela | Provado: `osSinaisDaIlha` |
 | Dois jogadores no mesmo quarto veem os mesmos erros | Por construção: o erro é um estado do bloco, igual para todos. Não foi jogado a dois |
 | Sair do jogo dentro de um quarto e voltar: continua lá, com saída possível | Gravar e ler provado (`tempoEReinicio`); a escada aberta a quem volta, também (`escadaNaoSepulta`). Sair e entrar de verdade não foi testado |
-| Os nove erros se distinguem em foto, sem zoom | `conceitos/falso-despertar-pronto.png` mostra oito; a planta aparece só na foto certa do quarto inteiro. À espera do olhar do autor |
+| Os nove erros se distinguem em foto, sem zoom | `conceitos/falso-despertar-pronto.png` mostra os nove. À espera do olhar do autor |
 | Do arco à saída sem quebrar nem pôr bloco | Provado nos quatro giros: `percurso` |
 | A Clareira verdadeira, a página e o caminho continuam iguais | Os testes dela passam sem mudança |
 | Prêmio, uma vez por jogador em cada Clareira falsa | Provado com dois jogadores simulados: `premio` |
