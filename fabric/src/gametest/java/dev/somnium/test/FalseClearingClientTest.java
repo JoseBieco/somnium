@@ -43,6 +43,18 @@ public class FalseClearingClientTest implements FabricClientGameTest {
             world.getServer().runOnServer(server -> heart(server.getLevel(Somnium.INSOMNIA_PLANE)).fall(server.getPlayerList().getPlayers().getFirst()));
             client.waitTicks(70);
             client.takeScreenshot("falso_acordou");
+            // No inventário só pode aparecer a Coragem: o Silêncio entregaria o truque.
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(dev.somnium.registry.SomniumEffects.COURAGE, 600));
+            });
+            client.waitTicks(10);
+            client.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+            client.waitTicks(5);
+            if (!client.computeOnClient(mc -> Hush.on(mc.player))) throw new AssertionError("sem silêncio, a foto do inventário não prova nada");
+            client.takeScreenshot("falso_inventario");
+            client.runOnClient(mc -> mc.gui.setScreen(null));
             // Tudo certo e tudo errado, lado a lado, em cada canto e em cada hora.
             for (boolean wrong : new boolean[] {false, true}) {
                 String tail = wrong ? "_errado" : "_certo";

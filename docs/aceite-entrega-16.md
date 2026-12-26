@@ -36,6 +36,8 @@ Nenhum ponto crítico. Corrigido:
 | O Carneiro parado, depois de manso, nunca andava | Volta a se mexer ao ganhar confiança | Sem teste |
 | A última página do Diário mudava de lugar em mundos anteriores | A página nova foi para o fim da lista | Sem teste |
 
+Achado pelo autor ao jogar: o efeito escondido do silêncio aparecia no inventário, com a textura faltando. Ele não aparece mais ali; os outros efeitos, sim. Conferido em foto por `FalseClearingClientTest`.
+
 Ficam como estão:
 
 - Entrar de novo logo depois de sair pelo arco do fim pode encontrar os quartos ainda resolvidos.
