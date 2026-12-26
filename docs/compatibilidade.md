@@ -1,8 +1,18 @@
 # Compatibilidade e desempenho
 
-Medido em 2026-12-23, na branch da Entrega 6 (1.0), com o jar de produção. A medição de cinco jogadores da 1.1 está em `aceite-entrega-10.md`; os outros mods não foram testados de novo na 1.1.
+As medidas da 2.0 são de 26/12/2026, com o jar de produção; as da 1.0, de 23/12/2026, ficam abaixo. A de cinco jogadores da 1.1 está em `aceite-entrega-10.md`.
 
-## Cinco jogadores
+## 2.0
+
+**Outros mods.** Servidor dedicado e um cliente com Sodium 0.9.4, Iris 1.12.5 com o Complementary Reimagined r5.10.1, JEI 32.5.0.18 e MezzConfig 0.7.6, todos juntos. O mod abriu sem erro. Os três chefes, os lugares novos e os companheiros aparecem com o shader. O JEI mostra as 85 receitas de bancada e as 11 de ferraria. Com o shader, o Hall e o corredor do Casarão ficam bem mais escuros. Xaero's Minimap e Mod Menu não foram testados de novo.
+
+**Desempenho.** Servidor dedicado, cinco jogadores simulados: um lutando com o Despertador, um com o Bicho-Papão, um na Clareira falsa e dois andando. Em 70 segundos, 20,0 TPS em média e 19,9 na pior janela de 5 segundos; 19,6 ms por tick em média, 32,3 no p95 e 46,3 no pior. O limite é 50 ms. O custo de rede com cinco pessoas não foi medido.
+
+**Mundo da 1.1.** Um mundo criado com o jar da 1.1.0, com um lugar de cada tipo, 112 itens, 59 blocos e 12 criaturas, abre na 2.0 sem perder nada.
+
+**Tamanho do jar.** 7,8 MB na 1.1.0 e 14,7 MB na 2.0.0.
+
+## Cinco jogadores (1.0)
 
 Servidor dedicado com 1,3 GB, dois clientes reais e três jogadores simulados, cada um numa região: arena com o Tecelão na fase 3, Floresta da Paralisia, Bosque de Nuvens, Campos de Lavanda e Abismo.
 
@@ -23,7 +33,7 @@ Testado numa **cópia**: servidor sem o Somnium, jogador que tinha saído do jog
 - **Quem saiu dentro do Plano aparece na Superfície nas mesmas coordenadas.** Pode ser no ar, dentro de pedra ou abaixo do mundo. Volte à Superfície pelo portal antes de remover o mod.
 - Faça uma cópia do mundo antes. Salvar sem o mod apaga de vez o que era dele.
 
-## Outros mods
+## Outros mods (1.0)
 
 Testado em 23/12/2026 num servidor dedicado, com cada mod sozinho e com todos juntos. Em cada rodada: a Névoa por fora e por dentro, os olhos dos mobs no escuro, o contorno da Lucidez, a fase 3 do Tecelão, a bancada e a lista de mods. Nenhuma rodada caiu nem registrou erro do Somnium.
 

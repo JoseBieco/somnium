@@ -194,7 +194,7 @@ public class FalseClearingGameTest {
         helper.succeed();
     }
 
-    /** Contam a escada e o arco do fim. A cama, ou cavar até o corredor sem ter caído no truque, não. */
+    /** Contam a escada e o arco do fim, com os três quartos resolvidos. A cama, ou cavar até o corredor, não. */
     @GameTest(maxTicks = 200)
     public void aindaEstouSonhando(GameTestHelper helper) {
         var site = Site.open(helper, 13, Rotation.CLOCKWISE_90);
@@ -202,7 +202,8 @@ public class FalseClearingGameTest {
         var log = new StringBuilder();
         try {
             int[][] stair = {{0, -13, -18}, {-7, -1, -7}, {-7, 1, -4}}, bed = {{0, -13, -18}, {0, -13, -8}, {0, 1, 8}};
-            for (int[][] way : new int[][][] {stair, null, bed, stair}) {
+            for (int[][] way : new int[][][] {stair, null, bed, stair, stair}) {
+                if (log.toString().split(" ").length == 4) for (int room = 0; room < 3; room++) site.solve(room);
                 if (way == null) heart.fall(site.player);
                 else for (int[] at : way) {
                     site.stand(at[0], at[1], at[2]);
@@ -215,7 +216,7 @@ public class FalseClearingGameTest {
             for (int i = 0; i < 200 && site.player.level() == site.plane; i++) dev.somnium.travel.DreamTransitions.tick(site.player);
             log.append(site.player.level() != site.plane).append(' ').append(AdvancementGameTest.has(site.player, "still_dreaming"));
         } finally { site.close(); }
-        helper.assertTrue(log.toString().equals("false false false true true true"), "cavando, caindo, pela cama, pela escada, acordou, pelo arco: " + log);
+        helper.assertTrue(log.toString().equals("false false false false true true true"), "cavando, caindo, pela cama, cavando depois de cair, pela escada, acordou, pelo arco: " + log);
         helper.succeed();
     }
 

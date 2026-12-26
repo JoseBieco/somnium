@@ -70,3 +70,12 @@ Ficam como estão:
 - **Regras escolhidas:** a vida do chefe é fixada no começo da luta. Sair do Quarto por mais de 10 segundos a recomeça. Quem lutou e saiu recebe a parte dele. As paredes da Torre se quebram. Qualquer um monta um Carneiro selado. A segunda queda no vazio em um minuto mata. Com as Asas, a Coruja só desce na água ou ao dormir. A pista 3 nomeia a Sentinela.
 - **Do próprio jogo:** um Casarão na borda do que já foi explorado pode nascer cortado.
 - **Raras ou pequenas:** só um Esconde-esconde se a vida despencar entre dois ataques. Barcos, ou qualquer bloco com `mobGriefing` desligado, tapam os esconderijos. Quartos da alpha.1 não servem para a luta. No Criativo, lutar com os dois chefes novos não conta no Diário, e a página solta sem número pode abrir na folha errada. O livro lembra a página ao trocar de mundo. "Vista N vezes" sobe ao alternar o olhar entre dois da mesma espécie.
+
+## Decisões das provas, dos textos e da revisão (tarefas 7 a 9)
+- **Mundo da 1.1:** a prova foi feita com a alpha.7. Depois dela só mudaram o Cabide do Papão, a conquista "Ainda Estou Sonhando", o número da versão e três desenhos do Diário, que nada têm com mundos antigos.
+- **Dois jogadores:** servidor dedicado e dois clientes no mesmo computador. Dois computadores ficam para o autor.
+- **Shader:** só o pacote que já estava aqui. Xaero e Mod Menu não foram abertos de novo com a 2.0.
+- **Cabide do Papão sem chão embaixo:** o item fica parado no ar, no ponto do lançamento, por até o dobro do tempo comum. Levá-lo a um chão qualquer poderia deixá-lo longe demais para ser achado.
+- **"Ainda Estou Sonhando":** pede os três quartos resolvidos. Entrar no corredor do fim por um amigo ainda conta.
+- **Fotos do README:** sem shader, para mostrar o que o jogador vê ao instalar só o mod. As noturnas foram clareadas, como as da 1.1.
+- **`main`, etiqueta `v2.0.0` e publicação:** só com o sim do autor.

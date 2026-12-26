@@ -274,4 +274,26 @@ public class BogeymanRewardGameTest {
             helper.succeed();
         });
     }
+
+    /** Lançado de quem já estava sobre o vazio, não há chão onde cair: fica no ar, à espera. */
+    @GameTest(maxTicks = 200)
+    public void cabideLancadoDoVazioFicaNoAr(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 642);
+        var player = thrower(helper, arena);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                var over = arena.at(30, 1, 0);
+                player.teleportTo(over.x, over.y, over.z);
+                fling(player);
+            }
+            if (now == 7) TestPlayers.leave(player);
+            if (now != 100) return;
+            var items = dropped(arena);
+            String where = items.stream().map(item -> item.position().subtract(arena.at(30, 1, 0)).toString()).toList().toString();
+            boolean safe = items.size() == 1 && items.getFirst().position().distanceTo(arena.at(30, 1, 0)) < 4;
+            arena.close();
+            helper.assertTrue(safe, "no ar: " + where);
+            helper.succeed();
+        });
+    }
 }

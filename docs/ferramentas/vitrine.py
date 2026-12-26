@@ -75,6 +75,7 @@ def recipe(name): return json.load(open(f'{DATA}recipe/{name}.json', encoding='u
 def crafting(name):
     data = recipe(name)
     result = data['result']['id']
+    if 'ingredients' in data: data |= {'pattern': ['abc'[:len(data['ingredients'])]], 'key': dict(zip('abc', data['ingredients']))}
     rows = [row.ljust(3) for row in data['pattern']]
     rows = rows + ['   '] * (3 - len(rows))
     image, draw = panel(760, 346, label(result))
@@ -167,7 +168,7 @@ def banner():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name in ('nightmare_bed', 'dream_catcher', 'spectral_hand_bell', 'dream_hourglass', 'return_pendulum', 'cloud_mantle', 'astral_clock'): crafting(name)
+    for name in ('nightmare_bed', 'dream_catcher', 'spectral_hand_bell', 'dream_hourglass', 'return_pendulum', 'cloud_mantle', 'astral_clock', 'cloud_saddle', 'dream_journal'): crafting(name)
     smithing('smithing-wakefulness.png', 'Wakefulness gear (Lunarite or Umbrite base)', [f'wakefulness_{p}_smithing' for p in ('sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'spear', 'helmet', 'chestplate', 'leggings', 'boots')])
     catalogue('ore-gear.png', 'Lunarite and Umbrite gear', [f'{m}_{p}' for m in ('lunarite', 'umbrite') for p in 'sword pickaxe axe shovel hoe spear helmet chestplate leggings boots'.split()], 5)
     smithing('smithing-twilight-wings.png', 'Twilight Wings (Smithing Table)', ['twilight_wings'])
@@ -175,10 +176,13 @@ if __name__ == '__main__':
     catalogue('blocks-dream.png', 'The Dream', dream('grass_block dirt stone log leaves sapling') + ['lunarite_ore', 'dense_cloud', 'dream_wool', 'dream_tall_grass', 'spectral_lavender', 'giant_spectral_lavender', 'light_strand'])
     catalogue('blocks-nightmare.png', 'The Nightmare', ['insomnia_stone', 'umbrite_ore', 'wakefulness_ore', 'time_sand', 'solid_mist', 'stone_gear', 'spectral_cobweb'] + para('log branch') + ['pale_fingers', 'sleepless_eye', 'clock_hand', 'weaver_head'])
     catalogue('blocks-building.png', 'Building sets', dream('planks stairs slab fence fence_gate door trapdoor button pressure_plate wood') + ['stripped_dream_log', 'stripped_dream_wood'] + para('planks stairs slab fence wood') + ['polished_insomnia_stone', 'insomnia_bricks', brick + '_stairs', brick + '_slab', brick + '_wall'])
+    catalogue('blocks-manor-tower.png', 'The Manor and the Dawn Tower', 'striped_wallpaper faded_wallpaper torn_wallpaper patchwork letter_block checkered_tiles porcelain_tiles lit_window dawn_bricks dawn_brick_stairs dawn_brick_slab dawn_brick_wall chiseled_dawn_bricks dawn_pillar dawn_glass enamel_block brass_block brass_grate brass_trim brass_lamp clock_face'.split(), 7)
+    catalogue('furniture.png', 'Furniture and plushes', 'wardrobe bedside_table small_music_box picture_frame night_light alarm_clock bogeyman_hood weaver_plush waker_plush bogeyman_plush mist_ram_plush owl_plush sentinel_plush'.split(), 7)
+    catalogue('items-journey.png', 'What the new bosses and friends give', 'bogeyman_hanger winding_key cloud_saddle slumber_feather patched_bear dream_journal loose_page'.split(), 7)
     catalogue('items-materials.png', 'Materials', ['raw_lunarite', 'lunarite_ingot', 'raw_umbrite', 'umbrite_ingot', 'wakefulness_crystal', 'wakefulness_essence', 'stellar_membrane', 'spectral_gear', 'weaver_spindle', 'music_disc_insomnia'])
-    for name in ('cloud_allay', 'mist_ram', 'memory_firefly', 'sleepwalker', 'sleepless_ram'): portrait(name, (150, 190, 240))
+    for name in ('cloud_allay', 'mist_ram', 'memory_firefly', 'pillow_owl', 'patched_bear', 'sleepwalker', 'sleepless_ram'): portrait(name, (150, 190, 240))
     for name in ('abyssal_phantom', 'crawling_phantom', 'distorted_vex', 'paralysis_sentinel', 'pendulum_specter', 'bark_eye', 'cuckoo', 'nightmare_weaver'): portrait(name, (150, 90, 210))
     gear()
     for path in glob.glob(IN + '*-*.png'): photo(os.path.basename(path)[:-4])
-    banner()
+    if os.path.exists(IN + 'biome-spectral-lavender-fields.png'): banner()
     print(len(os.listdir(OUT)), 'imagens,', sum(os.path.getsize(OUT + f) for f in os.listdir(OUT)) // 1024, 'KB')

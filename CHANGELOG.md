@@ -1,5 +1,28 @@
 # Histórico
 
+## 2.0.0
+
+"Sonhos Recorrentes": dois chefes novos com as casas deles, uma montaria, um Diário com a história e um lugar que engana. Funciona em mundos da 1.1: nada do que está neles se perde, e os lugares novos nascem em áreas ainda não exploradas.
+
+**O que a 2.0 traz desde a 1.1**
+
+- **O Despertador e a Torre da Alvorada**, no Sonho.
+- **O Bicho-Papão e o Casarão dos Armários**, no Pesadelo.
+- **Uma Clareira falsa**, longe do centro.
+- **Carneiro de Névoa montável, Coruja-Travesseiro e Ursinho Remendado.**
+- **Diário de Sonhos**, com 35 páginas e nove folhas soltas.
+- **Blocos, móveis e pelúcias**, e sons e músicas próprios.
+
+Os detalhes de cada parte estão nas versões alpha, abaixo.
+
+**Desde a alpha.7**
+
+- **Observatório, Moinho e Cripta com cara nova.** A Cripta agora se entra pela boca de um rosto adormecido. Os que ficaram pela metade na borda do que você explorou terminam com a aparência antiga.
+- **Seis conquistas novas**, 25 no total. Em mundos já começados, quem venceu o Despertador ou completou o Diário recebe a conquista ao entrar.
+- **O tema do Casarão toca sozinho** dentro da casa e dá lugar à música do chefe na luta.
+- **Consertos:** a Coruja pousa no galho em vez de cair ao lado da copa; o Cabide do Papão não se perde mais se você morrer ou sair com ele sobre o vazio; de dentro de um armário aberto, seu golpe acerta o Bicho-Papão; o aviso do Toque aparece a quem chega no meio da luta; o funil enche o Guarda-roupa; os quartos do Falso Despertar recomeçam a cada visita, e o baú espera quem já os resolveu.
+- **O efeito Silêncio** não aparece mais no inventário.
+
 ## 2.0.0-alpha.7
 
 O Falso Despertar. Longe do centro, no Pesadelo, há uma Clareira quase igual à verdadeira, só em áreas novas do mundo.

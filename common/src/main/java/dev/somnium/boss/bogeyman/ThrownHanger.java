@@ -7,6 +7,7 @@ import dev.somnium.boss.bogeyman.BogeymanRules.Attack;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
 import dev.somnium.registry.SomniumSounds;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -115,7 +117,13 @@ public class ThrownHanger extends ThrowableItemProjectile {
         if (player == null || !player.isAlive()) {
             setPos(from);
             var item = spawnAtLocation(level, stack);
-            if (item != null) item.setExtendedLifetime();
+            if (item == null) return;
+            item.setExtendedLifetime();
+            // Quem o lançou podia estar no ar, entre duas ilhas: sem chão embaixo, ele fica onde está.
+            if (level.clip(new ClipContext(from, from.with(Direction.Axis.Y, level.getMinY()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, item)).getType() == HitResult.Type.MISS) {
+                item.setNoGravity(true);
+                item.setDeltaMovement(Vec3.ZERO);
+            }
             return;
         }
         stack.hurtAndBreak(1, player, slot == net.minecraft.world.entity.player.Inventory.SLOT_OFFHAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);

@@ -36,7 +36,7 @@ import org.joml.Vector3f;
  */
 public class ShowcaseClientTest implements FabricClientGameTest {
     private static final int COLUMNS = 16, ROWS = 9;
-    private static final String[] VANILLA = {"amethyst_shard", "bell", "clock", "cobweb", "diamond_boots", "diamond_chestplate", "diamond_helmet", "diamond_leggings", "diamond_pickaxe", "diamond_sword", "elytra", "glass", "gold_nugget", "iron_chain", "phantom_membrane", "string", "crafting_table", "smithing_table"};
+    private static final String[] VANILLA = {"amethyst_shard", "bell", "book", "clock", "cobweb", "diamond_boots", "diamond_chestplate", "diamond_helmet", "diamond_leggings", "diamond_pickaxe", "diamond_sword", "elytra", "glass", "gold_nugget", "iron_chain", "phantom_membrane", "string", "crafting_table", "smithing_table"};
 
     private record Subject(String name, Entity entity, float blocks, float turn) {}
 
@@ -112,6 +112,10 @@ public class ShowcaseClientTest implements FabricClientGameTest {
             subjects.add(subject(mc, SomniumEntities.SLEEPLESS_RAM, 2.2F));
             subjects.add(subject(mc, SomniumEntities.BARK_EYE, 1.8F));
             subjects.add(subject(mc, SomniumEntities.CUCKOO, 2.4F));
+            subjects.add(subject(mc, SomniumEntities.PILLOW_OWL, 1.4F));
+            subjects.add(subject(mc, SomniumEntities.PATCHED_BEAR, 1.6F));
+            subjects.add(subject(mc, SomniumEntities.BOGEYMAN, 6));
+            subjects.add(subject(mc, SomniumEntities.WAKER, 5.5F));
         });
         for (Subject subject : subjects) portrait(subject);
         dress("vigilia", 28, dev.somnium.item.WakefulnessItems.HELMET, dev.somnium.item.WakefulnessItems.CHESTPLATE, dev.somnium.item.WakefulnessItems.LEGGINGS, dev.somnium.item.WakefulnessItems.BOOTS, dev.somnium.item.WakefulnessItems.SWORD);

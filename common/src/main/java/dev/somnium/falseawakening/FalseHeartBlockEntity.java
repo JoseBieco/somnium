@@ -151,8 +151,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
         if (Journal.state(player.getStats(), page) == Journal.State.UNKNOWN) JournalWatch.fell(player, page);
     }
 
-    /** Saiu pelo fim, pela escada ou pelo arco. Quem cavou até ali sem ter caído no truque não acordou de nada. */
-    public void exit(ServerPlayer player) { if (Journal.state(player.getStats(), Journal.page("false_clearing")) != Journal.State.UNKNOWN) SomniumTriggers.DREAM_EXIT.trigger(player); }
+    /** Saiu pelo fim, pela escada ou pelo arco. Quem cavou até ali sem cair no truque, ou sem resolver os quartos, não acordou de nada. */
+    public void exit(ServerPlayer player) { if ((earned.contains(player.getUUID()) || paid.contains(player.getUUID())) && Journal.state(player.getStats(), Journal.page("false_clearing")) != Journal.State.UNKNOWN) SomniumTriggers.DREAM_EXIT.trigger(player); }
 
     private void move(ServerPlayer player, BlockPos to, float yaw) {
         player.stopRiding();

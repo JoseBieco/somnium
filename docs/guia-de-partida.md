@@ -23,6 +23,19 @@ O que falta saber sobre o Somnium só uma pessoa jogando responde: se dá para d
 | 8. Despertar e vencer | Conquistas "Despertando o Pesadelo" e "Quebra de Ilusão". O altar pede a Ampulheta e depois avisa que guarda a recompensa |
 | 9. Gastar o Fuso | Livro de receitas, ao pegar o Fuso. Conquista "Senhor do Tempo e dos Céus" |
 
+O que a 2.0 acrescenta fica fora desse caminho: dá para fazer em qualquer ordem.
+
+| Passo | Onde está a pista |
+|---|---|
+| Conseguir o Diário | Livro de receitas, ao pegar a Pena-de-sono. Às vezes no barril da Cama Esquecida. A aba Pistas diz o próximo passo da aventura |
+| Montar o Carneiro | A página dele no Diário. A Sela de Nuvem diz para quem serve |
+| Achar a Torre da Alvorada | Mapa em metade dos baús do Labirinto de Lavanda |
+| Vencer o Despertador | O primeiro Toque avisa "Acerte os dois sinos!". Cada derrota abre um pedaço da página dele |
+| Achar o Casarão | Mapa em metade dos baús do Quarto Trancado |
+| Vencer o Bicho-Papão | O corredor dos armários mostra o que a luz faz antes da luta |
+| Consertar o Ursinho | Ele está no Hall, com o braço solto |
+| Sair do Falso Despertar | **Não conte que ele existe.** Se a pessoa cair nele, anote quanto demorou para desconfiar |
+
 O teste automático `ProgressionGameTest` prova que todo item tem origem e que nenhum passo depende de sorte em baú. Ele não prova que o caminho é claro.
 
 ## Folha do testador
@@ -45,12 +58,20 @@ Anote a hora (ou o dia do jogo) em que cada coisa aconteceu.
 | Despertou o Tecelão | | | |
 | Venceu o Tecelão | | | |
 | Usou o Fuso | | | |
+| Abriu o Diário | | | |
+| Montou o Carneiro | | | |
+| Chegou ao alto da Torre | | | |
+| Venceu o Despertador | | | |
+| Consertou o Ursinho | | | |
+| Chegou ao Quarto do Casarão | | | |
+| Venceu o Bicho-Papão | | | |
+| Saiu do Falso Despertar | | | |
 
-**Cada luta contra o Tecelão**
+**Cada luta contra um chefe**
 
-| Nº | Quantos jogadores | Equipamento | Venceu? | Duração | O que matou |
+| Nº e chefe | Quantos jogadores | Equipamento | Venceu? | Duração | O que matou |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1, Tecelão | | | | | |
 
 **No fim**
 
@@ -63,3 +84,8 @@ Anote a hora (ou o dia do jogo) em que cada coisa aconteceu.
 7. Você trocou de armadura ao mudar de bioma? Por quê?
 8. Que lugar assustou ou divertiu? Qual foi perda de tempo?
 9. O Sonho ainda parece um lugar calmo?
+10. No Despertador, você entendeu o Toque antes de ser acordado? Percebeu que bater no compasso fere mais?
+11. No Bicho-Papão, você usou os abajures e as portas ou só bateu nele?
+12. Quando você desconfiou de que não tinha acordado de verdade?
+13. Você usou o Carneiro para viajar ou só experimentou?
+14. A história das páginas soltas fez sentido? Quantas você achou?
