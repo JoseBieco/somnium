@@ -4,11 +4,19 @@ import dev.somnium.Somnium;
 import java.util.stream.Stream;
 
 import dev.somnium.boss.bogeyman.Bogeyman;
+import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
+import dev.somnium.boss.bogeyman.RoomLayout;
 import dev.somnium.boss.waker.Waker;
+import dev.somnium.mixin.client.ClientLevelAccessor;
+import dev.somnium.mixin.client.LevelEventHandlerAccessor;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.Music;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
@@ -16,7 +24,12 @@ public final class BossMusic {
     public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker");
     /** Na Torre, com ele dormindo. */
     public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
+    /** No Casarão, fora da luta. */
+    public static final Music MANOR = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.manor")), 300, 600, true);
     private static final double TOWER_REACH = 28;
+    /** Os cantos da casa a partir da caixa de música do Quarto, que na planta fica em 24, 19, 29. O jardim fica de fora. */
+    private static final Vec3i MANOR_LOW = new Vec3i(-23, -19, -24), MANOR_HIGH = new Vec3i(23, 39, 15);
+    private static final int MANOR_CHUNKS = 3;
 
     private BossMusic() {}
 
@@ -26,6 +39,14 @@ public final class BossMusic {
         if (Hush.on(mc.player)) return null;
         Music fight = fight(mc);
         if (fight == null && isAtTower(mc)) return TOWER;
+        AABB manor = fight == null ? manor(mc) : null;
+        if (manor != null) {
+            // Quem ficou nos outros cômodos não vê a barra, mas a luta é na mesma casa.
+            for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Bogeyman) return BOGEYMAN;
+            if (!isSongPlaying(mc, manor)) return MANOR;
+            mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
+            return null;
+        }
         return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
@@ -44,6 +65,24 @@ public final class BossMusic {
         if (mc.level == null || mc.player == null) return false;
         for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Waker boss && boss.position().subtract(mc.player.position()).horizontalDistance() < TOWER_REACH) return true;
         return false;
+    }
+
+    /** A casa em que o jogador está. O cliente não conhece construções, mas toda casa tem a caixa de música do Quarto, sempre no mesmo ponto. */
+    private static @Nullable AABB manor(Minecraft mc) {
+        if (mc.level == null || mc.player == null || mc.level.dimension() != Somnium.INSOMNIA_PLANE) return null;
+        ChunkPos here = mc.player.chunkPosition();
+        for (int x = -MANOR_CHUNKS; x <= MANOR_CHUNKS; x++) for (int z = -MANOR_CHUNKS; z <= MANOR_CHUNKS; z++)
+            for (var entity : mc.level.getChunk(here.x() + x, here.z() + z).getBlockEntities().values()) {
+                if (!(entity instanceof MusicBoxBlockEntity box)) continue;
+                AABB house = AABB.encapsulatingFullBlocks(RoomLayout.at(box.getBlockPos(), box.facing(), MANOR_LOW), RoomLayout.at(box.getBlockPos(), box.facing(), MANOR_HIGH));
+                if (house.contains(mc.player.position())) return house;
+            }
+        return null;
+    }
+
+    private static boolean isSongPlaying(Minecraft mc, AABB house) {
+        var songs = ((LevelEventHandlerAccessor) ((ClientLevelAccessor) mc.level).somnium$events()).somnium$songs();
+        return songs.entrySet().stream().anyMatch(song -> house.contains(Vec3.atCenterOf(song.getKey())) && mc.getSoundManager().isActive(song.getValue()));
     }
 
     /** Terminada a luta, a música do lugar entra cortando a do chefe, que senão tocaria até o fim. */

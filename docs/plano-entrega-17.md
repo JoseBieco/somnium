@@ -22,7 +22,7 @@
 2. **Rosto da Cripta.** Teste: segunda peça, percurso da borda a cada baú e volta, olhos acesos a mais de 8 blocos do teto.
 3. **Mundos começados.** Teste: uma peça gravada com o modelo antigo, lida de novo, constrói o antigo; uma Cripta gravada só com a primeira peça não ganha rosto. Fotos. **Parada.**
 4. **Conquistas (feita).** Seis novas, a do Bicho-Papão na raiz; as já merecidas chegam ao entrar.
-5. **Música do Casarão** sozinha, calada na luta.
+5. **Música do Casarão (feita)** sozinha, calada na luta.
 6. **Pontas soltas** das Entregas 11 a 16.
 7. **Provas finais:** mundo da 1.1.0, dois clientes, Sodium, Iris com shader, JEI, TPS, tamanho do arquivo.
 8. **Textos, fotos e versão 2.0.0.**
@@ -41,3 +41,10 @@
 - **Ainda Estou Sonhando** pede ter caído no truque ao menos uma vez: quem cava até o corredor não ganha. A cama também não conta. Fica escondida na tela de conquistas até ser ganha, porque o nome e o texto entregariam o truque.
 - **Ao entrar no jogo** chegam a vitória antiga sobre o Despertador e o Diário completo. Quem estava fora do jogo na vitória ganha ao voltar, sem precisar abrir o baú. A saída do Falso Despertar e o vão do Carneiro nunca foram guardados: é preciso repetir.
 - README e página do mod ainda dizem 18 conquistas: fica para os textos (tarefa 8).
+
+## Decisões da música (tarefa 5)
+- **Onde toca:** em qualquer cômodo, da base ao sótão, varanda e escada de fora incluídas. No jardim, não. O jogo reconhece a casa pela caixa de música do Quarto, então vale também para Casarões já prontos em mundos começados.
+- **Volume e pausa:** o mesmo arquivo da caixinha, a 45% do volume, perto de 2 dB abaixo das outras músicas de lugar. Entre uma vez e outra há de 15 a 30 segundos de silêncio. Obedece ao controle de Música, não ao de Discos.
+- **Luta:** a música do Bicho-Papão entra no lugar, também para quem ficou nos outros cômodos e não vê a barra.
+- **Caixinha ou jukebox tocando na casa:** o tema para e espera, senão os dois se atropelariam.
+- **Ao sair da casa**, o tema termina sozinho em vez de ser cortado.

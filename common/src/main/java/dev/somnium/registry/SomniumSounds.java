@@ -164,6 +164,7 @@ public final class SomniumSounds {
         "block.false_awakening.wake", "block.false_awakening.fix", "block.false_awakening.miss", "block.false_awakening.open", "block.false_awakening.locked", "block.false_awakening.tick",
         "music.waker",
         "music.dawn_tower",
+        "music.manor",
     };
     private static final Map<String, SoundEvent> EVENTS = new HashMap<>();
 

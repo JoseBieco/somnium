@@ -1013,6 +1013,15 @@
       }
     ]
   },
+  "music.manor": {
+    "sounds": [
+      {
+        "name": "somnium:records/manor",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
   "music.dawn_tower": {
     "sounds": [
       {

@@ -3,6 +3,7 @@ package dev.somnium.test;
 import java.util.Set;
 
 import dev.somnium.Somnium;
+import dev.somnium.client.BossMusic;
 import dev.somnium.worldgen.structure.ManorIslandPiece;
 import dev.somnium.worldgen.structure.ManorStructure;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -40,6 +41,8 @@ public class ManorClientTest implements FabricClientGameTest {
                 house = (ManorIslandPiece) built.getPieces().getFirst();
                 map(plane);
             });
+            music();
+            if (System.getenv("SO_MUSICA") != null) return;
             shot("longe", 34, 24, 100, 25, 24, 30);
             shot("frente", 14, 9, 72, 27, 14, 30);
             shot("lado", 72, 14, 50, 30, 10, 22);
@@ -67,6 +70,69 @@ public class ManorClientTest implements FabricClientGameTest {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();
         }
+    }
+
+    /** O tema toca sozinho em qualquer cômodo, espera a caixinha acabar e cala na luta, até para quem ficou no hall. */
+    private void music() {
+        world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setGameMode(GameType.CREATIVE));
+        var log = new StringBuilder();
+        for (int[] at : new int[][] {{34, 24, 100}, {24, 2, 60}, {27, 1, 32}, {36, 1, 12}, {4, 1, 30}, {20, 8, 11}, {14, 8, 40}, {22, 34, 20}, {43, 22, 38}, {24, 20, 30}}) {
+            stand(at[0], at[1], at[2]);
+            log.append(situation()).append(' ');
+        }
+        stand(36, 1, 14);
+        client.waitFor(mc -> mc.getMusicManager().isPlayingMusic(BossMusic.MANOR), 700);
+        touchBox();
+        client.waitTicks(10);
+        log.append("| ").append(situation()).append(playing(BossMusic.MANOR)).append(' ');
+        touchBox();
+        client.waitTicks(10);
+        log.append(situation()).append(" | ");
+        stand(24, 20, 34);
+        world.getServer().runOnServer(server -> {
+            var plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+            var player = server.getPlayerList().getPlayers().getFirst();
+            player.setGameMode(GameType.SURVIVAL);
+            player.getAbilities().invulnerable = true;
+            ((dev.somnium.boss.bogeyman.MusicBoxBlockEntity) plane.getBlockEntity(place(24, 19, 29))).wind(plane, player);
+        });
+        client.waitTicks(20);
+        log.append(situation()).append(playing(BossMusic.BOGEYMAN)).append(' ');
+        stand(27, 1, 32);
+        log.append(situation());
+        world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getAbilities().invulnerable = false);
+        String wanted = "music.nightmare music.nightmare " + "music.manor ".repeat(8) + "| nadafalse music.manor | music.bogeymantrue music.bogeyman";
+        if (!log.toString().equals(wanted)) throw new AssertionError("música: " + log);
+    }
+
+    private BlockPos place(int x, int y, int z) { return ManorStructure.at(house.center(), house.door(), x, y, z); }
+
+    private void stand(int x, int y, int z) {
+        world.getServer().runOnServer(server -> {
+            Vec3 to = Vec3.atBottomCenterOf(place(x, y, z));
+            var player = server.getPlayerList().getPlayers().getFirst();
+            player.getAbilities().flying = player.isCreative();
+            player.onUpdateAbilities();
+            player.teleportTo(server.getLevel(Somnium.INSOMNIA_PLANE), to.x, to.y, to.z, Set.of(), 0, 0, true);
+        });
+        client.waitTicks(30);
+    }
+
+    private void touchBox() {
+        world.getServer().runOnServer(server -> {
+            var plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+            BlockPos box = place(30, 2, 13);
+            plane.getBlockState(box).useWithoutItem(plane, server.getPlayerList().getPlayers().getFirst(), new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(box), net.minecraft.core.Direction.UP, box, false));
+        });
+    }
+
+    private boolean playing(net.minecraft.sounds.Music music) { return client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(music)); }
+
+    private String situation() {
+        return client.computeOnClient(mc -> {
+            var music = mc.getSituationalMusic();
+            return music == null ? "nada" : music.sound().value().location().getPath();
+        });
     }
 
     /** O Quarto Trancado: metade dos baús traz o mapa, e ele marca um Casarão de verdade. */
