@@ -36,6 +36,8 @@ public class ThrownHanger extends ThrowableItemProjectile {
     private final Set<Entity> hit = new HashSet<>();
     private boolean owned, returning;
     private int slot = -1;
+    /** De onde foi lançado: o chão que havia. */
+    private Vec3 from = Vec3.ZERO;
 
     public ThrownHanger(EntityType<? extends ThrownHanger> type, Level level) { super(type, level); }
 
@@ -54,6 +56,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         hanger.setOwner(owner);
         hanger.setItem(stack);
         hanger.setPos(from);
+        hanger.from = from;
         hanger.setDeltaMovement(speed);
         level.addFreshEntity(hanger);
         return hanger;
@@ -102,7 +105,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         hit.clear();
     }
 
-    /** O do jogador volta para o dono, onde ele estiver; se ele morreu ou saiu do jogo, cai no chão. */
+    /** O do jogador volta para o dono, onde ele estiver; se ele morreu ou saiu do jogo, cai de onde foi lançado, que aqui pode não haver chão. */
     private void finish(ServerLevel level) {
         if (isRemoved()) return;
         discard();
@@ -110,6 +113,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         ItemStack stack = getItem().copy();
         ServerPlayer player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner.getUUID());
         if (player == null || !player.isAlive()) {
+            setPos(from);
             var item = spawnAtLocation(level, stack);
             if (item != null) item.setExtendedLifetime();
             return;
@@ -176,6 +180,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         super.addAdditionalSaveData(output);
         output.putBoolean("owned", owned);
         output.putInt("slot", slot);
+        output.store("from", Vec3.CODEC, from);
     }
 
     @Override
@@ -183,6 +188,7 @@ public class ThrownHanger extends ThrowableItemProjectile {
         super.readAdditionalSaveData(input);
         owned = input.getBooleanOr("owned", false);
         slot = input.getIntOr("slot", -1);
+        from = input.read("from", Vec3.CODEC).orElse(position());
         turnBack();
     }
 }

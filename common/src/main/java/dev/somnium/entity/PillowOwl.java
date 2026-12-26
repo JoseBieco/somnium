@@ -49,6 +49,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -281,7 +282,9 @@ public class PillowOwl extends ShoulderRidingEntity implements GeoEntity {
                 if (pos.distManhattan(blockPosition()) > 3 && level().isLoaded(pos) && level().getBlockState(pos).isAir() && isPerch(level().getBlockState(pos.below()))) perches.add(pos.immutable());
             for (int i = 0; i < PERCH_ATTEMPTS && !perches.isEmpty(); i++) {
                 BlockPos pos = perches.remove(random.nextInt(perches.size()));
-                if (getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1)) break;
+                // Exato: a um bloco do galho ela pararia no ar, ao lado da copa, e cairia.
+                Path path = getNavigation().createPath(pos, 0);
+                if (path != null && path.canReach() && getNavigation().moveTo(path, 1)) break;
             }
             restless = false;
         }

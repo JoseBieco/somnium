@@ -1,17 +1,21 @@
 package dev.somnium.block;
 
 import java.util.List;
+import java.util.stream.IntStream;
+import org.jspecify.annotations.Nullable;
 
 import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,7 +36,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * O que se guarda no Guarda-roupa e no Criado-mudo. Os do corredor do Casarão nascem inquietos: no escuro abrem devagar,
  * com luz por perto param como estão. É a regra que a luta cobra depois.
  */
-public class FurnitureBlockEntity extends RandomizableContainerBlockEntity {
+public class FurnitureBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
     public static final int CREAK_TICKS = 30, GAPE_TICKS = 40, CALM_TICKS = 120;
     public static final double NOTICE = 14;
 
@@ -107,6 +111,15 @@ public class FurnitureBlockEntity extends RandomizableContainerBlockEntity {
 
     @Override
     public int getContainerSize() { return isWardrobe() ? 27 : 9; }
+
+    @Override
+    public int[] getSlotsForFace(Direction side) { return IntStream.range(0, getContainerSize()).toArray(); }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return canPlaceItem(slot, stack); }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return true; }
 
     @Override
     protected NonNullList<ItemStack> getItems() { return items; }

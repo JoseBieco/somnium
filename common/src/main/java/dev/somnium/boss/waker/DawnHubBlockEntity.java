@@ -72,6 +72,7 @@ public class DawnHubBlockEntity extends BlockEntity {
     private final Map<UUID, Integer> marks = new HashMap<>();
     /** Quem pisou no mirante durante esta luta. */
     private final Set<UUID> fighters = new HashSet<>();
+    private final Set<UUID> explained = new HashSet<>();
     private final VictoryRewards rewards = new VictoryRewards();
 
     public DawnHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.DAWN_HUB_ENTITY, pos, blockState); }
@@ -124,12 +125,13 @@ public class DawnHubBlockEntity extends BlockEntity {
         away = 0;
         marks.clear();
         fighters.clear();
+        explained.clear();
         boss.wake(WakerRules.maxHealth(fighters().size()));
         setChanged();
     }
 
-    /** O primeiro Toque de cada luta diz o que fazer. */
-    void explainRing(ServerLevel level) { for (ServerPlayer player : hearers(level)) player.sendOverlayMessage(Component.translatable("somnium.waker.both_bells")); }
+    /** O primeiro Toque que cada um ouve na luta diz o que fazer. */
+    void explainRing(ServerLevel level) { for (ServerPlayer player : hearers(level)) if (explained.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium.waker.both_bells")); }
 
     /** Ninguém calou o Toque: cada olho abre um pouco, e no terceiro a pessoa acorda. */
     void mark(ServerLevel level) {

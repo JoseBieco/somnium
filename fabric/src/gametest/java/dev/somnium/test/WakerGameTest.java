@@ -297,4 +297,23 @@ public class WakerGameTest {
             helper.succeed();
         });
     }
+
+    /** Quem chega depois do primeiro Toque também aprende o que fazer, e ninguém ouve duas vezes. */
+    @GameTest(maxTicks = 400)
+    public void avisoParaQuemChegaDepois(GameTestHelper helper) {
+        var arena = mirante(helper, 642);
+        var first = arena.player(helper, 0, 5);
+        ServerPlayer[] late = {null};
+        WeaverGameTest.ticks(helper, now -> {
+            first.setHealth(20);
+            wake(arena, first, now);
+            if (now == 25 || now == 160) boss(arena).startRing();
+            if (now == 140) late[0] = arena.player(helper, 3, 5);
+            if (now != 165) return;
+            long[] heard = java.util.stream.Stream.of(first, late[0]).mapToLong(player -> ((TestPlayers.Listener) player).heard.stream().filter(message -> message.toString().contains("both_bells")).count()).toArray();
+            close(arena, first, late[0]);
+            helper.assertTrue(heard[0] == 1 && heard[1] == 1, "avisos: " + java.util.Arrays.toString(heard));
+            helper.succeed();
+        });
+    }
 }

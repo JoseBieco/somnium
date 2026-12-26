@@ -145,4 +145,22 @@ public class HideoutGameTest {
             helper.succeed();
         });
     }
+
+    /** De dentro de um esconderijo aberto, a mira passa por ele e chega a quem está fora, em qualquer ordem que o jogo os ache. */
+    @GameTest
+    public void deDentroAcertaForaDele(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 644);
+        var player = arena.player(helper, 0, 0);
+        var golem = arena.spawn(net.minecraft.world.entity.EntityTypes.IRON_GOLEM, 0, 1, 4);
+        var hideout = dev.somnium.registry.SomniumEntities.HIDEOUT.create(arena.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        hideout.setPos(arena.at(0, 1, 0));
+        arena.level().addFreshEntity(hideout);
+        var eye = player.getEyePosition();
+        var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(player, eye, eye.add(0, 0, 5), player.getBoundingBox().inflate(6), net.minecraft.world.entity.Entity::isPickable, 25);
+        boolean inside = hideout.getBoundingBox().contains(eye);
+        TestPlayers.leave(player);
+        arena.close();
+        helper.assertTrue(inside && hit != null && hit.getEntity() == golem, "dentro " + inside + ", acertou " + (hit == null ? null : hit.getEntity()));
+        helper.succeed();
+    }
 }

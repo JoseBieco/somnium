@@ -3,6 +3,7 @@ package dev.somnium.falseawakening;
 import dev.somnium.Somnium;
 import dev.somnium.boss.VictoryRewards;
 import dev.somnium.journal.Journal;
+import dev.somnium.journal.JournalWatch;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
@@ -61,6 +62,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
     private final Map<UUID, Long> touched = new HashMap<>();
     /** Quem já tirou o prêmio desta Clareira. */
     private final Set<UUID> paid = new HashSet<>();
+    /** Quem chegou ao corredor com tudo resolvido: o baú o espera, mesmo que os quartos recomecem. */
+    private final Set<UUID> earned = new HashSet<>();
     /** Quem estava no corredor ou na escada no tick anterior. */
     private final Set<UUID> leaving = new HashSet<>();
     private boolean built, visited;
@@ -140,11 +143,12 @@ public class FalseHeartBlockEntity extends BlockEntity {
     /** O arco falso trouxe alguém: ele "acorda" ao lado da cama do primeiro quarto. Nada do que diz para onde ele volta é tocado. */
     public void fall(ServerPlayer player) {
         ServerLevel level = player.level();
-        if (!visited) begin(level);
+        // Resolvidos e vazios, os quartos ainda esperariam o reinício.
+        if (!visited || isOpen(ROOMS - 1) && dreamers(level).isEmpty()) begin(level);
         move(player, in(0, new BlockPos(2, 1, 3)), 135);
         level.playSound(null, player.blockPosition(), SomniumSounds.of("block.false_awakening.wake"), SoundSource.BLOCKS, 0.8F, 1);
         Journal.Page page = Journal.page("false_clearing");
-        if (Journal.state(player.getStats(), page) == Journal.State.UNKNOWN) Journal.saw(player, page);
+        if (Journal.state(player.getStats(), page) == Journal.State.UNKNOWN) JournalWatch.fell(player, page);
     }
 
     /** Saiu pelo fim, pela escada ou pelo arco. Quem cavou até ali sem ter caído no truque não acordou de nada. */
@@ -273,7 +277,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
 
     /** @return se havia no baú algo para este jogador */
     boolean claim(ServerPlayer player) {
-        if (!isOpen(ROOMS - 1) || !paid.add(player.getUUID())) return false;
+        if (!isOpen(ROOMS - 1) && !earned.contains(player.getUUID()) || !paid.add(player.getUUID())) return false;
         ServerLevel level = player.level();
         VictoryRewards.roll(level, PRIZE).forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
         level.playSound(null, player.blockPosition(), SomniumSounds.of("block.dawn_chest.open"), SoundSource.BLOCKS, 1, 1);
@@ -298,7 +302,10 @@ public class FalseHeartBlockEntity extends BlockEntity {
         List<ServerPlayer> dreamers = dreamers(level);
         for (UUID id : leaving) if (level.getPlayerByUUID(id) instanceof ServerPlayer player && player.isAlive() && !isInside(player.blockPosition()) && local(player.blockPosition()).getY() > 0) exit(player);
         leaving.clear();
-        for (ServerPlayer player : dreamers) if (room(player.blockPosition()) < 0) leaving.add(player.getUUID());
+        for (ServerPlayer player : dreamers) if (room(player.blockPosition()) < 0) {
+            leaving.add(player.getUUID());
+            if (isOpen(ROOMS - 1) && !paid.contains(player.getUUID())) earned.add(player.getUUID());
+        }
         if (dreamers.isEmpty()) {
             if (visited && ++empty >= EMPTY_TICKS) reset(level);
             return;
@@ -310,7 +317,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
         for (int room = 0; room < ROOMS; room++) {
             int here = room;
             var inside = dreamers.stream().filter(player -> room(player.blockPosition()) == here).toList();
-            if (flicker[room] > 0) light(level, room, --flicker[room] / 4 % 2 == 0);
+            // Acende também o que ficou apagado se o servidor fechou no meio de um piscar.
+            light(level, room, flicker[room] == 0 || --flicker[room] / 4 % 2 == 0);
             if (inside.isEmpty()) continue;
             // O relógio que anda para trás também anda depressa: dá para achá-lo de ouvido.
             if (level.getGameTime() % (wrong(room).contains(Odd.CLOCK) ? 8 : 20) == 0) level.playSound(null, in(room, Odd.CLOCK.spots.getFirst()), SomniumSounds.of("block.false_awakening.tick"), SoundSource.BLOCKS, 0.25F, 1);
@@ -354,6 +362,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
         output.putBoolean("visited", visited);
         output.putInt("empty", empty);
         output.store("paid", UUIDUtil.CODEC.listOf(), List.copyOf(paid));
+        output.store("earned", UUIDUtil.CODEC.listOf(), List.copyOf(earned));
         output.putInt("fixed", fixed.stream().mapToInt(odd -> 1 << odd.ordinal()).sum());
         for (int room = 0; room < ROOMS; room++) output.putInt("waited_" + room, waited[room]);
     }
@@ -366,6 +375,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
         empty = input.getIntOr("empty", 0);
         paid.clear();
         paid.addAll(input.read("paid", UUIDUtil.CODEC.listOf()).orElse(List.of()));
+        earned.clear();
+        earned.addAll(input.read("earned", UUIDUtil.CODEC.listOf()).orElse(List.of()));
         int mask = input.getIntOr("fixed", 0);
         fixed.clear();
         for (Odd odd : Odd.values()) if ((mask >> odd.ordinal() & 1) == 1) fixed.add(odd);

@@ -280,7 +280,7 @@ public class FalseClearingGameTest {
     /** Reiniciar os quartos não fecha o gramado sobre quem está na escada. */
     @GameTest(maxTicks = 200)
     public void escadaNaoSepulta(GameTestHelper helper) {
-        var site = Site.open(helper, 13, Rotation.NONE);
+        var site = Site.open(helper, 14, Rotation.NONE);
         var heart = site.heart;
         try {
             for (int x = -8; x <= -7; x++) for (int z = -7; z <= -5; z++) site.plane.setBlockAndUpdate(heart.at(x, 0, z), Blocks.AIR.defaultBlockState());
@@ -413,6 +413,96 @@ public class FalseClearingGameTest {
         nearest.sort(null);
         System.out.println("MEDE Clareira falsa: a mais próxima do centro em seis mundos " + nearest);
         helper.assertTrue(nearest.getLast() < 2500, "longe demais: " + nearest);
+        helper.succeed();
+    }
+
+    /** Sair pelo arco e cair de novo em seguida acha os quartos por resolver; com alguém lá dentro, ficam como estão. */
+    @GameTest(maxTicks = 200)
+    public void cairDeNovoRecomeca(GameTestHelper helper) {
+        var site = Site.open(helper, 15, Rotation.NONE);
+        var heart = site.heart;
+        ServerPlayer second = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        try {
+            heart.fall(site.player);
+            for (int room = 0; room < 3; room++) site.solve(room);
+            second.teleportTo(site.plane, heart.at(0, 1, 8).getX() + 0.5, heart.at(0, 1, 8).getY(), heart.at(0, 1, 8).getZ() + 0.5, Set.of(), 0, 0, true);
+            heart.fall(second);
+            boolean kept = heart.isOpen(0) && heart.isOpen(2);
+            site.stand(0, 1, 8);
+            BlockPos lawn = heart.at(0, 1, 8);
+            second.teleportTo(site.plane, lawn.getX() + 0.5, lawn.getY(), lawn.getZ() + 0.5, Set.of(), 0, 0, true);
+            heart.fall(site.player);
+            helper.assertTrue(kept && !heart.isOpen(0) && !heart.isOpen(2) && heart.wrong(0).size() == 1 && heart.wrong(2).size() == 3, "com gente dentro " + kept + ", depois " + heart.wrong(0) + heart.wrong(2));
+        } finally {
+            TestPlayers.leave(second);
+            site.close();
+        }
+        helper.succeed();
+    }
+
+    /** O servidor fechou no meio de um piscar: ao voltar, a luz acende. */
+    @GameTest(maxTicks = 200)
+    public void luzVoltaDepoisDeFechar(GameTestHelper helper) {
+        var site = Site.open(helper, 16, Rotation.NONE);
+        var heart = site.heart;
+        try {
+            heart.fall(site.player);
+            BlockPos lamp = heart.in(0, new BlockPos(0, 5, 0));
+            site.plane.setBlock(lamp, site.plane.getBlockState(lamp).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false), 2 | 16);
+            heart.tick(site.plane);
+            helper.assertTrue(site.plane.getBlockState(lamp).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT), "o quarto ficou no escuro");
+        } finally { site.close(); }
+        helper.succeed();
+    }
+
+    /** Quem resolveu tudo e saiu do jogo no corredor ainda abre o baú ao voltar, mesmo com os quartos já no começo. Quem não resolveu, não. */
+    @GameTest(maxTicks = 200)
+    public void bauEsperaQuemSaiu(GameTestHelper helper) {
+        var site = Site.open(helper, 17, Rotation.NONE);
+        var heart = site.heart;
+        ServerPlayer digger = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        try {
+            BlockPos chest = heart.at(4, -13, -18);
+            heart.fall(site.player);
+            for (int room = 0; room < 3; room++) site.solve(room);
+            site.stand(0, -13, -18);
+            heart.tick(site.plane);
+            site.stand(0, 1, 8);
+            for (int i = 0; i < 200; i++) heart.tick(site.plane);
+            heart.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, site.plane.registryAccess(), heart.saveWithoutMetadata(site.plane.registryAccess())));
+            boolean shut = !heart.isOpen(2);
+            digger.teleportTo(site.plane, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, Set.of(), 0, 0, true);
+            open(digger, chest);
+            site.stand(0, -13, -18);
+            open(site.player, chest);
+            helper.assertTrue(shut && !items(site.player).isEmpty() && items(digger).isEmpty(), "porta fechada " + shut + ", quem resolveu " + items(site.player) + ", quem cavou " + items(digger));
+        } finally {
+            TestPlayers.leave(digger);
+            site.close();
+        }
+        helper.succeed();
+    }
+
+    /** A queda que abre a página conta como uma visita só. */
+    @GameTest(maxTicks = 200)
+    public void primeiraQuedaContaUma(GameTestHelper helper) {
+        var site = Site.open(helper, 18, Rotation.NONE);
+        try {
+            for (var chunk : StructureSite.chunks(site.start)) {
+                if (chunk.equals(site.start.getChunkPos())) site.plane.getChunk(chunk.x(), chunk.z()).setStartForStructure(site.start.getStructure(), site.start);
+                site.plane.getChunk(chunk.x(), chunk.z()).addReferenceForStructure(site.start.getStructure(), site.start.getChunkPos().pack());
+            }
+            dev.somnium.journal.JournalWatch.visit(site.player);
+            site.heart.fall(site.player);
+            for (int i = 0; i < 3; i++) dev.somnium.journal.JournalWatch.visit(site.player);
+            int seen = Journal.count(site.player.getStats(), Journal.page(ID));
+            site.stand(0, 60, 0);
+            dev.somnium.journal.JournalWatch.visit(site.player);
+            site.heart.fall(site.player);
+            dev.somnium.journal.JournalWatch.visit(site.player);
+            int again = Journal.count(site.player.getStats(), Journal.page(ID));
+            helper.assertTrue(seen == 1 && again == 2, "visitas: " + seen + ", e na volta " + again);
+        } finally { site.close(); }
         helper.succeed();
     }
 }

@@ -101,6 +101,12 @@ public final class JournalWatch {
         if (place.name().equals("clearing") || place.name().equals("broken_dial")) Journal.study(player, place);
     }
 
+    /** O arco falso abriu a página: é a visita que ele já faz, e não outra. */
+    public static void fell(ServerPlayer player, Journal.Page place) {
+        GAZES.computeIfAbsent(player, key -> new Gaze()).place = place;
+        Journal.saw(player, place);
+    }
+
     /** Abrir um recipiente de um lugar o estuda, mesmo que outro jogador já o tenha esvaziado. */
     public static void onOpen(ServerPlayer player, @Nullable MenuProvider menu) {
         if (player.isSpectator() || !(menu instanceof RandomizableContainerBlockEntity chest)) return;

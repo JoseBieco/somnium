@@ -214,6 +214,10 @@ public class Hideout extends Entity implements GeoEntity {
     @Override
     public boolean isPickable() { return !isShut(); }
 
+    /** Quem está dentro dele mira para fora. */
+    @Override
+    public boolean canBePickedFromInside() { return false; }
+
     @Override
     public boolean canBeHitByProjectile() { return false; }
 

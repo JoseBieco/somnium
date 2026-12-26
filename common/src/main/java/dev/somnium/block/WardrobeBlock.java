@@ -8,12 +8,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.WorldlyContainerHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -32,7 +35,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Guarda-roupa de 2 blocos de altura. O que ele guarda fica na metade de baixo. */
-public class WardrobeBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class WardrobeBlock extends HorizontalDirectionalBlock implements EntityBlock, WorldlyContainerHolder {
     public static final int WIDE = 3;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     /** Quanto as portas estão abertas. */
@@ -88,6 +91,10 @@ public class WardrobeBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { if (level.getBlockEntity(pos) instanceof FurnitureBlockEntity furniture) furniture.recheck(); }
+
+    /** Um funil em cima só vê a metade de cima, que não guarda nada. */
+    @Override
+    public @Nullable WorldlyContainer getContainer(BlockState state, LevelAccessor level, BlockPos pos) { return level.getBlockEntity(foot(state, pos)) instanceof FurnitureBlockEntity furniture ? furniture : null; }
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) { return true; }

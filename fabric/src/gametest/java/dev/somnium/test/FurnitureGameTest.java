@@ -181,4 +181,21 @@ public class FurnitureGameTest {
             helper.succeed();
         });
     }
+
+    /** Um funil enche o guarda-roupa por cima, e outro o esvazia por baixo. */
+    @GameTest(maxTicks = 200)
+    public void funisNoGuardaRoupa(GameTestHelper helper) {
+        TestPlayers.leave(place(helper, SomniumBlocks.WARDROBE));
+        helper.setBlock(AT.above(2), Blocks.HOPPER);
+        ((Container) helper.getLevel().getBlockEntity(helper.absolutePos(AT.above(2)))).setItem(0, new ItemStack(Items.DIAMOND, 5));
+        helper.runAfterDelay(60, () -> {
+            int inside = ((Container) helper.getLevel().getBlockEntity(helper.absolutePos(AT))).countItem(Items.DIAMOND);
+            helper.setBlock(AT.below(), Blocks.HOPPER);
+            helper.runAfterDelay(60, () -> {
+                int below = ((Container) helper.getLevel().getBlockEntity(helper.absolutePos(AT.below()))).countItem(Items.DIAMOND);
+                helper.assertTrue(inside == 5 && below == 5, "entraram " + inside + ", saíram " + below);
+                helper.succeed();
+            });
+        });
+    }
 }

@@ -227,4 +227,24 @@ public class PillowOwlGameTest {
             helper.succeed();
         });
     }
+
+    /** Do chão, a maioria volta depressa a um galho. Mirando só perto dele, elas paravam no ar ao lado da copa e caíam de novo: 8 de 30 chegavam a tempo; mirando nele, 26. */
+    @GameTest(maxTicks = 340)
+    public void voltaDoChaoAoGalho(GameTestHelper helper) {
+        var owls = new java.util.HashMap<PillowOwl, NightmareArena>();
+        for (int i = 0; i < 15; i++) {
+            var arena = NightmareArena.open(helper, 645 + i);
+            leaves(arena, 0, 0);
+            leaves(arena, 7, 0);
+            owls.put(arena.spawn(SomniumEntities.PILLOW_OWL, i % 2 == 0 ? 4 : 1, 1, 0), arena);
+        }
+        var slept = new java.util.HashSet<PillowOwl>();
+        WeaverGameTest.ticks(helper, now -> {
+            for (PillowOwl owl : owls.keySet()) if (owl.isAsleep()) slept.add(owl);
+            if (now != 300) return;
+            owls.values().forEach(NightmareArena::close);
+            helper.assertTrue(slept.size() >= 9, "só " + slept.size() + " de 15 voltaram a um galho");
+            helper.succeed();
+        });
+    }
 }

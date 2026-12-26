@@ -23,7 +23,7 @@
 3. **Mundos começados.** Teste: uma peça gravada com o modelo antigo, lida de novo, constrói o antigo; uma Cripta gravada só com a primeira peça não ganha rosto. Fotos. **Parada.**
 4. **Conquistas (feita).** Seis novas, a do Bicho-Papão na raiz; as já merecidas chegam ao entrar.
 5. **Música do Casarão (feita)** sozinha, calada na luta.
-6. **Pontas soltas** das Entregas 11 a 16.
+6. **Pontas soltas (feita)** das Entregas 11 a 16.
 7. **Provas finais:** mundo da 1.1.0, dois clientes, Sodium, Iris com shader, JEI, TPS, tamanho do arquivo.
 8. **Textos, fotos e versão 2.0.0.**
 9. **Revisão independente, correções e aceite.**
@@ -48,3 +48,25 @@
 - **Luta:** a música do Bicho-Papão entra no lugar, também para quem ficou nos outros cômodos e não vê a barra.
 - **Caixinha ou jukebox tocando na casa:** o tema para e espera, senão os dois se atropelariam.
 - **Ao sair da casa**, o tema termina sozinho em vez de ser cortado.
+
+## Pontas soltas (tarefa 6)
+Corrigidas, cada uma com um teste que falhava antes:
+
+| Entrega | O que acontecia | Agora | Teste |
+|---|---|---|---|
+| 11 | De dentro de um esconderijo aberto, o clique podia parar nele, e não no chefe | A mira passa por ele | `deDentroAcertaForaDele` |
+| 11 | O Cabide se perdia se o dono morresse ou saísse com ele sobre o vazio | Cai de onde foi lançado | `cabideSobreOVazioNaoSePerde` |
+| 12 | Um funil em cima do guarda-roupa não o enchia | Enche | `funisNoGuardaRoupa` |
+| 14 | Quem chegava depois do primeiro Toque não via o aviso | Cada um o vê no primeiro Toque que ouve | `avisoParaQuemChegaDepois` |
+| 14 | A Coruja mirava perto do galho, parava no ar ao lado da copa e caía. Era a causa das falhas de `acordaETrocaDeGalho` | Mira o galho. Do chão, metade dorme em 145 ticks (antes, 450), e as 30 medidas chegam (antes, 25) | `voltaDoChaoAoGalho` |
+| 16 | Cair de novo logo depois de sair achava os quartos resolvidos | Recomeçam, se não houver ninguém lá dentro | `cairDeNovoRecomeca` |
+| 16 | Fechar o servidor no meio de um piscar deixava o quarto no escuro | A luz acende ao voltar | `luzVoltaDepoisDeFechar` |
+| 16 | Sair do jogo no corredor sem abrir o baú obrigava a resolver tudo de novo | O baú espera quem já resolveu | `bauEsperaQuemSaiu` |
+| 16 | A primeira queda contava como duas visitas no Diário | Conta uma | `primeiraQuedaContaUma` |
+
+Já resolvidas nas tarefas 4 e 5: as conquistas dos chefes e a música do Casarão.
+
+Ficam como estão:
+- **Regras escolhidas:** a vida do chefe é fixada no começo da luta. Sair do Quarto por mais de 10 segundos a recomeça. Quem lutou e saiu recebe a parte dele. As paredes da Torre se quebram. Qualquer um monta um Carneiro selado. A segunda queda no vazio em um minuto mata. Com as Asas, a Coruja só desce na água ou ao dormir. A pista 3 nomeia a Sentinela.
+- **Do próprio jogo:** um Casarão na borda do que já foi explorado pode nascer cortado.
+- **Raras ou pequenas:** só um Esconde-esconde se a vida despencar entre dois ataques. Barcos, ou qualquer bloco com `mobGriefing` desligado, tapam os esconderijos. Quartos da alpha.1 não servem para a luta. No Criativo, lutar com os dois chefes novos não conta no Diário, e a página solta sem número pode abrir na folha errada. O livro lembra a página ao trocar de mundo. "Vista N vezes" sobe ao alternar o olhar entre dois da mesma espécie.

@@ -253,4 +253,25 @@ public class BogeymanRewardGameTest {
             helper.succeed();
         });
     }
+
+    /** O dono saiu do jogo com o cabide sobre o vazio: cai de onde foi lançado, e não no nada. */
+    @GameTest(maxTicks = 200)
+    public void cabideSobreOVazioNaoSePerde(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 641);
+        var player = thrower(helper, arena);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) fling(player);
+            if (now == 7) {
+                arena.level().getEntitiesOfClass(ThrownHanger.class, new AABB(arena.floor()).inflate(40)).forEach(hanger -> hanger.setPos(hanger.getX() + 30, hanger.getY(), hanger.getZ()));
+                TestPlayers.leave(player);
+            }
+            if (now != 60) return;
+            var items = dropped(arena);
+            boolean safe = items.size() == 1 && items.getFirst().position().distanceTo(arena.at(0, 1, 0)) < 4;
+            String where = items.stream().map(item -> item.position().subtract(arena.at(0, 1, 0)).toString()).toList().toString();
+            arena.close();
+            helper.assertTrue(safe, "no chão: " + where);
+            helper.succeed();
+        });
+    }
 }
