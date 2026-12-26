@@ -1,6 +1,6 @@
 # Entrega 17: o fechamento da 2.0 (desenho)
 
-À espera do sim do autor. Recorte de `somnium-2.0-especificacao.md` (seções 2.4, 2.5, 11 e 13). Onde divergirem, vale este. Versão: `2.0.0`.
+Aprovado pelo autor em 25/12/2026, com a Cripta A. Recorte de `somnium-2.0-especificacao.md` (seções 2.4, 2.5, 11 e 13). Onde divergirem, vale este. Versão: `2.0.0`.
 
 **Por quê:** a 2.0 já tem os sonhos. Falta que os lugares antigos não pareçam de outro mod ao lado do Casarão e da Torre, que o jogo reconheça o que o jogador fez, e que tudo tenha sido provado junto, não só em partes.
 

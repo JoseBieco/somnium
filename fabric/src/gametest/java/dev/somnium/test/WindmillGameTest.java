@@ -18,7 +18,7 @@ public class WindmillGameTest {
         String last = "";
         for (var start : all) {
             var box = start.getBoundingBox();
-            helper.assertTrue(box.getYSpan() == 24, "altura " + box.getYSpan());
+            helper.assertTrue(box.getYSpan() == 28, "altura " + box.getYSpan());
             var chests = StructureSite.find(plane, start, Blocks.CHEST);
             helper.assertTrue(chests.size() == 1 && StructureSite.hasLoot(plane, chests.getFirst(), "hanging_windmill") && chests.getFirst().getY() == box.minY() + 17, "baú: " + chests);
             if (StructureSite.around(plane, box, box.minY() + 1).stream().anyMatch(from -> StructureSite.reaches(StructureSite.walk(plane, from, box.inflatedBy(1)), chests.getFirst()))) climbable++;
