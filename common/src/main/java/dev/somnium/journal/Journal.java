@@ -15,6 +15,7 @@ import dev.somnium.Somnium;
 import dev.somnium.platform.Registrar;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumItems;
+import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -97,7 +98,16 @@ public final class Journal {
         return LOOSE;
     }
 
-    static void keepLoose(ServerPlayer player, int number) { if (!hasLoose(player.getStats(), number)) player.awardStat(type.get(loose(number))); }
+    static void keepLoose(ServerPlayer player, int number) {
+        if (hasLoose(player.getStats(), number)) return;
+        player.awardStat(type.get(loose(number)));
+        checkComplete(player);
+    }
+
+    private static void checkComplete(ServerPlayer player) {
+        var stats = player.getStats();
+        if (hasLoose(stats, missingLoose(stats)) && PAGES.stream().allMatch(page -> state(stats, page) == State.STUDIED)) SomniumTriggers.JOURNAL_COMPLETE.trigger(player);
+    }
 
     static boolean carried(Player player) { return player.getInventory().hasAnyMatching(stack -> stack.is(SomniumItems.DREAM_JOURNAL)); }
 
@@ -133,7 +143,11 @@ public final class Journal {
 
     public static void saw(ServerPlayer player, Page page) { mark(player, page, SEEN); }
 
-    public static void study(ServerPlayer player, Page page) { if (!has(player.getStats(), page, STUDIED)) mark(player, page, STUDIED); }
+    public static void study(ServerPlayer player, Page page) {
+        if (has(player.getStats(), page, STUDIED)) return;
+        mark(player, page, STUDIED);
+        checkComplete(player);
+    }
 
     /** O altar chama a cada tick para quem está na luta. */
     public static void fight(ServerPlayer player, Page boss) {
@@ -186,12 +200,16 @@ public final class Journal {
         if (page != null) study(player, page);
     }
 
-    /** As vitórias guardadas antes de haver Diário, sem aviso. */
-    static void recall(ServerPlayer player) {
+    /** O que já era do jogador antes de haver Diário ou conquista. Roda ao entrar no jogo e ao abrir o livro, sem aviso. */
+    public static void recall(ServerPlayer player) {
         var data = SomniumSavedData.get(player.level().getServer());
         if (data.hasBeatenWeaver(player.getUUID())) recall(player, SomniumEntities.NIGHTMARE_WEAVER);
         if (data.hasBeatenBogeyman(player.getUUID())) recall(player, SomniumEntities.BOGEYMAN);
-        if (data.hasBeatenWaker(player.getUUID())) recall(player, SomniumEntities.WAKER);
+        if (data.hasBeatenWaker(player.getUUID())) {
+            recall(player, SomniumEntities.WAKER);
+            SomniumTriggers.WAKER_DEFEATED.trigger(player);
+        }
+        checkComplete(player);
     }
 
     private static void recall(ServerPlayer player, EntityType<?> boss) {

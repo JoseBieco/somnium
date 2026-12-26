@@ -1,5 +1,7 @@
 package dev.somnium.entity;
 
+import net.minecraft.util.Mth;
+import dev.somnium.registry.SomniumTriggers;
 import java.util.EnumSet;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -83,7 +85,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     /** Só na dimensão das ilhas: abaixo disto não há mais chão. */
     public static final double LOWEST = 60;
     public static final int TAMED_HEALTH = 20, TRUST_ODDS = 3, RETURN_COOLDOWN = 1200, GLIDE_TICKS = 60;
-    private static final int FIRM_EVERY = 5, WIDEST = 24;
+    private static final int FIRM_EVERY = 5, WIDEST = 24, LEAP = 12, LEAP_DEPTH = 8;
     private static final float RIDDEN_SPEED = 0.165F, FULL_CHARGE = 80, BACKWARDS = 0.25F, SIDEWAYS = 0.5F;
     private static final double JUMP_SPEED = 0.62, GLIDE_FALL = 0.08, AIR_SPEED = 0.38, AIR_TURN = 0.5, CALL_NEAR = 6, CALL_REACH = 4, RIDER_ROOM = 1.2;
     private static final EntityDataAccessor<Boolean> TRUSTING = SynchedEntityData.defineId(MistRam.class, EntityDataSerializers.BOOLEAN), GLIDING = SynchedEntityData.defineId(MistRam.class, EntityDataSerializers.BOOLEAN);
@@ -98,6 +100,9 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     private boolean staying;
     private float jumpScale;
     private int glided;
+    /** De onde o cavaleiro saiu do chão, ou onde está nele. */
+    private @Nullable Vec3 takeoff;
+    private boolean leaping;
 
     public MistRam(EntityType<? extends MistRam> type, Level level) {
         super(type, level);
@@ -374,11 +379,38 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     private void watchGround(ServerLevel level) {
         boolean carried = getControllingPassenger() != null, standing = !level.noCollision(this, getBoundingBox().move(0, -0.2, 0));
         entityData.set(GLIDING, carried && !standing && getY() < yo);
+        watchLeap(level, standing);
         // Também sozinho: quem salta fora no meio do vão não pode perder o Carneiro.
         if (!isTrusting()) return;
         if (standing) {
             if (tickCount % FIRM_EVERY == 0 && fits(level, position())) firm = position();
         } else if (getY() < LOWEST && level.dimension() == Somnium.INSOMNIA_PLANE && firm != null && level.getGameTime() >= nextReturn) comeBack(level);
+    }
+
+    private void watchLeap(ServerLevel level, boolean standing) {
+        if (!(getControllingPassenger() instanceof ServerPlayer rider)) takeoff = null;
+        else if (standing) {
+            if (leaping && takeoff != null && gap(level, takeoff, position()) >= LEAP - 0.1) SomniumTriggers.RAM_LEAP.trigger(rider);
+            takeoff = position();
+        }
+        leaping = !standing;
+    }
+
+    /** O maior trecho sem chão entre os dois pontos: planar baixo sobre a relva não é vencer um vão. */
+    private double gap(ServerLevel level, Vec3 from, Vec3 to) {
+        Vec3 way = to.subtract(from).multiply(1, 0, 1);
+        double length = way.length(), step = 0.05, edge = getBbWidth() / 2, open = 0, widest = 0;
+        if (length < LEAP - getBbWidth()) return 0;
+        int top = Mth.floor(Math.max(from.y, to.y)), bottom = Mth.floor(Math.min(from.y, to.y)) - LEAP_DEPTH;
+        // Nas duas pontas ele se apoia pela beira, com o centro já sobre o vão.
+        for (double at = -edge; at <= length + edge; at += step) {
+            Vec3 spot = from.add(way.scale(at / length));
+            boolean ground = false;
+            for (int y = top; y >= bottom && !ground; y--) ground = !level.getBlockState(BlockPos.containing(spot.x, y, spot.z)).isAir();
+            open = ground ? 0 : open + step;
+            widest = Math.max(widest, open);
+        }
+        return widest;
     }
 
     /** Os dois se desfazem e voltam ao último chão. */
@@ -438,6 +470,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
         setDeltaMovement(Vec3.ZERO);
         resetFallDistance();
         dissolvedAt = level.getGameTime();
+        takeoff = null;
         getNavigation().stop();
         mist(level, to);
         level.playSound(null, blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.3F, 1.6F);

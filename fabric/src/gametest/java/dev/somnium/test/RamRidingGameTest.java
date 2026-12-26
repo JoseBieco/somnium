@@ -233,6 +233,37 @@ public class RamRidingGameTest {
         });
     }
 
+    /** Do chão ao ar e ao chão, em linha reta. */
+    private static boolean leap(NightmareArena arena, MistRam ram, ServerPlayer player, double from, double to, boolean jumpsOff) {
+        AdvancementGameTest.forget(player, "counting_sheep");
+        player.startRiding(ram, true, false);
+        for (double x = from; x <= to; x += 0.35) {
+            boolean ground = x == from || x + 0.35 > to;
+            if (jumpsOff && x > 0) player.stopRiding();
+            Vec3 at = arena.at(x, ground ? 1 : 3, 0);
+            ram.setPos(at.x, at.y, at.z);
+            ram.tick();
+        }
+        return AdvancementGameTest.has(player, "counting_sheep");
+    }
+
+    /** Conta o vão, e não o voo: 12 blocos sem chão, com o mesmo cavaleiro do começo ao fim. */
+    @GameTest
+    public void contandoCarneirinhos(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 640);
+        var player = arena.player(helper, 0, 10);
+        MistRam ram = mount(arena, player);
+        boolean flat = leap(arena, ram, player, -8, 8, false);
+        for (int x = -6; x <= 5; x++) for (int z = -2; z <= 2; z++) arena.level().setBlockAndUpdate(arena.floor().offset(x, 0, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        boolean twelve = leap(arena, ram, player, -6.2, 5.4, false), far = leap(arena, ram, player, -8, 8, false), alone = leap(arena, ram, player, -8, 8, true);
+        for (int z = -2; z <= 2; z++) arena.level().setBlockAndUpdate(arena.floor().offset(5, 0, z), SomniumBlocks.DREAM_STONE.defaultBlockState());
+        boolean eleven = leap(arena, ram, player, -8, 8, false);
+        TestPlayers.leave(player);
+        arena.close();
+        helper.assertTrue(!flat && twelve && far && !alone && !eleven, "sobre chão " + flat + ", 12 rente " + twelve + ", 12 com folga " + far + ", saltou fora " + alone + ", 11 " + eleven);
+        helper.succeed();
+    }
+
     /** Mandado ficar, ele ainda come a relva e recupera a lã. */
     @GameTest(maxTicks = 3000)
     public void paradoAindaDaLa(GameTestHelper helper) {

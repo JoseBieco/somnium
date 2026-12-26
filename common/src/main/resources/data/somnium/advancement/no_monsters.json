@@ -1,5 +1,5 @@
 {
-  "parent": "somnium:wake_nightmare",
+  "parent": "somnium:root",
   "display": {
     "icon": {
       "id": "somnium:bogeyman_plush"

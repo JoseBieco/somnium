@@ -78,6 +78,9 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     @Unique
     private int somnium$beatAge = -TwilightWings.BEAT_TICKS;
 
+    @Unique
+    private boolean somnium$recalled;
+
     @WrapMethod(method = "startSleepInBed")
     private Either<Player.BedSleepingProblem, Unit> somnium$beginRitual(AbstractBedBlock bed, BlockState state, BedRule rule, BlockPos pos,
             Operation<Either<Player.BedSleepingProblem, Unit>> original) {
@@ -126,6 +129,9 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         OwlWatch.tick(self);
         JournalWatch.tick(self);
         Journal.tick(self);
+        if (somnium$recalled) return;
+        somnium$recalled = true;
+        Journal.recall(self);
     }
 
     @Inject(method = "awardStat", at = @At("TAIL"))

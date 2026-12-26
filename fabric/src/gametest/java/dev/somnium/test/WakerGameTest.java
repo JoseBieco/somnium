@@ -128,10 +128,11 @@ public class WakerGameTest {
             wake(arena, player, now);
             if (now == 25 || now == 135 || now == 245) boss(arena).startRing();
             if (now == 240) late[0] = arena.player(helper, 3, 6);
-            if (now == 240) log.append(hub(arena).marks(player.getUUID())).append(' ');
+            if (now == 240) log.append(hub(arena).marks(player.getUUID())).append(' ').append(AdvancementGameTest.has(player, "rude_awakening")).append(' ');
             if (now != 350) return;
             boolean home2 = player.level() == level && player.position().distanceTo(Vec3.atCenterOf(home)) < 4;
             log.append(home2).append(' ').append(player.getHealth()).append(' ').append(player.getInventory().countItem(Items.DIAMOND)).append(' ').append(hub(arena).state()).append(' ').append(hub(arena).marks(late[0].getUUID())).append(' ');
+            log.append(AdvancementGameTest.has(player, "rude_awakening")).append(' ').append(AdvancementGameTest.has(late[0], "rude_awakening")).append(' ');
             var from = new SomniumSavedData.ReturnPoint(level.dimension(), home);
             for (int i = 0; i < 2; i++) {
                 DreamTransitions.enter(player, from);
@@ -139,7 +140,7 @@ public class WakerGameTest {
             }
             arena.level().removeBlock(bed, false);
             close(arena, player, late[0]);
-            helper.assertTrue(log.toString().equals("2 true 13.0 5 FIGHTING 1 true false "), log.toString());
+            helper.assertTrue(log.toString().equals("2 false true 13.0 5 FIGHTING 1 true false true false "), log.toString());
             helper.succeed();
         });
     }
@@ -182,9 +183,9 @@ public class WakerGameTest {
             }
             if (now != 60) return;
             int bosses = arena.level().getEntitiesOfClass(Waker.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(20)).size();
-            log.append(' ').append(hub(arena).state()).append(' ').append(bosses).append(' ').append(JournalGameTest.boss(player, "waker"));
+            log.append(' ').append(hub(arena).state()).append(' ').append(bosses).append(' ').append(JournalGameTest.boss(player, "waker")).append(' ').append(AdvancementGameTest.has(player, "five_more_minutes"));
             close(arena, player);
-            helper.assertTrue(log.toString().equals("RESTING true SLEEP READY 1 lutou, STUDIED"), log.toString());
+            helper.assertTrue(log.toString().equals("RESTING true SLEEP READY 1 lutou, STUDIED true"), log.toString());
             helper.succeed();
         });
     }

@@ -194,6 +194,31 @@ public class FalseClearingGameTest {
         helper.succeed();
     }
 
+    /** Contam a escada e o arco do fim. A cama, ou cavar até o corredor sem ter caído no truque, não. */
+    @GameTest(maxTicks = 200)
+    public void aindaEstouSonhando(GameTestHelper helper) {
+        var site = Site.open(helper, 13, Rotation.CLOCKWISE_90);
+        var heart = site.heart;
+        var log = new StringBuilder();
+        try {
+            int[][] stair = {{0, -13, -18}, {-7, -1, -7}, {-7, 1, -4}}, bed = {{0, -13, -18}, {0, -13, -8}, {0, 1, 8}};
+            for (int[][] way : new int[][][] {stair, null, bed, stair}) {
+                if (way == null) heart.fall(site.player);
+                else for (int[] at : way) {
+                    site.stand(at[0], at[1], at[2]);
+                    heart.tick(site.plane);
+                }
+                log.append(AdvancementGameTest.has(site.player, "still_dreaming")).append(' ');
+            }
+            AdvancementGameTest.forget(site.player, "still_dreaming");
+            site.stand(0, -13, -20);
+            for (int i = 0; i < 200 && site.player.level() == site.plane; i++) dev.somnium.travel.DreamTransitions.tick(site.player);
+            log.append(site.player.level() != site.plane).append(' ').append(AdvancementGameTest.has(site.player, "still_dreaming"));
+        } finally { site.close(); }
+        helper.assertTrue(log.toString().equals("false false false true true true"), "cavando, caindo, pela cama, pela escada, acordou, pelo arco: " + log);
+        helper.succeed();
+    }
+
     /** Segurar o botão repete o toque a cada 4 ticks: o segundo não pode desfazer o primeiro. */
     @GameTest(maxTicks = 200)
     public void botaoPreso(GameTestHelper helper) {

@@ -6,6 +6,7 @@ import dev.somnium.journal.Journal;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
+import dev.somnium.registry.SomniumTriggers;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -60,6 +61,8 @@ public class FalseHeartBlockEntity extends BlockEntity {
     private final Map<UUID, Long> touched = new HashMap<>();
     /** Quem já tirou o prêmio desta Clareira. */
     private final Set<UUID> paid = new HashSet<>();
+    /** Quem estava no corredor ou na escada no tick anterior. */
+    private final Set<UUID> leaving = new HashSet<>();
     private boolean built, visited;
     private int empty;
 
@@ -143,6 +146,9 @@ public class FalseHeartBlockEntity extends BlockEntity {
         Journal.Page page = Journal.page("false_clearing");
         if (Journal.state(player.getStats(), page) == Journal.State.UNKNOWN) Journal.saw(player, page);
     }
+
+    /** Saiu pelo fim, pela escada ou pelo arco. Quem cavou até ali sem ter caído no truque não acordou de nada. */
+    public void exit(ServerPlayer player) { if (Journal.state(player.getStats(), Journal.page("false_clearing")) != Journal.State.UNKNOWN) SomniumTriggers.DREAM_EXIT.trigger(player); }
 
     private void move(ServerPlayer player, BlockPos to, float yaw) {
         player.stopRiding();
@@ -290,6 +296,9 @@ public class FalseHeartBlockEntity extends BlockEntity {
         if (!built) reset(level);
         if (level.getGameTime() % 20 == 0) hush(level);
         List<ServerPlayer> dreamers = dreamers(level);
+        for (UUID id : leaving) if (level.getPlayerByUUID(id) instanceof ServerPlayer player && player.isAlive() && !isInside(player.blockPosition()) && local(player.blockPosition()).getY() > 0) exit(player);
+        leaving.clear();
+        for (ServerPlayer player : dreamers) if (room(player.blockPosition()) < 0) leaving.add(player.getUUID());
         if (dreamers.isEmpty()) {
             if (visited && ++empty >= EMPTY_TICKS) reset(level);
             return;

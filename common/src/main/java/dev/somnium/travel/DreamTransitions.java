@@ -50,8 +50,11 @@ public final class DreamTransitions {
         if (lie && player.isSpectator()) return;
         if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
         else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) {
-            if (!lie) leave(player);
-            else {
+            if (!lie) {
+                // Dentro de uma Clareira falsa, o único arco de verdade é o do fim.
+                FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.exit(player));
+                leave(player);
+            } else {
                 IN_PORTAL.remove(player);
                 FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.fall(player));
             }
