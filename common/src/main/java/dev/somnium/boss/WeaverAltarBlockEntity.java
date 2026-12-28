@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.mojang.serialization.Codec;
+import dev.somnium.journal.Journal;
 import dev.somnium.Somnium;
 import dev.somnium.block.DialStoneBlock;
 import dev.somnium.registry.SomniumBlocks;
@@ -61,6 +62,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     public static final int LEAVE_TICKS = 200, REFORM_TICKS = 1200;
     private static final float HEAL_PER_TICK = 0.0025F; // 5% por segundo
     private static final int PULSE_TICKS = 50, GLITTER_TICKS = 10;
+    private static final float PLUSH_AGAIN = 0.25F;
     public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_again"));
     private static final Codec<Map<UUID, List<ItemStack>>> REWARDS = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ItemStack.CODEC.listOf());
 
@@ -154,6 +156,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     }
 
     private void sleep() {
+        if (state == State.FIGHTING && level instanceof ServerLevel server) Journal.lost(server, participants, "nightmare_weaver");
         if (boss != null) boss.discard();
         boss = null;
         state = State.SLEEPING;
@@ -165,6 +168,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (state != State.FIGHTING) return;
         participants.addAll(dead.attackers());
         for (UUID id : participants) reward(level, id);
+        Journal.won(level, participants, "nightmare_weaver");
         state = State.REFORMING;
         charged = false;
         health = maxHealth = 0;
@@ -187,7 +191,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private void reward(ServerLevel level, UUID id) {
         var table = SomniumSavedData.get(level.getServer()).markVictory(id) ? FIRST_VICTORY : NEXT_VICTORY;
         var loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
-        rewards.computeIfAbsent(id, player -> new ArrayList<>()).addAll(loot);
+        var mine = rewards.computeIfAbsent(id, player -> new ArrayList<>());
+        mine.addAll(loot);
+        if (SomniumSavedData.get(level.getServer()).markWeaverPlush(id) || level.getRandom().nextFloat() < PLUSH_AGAIN) mine.add(new ItemStack(SomniumBlocks.WEAVER_PLUSH));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
         player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
@@ -241,7 +247,10 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (boss == null || boss.isRemoved()) create(level);
         health = boss.getHealth();
         participants.addAll(boss.attackers());
-        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) participants.add(player.getUUID());
+        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) {
+            participants.add(player.getUUID());
+            Journal.fight(player, Journal.page("nightmare_weaver"));
+        }
         away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + missed + 1 : 0;
         setChanged();
         if (away >= LEAVE_TICKS) sleep();

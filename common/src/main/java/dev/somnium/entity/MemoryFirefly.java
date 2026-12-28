@@ -9,10 +9,12 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 import dev.somnium.Somnium;
+import dev.somnium.journal.Journal;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -62,6 +64,8 @@ public class MemoryFirefly extends Mob implements GeoEntity {
     protected void customServerAiStep(ServerLevel level) {
         if ((tickCount + getId()) % LOOK_INTERVAL == 0) follower = findFollower(level);
         Vec3 goal = follower == null ? null : guideTo(level, follower);
+        // Nada clica nele: estuda-se seguindo.
+        if (goal != null && follower instanceof ServerPlayer player) Journal.study(player, Journal.page("memory_firefly"));
         if (goal == null) {
             if (home == null) home = position();
             double angle = tickCount * 0.02 + getId();

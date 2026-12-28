@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=north,part=0,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_0"
+    },
+    "facing=north,part=1,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_1"
+    },
+    "facing=north,part=2,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_2"
+    },
+    "facing=north,part=3,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_3"
+    },
+    "facing=north,part=0,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_0"
+    },
+    "facing=north,part=1,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_1"
+    },
+    "facing=north,part=2,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_2"
+    },
+    "facing=north,part=3,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_3"
+    },
+    "facing=north,part=0,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_0"
+    },
+    "facing=north,part=1,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_1"
+    },
+    "facing=north,part=2,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_2"
+    },
+    "facing=north,part=3,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_3"
+    },
+    "facing=north,part=0,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_0"
+    },
+    "facing=north,part=1,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_1"
+    },
+    "facing=north,part=2,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_2"
+    },
+    "facing=north,part=3,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_3"
+    },
+    "facing=north,part=0,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_0"
+    },
+    "facing=north,part=1,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_1_wrong"
+    },
+    "facing=north,part=2,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_2"
+    },
+    "facing=north,part=3,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_3_wrong"
+    },
+    "facing=north,part=0,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_0"
+    },
+    "facing=north,part=1,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_1_wrong"
+    },
+    "facing=north,part=2,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_2"
+    },
+    "facing=north,part=3,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_3_wrong"
+    },
+    "facing=north,part=0,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_0"
+    },
+    "facing=north,part=1,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong"
+    },
+    "facing=north,part=2,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_2"
+    },
+    "facing=north,part=3,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong"
+    },
+    "facing=north,part=0,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_0"
+    },
+    "facing=north,part=1,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong"
+    },
+    "facing=north,part=2,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_2"
+    },
+    "facing=north,part=3,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong"
+    },
+    "facing=east,part=0,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_1",
+      "y": 90
+    },
+    "facing=east,part=2,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_3",
+      "y": 90
+    },
+    "facing=east,part=0,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_1",
+      "y": 90
+    },
+    "facing=east,part=2,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_3",
+      "y": 90
+    },
+    "facing=east,part=0,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 90
+    },
+    "facing=east,part=2,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 90
+    },
+    "facing=east,part=0,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 90
+    },
+    "facing=east,part=2,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 90
+    },
+    "facing=east,part=0,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_1_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_3_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_1_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_3_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 90
+    },
+    "facing=east,part=1,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 90
+    },
+    "facing=east,part=3,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 90
+    },
+    "facing=south,part=0,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_1",
+      "y": 180
+    },
+    "facing=south,part=2,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_3",
+      "y": 180
+    },
+    "facing=south,part=0,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_1",
+      "y": 180
+    },
+    "facing=south,part=2,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_3",
+      "y": 180
+    },
+    "facing=south,part=0,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 180
+    },
+    "facing=south,part=2,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 180
+    },
+    "facing=south,part=0,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 180
+    },
+    "facing=south,part=2,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 180
+    },
+    "facing=south,part=0,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_1_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_3_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_1_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_3_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 180
+    },
+    "facing=south,part=1,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 180
+    },
+    "facing=south,part=3,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 180
+    },
+    "facing=west,part=0,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_1",
+      "y": 270
+    },
+    "facing=west,part=2,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=0,wrong=false": {
+      "model": "somnium:block/false_window_0_3",
+      "y": 270
+    },
+    "facing=west,part=0,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_1",
+      "y": 270
+    },
+    "facing=west,part=2,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=1,wrong=false": {
+      "model": "somnium:block/false_window_1_3",
+      "y": 270
+    },
+    "facing=west,part=0,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 270
+    },
+    "facing=west,part=2,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=2,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 270
+    },
+    "facing=west,part=0,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_1",
+      "y": 270
+    },
+    "facing=west,part=2,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=3,wrong=false": {
+      "model": "somnium:block/false_window_2_3",
+      "y": 270
+    },
+    "facing=west,part=0,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_1_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=0,wrong=true": {
+      "model": "somnium:block/false_window_0_3_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_1_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=1,wrong=true": {
+      "model": "somnium:block/false_window_1_3_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=2,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_0",
+      "y": 270
+    },
+    "facing=west,part=1,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_1_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_2",
+      "y": 270
+    },
+    "facing=west,part=3,phase=3,wrong=true": {
+      "model": "somnium:block/false_window_2_3_wrong",
+      "y": 270
+    }
+  }
+}

@@ -208,7 +208,7 @@ def windmill():
     for x in (c - 2, c + 2):
         for y in (7, 15, 19): m.set(x, y, c, 'mc:lantern[hanging=true]')
     m.chest(c, 17, c - 2, 'hanging_windmill')
-    m.save('windmill')
+    return m
 
 
 def observatory():
@@ -265,10 +265,196 @@ def observatory():
     for x, y, z in ((15, 4, 8), (15, 3, 7), (15, 2, 9), (14, 5, 9), (12, 4, 3), (13, 5, 12)): m.set(x, y, z, 'spectral_cobweb')
     for x, z in ((2, 6), (2, 10)): m.set(x, 5, z, 'mc:lantern[hanging=true]') if m.get(x, 6, z) not in (None, 'air') else None
     m.chest(c, 1, 3, 'forgotten_observatory')
-    m.save('observatory')
+    return m
 
 
 NW, SE = (1, 1), (12, 12)
+
+
+def grown(old, side, up):
+    """O modelo antigo no meio de um maior: a casca nova entra em volta sem tocar no interior."""
+    w, h, d = old.size
+    m = Model(w + 2 * side, h + up, d + 2 * side)
+    clear(m)
+    for (x, y, z), block in old.blocks.items(): m.set(x + side, y, z + side, block, old.nbt.get((x, y, z)))
+    m.entities = [((x + side, y, z + side), nbt) for (x, y, z), nbt in old.entities]
+    return m
+
+
+def around(n, r, c, turn=0):
+    """Os n pontos de um círculo, com o lado para onde cada um olha."""
+    for i in range(n):
+        a = math.radians(turn + i * 360 / n)
+        x, z = math.cos(a), math.sin(a)
+        yield round(c + x * r), round(c + z * r), ('east' if x > 0 else 'west') if abs(x) >= abs(z) else ('south' if z > 0 else 'north')
+
+
+OPPOSITE = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
+
+
+def windmill_restored():
+    """O Moinho de sempre por dentro; por fora, base de pedra, cunhais, janelas, varanda apoiada e telhado com beiral."""
+    m = grown(windmill(), 1, 4)
+    c, rnd = 7, random.Random(3)
+    disc(m, 0, c, c, 7.2, 'dream_stone', 5.6)
+    # Embaixo a pedra sobe pela lã, cada vez mais rala.
+    for y in range(1, 7):
+        for x in range(15):
+            for z in range(15):
+                if m.get(x, y, z) == 'dream_wool' and rnd.random() < (7 - y) / 6: m.set(x, y, z, 'dream_stone')
+    disc(m, 1, c, c, 5.6, 'dream_stone', 4.5)
+    m.fill(c - 1, 1, c + 5, c + 1, 1, c + 6, 'air')
+    # Oito cunhais saltados.
+    for x, z, _ in around(8, 5.3, c, 22.5):
+        for y in range(1, 8): m.set(x, y, z, 'dream_stone' if y < 3 else 'dream_log')
+    for x, z, _ in around(8, 4.3, c, 22.5): m.fill(x, 9, z, x, 15, z, 'dream_log')
+    # Cinta do meio e varanda, as duas sobre mãos-francesas.
+    disc(m, 8, c, c, 6.1, 'stripped_dream_wood', 4.6)
+    for r, y, n in ((5.4, 7, 16), (4.5, 15, 16), (5.4, 15, 12)):
+        for x, z, side in around(n, r, c, 0 if n == 16 else 15):
+            if m.get(x, y, z) == 'air': m.set(x, y, z, f'dream_stairs[facing={OPPOSITE[side]},half=top]')
+    disc(m, 16, c, c, 6.3, 'dream_planks', 5.5)
+    disc(m, 17, c, c, 6.3, 'dream_fence', 5.5)
+    for x in range(15):
+        for z in range(15):
+            if 4.7 < math.hypot(x - c, z - c) <= 5.5 and m.get(x, 17, z) == 'dream_fence': m.set(x, 17, z, 'air')
+    # Janelas acesas, duas alturas em três lados; a frente fica para as pás.
+    for y0, w in ((4, 4), (11, 3)):
+        for dx, dz in ((-w, 0), (w, 0), (0, -w)):
+            x, z = c + dx, c + dz
+            m.fill(x, y0, z, x, y0 + 1, z, 'lit_window')
+            out = (x + (dx > 0) - (dx < 0), z + (dz > 0) - (dz < 0))
+            side = 'east' if dx > 0 else 'west' if dx < 0 else 'north'
+            m.set(out[0], y0 - 1, out[1], f'dream_stairs[facing={OPPOSITE[side]},half=top]')
+            m.set(out[0], y0 + 2, out[1], f'dream_slab[type=bottom]')
+    # Telhado: beiral largo, cone em faixas e cata-vento.
+    disc(m, 20, c, c, 6.4, 'dream_planks', 3.7)
+    disc(m, 21, c, c, 5.3, 'dream_wool')
+    disc(m, 21, c, c, 6.4, 'dream_slab[type=bottom]', 5.3)
+    for i, r in enumerate((4.6, 3.6, 2.6, 1.5)): disc(m, 22 + i, c, c, r, 'dream_planks' if i == 1 else 'dream_wool')
+    m.set(c, 26, c, 'brass_block')
+    m.set(c, 27, c, 'dream_fence')
+    m.fill(c - 1, 27, c, c + 1, 27, c, 'brass_trim')
+    # Alpendre: dois postes, telhadinho e lanternas. Baixo, para as pás passarem.
+    m.fill(c - 2, 0, c + 5, c + 2, 0, c + 7, 'dream_stone')
+    for x in (c - 2, c + 2):
+        m.fill(x, 1, c + 6, x, 3, c + 6, 'dream_fence')
+        m.set(x, 4, c + 6, 'stripped_dream_wood')
+    m.fill(c - 2, 4, c + 5, c + 2, 4, c + 5, 'dream_planks')
+    m.fill(c - 1, 4, c + 6, c + 1, 4, c + 6, 'dream_stairs[facing=north,half=bottom]')
+    m.set(c - 1, 3, c + 6, 'mc:lantern[hanging=true]')
+    return m
+
+
+def observatory_restored():
+    """O mesmo interior. A casca ganha pilares, janelas, beiral, costelas na cúpula e o telescópio saindo pela fenda."""
+    m = grown(observatory(), 1, 4)
+    c, r, rnd = 9, 8.4, random.Random(11)
+    dream = lambda x: x <= c
+    disc(m, 0, c, c, 9.4, lambda x, y, z: 'dream_stone' if dream(x) else 'polished_insomnia_stone', r)
+    disc(m, 1, c, c, 9.2, lambda x, y, z: 'dream_stone' if dream(x) else 'polished_insomnia_stone', r)
+    # A parede sai da pedra embaixo e chega à madeira ou ao tijolo em cima.
+    for y in range(1, 6):
+        for x in range(19):
+            for z in range(19):
+                if r - 1.1 <= math.hypot(x - c, z - c) <= r and m.get(x, y, z) != 'air' and rnd.random() < (4 - y) / 4:
+                    m.set(x, y, z, 'dream_stone' if dream(x) else 'polished_insomnia_stone')
+    # Doze pilares, e uma janela no meio de cada vão.
+    for x, z, _ in around(12, 9.1, c, 15):
+        for y in range(1, 6): m.set(x, y, z, 'dream_log' if dream(x) else 'insomnia_bricks' if y < 5 or rnd.random() < .6 else 'insomnia_brick_wall')
+    for x, z, side in around(12, 8, c):
+        if abs(x - c) < 3: continue
+        m.fill(x, 2, z, x, 4, z, 'dawn_glass' if dream(x) else 'mc:purple_stained_glass')
+        if dream(x): m.set(x, 3, z, 'lit_window')
+    # Beiral de degraus invertidos e friso.
+    disc(m, 6, c, c, 9.5, lambda x, y, z: 'dream_planks' if dream(x) else 'polished_insomnia_stone', r - .4)
+    for x in range(19):
+        for z in range(19):
+            if r < math.hypot(x - c, z - c) <= 9.5 and m.get(x, 7, z) == 'air' and (dream(x) or rnd.random() < .7):
+                m.set(x, 7, z, 'dream_slab[type=bottom]' if dream(x) else 'insomnia_brick_slab[type=bottom]')
+    # Costelas: latão no Sonho, pedra polida no Pesadelo, com falhas.
+    for y in range(7, 14):
+        for x in range(19):
+            for z in range(19):
+                if m.get(x, y, z) not in ('dream_wool', 'insomnia_bricks'): continue
+                a = math.degrees(math.atan2(z - c, x - c)) % 30
+                if min(a, 30 - a) < (6 if y < 10 else 10): m.set(x, y, z, 'brass_trim' if dream(x) else 'polished_insomnia_stone')
+    # O tubo segue a fenda para fora e termina numa lente acesa.
+    for y, z in ((9, 5), (10, 4), (11, 3)): m.fill(c, y, z, c, y + 1, z, 'stripped_dream_log[axis=y]')
+    for i, (y, z) in enumerate(((11, 4), (12, 3), (13, 2), (14, 1), (15, 0))):
+        for x in (c - 1, c, c + 1):
+            for up in (0, 1) if x != c else (-1, 0, 1, 2): m.set(x, y + up, z, 'brass_trim' if i in (0, 3) else 'stripped_dream_wood')
+    # A lente olha para o alto e para fora.
+    for x, y, z in ((c, 15, 0), (c, 16, 0), (c, 17, 0), (c - 1, 16, 0), (c + 1, 16, 0)): m.set(x, y, z, 'mc:pearlescent_froglight')
+    # Porta: moldura de cada lado do seu sonho, verga, lanternas e três degraus de chegada.
+    m.fill(c - 1, 1, 16, c + 1, 3, 18, 'air')
+    m.fill(c - 2, 1, 18, c - 2, 3, 18, 'dream_log'); m.fill(c + 2, 1, 18, c + 2, 3, 18, 'insomnia_brick_wall')
+    m.fill(c - 2, 4, 18, c, 4, 18, 'stripped_dream_wood'); m.fill(c + 1, 4, 18, c + 2, 4, 18, 'polished_insomnia_stone')
+    m.fill(c - 2, 4, 17, c + 2, 4, 17, 'dream_planks')
+    m.fill(c - 2, 0, 17, c, 0, 18, 'dream_stone'); m.fill(c + 1, 0, 17, c + 2, 0, 18, 'polished_insomnia_stone')
+    m.set(c - 1, 3, 18, 'mc:lantern[hanging=true]'); m.set(c + 1, 3, 18, 'mc:soul_lantern[hanging=true]')
+    return m
+
+
+def crypt_face():
+    """O Rosto que Dorme, em cima da escada da Cripta. Entra-se pela boca. O eixo passa entre x=15 e x=16.
+    As medidas são de um rosto de 24 de altura; `k` o aumenta até passar das copas da Floresta."""
+    k, w, h, d, mid, back = 1.35, 32, 36, 29, 15.5, 12
+    m = Model(w, h, d)
+    rnd = random.Random(9)
+    half = ((0, 7.8), (4, 8.2), (9, 9.4), (14, 10), (18, 9.4), (21, 7.4), (23, 4.6), (24, 2.4))
+    ramp = lambda y: next(a + (b - a) * (y - p) / (q - p) for (p, a), (q, b) in zip(half, half[1:]) if p <= y <= q)
+    front, tall = {}, int(24 * k)
+    solid = lambda x, y, z: m.get(x, y, z) not in (None, 'air')
+    for py in range(tall):
+        y = py / k
+        wide = ramp(y)
+        for px in range(w):
+            a = abs(px - mid) / k
+            if a > wide: continue
+            curve = max(1 - (a / wide) ** 2, 0) ** .5
+            f = 8.2 * (wide / 10) ** .5 * curve ** .8
+            if 14 <= y < 16 and 1 < a < 8: f += 1.3                        # testa franzida
+            if 10 <= y < 14 and 1.6 < a < 7.4: f -= 1.6 if y < 13 else 1     # órbita
+            if 12 <= y < 13 and 2 < a < 7: f += 1                            # pálpebra caída
+            if 7 <= y < 10 and 3 < a < 7: f += .6                            # maçã do rosto
+            if a < 1 and 7 <= y <= 14: f += (15 - y) * .27                   # nariz
+            if a < 2 and 7 <= y < 8.6: f += 1.4
+            if 5.9 <= y < 7 and a < 4: f += 1.1                              # lábio de cima
+            front[px, py] = z1 = min(round(back + f * k), d - 1)
+            for z in range(max(round(back - 8 * k * curve ** .8), 0), z1 + 1):
+                pale = (z - back) / 8 / k + rnd.random() * .4
+                m.set(px, py, z, 'dream_stone' if pale > .7 else 'polished_insomnia_stone' if pale > .3 else 'insomnia_stone' if rnd.random() < .5 else 'insomnia_bricks')
+    # Olhos quase fechados: uma linha de luz que desce no meio, com sombra embaixo.
+    for x in range(w):
+        a = abs(x - mid)
+        if 3 <= a <= 10:
+            low = 14 if 5 <= a <= 8 else 15
+            for y in range(low, 16 if a < 9 else 15 + 1): m.set(x, y, front[x, y], 'mc:pearlescent_froglight')
+            m.set(x, low - 1, front[x, low - 1], 'polished_insomnia_stone')
+            m.set(x, 22, front[x, 22], 'polished_insomnia_stone')
+    # A boca: seis de largura e seis de altura, cantos arredondados. No fundo, a escada.
+    for x in range(12, 20):
+        a = abs(x - mid)
+        for y in range(7):
+            if a < 2 or (a < 3 and y < 6):
+                for z in range(back, d): m.set(x, y, z, 'air')
+    for x in range(13, 19): m.set(x, 6 if abs(x - mid) < 2 else 5, front[x, 8] - 3, 'mc:smooth_quartz_slab[type=top]')
+    for x in (13, 18): m.set(x, 0, back + 1, 'insomnia_brick_wall'); m.set(x, 1, back + 1, 'mc:soul_lantern[hanging=false]')
+    # Rachadura da testa ao queixo, de um lado só.
+    for x, y in ((20, 27), (20, 26), (20, 25), (21, 24), (21, 23), (22, 22), (23, 12), (23, 11), (24, 10), (24, 9), (23, 8), (23, 7)): m.set(x, y, front[x, y], 'insomnia_bricks')
+    # Cabelo de casca: cobre o alto e desce pelos lados, com pontas soltas.
+    for x in range(w):
+        for z in range(d):
+            top = max((y for y in range(tall) if solid(x, y, z)), default=-1)
+            if top < 23 or z > back + (30 - top) * 1.2: continue
+            m.set(x, top, z, 'paralysis_wood')
+            up = rnd.randint(0, 3)
+            for y in range(top + 1, min(top + 1 + up, h)): m.set(x, y, z, 'paralysis_wood' if y < top + up else 'paralysis_fence')
+        for z in range(2, 17):
+            for y in range(rnd.randint(1, 10), 25):
+                if solid(x, y, z) and abs(x - mid) / k >= ramp(y / k) - .9: m.set(x, y, z, 'paralysis_wood')
+    return m
 
 
 def tower_floor(level, kind):
@@ -602,7 +788,192 @@ def watchmaker_workshop():
     m.save('watchmaker_workshop')
 
 
+
+OPPOSITE = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
+
+
+BEAM = 'mc:stripped_pale_oak_log'
+
+
+def manor_wing(room):
+    """A ala alta do Casarão em volta do Quarto: embasamento, paredes de tábua, telhado torto, chaminé e varanda."""
+    ox, oy, oz = 6, 4, 7
+    w = Model(41, 46, 46); rng = random.Random(11)
+    x0, x1, z0, z1, eave = ox - 1, ox + 29, oz - 1, oz + 29, oy + 16
+    mid = (x0 + x1) // 2
+    brick = lambda x, y, z: 'polished_insomnia_stone' if rng.random() < .22 else 'insomnia_bricks'
+    tile = lambda: 'mc:cracked_deepslate_tiles' if rng.random() < .12 else 'mc:deepslate_tiles'
+    for x in range(x0, x1 + 1):  # embasamento e paredes
+        for z in range(z0, z1 + 1):
+            if x not in (x0, x1) and z not in (z0, z1): continue
+            a, corner = (x - x0) if z in (z0, z1) else (z - z0), x in (x0, x1) and z in (z0, z1)
+            for y in range(0, eave):
+                near = min(a, 30 - a)
+                if y < 4: block = brick(x, y, z)
+                elif near <= (1 if y % 4 < 2 else 0): block = 'polished_insomnia_stone' if y % 2 else 'insomnia_bricks'
+                elif y in (4, 12, eave - 1): block = BEAM + '[axis=%s]' % ('x' if z in (z0, z1) else 'z')
+                elif a in (3, 11, 19, 27): block = BEAM + '[axis=y]'
+                else: block = 'paralysis_planks'
+                w.set(x, y, z, block)
+    for (x, y, z), block in room.blocks.items(): w.set(x + ox, y + oy, z + oz, block, room.nbt.get((x, y, z)))
+    # Janelas: abertas na tábua, com moldura, peitoril e venezianas. Uma em cada três perdeu a sua.
+    def window(place, face, axis, a, lit=False):
+        """place(a, fora) devolve (x, z), com 0 na parede e 1 à frente dela."""
+        for b in range(a, a + 3):
+            for y in range(oy + 5, oy + 10):
+                x, z = place(b, 0)
+                if lit: w.set(x, y, z, 'lit_window')
+                else: w.blocks.pop((x, y, z))
+            x, z = place(b, 1)
+            w.set(x, oy + 4, z, f'mc:deepslate_tile_stairs[facing={OPPOSITE[face]},half=top]'); w.set(x, oy + 10, z, 'mc:deepslate_tile_slab[type=bottom]')
+        for b in (a - 1, a + 3):
+            for y in range(oy + 5, oy + 10): x, z = place(b, 0); w.set(x, y, z, BEAM + '[axis=y]')
+        shut = rng.random() < .3
+        for b, closed in ((a - 1, False), (a + 3, False), (a, shut)):
+            lost = rng.randrange(5) if rng.random() < .4 else 9
+            for k in range(5):
+                x, z = place(b, 1)
+                if k != lost: w.set(x, oy + 5 + k, z, f'mc:warped_trapdoor[facing={face},half=bottom,open=true]')
+    for a in (5, 21):
+        window(lambda b, out: (b, z0 - out), 'north', 'x', ox + a)
+        window(lambda b, out: (x0 - out, b), 'west', 'z', oz + a)
+        window(lambda b, out: (x1 + out, b), 'east', 'z', oz + a)
+    window(lambda b, out: (b, z1 + out), 'south', 'x', ox + 5, True)
+    # Telhado: duas águas íngremes, com a barra mais aberta. A cumeeira serpenteia e afunda no meio.
+    def height(x, z):
+        ridge = mid + 1.6 * math.sin(z / 8) + 1
+        far = abs(x - ridge); sag = 1.8 * math.sin(math.pi * (z - z0) / (z1 - z0))
+        span = 17.5
+        t = max(0, span - far)
+        return eave - 1 + (t * .8 if t < 4 else 3.2 + (t - 4) * 1.32) - (sag * t / span)
+    for z in range(z0 - 2, z1 + 3):
+        for x in range(x0 - 2, x1 + 3):
+            top = round(height(x, z)); low = min(top, *(round(height(min(max(x + dx, x0 - 2), x1 + 2), min(max(z + dz, z0 - 2), z1 + 2))) + 1 for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1))))
+            for y in range(max(low, top - 3), top + 1):
+                if (x, y, z) not in w.blocks: w.set(x, y, z, tile())
+            if x0 <= x <= x1 and z in (z0, z1):  # empena
+                for y in range(eave, max(low, top - 3)):
+                    beam = y in (eave, eave + 7) or abs(x - mid) in (5, 10)
+                    w.set(x, y, z, (BEAM + '[axis=%s]' % ('x' if y in (eave, eave + 7) else 'y')) if beam else 'paralysis_planks')
+        ridge = max(range(x0, x1 + 1), key=lambda x: height(x, z))
+        if (z - z0) % 4 == 0: w.set(ridge, round(height(ridge, z)) + 1, z, 'mc:deepslate_tile_wall')
+    for z, out in ((z0, -1), (z1, 1)):  # óculo aceso em cada empena
+        for dx in range(-3, 4):
+            for dy in range(-3, 4):
+                r = math.hypot(dx, dy)
+                if r < 2.6: w.set(mid + dx, eave + 11 + dy, z, 'lit_window' if dx and dy else 'paralysis_log[axis=%s]' % ('y' if not dx else 'x'))
+                elif r < 3.7: w.set(mid + dx, eave + 11 + dy, z, 'polished_insomnia_stone')
+    for side in (-1, 1):  # águas-furtadas
+        for zc in (oz + 7, oz + 21):
+            face = x0 + 3 if side < 0 else x1 - 3
+            for d in range(9):
+                for dz in range(-3, 4):
+                    x, crest = face - side * d, eave + 11 - abs(dz) - (abs(dz) == 3)
+                    for y in range(eave + 1, crest + 1):
+                        if y <= height(x, zc + dz): continue
+                        if y >= crest - 1: w.set(x, y, zc + dz, tile())
+                        elif abs(dz) == 2 or d == 0 and abs(dz) < 2: w.set(x, y, zc + dz, 'lit_window' if d == 0 and abs(dz) < 2 and eave + 4 <= y <= eave + 8 and dz else BEAM + '[axis=y]' if abs(dz) == 2 or not dz else 'paralysis_planks')
+    for y in range(0, 45):  # chaminé que pende para fora
+        lean = (y > 12) + (y > 24) + (y > 33) - (y > 39)
+        cx, cz = x0 - 1 - lean + (y > 20) * 2, oz + 14
+        r = 2 if y < 9 or y in (42, 43) else 1
+        for dx in range(-r, r + 1):
+            for dz in range(-r, r + 1):
+                spot = (cx + dx, y, cz + dz)
+                if not 0 <= spot[0] < 41 or w.get(*spot) and spot[0] >= ox: continue
+                if y == 44 and (dx, dz) != (0, 0): w.set(*spot, 'insomnia_brick_wall') if abs(dx) == abs(dz) else None
+                elif y == 44: w.set(*spot, 'mc:campfire[lit=true,signal_fire=true]')
+                else: w.set(*spot, brick(*spot))
+    # Varanda da porta, com telheiro e escada.
+    dx0, dx1, front = ox + 14 + 7, ox + 14 + 9, z1 + 1
+    for x in range(dx0, dx1 + 1):
+        for y in range(oy + 1, oy + 6): w.blocks.pop((x, y, z1), None)
+        w.set(x, oy, z1, 'paralysis_planks'); w.set(x, oy + 6, z1, BEAM + '[axis=x]')
+    for x in range(dx0 - 4, dx1 + 4):
+        for z in range(front, front + 6):
+            w.set(x, oy, z, 'paralysis_planks')
+            rail = x in (dx0 - 4, dx1 + 3) or z == front + 5
+            if rail and not (x == dx0 - 4 and front + 1 <= z <= front + 3): w.set(x, oy + 1, z, 'paralysis_fence')
+            if x in (dx0 - 4, dx1 + 3) and z in (front, front + 5):
+                for y in range(0, oy + 8):
+                    if y != oy: w.set(x, y, z, BEAM + '[axis=y]')
+    for x in range(dx0 - 5, dx1 + 5):
+        for z in range(front, front + 7):
+            k = (z - front) // 2
+            w.set(x, oy + 10 - k, z, tile() if (z - front) % 2 == 0 else 'mc:deepslate_tile_slab[type=bottom]')
+            if x in (dx0 - 4, dx1 + 3) and z < front + 6:
+                for y in range(oy + 8, oy + 10 - k): w.set(x, y, z, 'paralysis_planks')
+    for x in (dx0 - 1, dx1 + 1): w.set(x, oy + 7, front + 5 - 1, 'mc:soul_lantern[hanging=true]'); w.set(x, oy + 8, front + 4, 'paralysis_fence')
+    for k in range(4):
+        for z in range(front + 1, front + 4):
+            x, y = dx0 - 5 - k, oy - k
+            w.set(x, y, z, 'paralysis_stairs[facing=east]')
+            for under in range(y): w.set(x, under, z, 'insomnia_bricks')
+    # Raízes que sobem do chão e abraçam o embasamento.
+    for _ in range(26):
+        side, a, y = rng.randrange(4), rng.randrange(2, 29), 0
+        out = {0: lambda a: (x0 + a, z0 - 1), 1: lambda a: (x0 - 1, z0 + a), 2: lambda a: (x1 + 1, z0 + a), 3: lambda a: (x0 + a, z1 + 1)}[side]
+        for _ in range(rng.randrange(4, 12)):
+            x, z = out(a)
+            if w.get(x, y, z): break
+            w.set(x, y, z, 'paralysis_wood')
+            if rng.random() < .62: y += 1
+            else: a = min(29, max(1, a + rng.choice((-1, 1))))
+    return w
+
+
+def bedroom():
+    """Quarto Gigante, dentro da ala alta do Casarão. As posições repetem RoomLayout.java; aqui o meio do piso é (14, 0, 14), e no arquivo, (20, 4, 21)."""
+    c, edge, top = 14, 28, 15
+    m = Model(29, 16, 29)
+    m.fill(0, 0, 0, edge, top, edge, lambda x, y, z: 'sealed_planks' if y in (0, top) else 'air')
+    for x in range(edge + 1):
+        for z in range(edge + 1):
+            if x in (0, edge) or z in (0, edge):
+                for y in range(1, top): m.set(x, y, z, 'sealed_planks' if y == 1 else 'sealed_striped_wallpaper' if y < 10 else 'sealed_faded_wallpaper')
+    for a in (5, 6, 7, 21, 22, 23):  # janelas ao norte, leste e oeste
+        for y in range(5, 10):
+            m.set(a, y, 0, 'sealed_window'); m.set(0, y, a, 'sealed_window'); m.set(edge, y, a, 'sealed_window')
+    m.fill(c + 7, 1, edge, c + 9, 5, edge, 'air')  # porta
+    # Relevo: pilares, cornija sobre o papel listrado, peitoril e vigas. Nada disso passa de um bloco para dentro.
+    for a in range(-13, 14):
+        for x, z in ((a, -13), (a, 13), (-13, a), (13, a)):
+            m.set(c + x, 10, c + z, 'sealed_planks')
+            if abs(a) in (5, 11): m.fill(c + x, 1, c + z, c + x, top - 1, c + z, 'sealed_planks')
+            if 6 <= abs(a) <= 10 and z != 13: m.set(c + x, 4, c + z, 'sealed_planks')
+        for z in (-9, -3, 3, 9): m.set(c + a, top - 1, c + z, 'sealed_planks')
+    m.fill(c - 5, 0, c + 1, c + 5, 0, c + 9, lambda x, y, z: 'sealed_striped_wallpaper' if x in (c - 5, c + 5) or z in (c + 1, c + 9) else 'sealed_patchwork')  # tapete
+    for y, row in enumerate(('PPPPP', 'BBBBB', 'BB.LB', 'PPPPP', 'BBB.B', 'BBBBB', 'PPPPP'), 1):  # estante, a oeste do armário sul
+        for x, mark in enumerate(row):
+            if mark != '.': m.set(c - 10 + x, y, c + 13, {'P': 'sealed_planks', 'B': 'sealed_books', 'L': 'sealed_letter_block'}[mark])
+    for x, y, z in ((11, 1, 11), (11, 2, 11), (11, 1, 10), (10, 1, 12), (-9, 1, 10)): m.set(c + x, y, c + z, 'sealed_letter_block')
+    m.set(c - 11, 2, c - 9, 'giant_rocking_horse[facing=south]')  # um modelo só vai de 1 bloco abaixo a 2 acima do seu
+    for x, y, z in ((-11, 1, -10), (-11, 1, -8), (-11, 1, -9)): m.set(c + x, y, c + z, 'mc:barrier')
+    m.fill(c + 8, 1, c - 12, c + 12, 3, c - 10, 'mc:barrier')  # baú: o que se vê é de Hideout
+    for x, z in ((13, 0), (0, 13), (-13, 0)):  # armários: moldura; as portas são de Hideout
+        for across in range(-2, 3):
+            for out in range(2):
+                for y in range(1, 8):
+                    dx, dz = (across, -out if z > 0 else out) if z else (-out if x > 0 else out, across)
+                    m.set(c + x + dx, y, c + z + dz, 'sealed_planks' if abs(across) == 2 or y == 7 else 'air')
+    m.fill(c - 3, 3, c - 11, c + 3, 3, c - 4, 'sealed_patchwork')  # cama, encostada na parede
+    m.fill(c - 3, 1, c - 13, c + 3, 6, c - 12, 'sealed_planks')
+    for x in (c - 3, c + 3):
+        m.fill(x, 1, c - 4, x, 4, c - 4, 'sealed_planks')
+        m.set(x, 7, c - 12, 'sealed_letter_block')
+    for x in (c - 2, c - 1, c + 1, c + 2): m.set(x, 4, c - 11, 'sealed_pillow')
+    for x in (-7, 7):
+        for z in (-8, 0, 8):
+            for part in range(3): m.set(c + x, 1 + part, c + z, f'giant_lamp[lit=true,part={part}]')
+    m.set(c, 1, c + 7, 'music_box[facing=south]')
+    return m
+
+
+def giant_room(): manor_wing(bedroom()).save('giant_room')
+
+
 if __name__ == '__main__':
+    giant_room()
     forgotten_bed()
     empty_pen()
     for n in range(1, 7): statue_circle(n)
@@ -614,6 +985,10 @@ if __name__ == '__main__':
         for k in 'ab': tower_floor(n, k)
     tower_tip()
     gazebo()
-    windmill()
-    observatory()
+    # Os antigos ficam: um lugar pela metade num mundo começado termina com a casca que tinha.
+    windmill().save('windmill')
+    observatory().save('observatory')
+    windmill_restored().save('windmill_restored')
+    observatory_restored().save('observatory_restored')
+    crypt_face().save('crypt_face')
     marker()

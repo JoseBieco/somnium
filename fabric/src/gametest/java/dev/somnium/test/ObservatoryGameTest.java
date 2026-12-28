@@ -3,6 +3,7 @@ package dev.somnium.test;
 import dev.somnium.Somnium;
 import dev.somnium.registry.SomniumBlocks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
@@ -53,6 +54,25 @@ public class ObservatoryGameTest {
             helper.assertTrue(!StructureSite.find(plane, start, SomniumBlocks.SPECTRAL_LAVENDER).isEmpty(), "sem lavanda");
             helper.assertTrue(StructureSite.around(plane, box, box.minY() + 1).stream().anyMatch(from -> StructureSite.reaches(StructureSite.walk(plane, from, box.inflatedBy(1)), chests.getFirst())), "baú fora de alcance em " + box);
             StructureSite.release(plane, start);
+        }
+        helper.succeed();
+    }
+
+    /** Um lugar que ficou pela metade na borda do explorado foi gravado com o modelo antigo, e tem de terminar com ele. */
+    @GameTest
+    public void antigoTerminaAntigo(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var context = net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(helper.getLevel());
+        for (var old : java.util.Map.of("observatory", 14, "windmill", 24).entrySet()) {
+            var piece = new dev.somnium.worldgen.structure.IslandTemplatePiece(server.getStructureTemplateManager(), Somnium.id(old.getKey()), helper.absolutePos(BlockPos.ZERO), net.minecraft.world.level.block.Rotation.CLOCKWISE_90, true);
+            var read = new dev.somnium.worldgen.structure.IslandTemplatePiece(server.getStructureTemplateManager(), piece.createTag(context));
+            helper.assertTrue(read.template().getSize().getY() == old.getValue() && read.getBoundingBox().equals(piece.getBoundingBox()), old.getKey() + " mudou: " + read.getBoundingBox());
+        }
+        for (var now : java.util.Map.of("forgotten_observatory", "observatory_restored", "hanging_windmill", "windmill_restored").entrySet()) {
+            var plane = StructureSite.plane(helper);
+            var start = StructureSite.starts(plane, now.getKey(), plane.getChunkSource().randomState(), plane.getSeed(), 1, StructureSite.region(now.getKey()), 7).getFirst();
+            String saved = start.getPieces().getFirst().createTag(context).getStringOr("Template", "");
+            helper.assertTrue(saved.equals("somnium:" + now.getValue()), now.getKey() + " usa " + saved);
         }
         helper.succeed();
     }

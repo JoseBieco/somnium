@@ -408,7 +408,7 @@ public class NightmareWeaver extends NightmareMonster {
     protected boolean isAlwaysExperienceDropper() { return true; }
 
     @Override
-    protected int getBaseExperienceReward(ServerLevel level) { return altar != null && altar.isFirstVictory(level, this) ? 500 : 150; }
+    protected int getBaseExperienceReward(ServerLevel level) { return altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
 
     @Override
     protected void tickDeath() {

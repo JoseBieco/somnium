@@ -27,6 +27,9 @@ public class CryptGameTest {
             var box = start.getBoundingBox();
             var layout = piece(start).layout();
             helper.assertTrue(box.getXSpan() == 40 && box.getZSpan() == 40, "tamanho " + box);
+            // O Rosto: um marco que a névoa não esconde, bem acima do teto.
+            long eyes = StructureSite.find(plane, start, Blocks.PEARLESCENT_FROGLIGHT).stream().filter(p -> p.getY() >= box.minY() + 5 + 8).count();
+            helper.assertTrue(start.getPieces().size() == 2 && eyes >= 20 && box.getYSpan() >= 38, "sem rosto: " + eyes + " luzes em " + box);
             var chests = StructureSite.find(plane, start, Blocks.CHEST);
             helper.assertTrue(chests.size() == 4 && chests.stream().allMatch(c -> StructureSite.hasLoot(plane, c, "paralysis_crypt")), "baús: " + chests);
             helper.assertTrue(StructureSite.find(plane, start, SomniumBlocks.SOLID_MIST).stream().filter(p -> p.getY() < box.minY() + 4).count() == layout.mist().size() * 3, "névoa cortada em " + box);

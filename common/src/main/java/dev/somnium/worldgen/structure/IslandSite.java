@@ -13,7 +13,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 public final class IslandSite {
     /** A Clareira, construída depois, limparia o que estivesse mais perto que isto. */
     public static final int CENTER_GAP = 64;
-    private static final int STEP = 16, LOWEST_LAND = 64, THINNEST = 4, THICKEST = 40;
+    static final int LOWEST_LAND = 64;
+    private static final int STEP = 16, THINNEST = 4, THICKEST = 40;
     private static final int[][] OFFSETS = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};
     /** Cantos e centro primeiro: reprovam a maioria dos lugares ruins com 5 colunas em vez de 25. */
     private static final int[] ORDER = {0, 4, 20, 24, 12, 2, 10, 14, 22, 1, 3, 5, 6, 7, 8, 9, 11, 13, 15, 16, 17, 18, 19, 21, 23};
@@ -74,7 +75,7 @@ public final class IslandSite {
         return Optional.empty();
     }
 
-    private static boolean allowed(Structure.GenerationContext context, int x, int z, int footprint) {
+    static boolean allowed(Structure.GenerationContext context, int x, int z, int footprint) {
         double gap = CENTER_GAP + footprint / 2.0;
         return (double) x * x + (double) z * z >= gap * gap
             && context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(100), QuartPos.fromBlock(z)));
@@ -82,11 +83,11 @@ public final class IslandSite {
 
     private static int along(int cell, int footprint) { return cell * (footprint - 1) / 4 - footprint / 2; }
 
-    private static int top(Structure.GenerationContext context, int x, int z) {
+    static int top(Structure.GenerationContext context, int x, int z) {
         return context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
     }
 
-    private static Rotation door(int[] heights, int floor) {
+    static Rotation door(int[] heights, int floor) {
         int south = 0, west = 0, north = 0, east = 0;
         for (int i = 1; i < 4; i++) {
             south += Math.abs(heights[20 + i] - floor);

@@ -20,6 +20,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Vex;
@@ -137,4 +139,10 @@ public class DistortedVex extends Vex implements GeoEntity {
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+
+    @Override
+    public void move(MoverType type, Vec3 step) { super.move(type, boss != null ? step : NightLightWard.steer(this, type, step)); } // o Abajur não vale na luta do Tecelão
+
+    @Override
+    public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) { return super.checkSpawnRules(level, reason) && (reason != EntitySpawnReason.NATURAL || NightLightWard.allowsSpawn(this, level)); }
 }

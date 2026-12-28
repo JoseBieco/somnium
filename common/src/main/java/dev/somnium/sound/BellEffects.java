@@ -23,6 +23,7 @@ public final class BellEffects {
     private static final double RADIUS = 16;
     /** Da beira do mostrador ao mais próximo dos três, contando a altura do voo. */
     private static final double WEAVER_RADIUS = 18;
+    private static final double RAM_RADIUS = 64;
     private static final int REVEAL_TICKS = 200;
 
     private BellEffects() {}
@@ -35,6 +36,8 @@ public final class BellEffects {
         if (source == Source.NOTE_BLOCK) return;
         for (CrawlingPhantom phantom : near(level, pos, CrawlingPhantom.class)) phantom.addEffect(new MobEffectInstance(MobEffects.GLOWING, REVEAL_TICKS));
         for (DistortedVex vex : near(level, pos, DistortedVex.class)) vex.stun(level, DistortedVex.STUN_TICKS);
+        if (source == Source.HAND_BELL) near(level, pos, dev.somnium.boss.waker.Waker.class, WEAVER_RADIUS).forEach(dev.somnium.boss.waker.Waker::hearHandBell);
+        if (ringer != null) near(level, pos, dev.somnium.entity.MistRam.class, RAM_RADIUS).forEach(ram -> ram.hearOwner(level, ringer));
         if (source == Source.HAND_BELL) near(level, pos, NightmareWeaver.class, WEAVER_RADIUS).stream().findFirst().ifPresent(weaver -> {
             if (weaver.hearHandBell(level) && ringer != null) SomniumTriggers.BELL_CLONES.trigger(ringer);
         });

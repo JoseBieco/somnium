@@ -21,8 +21,11 @@ public final class SomniumClient {
     private SomniumClient() {}
 
     public static void init(ClientRegistrar registrar) {
+        dev.somnium.journal.JournalItem.screen = dev.somnium.journal.client.JournalScreen::open;
         registrar.renderer(SomniumEntities.MIST_RAM, MistRamRenderer::new);
         registrar.renderer(SomniumEntities.CLOUD_ALLAY, CloudAllayRenderer::new);
+        registrar.renderer(SomniumEntities.PILLOW_OWL, context -> new dev.somnium.entity.client.PillowOwlRenderer(context));
+        registrar.renderer(SomniumEntities.PATCHED_BEAR, dev.somnium.entity.client.PatchedBearRenderer::new);
         registrar.renderer(SomniumEntities.MEMORY_FIREFLY, MemoryFireflyRenderer::new);
         registrar.renderer(SomniumEntities.UPDRAFT, NoopRenderer::new);
         registrar.renderer(SomniumEntities.WINDMILL_SAILS, WindmillSailsRenderer::new);
@@ -42,6 +45,19 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.WEAVER_CLONE, WeaverRenderer::new);
         registrar.renderer(SomniumEntities.INSOMNIA_NEEDLE, NeedleRenderer::new);
         registrar.renderer(SomniumEntities.TEMPORAL_WEB, WebRenderer::new);
+        registrar.renderer(SomniumEntities.BOGEYMAN, dev.somnium.boss.client.BogeymanRenderer::new);
+        registrar.renderer(SomniumEntities.HIDEOUT, dev.somnium.boss.client.HideoutRenderer::new);
+        registrar.renderer(SomniumEntities.GRABBING_ARM, dev.somnium.boss.client.GrabbingArmRenderer::new);
+        registrar.renderer(SomniumEntities.THROWN_HANGER, dev.somnium.boss.client.ThrownHangerRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER, dev.somnium.boss.client.WakerRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER_PART, dev.somnium.boss.client.WakerPartRenderer::new);
+        registrar.renderer(SomniumEntities.CLOCK_HAND, dev.somnium.boss.client.ClockHandRenderer::new);
+        registrar.renderer(SomniumEntities.WAKER_BIRD, context -> new dev.somnium.boss.client.WakerPropRenderer<>(context, "cuckoo_bird"));
+        registrar.renderer(SomniumEntities.ROLLING_GEAR, context -> new dev.somnium.boss.client.WakerPropRenderer<>(context, "rolling_gear"));
+        registrar.renderer(SomniumEntities.TOWER_GEAR, dev.somnium.entity.client.TowerGearRenderer::new);
+        registrar.blockRenderer(dev.somnium.registry.SomniumBlocks.CLOCK_ENTITY, dev.somnium.client.ClockRenderer::new);
+        registrar.renderer(SomniumEntities.TOWER_PENDULUM, dev.somnium.entity.client.TowerPendulumRenderer::new);
+        registrar.renderer(SomniumEntities.SHADOW_HAND, dev.somnium.boss.client.ShadowHandRenderer::new);
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);
     }
 }

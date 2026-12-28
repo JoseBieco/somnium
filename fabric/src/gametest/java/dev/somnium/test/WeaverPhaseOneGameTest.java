@@ -29,7 +29,7 @@ public class WeaverPhaseOneGameTest {
 
     private static java.util.List<InsomniaNeedle> needles(NightmareArena arena) { return arena.level().getEntitiesOfClass(InsomniaNeedle.class, new AABB(arena.floor()).inflate(60)); }
 
-    private static void shield(ServerPlayer player, Vec3 from) {
+    static void shield(ServerPlayer player, Vec3 from) {
         player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, from);
         player.setYHeadRot(player.getYRot());
         if (!player.isUsingItem()) {

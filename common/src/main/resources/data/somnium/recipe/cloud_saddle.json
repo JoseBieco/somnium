@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium:dream_wool",
+    "S": "minecraft:string",
+    "C": "somnium:dense_cloud"
+  },
+  "pattern": [
+    "###",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium:cloud_saddle"
+  }
+}

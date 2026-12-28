@@ -42,7 +42,7 @@ public class AbyssalPhantom extends NightmareMonster {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.FOLLOW_RANGE, 64);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.ATTACK_DAMAGE, SandBolt.DAMAGE).add(Attributes.FOLLOW_RANGE, 64);
     }
 
     @Override

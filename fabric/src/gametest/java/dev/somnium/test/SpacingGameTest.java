@@ -63,7 +63,7 @@ public class SpacingGameTest {
         ServerLevel plane = StructureSite.plane(helper);
         var state = state(plane, 5);
         var before = new java.util.ArrayList<>(List.of("forgotten_observatory", "broken_dial", "paralysis_crypt", "inverted_pendulum_tower", "allay_gazebo", "hanging_windmill"));
-        for (String id : List.of("dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
+        for (String id : List.of("wardrobe_manor", "dawn_tower", "false_clearing", "dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
             var placement = set(plane, id).value().placement();
             int kept = count((x, z) -> {
                 if (!placement.isStructureChunk(state, x, z)) return false;
@@ -71,7 +71,7 @@ public class SpacingGameTest {
                 helper.assertTrue(!id.equals("dream_small") || Math.hypot(x * 16 + 8, z * 16 + 8) >= 240, "Insone perto do centro: " + x + ", " + z);
                 return true;
             });
-            helper.assertTrue(kept > 50, id + ": só " + kept);
+            helper.assertTrue(kept > (id.equals("wardrobe_manor") || id.equals("dawn_tower") || id.equals("false_clearing") ? 15 : 50), id + ": só " + kept);
             before.add(id);
         }
         helper.succeed();
@@ -81,12 +81,12 @@ public class SpacingGameTest {
     @GameTest(maxTicks = 400)
     public void semSobrepor(GameTestHelper helper) {
         ServerLevel plane = StructureSite.plane(helper);
-        var fresh = java.util.Set.of("dream_medium", "nightmare_medium", "dream_small", "nightmare_small");
+        var fresh = java.util.Set.of("wardrobe_manor", "dawn_tower", "false_clearing", "dream_medium", "nightmare_medium", "dream_small", "nightmare_small");
         for (long seed : new long[] {11, 22}) {
             var state = state(plane, seed);
             var random = StructureSite.randomState(plane, seed);
             var boxes = new java.util.LinkedHashMap<BoundingBox, String>();
-            for (String id : List.of("forgotten_observatory", "broken_dial", "paralysis_crypt", "inverted_pendulum_tower", "allay_gazebo", "hanging_windmill", "dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
+            for (String id : List.of("forgotten_observatory", "broken_dial", "paralysis_crypt", "inverted_pendulum_tower", "allay_gazebo", "hanging_windmill", "wardrobe_manor", "dawn_tower", "false_clearing", "dream_medium", "nightmare_medium", "dream_small", "nightmare_small")) {
                 var set = set(plane, id).value();
                 int built = 0;
                 for (int x = -125; x <= 125; x++) for (int z = -125; z <= 125; z++) {

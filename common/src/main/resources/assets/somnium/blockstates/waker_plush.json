@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "somnium:block/waker_plush"
+    },
+    "facing=east": {
+      "model": "somnium:block/waker_plush",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "somnium:block/waker_plush",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "somnium:block/waker_plush",
+      "y": 270
+    }
+  }
+}

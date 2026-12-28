@@ -4,7 +4,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 
+import dev.somnium.boss.bogeyman.BogeymanRules;
 import dev.somnium.Somnium;
+import dev.somnium.block.BedsideTableBlock;
+import dev.somnium.block.FurnitureBlockEntity;
+import dev.somnium.block.PictureFrameBlock;
+import dev.somnium.block.SmallMusicBoxBlock;
+import dev.somnium.block.SmallMusicBoxBlockEntity;
+import dev.somnium.block.WardrobeBlock;
 import dev.somnium.block.LightStrandBlock;
 import dev.somnium.block.AwakeningPortalBlock;
 import dev.somnium.block.DenseCloudBlock;
@@ -12,7 +19,13 @@ import dev.somnium.block.DialStoneBlock;
 import dev.somnium.block.DreamCatcherBlock;
 import dev.somnium.block.DreamGrassBlock;
 import dev.somnium.block.DreamPlanksBlock;
+import dev.somnium.block.FurnitureBlock;
+import dev.somnium.block.DawnHubBlock;
+import dev.somnium.block.GiantLampBlock;
 import dev.somnium.block.GiantLavenderBlock;
+import dev.somnium.block.MusicBoxBlock;
+import dev.somnium.block.NightLightBlock;
+import dev.somnium.block.PlushBlock;
 import dev.somnium.block.NightmareBedBlock;
 import dev.somnium.block.RisingBlock;
 import dev.somnium.block.SpectralCobwebBlock;
@@ -22,6 +35,7 @@ import dev.somnium.block.StrippableLogBlock;
 import dev.somnium.block.WeaverAltarBlock;
 import dev.somnium.block.WeaverHeadBlock;
 import dev.somnium.boss.WeaverAltarBlockEntity;
+import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.particles.ParticleTypes;
@@ -127,10 +141,48 @@ public final class SomniumBlocks {
     private static final TreeGrower DREAM_TREE_GROWER = new TreeGrower(
         WeightedList.of(DREAM_TREE), WeightedList.of(), WeightedList.of(), null);
 
+    public static Block BOGEYMAN_HOOD, BOGEYMAN_PLUSH, NIGHT_LIGHT;
+
+    /** Clareira falsa. */
+    public static Block FALSE_AWAKENING_FRAME, FALSE_AWAKENING_PORTAL, FALSE_HEART, FALSE_DOOR, FALSE_CHEST;
+    public static BlockEntityType<dev.somnium.falseawakening.FalseHeartBlockEntity> FALSE_HEART_ENTITY;
+    public static final java.util.Map<dev.somnium.falseawakening.Odd, Block> ODD = new java.util.EnumMap<>(dev.somnium.falseawakening.Odd.class);
+
     private SomniumBlocks() {}
 
     public static Block WEAVER_HEAD;
     public static BlockEntityType<WeaverAltarBlockEntity> WEAVER_ALTAR_ENTITY;
+    /** Quarto Gigante. Os {@code SEALED_*} têm o desenho dos blocos do jogador, mas não quebram. */
+    public static Block SEALED_PLANKS;
+    public static Block SEALED_STRIPED_WALLPAPER;
+    public static Block SEALED_FADED_WALLPAPER;
+    public static Block SEALED_WINDOW;
+    public static Block SEALED_PATCHWORK;
+    public static Block SEALED_LETTER_BLOCK;
+    public static Block SEALED_BOOKS;
+    public static Block SEALED_PILLOW;
+    public static Block GIANT_ROCKING_HORSE;
+    public static Block STRIPED_WALLPAPER;
+    public static Block FADED_WALLPAPER;
+    public static Block LIT_WINDOW;
+    public static Block PATCHWORK;
+    public static Block LETTER_BLOCK;
+    public static Block GIANT_LAMP;
+    public static Block MUSIC_BOX;
+    public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
+    public static Block DAWN_HUB;
+    public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
+
+    /** Torre da Alvorada. */
+    public static Block DAWN_BRICKS, DAWN_BRICK_STAIRS, DAWN_BRICK_SLAB, DAWN_BRICK_WALL, CHISELED_DAWN_BRICKS, DAWN_PILLAR, DAWN_GLASS, ENAMEL_BLOCK, CLOCK_FACE, BRASS_BLOCK, BRASS_GRATE, BRASS_TRIM, BRASS_LAMP, ALARM_CLOCK, WAKER_PLUSH, DAWN_CHEST;
+    public static BlockEntityType<dev.somnium.block.ClockBlockEntity> CLOCK_ENTITY;
+
+    public static Block MIST_RAM_PLUSH, SENTINEL_PLUSH, OWL_PLUSH, WEAVER_PLUSH;
+
+    /** Casarão dos Armários. */
+    public static Block TORN_WALLPAPER, CHECKERED_TILES, PORCELAIN_TILES, PICTURE_FRAME, WARDROBE, BEDSIDE_TABLE, SMALL_MUSIC_BOX;
+    public static BlockEntityType<FurnitureBlockEntity> FURNITURE_ENTITY;
+    public static BlockEntityType<SmallMusicBoxBlockEntity> SMALL_MUSIC_BOX_ENTITY;
 
     public static void register(Registrar registrar) {
         DREAM_GRASS_BLOCK = withItem(registrar, "dream_grass_block", p -> new DreamGrassBlock(p, ResourceKey.create(Registries.BLOCK, Somnium.id("dream_dirt"))),
@@ -151,6 +203,18 @@ public final class SomniumBlocks {
         AWAKENING_PORTAL = block(registrar, "awakening_portal", AwakeningPortalBlock::new,
             BlockBehaviour.Properties.of().noCollision().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS)
                 .lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
+
+        FALSE_AWAKENING_FRAME = block(registrar, "false_awakening_frame", Block::new, arena().mapColor(MapColor.GOLD));
+        FALSE_AWAKENING_PORTAL = block(registrar, "false_awakening_portal", p -> new AwakeningPortalBlock(p) {
+            /** Nem faísca nem tilintar: aqui nada faz som. */
+            @Override
+            public void animateTick(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {}
+        }, arena().noCollision().sound(BlockSoundSets.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE));
+        FALSE_HEART = block(registrar, "false_heart", dev.somnium.falseawakening.FalseHeartBlock::new, arena());
+        FALSE_HEART_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("false_heart"), () -> new BlockEntityType<>(dev.somnium.falseawakening.FalseHeartBlockEntity::new, Set.of(FALSE_HEART)));
+        FALSE_DOOR = block(registrar, "false_door", dev.somnium.falseawakening.FalseDoorBlock::new, arena().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        FALSE_CHEST = block(registrar, "false_chest", dev.somnium.falseawakening.FalseChestBlock::new, arena().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        for (var odd : dev.somnium.falseawakening.Odd.values()) ODD.put(odd, block(registrar, "false_" + odd.id, p -> new dev.somnium.falseawakening.OddBlock(odd, p), odd(odd)));
 
         STRIPPED_DREAM_LOG = withItem(registrar, "stripped_dream_log", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         STRIPPED_DREAM_WOOD = withItem(registrar, "stripped_dream_wood", RotatedPillarBlock::new, wood().strength(2.0F), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
@@ -225,11 +289,74 @@ public final class SomniumBlocks {
         WEAVER_HEAD = withItem(registrar, "weaver_head", WeaverHeadBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1).sound(BlockSoundSets.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
         WEAVER_COCOON = block(registrar, "weaver_cocoon", Block::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.WOOL));
 
+        SEALED_PLANKS = block(registrar, "sealed_planks", Block::new, arena().mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.WOOD));
+        SEALED_STRIPED_WALLPAPER = block(registrar, "sealed_striped_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD));
+        SEALED_FADED_WALLPAPER = block(registrar, "sealed_faded_wallpaper", Block::new, arena().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.WOOD));
+        SEALED_WINDOW = block(registrar, "sealed_window", Block::new, arena().mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.GLASS).lightLevel(state -> 3));
+        SEALED_PATCHWORK = block(registrar, "sealed_patchwork", Block::new, arena().mapColor(MapColor.TERRACOTTA_RED).sound(BlockSoundSets.WOOL));
+        SEALED_LETTER_BLOCK = block(registrar, "sealed_letter_block", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
+        SEALED_BOOKS = block(registrar, "sealed_books", Block::new, arena().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD));
+        SEALED_PILLOW = block(registrar, "sealed_pillow", Block::new, arena().mapColor(MapColor.WOOL).sound(BlockSoundSets.WOOL));
+        GIANT_ROCKING_HORSE = block(registrar, "giant_rocking_horse", FurnitureBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
+        STRIPED_WALLPAPER = withItem(registrar, "striped_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
+        FADED_WALLPAPER = withItem(registrar, "faded_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(2.0F, 3.0F));
+        LETTER_BLOCK = withItem(registrar, "letter_block", Block::new, wood().mapColor(MapColor.WOOD).strength(2.0F, 3.0F));
+        LIT_WINDOW = withItem(registrar, "lit_window", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(state -> BogeymanRules.LIT - 1));
+        BOGEYMAN_HOOD = withItem(registrar, "bogeyman_hood", properties -> new PlushBlock(PlushBlock.HOOD, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+        BOGEYMAN_PLUSH = withItem(registrar, "bogeyman_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        NIGHT_LIGHT = withItem(registrar, "night_light", NightLightBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(NightLightBlock.LIT) ? 12 : 0),
+            SomniumItems.described("block.somnium.night_light", 2).rarity(net.minecraft.world.item.Rarity.RARE));
+        registrar.pointOfInterest(NightLightBlock.POI, NIGHT_LIGHT);
+        PATCHWORK = withItem(registrar, "patchwork", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
+        GIANT_LAMP = block(registrar, "giant_lamp", GiantLampBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.LANTERN).noOcclusion()
+            .lightLevel(state -> state.getValue(GiantLampBlock.LIT) && state.getValue(GiantLampBlock.PART) == 0 ? 15 : 0));
+        MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
+        MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
+        DAWN_HUB = block(registrar, "dawn_hub", DawnHubBlock::new, arena().mapColor(MapColor.GOLD));
+        DAWN_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("dawn_hub"), () -> new BlockEntityType<>(dev.somnium.boss.waker.DawnHubBlockEntity::new, Set.of(DAWN_HUB)));
+
+        DAWN_CHEST = block(registrar, "dawn_chest", dev.somnium.block.DawnChestBlock::new, arena().mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.WOOD).noOcclusion());
+        DAWN_BRICKS = withItem(registrar, "dawn_bricks", Block::new, dawn());
+        DAWN_BRICK_STAIRS = withItem(registrar, "dawn_brick_stairs", p -> new StairBlock(DAWN_BRICKS.defaultBlockState(), p) {}, dawn());
+        DAWN_BRICK_SLAB = withItem(registrar, "dawn_brick_slab", SlabBlock::new, dawn());
+        DAWN_BRICK_WALL = withItem(registrar, "dawn_brick_wall", WallBlock::new, dawn().forceSolidOn());
+        CHISELED_DAWN_BRICKS = withItem(registrar, "chiseled_dawn_bricks", Block::new, dawn());
+        DAWN_PILLAR = withItem(registrar, "dawn_pillar", RotatedPillarBlock::new, dawn());
+        DAWN_GLASS = withItem(registrar, "dawn_glass", p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.3F).sound(BlockSoundSets.GLASS).noOcclusion()
+            .isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
+        ENAMEL_BLOCK = withItem(registrar, "enamel_block", Block::new, dawn().mapColor(MapColor.QUARTZ));
+        CLOCK_FACE = withItem(registrar, "clock_face", dev.somnium.block.ClockFaceBlock::new, dawn().mapColor(MapColor.QUARTZ));
+        BRASS_BLOCK = withItem(registrar, "brass_block", Block::new, brass());
+        BRASS_GRATE = withItem(registrar, "brass_grate", p -> new HalfTransparentBlock(p) {}, brass().noOcclusion().isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
+        BRASS_TRIM = withItem(registrar, "brass_trim", Block::new, brass());
+        BRASS_LAMP = withItem(registrar, "brass_lamp", Block::new, brass().lightLevel(state -> 15));
+        ALARM_CLOCK = withItem(registrar, "alarm_clock", dev.somnium.block.AlarmClockBlock::new, brass().strength(0.5F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium.alarm_clock", 2).rarity(net.minecraft.world.item.Rarity.EPIC));
+        WAKER_PLUSH = withItem(registrar, "waker_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "waker", properties), BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        CLOCK_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("clock"), () -> new BlockEntityType<>(dev.somnium.block.ClockBlockEntity::new, Set.of(CLOCK_FACE, ALARM_CLOCK)));
+
+        MIST_RAM_PLUSH = withItem(registrar, "mist_ram_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "ram", properties), plush(MapColor.SNOW));
+        SENTINEL_PLUSH = withItem(registrar, "sentinel_plush", properties -> new dev.somnium.block.PosedPlushBlock(true, "sentinel", properties), plush(MapColor.STONE));
+        OWL_PLUSH = withItem(registrar, "owl_plush", properties -> new dev.somnium.block.PosedPlushBlock(false, "owl", properties), plush(MapColor.SNOW));
+        WEAVER_PLUSH = withItem(registrar, "weaver_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "weaver", properties), plush(MapColor.COLOR_PURPLE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+
+        TORN_WALLPAPER = withItem(registrar, "torn_wallpaper", Block::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(2.0F, 3.0F));
+        CHECKERED_TILES = withItem(registrar, "checkered_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
+        PORCELAIN_TILES = withItem(registrar, "porcelain_tiles", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE));
+        PICTURE_FRAME = withItem(registrar, "picture_frame", PictureFrameBlock::new, wood().mapColor(MapColor.WOOD).noCollision().noOcclusion().strength(0.5F).pushReaction(PushReaction.POPPED));
+        WARDROBE = withItem(registrar, "wardrobe", WardrobeBlock::new, deadWood().strength(2.5F).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+        BEDSIDE_TABLE = withItem(registrar, "bedside_table", BedsideTableBlock::new, deadWood().strength(2.5F).noOcclusion());
+        SMALL_MUSIC_BOX = withItem(registrar, "small_music_box", SmallMusicBoxBlock::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(1).noOcclusion());
+        FURNITURE_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("furniture"), () -> new BlockEntityType<>(FurnitureBlockEntity::new, Set.of(WARDROBE, BEDSIDE_TABLE)));
+        SMALL_MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("small_music_box"), () -> new BlockEntityType<>(SmallMusicBoxBlockEntity::new, Set.of(SMALL_MUSIC_BOX)));
+
+        registrar.flammable(TORN_WALLPAPER, 5, 20);
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_TALL_GRASS, LIGHT_STRAND}) registrar.flammable(block, 60, 100);
+        for (Block block : new Block[] {STRIPED_WALLPAPER, FADED_WALLPAPER, LETTER_BLOCK}) registrar.flammable(block, 5, 20);
+        registrar.flammable(PATCHWORK, 30, 60);
         registrar.flammable(DREAM_LEAVES, 30, 60);
         registrar.flammable(DREAM_WOOL, 30, 60);
     }
@@ -249,9 +376,30 @@ public final class SomniumBlocks {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
     }
 
+    private static BlockBehaviour.Properties plush(MapColor color) { return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED); }
+
+    private static BlockBehaviour.Properties dawn() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.STONE);
+    }
+
+    private static BlockBehaviour.Properties brass() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(BlockSoundSets.COPPER);
+    }
+
     /** Nada quebra a arena, e ela não vira item. */
     private static BlockBehaviour.Properties arena() {
         return BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE).isValidSpawn((state, level, pos, type) -> false);
+    }
+
+    /** Os objetos do quarto falso não quebram: sem eles, a porta nunca teria o que esperar. */
+    private static BlockBehaviour.Properties odd(dev.somnium.falseawakening.Odd odd) {
+        var properties = arena().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.IMMOVEABLE);
+        return switch (odd) {
+            case WINDOW -> properties.lightLevel(state -> new int[] {15, 11, 3, 3}[state.getValue(dev.somnium.falseawakening.OddBlock.PHASE)]);
+            case BED -> properties.noOcclusion();
+            case CANDLE -> properties.noOcclusion().noCollision().lightLevel(state -> 9);
+            default -> properties.noOcclusion().noCollision();
+        };
     }
 
     private static BlockBehaviour.Properties deadWood() { return wood().mapColor(MapColor.COLOR_BLACK); }

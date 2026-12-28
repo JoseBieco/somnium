@@ -1,0 +1,28 @@
+{
+  "parent": "somnium:dear_diary",
+  "display": {
+    "icon": {
+      "id": "somnium:loose_page"
+    },
+    "title": {
+      "translate": "advancements.somnium.last_page.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.last_page.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium:journal_complete"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

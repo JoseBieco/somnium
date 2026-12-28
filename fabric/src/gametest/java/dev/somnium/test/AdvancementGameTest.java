@@ -1,5 +1,7 @@
 package dev.somnium.test;
 
+import dev.somnium.travel.SomniumSavedData;
+import dev.somnium.journal.Journal;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,7 +39,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class AdvancementGameTest {
-    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current", "truce", "black_sheep");
+    private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current", "truce", "black_sheep", "no_monsters",
+        "dear_diary", "last_page", "rude_awakening", "five_more_minutes", "still_dreaming", "counting_sheep");
 
     /** O primeiro Cristal rende a conquista e mostra tudo o que se faz com ele. */
     @GameTest
@@ -96,9 +99,9 @@ public class AdvancementGameTest {
 
     private static AdvancementHolder holder(ServerPlayer player, String id) { return player.level().getServer().getAdvancements().get(Somnium.id(id)); }
 
-    private static boolean has(ServerPlayer player, String id) { return player.getAdvancements().getOrStartProgress(holder(player, id)).isDone(); }
+    static boolean has(ServerPlayer player, String id) { return player.getAdvancements().getOrStartProgress(holder(player, id)).isDone(); }
 
-    private static void forget(ServerPlayer player, String id) {
+    static void forget(ServerPlayer player, String id) {
         var advancement = holder(player, id);
         advancement.value().criteria().keySet().forEach(name -> player.getAdvancements().revoke(advancement, name));
     }
@@ -112,6 +115,69 @@ public class AdvancementGameTest {
             helper.assertTrue(advancement.value().parent().isPresent() != id.equals("root"), "pai de " + id);
             helper.assertTrue(advancement.value().display().isPresent(), "sem texto: " + id);
         }
+        long total = advancements.getAllAdvancements().stream().filter(one -> one.id().getNamespace().equals(Somnium.MOD_ID) && one.value().display().isPresent()).count();
+        helper.assertTrue(total == 25, "são " + total + " conquistas");
+        helper.assertTrue(advancements.get(Somnium.id("no_monsters")).value().parent().orElseThrow().equals(Somnium.id("root")), "a do Bicho-Papão não sai da raiz");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void queridoDiario(GameTestHelper helper) {
+        var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        player.getInventory().add(new ItemStack(Items.BOOK));
+        player.inventoryMenu.broadcastChanges();
+        boolean book = has(player, "dear_diary");
+        player.getInventory().add(new ItemStack(SomniumItems.DREAM_JOURNAL));
+        player.inventoryMenu.broadcastChanges();
+        boolean journal = has(player, "dear_diary");
+        TestPlayers.leave(player);
+        helper.assertTrue(!book && journal, "com um livro " + book + ", com o Diário " + journal);
+        helper.succeed();
+    }
+
+    private static void copy(ServerPlayer player, int number) {
+        ItemStack page = new ItemStack(SomniumItems.LOOSE_PAGE);
+        page.set(SomniumItems.LOOSE_PAGE_NUMBER, number);
+        player.setItemInHand(InteractionHand.MAIN_HAND, page);
+        page.use(player.level(), player, InteractionHand.MAIN_HAND);
+    }
+
+    /** Só com tudo, seja a última coisa uma página solta ou uma do livro; e quem completou antes de haver a conquista a recebe ao entrar. */
+    @GameTest
+    public void ultimaPagina(GameTestHelper helper) {
+        var loose = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        var book = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        for (ServerPlayer player : List.of(loose, book)) player.getInventory().setItem(5, new ItemStack(SomniumItems.DREAM_JOURNAL));
+        for (var page : Journal.PAGES) Journal.study(loose, page);
+        for (int i = 1; i <= Journal.LOOSE; i++) copy(book, i);
+        for (int i = 1; i < Journal.LOOSE; i++) copy(loose, i);
+        for (var page : Journal.PAGES.subList(1, Journal.PAGES.size())) Journal.study(book, page);
+        Journal.saw(book, Journal.PAGES.getFirst());
+        boolean early = has(loose, "last_page") || has(book, "last_page");
+        copy(loose, Journal.LOOSE);
+        Journal.study(book, Journal.PAGES.getFirst());
+        boolean byLoose = has(loose, "last_page"), byBook = has(book, "last_page");
+        forget(book, "last_page");
+        book.doTick();
+        boolean entering = has(book, "last_page");
+        TestPlayers.leave(loose);
+        TestPlayers.leave(book);
+        helper.assertTrue(!early && byLoose && byBook && entering, "cedo " + early + ", pela solta " + byLoose + ", pelo livro " + byBook + ", ao entrar " + entering);
+        helper.succeed();
+    }
+
+    @GameTest
+    public void vitoriaAntigaSobreODespertador(GameTestHelper helper) {
+        UUID id = UUID.randomUUID();
+        SomniumSavedData.get(helper.getLevel().getServer()).markWakerVictory(id);
+        var winner = TestPlayers.join(helper, new Vec3(1, 2, 1), id);
+        var other = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        winner.doTick();
+        other.doTick();
+        boolean won = has(winner, "five_more_minutes"), none = has(other, "five_more_minutes") || has(other, "last_page");
+        TestPlayers.leave(winner);
+        TestPlayers.leave(other);
+        helper.assertTrue(won && !none, "quem venceu " + won + ", quem não " + none);
         helper.succeed();
     }
 

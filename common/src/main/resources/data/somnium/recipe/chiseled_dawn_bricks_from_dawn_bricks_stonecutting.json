@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "somnium:dawn_bricks",
+  "result": {
+    "count": 1,
+    "id": "somnium:chiseled_dawn_bricks"
+  }
+}

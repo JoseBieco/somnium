@@ -1,0 +1,46 @@
+{
+  "placement": {
+    "type": "somnium:radial_spread",
+    "avoid": [
+      {
+        "other_set": "somnium:forgotten_observatory",
+        "chunk_count": 6
+      },
+      {
+        "other_set": "somnium:broken_dial",
+        "chunk_count": 7
+      },
+      {
+        "other_set": "somnium:paralysis_crypt",
+        "chunk_count": 7
+      },
+      {
+        "other_set": "somnium:inverted_pendulum_tower",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "somnium:allay_gazebo",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "somnium:hanging_windmill",
+        "chunk_count": 5
+      }
+    ],
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "min_radius": 800,
+    "salt": 1864214,
+    "separation": 10,
+    "spacing": 24
+  },
+  "structures": [
+    {
+      "structure": "somnium:wardrobe_manor",
+      "weight": 1
+    }
+  ]
+}

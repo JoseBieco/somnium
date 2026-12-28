@@ -6,9 +6,12 @@ import sys
 import numpy as np
 
 from sintese import *
-from sons import bowed, clockwork
+from sons import LULLABY, bowed, clockwork, whoosh
 
 BEAT = 60 / 88
+# O tema do disco e do Tecelão, em ré menor: (tempo, nota).
+THEME = [[(0, 74), (1, 77), (2, 76)], [(0, 74), (2, 69)], [(0, 70), (1, 74), (2, 72), (2.5, 70)], [(0, 69), (1.5, 73)],
+         [(0, 81), (1, 77), (2, 79)], [(0, 77), (2, 74)], [(0, 75), (1, 74), (2, 70)], [(0, 73), (1, 76), (2, 69)]]
 
 
 class Mix:
@@ -224,6 +227,57 @@ def boss():
     return master(mix.finish(1.7, 4500), -22.5)
 
 
+def bogeyman():
+    """A cantiga da caixa, em lá menor e a três tempos, tocada por quem está dentro do armário. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(13), 60 / 168, 80
+    mix = Mix(bars * 3 * beat, circular=True)
+    chords = [(33, 57, 60, 64), (29, 57, 60, 65), (28, 56, 59, 64), (33, 57, 60, 64), (26, 57, 62, 65), (28, 56, 59, 62), (28, 56, 59, 64), (33, 57, 60, 64)]
+
+    def pluck(note, length=.3):
+        t = times(length)
+        tone = osc(np.full(len(t), freq(note)), SAW) + osc(np.full(len(t), freq(note) * 1.004), HOLLOW)
+        return band(tone, 60, 2600) * np.minimum(1, t / .004) * np.exp(-t * 13)
+
+    def low_string(note, beats):
+        n, hz = beats * beat, freq(note)
+        wave = bowed(rng, [(0, hz * .95), (.12, hz), (1, hz)], n, 5, .012, 1900)
+        t = times(n)[:len(wave)]
+        return wave * np.minimum(1, t / .07) * np.minimum(1, (n - t) / .1)
+
+    toy = struck(150, ((1, 1, 15), (1.6, .5, 22), (2.3, .3, 30)), .35)
+    big = struck(52, ((1, 1, 7), (1.6, .4, 12)), .7)
+    hanger = struck(1150, METAL, .22, rng)
+    clack = struck(640, WOOD, .12, rng)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, chords[bar % 8], LULLABY[bar % 8]
+        still, full, last = 40 <= bar < 48, 8 <= bar < 40 or bar >= 48, bar >= 64
+        if still:  # a corda acaba: a caixinha sozinha, arrastada, sobre a respiração dele
+            for start, note, _ in phrase: mix.add(at + start * beat + .04 * (bar - 40), worn_bell(note * 1.0 - .06 * (bar - 40), 2.6), .3, .1, .65)
+            if bar % 2 == 0: mix.add(at, pad((root + 12, a, b + (1 if bar == 46 else 0)), 7 * beat, rng, 900), .24, -.2, .6)
+            if bar % 4 == 3:
+                for f in range(6): mix.add(at + 1.4 * beat + f * .034, clack, .1 + .02 * f, -.6 + .2 * f, .5)
+            continue
+        mix.add(at, pluck(root, .5), .5, 0, .12)
+        if full: mix.add(at, pluck(root + 12, .4), .24, .1, .15)
+        for k in (1, 2):
+            for i, note in enumerate((a, b, c)): mix.add(at + k * beat + i * .006, pluck(note), .12, -.4 + .15 * i, .25)
+        if full:
+            mix.add(at, big, .55, 0, .15)
+            for k in (1, 2): mix.add(at + k * beat, toy, .26, .25, .25)
+            if bar % 4 == 3:
+                for k in range(4): mix.add(at + (2 + k / 4) * beat, toy, .14 + .05 * k, .25, .3)
+            if bar % 2: mix.add(at + 2.5 * beat, hanger, .07, .55, .4)
+        for start, note, length in phrase:
+            if bar < 40: mix.add(at + start * beat, box(note + 12, 1.4), .2, .3, .4)
+            if 16 <= bar < 40 or last: mix.add(at + start * beat, low_string(note - 24, length), .13, -.25, .3)
+            if bar >= 48: mix.add(at + start * beat, worn_bell(note + 12, 1.3), .17, .3, .4)
+            if last: mix.add(at + start * beat, low_string(note - 12, length), .07, .1, .35)
+        if 24 <= bar < 40 or bar >= 56:  # colcheias inquietas
+            for k in range(6): mix.add(at + k * beat / 2, pluck((a, c, b, c, a + 12, c)[k] + 12, .16), .06, .5, .35)
+        if bar in (15, 39, 63): mix.add(at + beat, whoosh(rng, 2 * beat, 200, 2200, .9), .16, 0, .4)
+    return master(mix.finish(1.8, 3800), -22.5)
+
+
 def worn_bell(note, length=2.4):
     t = np.arange(int(length * RATE)) / RATE
     f = freq(note) * (1 + 0.0015 * np.sin(2 * np.pi * 0.7 * t))  # corda gasta
@@ -271,7 +325,95 @@ def insomnia():
     return mix
 
 
-TRACKS = {'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'insomnia': ('records/insomnia', insomnia)}
+def music_box(melody, chords, beat, bars, seed, sharp=0):
+    """Só a caixinha: a melodia, um baixo e dois toques por compasso. Perde corda no fim. Mono, para tocar de um lugar."""
+    rng, mix = np.random.default_rng(seed), np.zeros(int((bars * 3 * beat + 4) * RATE))
+    for bar in range(bars):
+        slow = max(0, bar - bars + 4) * .05
+        at, chord = bar * 3 * beat + slow * max(0, bar - bars + 4), chords[bar % len(chords)]
+        put(mix, at, worn_bell(chord[0] + 24, 2.2), .1)
+        for k in (1, 2): put(mix, at + k * (beat + slow), worn_bell(chord[1 + k % 2] + 12, 1.4), .06)
+        if bar >= 2:
+            for start, note, *_ in melody[(bar - 2) % len(melody)]:
+                put(mix, at + start * (beat + slow) + rng.uniform(0, .012), box(note + 12 + sharp, 2.4), .24)
+                if bar % 16 >= 10: put(mix, at + start * (beat + slow) + .02, box(note + 24 + sharp, 1.2), .06)
+        for k in range(6): put(mix, at + k * beat / 2, tick(rng, k % 2), .012)  # os dentes do cilindro
+    mix = mix + .25 * room(mix, 1.2, 1, 4200, seed=seed)[:len(mix)]
+    return mix * .6 / np.abs(mix).max() * np.minimum(1, np.arange(len(mix))[::-1] / (RATE * 2))
+
+
+def manor():
+    """O tema do Casarão: a cantiga do Quarto como era antes de alguém entrar no armário, em tom maior emprestado e sem pressa."""
+    return music_box(LULLABY, [(33, 57, 60), (29, 57, 60), (24, 55, 60), (31, 55, 59), (26, 57, 62), (28, 56, 59), (28, 56, 64), (33, 57, 60)], 60 / 112, 34, 21)
+
+
+def insomnia_box():
+    """O disco "Insônia" em caixinha."""
+    return music_box(THEME, [(38, 57, 62), (34, 53, 62), (31, 55, 58), (33, 52, 61)], BEAT, 34, 22)
+
+
+# A manhã em ré maior, a quatro tempos: (tempo, nota, duração).
+MORNING = [[(0, 74, 1), (1, 78, 1), (2, 81, 1.5), (3.5, 79, .5)], [(0, 78, 2), (2, 76, 1), (3, 74, 1)], [(0, 76, 1), (1, 79, 1), (2, 83, 1.5), (3.5, 81, .5)], [(0, 78, 3)],
+           [(0, 81, 1), (1, 78, 1), (2, 86, 1.5), (3.5, 85, .5)], [(0, 83, 2), (2, 81, 1), (3, 79, 1)], [(0, 78, 1), (1, 76, .5), (1.5, 74, .5), (2, 73, 1), (3, 76, 1)], [(0, 74, 3)]]
+DAYBREAK = [(38, 57, 62, 66), (43, 59, 62, 67), (45, 57, 61, 64), (38, 57, 62, 66), (35, 54, 59, 62), (43, 55, 59, 62), (45, 57, 61, 64), (38, 57, 62, 66)]
+
+
+def waker():
+    """O compasso da luta: um tique por segundo e um mecanismo que não atrasa. A segunda metade aperta. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(31), 60 / 120, 72
+    mix = Mix(bars * 4 * beat, circular=True)
+    tock, high, thump = struck(640, WOOD, .12, rng), struck(2100, METAL, .05, rng), struck(56, ((1, 1, 8), (1.6, .4, 13)), .6)
+
+    def reed(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)), HOLLOW), 60, 2400) * np.minimum(1, t / .02) * np.minimum(1, (n - t) / .06)
+
+    def pluck(note, length=.3):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 2300) * np.minimum(1, t / .003) * np.exp(-t * 12)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 4 * beat, DAYBREAK[bar % 8], MORNING[bar % 8]
+        quiet, hot = 32 <= bar < 40, bar >= 40
+        for k in range(4): mix.add(at + k * beat, tock if k % 2 else high, .2 if k % 2 else .13, .3 if k % 2 else -.3, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b, c), 5 * beat, rng, 1000), .3, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2.2), .24, .1, .6)
+            continue
+        for k in (0, 1.5, 2, 3.5) if hot else (0, 2): mix.add(at + k * beat, pluck(root, .45), .42, 0, .12)
+        mix.add(at, thump, .5, 0, .15); mix.add(at + 2 * beat, thump, .38, 0, .15)
+        if bar >= 4:
+            for k in range(8): mix.add(at + k * beat / 2, pluck((a, b, c, b)[k % 4] + (12 if hot else 0), .2), .1, -.45 + .12 * (k % 4), .25)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, reed(note - 12, length), .11, .2, .35)
+                if bar >= 16: mix.add(at + start * beat, box(note + 12, 1.2), .15, .35, .45)
+                if bar >= 56: mix.add(at + start * beat, reed(note - 24, length), .1, -.25, .3)
+        if bar % 8 == 7:
+            for k in range(6): mix.add(at + (2.5 + k / 4) * beat, high, .08 + .02 * k, -.5 + .2 * k, .3)
+    return master(mix.finish(1.6, 4200), -22.5)
+
+
+def dawn_tower():
+    """A Torre antes da luta: a mesma manhã, devagar, com relógios que dormem."""
+    rng, beat, bars = np.random.default_rng(32), 60 / 66, 32
+    length = bars * 4 * beat + 6
+    mix = Mix(length)
+    tock = struck(520, WOOD, .14, rng)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 4 * beat, DAYBREAK[bar % 8], MORNING[bar % 8]
+        mix.add(at, pad((root + 12, a, b), 5.2 * beat, rng, 850), .3, -.15, .6)
+        if bar % 2 == 0: mix.add(at, felt(root + 12), .2, -.1, .5)
+        if bar >= 2 and bar % 16 < 14:
+            for start, note, _ in phrase: mix.add(at + start * beat + rng.uniform(0, .02), felt(note - 12) if bar < 16 else box(note, 3), .24, .15, .55)
+        if bar >= 16 and bar % 4 == 2: mix.add(at, breath(phrase[0][1], 3 * beat, rng), .07, .3, .6)
+        if bar >= 4:
+            for k in (0, 2): mix.add(at + k * beat, tock, .05, .5 if k else -.5, .5)
+    return master(mix.finish(2.4, 3600), -24)
+
+
+TRACKS = {'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

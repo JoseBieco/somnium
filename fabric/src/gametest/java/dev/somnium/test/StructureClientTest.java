@@ -45,7 +45,7 @@ public class StructureClientTest implements FabricClientGameTest {
         VIEWS.put("hanging_windmill", new int[] {26, 16});
         VIEWS.put("broken_dial", new int[] {24, 22});
         VIEWS.put("forgotten_observatory", new int[] {22, 13});
-        VIEWS.put("paralysis_crypt", new int[] {26, 24});
+        VIEWS.put("paralysis_crypt", new int[] {40, 26});
         VIEWS.put("inverted_pendulum_tower", new int[] {36, 22});
         VIEWS.put("forgotten_bed", new int[] {7, 4});
         VIEWS.put("empty_pen", new int[] {11, 7});
@@ -356,25 +356,38 @@ public class StructureClientTest implements FabricClientGameTest {
             });
             client.waitTicks(20);
             world.getConnection().waitForChunksRender();
-            double pitch = Math.toDegrees(Math.atan2(up - far * 0.25, far));
-            world.getServer().runOnServer(server -> {
-                ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
-                p.setGameMode(GameType.SPECTATOR);
-                // O Moinho se vê de frente; o resto, de quina.
-                ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
-                var sails = plane.getEntitiesOfClass(WindmillSails.class, new AABB(at).inflate(12, 24, 12));
-                double angle = sails.isEmpty() ? Math.PI / 4 : Math.atan2(sails.getFirst().getZ() - at.getZ() - 0.5, sails.getFirst().getX() - at.getX() - 0.5) + 0.35;
-                p.teleportTo(plane, at.getX() + 0.5 + Math.cos(angle) * far, at.getY() + up, at.getZ() + 0.5 + Math.sin(angle) * far, java.util.Set.of(), (float) Math.toDegrees(angle) + 90, (float) pitch, true);
-            });
-            client.waitTicks(20);
-            world.getConnection().waitForChunksRender();
-            client.waitTicks(40);
-            client.takeScreenshot("estrutura_" + entry.getKey());
+            photo(entry.getKey(), "estrutura_", at, far, up);
+            if (entry.getKey().equals("forgotten_observatory")) { // a frente, com as duas metades
+                var door = world.getServer().computeOnServer(server -> BlockPos.betweenClosedStream(at.offset(-12, -12, -12), at.offset(12, 12, 12)).filter(pos -> server.getLevel(Somnium.INSOMNIA_PLANE).getBlockState(pos).is(Blocks.SOUL_LANTERN)).findFirst().orElseThrow().immutable());
+                photo(entry.getKey(), "frente_", at, 20, 7, Math.atan2(door.getZ() - at.getZ(), door.getX() - at.getX()));
+            }
+            // Estes três têm de se ler de longe, com a névoa do bioma.
+            if (List.of("paralysis_crypt", "hanging_windmill", "forgotten_observatory").contains(entry.getKey())) photo(entry.getKey(), "longe_", at, 60, 14);
+            if (entry.getKey().equals("paralysis_crypt")) photo(entry.getKey(), "longe_boca_", at, 21, 6, Math.PI / 2);
             if (!INSIDE.contains(entry.getKey())) continue;
             world.getServer().runOnServer(server -> player(server).teleportTo(server.getLevel(Somnium.INSOMNIA_PLANE), at.getX() + 3.2, at.getY() + 2.2, at.getZ() + 3.2, java.util.Set.of(), 135, 15, true));
             client.waitTicks(40);
             client.takeScreenshot("dentro_" + entry.getKey());
         }
+    }
+
+    private void photo(String name, String prefix, BlockPos at, int far, int up) { photo(name, prefix, at, far, up, Double.NaN); }
+
+    private void photo(String name, String prefix, BlockPos at, int far, int up, double from) {
+        double pitch = Math.toDegrees(Math.atan2(up - far * 0.25, far));
+        world.getServer().runOnServer(server -> {
+            ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+            p.setGameMode(GameType.SPECTATOR);
+            // O Moinho e o Rosto da Cripta se veem de frente; o resto, de quina.
+            ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+            var sails = plane.getEntitiesOfClass(WindmillSails.class, new AABB(at).inflate(12, 24, 12));
+            double angle = !Double.isNaN(from) ? from : name.equals("paralysis_crypt") ? Math.PI / 2 - 0.3 : sails.isEmpty() ? Math.PI / 4 : Math.atan2(sails.getFirst().getZ() - at.getZ() - 0.5, sails.getFirst().getX() - at.getX() - 0.5) + 0.35;
+            p.teleportTo(plane, at.getX() + 0.5 + Math.cos(angle) * far, at.getY() + up, at.getZ() + 0.5 + Math.sin(angle) * far, java.util.Set.of(), (float) Math.toDegrees(angle) + 90, (float) pitch, true);
+        });
+        client.waitTicks(20);
+        world.getConnection().waitForChunksRender();
+        client.waitTicks(40);
+        client.takeScreenshot(prefix + name);
     }
 
     private static void check(boolean condition, String message) {

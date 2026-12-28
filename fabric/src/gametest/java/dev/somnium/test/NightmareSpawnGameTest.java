@@ -31,8 +31,8 @@ public class NightmareSpawnGameTest {
         // Todo monstro do mod está na tag, e nenhum fica no Pacífico: é este sinal que o jogo usa para remover e para não gerar.
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) if (BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace().equals(Somnium.MOD_ID)) {
             helper.assertTrue(hostiles().contains(type) == (type.getCategory() == MobCategory.MONSTER), type + " fora da tag onírica");
-            // A Sentinela sai sozinha, para as estátuas dela ficarem: ver StatueGameTest.pacifico.
-            if (type.getCategory() == MobCategory.MONSTER && type != SomniumEntities.PARALYSIS_SENTINEL) helper.assertFalse(type.isAllowedInPeaceful(), type + " fica no Pacífico");
+            // A Sentinela sai sozinha, para as estátuas dela ficarem: ver StatueGameTest.pacifico. O Despertador fica, dormindo, e lá não acorda.
+            if (type.getCategory() == MobCategory.MONSTER && type != SomniumEntities.PARALYSIS_SENTINEL && type != SomniumEntities.WAKER) helper.assertFalse(type.isAllowedInPeaceful(), type + " fica no Pacífico");
         }
         helper.succeed();
     }

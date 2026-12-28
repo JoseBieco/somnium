@@ -1,0 +1,25 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:waker_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium.five_more_minutes.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.five_more_minutes.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium:waker_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

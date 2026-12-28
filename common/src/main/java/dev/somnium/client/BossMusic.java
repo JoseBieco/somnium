@@ -1,26 +1,93 @@
 package dev.somnium.client;
 
 import dev.somnium.Somnium;
+import java.util.stream.Stream;
+
+import dev.somnium.boss.bogeyman.Bogeyman;
+import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
+import dev.somnium.boss.bogeyman.RoomLayout;
+import dev.somnium.boss.waker.Waker;
+import dev.somnium.mixin.client.ClientLevelAccessor;
+import dev.somnium.mixin.client.LevelEventHandlerAccessor;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.Music;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** A luta com o Tecelão tem faixa própria. O jogo só faz isso para o Dragão, no End. */
+/** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
 public final class BossMusic {
+    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker");
+    /** Na Torre, com ele dormindo. */
+    public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
+    /** No Casarão, fora da luta. */
+    public static final Music MANOR = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.manor")), 300, 600, true);
+    private static final double TOWER_REACH = 28;
+    /** Os cantos da casa a partir da caixa de música do Quarto, que na planta fica em 24, 19, 29. O jardim fica de fora. */
+    private static final Vec3i MANOR_LOW = new Vec3i(-23, -19, -24), MANOR_HIGH = new Vec3i(23, 39, 15);
+    private static final int MANOR_CHUNKS = 3;
+
     private BossMusic() {}
 
-    public static Music track() { return new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.boss")), 0, 0, true); }
+    private static Music track(String sound) { return new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of(sound)), 0, 0, true); }
 
-    public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) {
-        boolean fighting = mc.level != null && mc.level.dimension() == Somnium.INSOMNIA_PLANE && mc.gui.hud.getBossOverlay().shouldPlayMusic();
-        return choose(normal, fighting, mc.getMusicManager().isPlayingMusic(track()));
+    public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) { 
+        if (Hush.on(mc.player)) return null;
+        Music fight = fight(mc);
+        if (fight == null && isAtTower(mc)) return TOWER;
+        AABB manor = fight == null ? manor(mc) : null;
+        if (manor != null) {
+            // Quem ficou nos outros cômodos não vê a barra, mas a luta é na mesma casa.
+            for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Bogeyman) return BOGEYMAN;
+            if (!isSongPlaying(mc, manor)) return MANOR;
+            mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
+            return null;
+        }
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
+    }
+
+    /** A barra diz que há luta; quem está à vista diz com quem. */
+    private static @Nullable Music fight(Minecraft mc) {
+        if (mc.level == null || !mc.gui.hud.getBossOverlay().shouldPlayMusic()) return null;
+        for (var entity : mc.level.entitiesForRendering()) {
+            if (entity instanceof Bogeyman) return BOGEYMAN;
+            if (entity instanceof Waker boss && boss.act() != Waker.Act.SLEEP) return WAKER;
+        }
+        return mc.level.dimension() == Somnium.INSOMNIA_PLANE ? WEAVER : null;
+    }
+
+    /** Ele dorme no alto da Torre, e o jogo o mostra a quem está em qualquer andar. */
+    private static boolean isAtTower(Minecraft mc) {
+        if (mc.level == null || mc.player == null) return false;
+        for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Waker boss && boss.position().subtract(mc.player.position()).horizontalDistance() < TOWER_REACH) return true;
+        return false;
+    }
+
+    /** A casa em que o jogador está. O cliente não conhece construções, mas toda casa tem a caixa de música do Quarto, sempre no mesmo ponto. */
+    private static @Nullable AABB manor(Minecraft mc) {
+        if (mc.level == null || mc.player == null || mc.level.dimension() != Somnium.INSOMNIA_PLANE) return null;
+        ChunkPos here = mc.player.chunkPosition();
+        for (int x = -MANOR_CHUNKS; x <= MANOR_CHUNKS; x++) for (int z = -MANOR_CHUNKS; z <= MANOR_CHUNKS; z++)
+            for (var entity : mc.level.getChunk(here.x() + x, here.z() + z).getBlockEntities().values()) {
+                if (!(entity instanceof MusicBoxBlockEntity box)) continue;
+                AABB house = AABB.encapsulatingFullBlocks(RoomLayout.at(box.getBlockPos(), box.facing(), MANOR_LOW), RoomLayout.at(box.getBlockPos(), box.facing(), MANOR_HIGH));
+                if (house.contains(mc.player.position())) return house;
+            }
+        return null;
+    }
+
+    private static boolean isSongPlaying(Minecraft mc, AABB house) {
+        var songs = ((LevelEventHandlerAccessor) ((ClientLevelAccessor) mc.level).somnium$events()).somnium$songs();
+        return songs.entrySet().stream().anyMatch(song -> house.contains(Vec3.atCenterOf(song.getKey())) && mc.getSoundManager().isActive(song.getValue()));
     }
 
     /** Terminada a luta, a música do lugar entra cortando a do chefe, que senão tocaria até o fim. */
-    public static @Nullable Music choose(@Nullable Music normal, boolean fighting, boolean bossTrackPlaying) {
-        if (fighting) return track();
+    public static @Nullable Music choose(@Nullable Music normal, @Nullable Music fight, boolean bossTrackPlaying) {
+        if (fight != null) return fight;
         return normal != null && bossTrackPlaying ? new Music(normal.sound(), normal.minDelay(), normal.maxDelay(), true) : normal;
     }
 }

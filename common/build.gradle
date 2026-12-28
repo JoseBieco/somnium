@@ -7,6 +7,8 @@ neoForge {
     neoFormVersion = neo_form_version
     // O GeckoLib acrescenta interfaces a classes do jogo; sem isto, os renderizadores não compilam aqui.
     interfaceInjectionData.from('interface_injections.json')
+    // Os testes do quarto usam BlockPos e Vec3.
+    addModdingDependenciesTo(sourceSets.test)
     // Automatically enable AccessTransformers if the file exists
     def at = file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {

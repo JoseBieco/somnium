@@ -39,7 +39,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
  */
 public class CryptPiece extends StructurePiece {
     private static final ResourceKey<LootTable> LOOT = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("chests/paralysis_crypt"));
-    private static final int HALF = CryptLayout.SIZE / 2, FLOOR = -3, ROOF = 1, TOP = 8, DELL = 7;
+    static final int ROOF = 1;
+    private static final int HALF = CryptLayout.SIZE / 2, FLOOR = -3, TOP = 8, DELL = 7;
 
     private final BlockPos ground;
     private final long seed;
@@ -161,6 +162,7 @@ public class CryptPiece extends StructurePiece {
     private int column(int x, int z) {
         int edge = Math.min(Math.min(x, z), Math.min(CryptLayout.SIZE - 1 - x, CryptLayout.SIZE - 1 - z));
         if (edge < 1 || edge > 2 || (x - 1) % 6 > 1 || (z - 1) % 6 > 1) return 0;
+        if (z > HALF && (x - 1) / 6 == (HALF - 1) / 6) return 0; // na frente da boca do Rosto
         return 2 + (int) (Mth.getSeed((x - 1) / 6, (int) seed + 7, (z - 1) / 6) >>> 20 & 3) - ((x + z) & 1);
     }
 

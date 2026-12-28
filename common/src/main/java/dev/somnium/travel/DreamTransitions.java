@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 
 import dev.somnium.Somnium;
+import dev.somnium.falseawakening.FalseHeartBlockEntity;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData.ReturnPoint;
@@ -44,8 +45,20 @@ public final class DreamTransitions {
     }
 
     private static void tickPortal(ServerPlayer player) {
-        if (!player.level().getBlockState(player.blockPosition()).is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
-        else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) leave(player);
+        var inside = player.level().getBlockState(player.blockPosition());
+        boolean lie = inside.is(SomniumBlocks.FALSE_AWAKENING_PORTAL);
+        if (lie && player.isSpectator()) return;
+        if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
+        else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) {
+            if (!lie) {
+                // Dentro de uma Clareira falsa, o único arco de verdade é o do fim.
+                FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.exit(player));
+                leave(player);
+            } else {
+                IN_PORTAL.remove(player);
+                FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.fall(player));
+            }
+        }
     }
 
     private static void tickRitual(ServerPlayer player) {
@@ -110,20 +123,21 @@ public final class DreamTransitions {
         if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0, darken(player) || current != null && current.darkened));
     }
 
-    /** Leva ao Plano: ao lado da última Cama usada lá para sair ou, sem ela, à Clareira. */
+    /** Leva ao Plano: ao lado da Cama que o Despertador lhe deixou ou da última usada lá para sair ou, sem ela, à Clareira. */
     public static void enter(ServerPlayer player, ReturnPoint from) {
         var server = player.level().getServer();
         ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
         var data = SomniumSavedData.get(server);
         data.setReturnPoint(player.getUUID(), from);
         Clearing.ensurePlaced(plane);
-        Vec3 arrival = data.lastBed(player.getUUID())
-            .filter(bed -> plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED))
-            .flatMap(bed -> SafeSpot.near(plane, bed))
+        Vec3 arrival = data.takeWakeBed(player.getUUID()).flatMap(bed -> beside(plane, bed))
+            .or(() -> data.lastBed(player.getUUID()).flatMap(bed -> beside(plane, bed)))
             .or(() -> SafeSpot.near(plane, BlockPos.containing(Clearing.ARRIVAL)))
             .orElseGet(() -> Clearing.restoreArrival(plane));
         teleport(player, to(player, plane, arrival));
     }
+
+    private static Optional<Vec3> beside(ServerLevel plane, BlockPos bed) { return plane.getBlockState(bed).is(SomniumBlocks.NIGHTMARE_BED) ? SafeSpot.near(plane, bed) : Optional.empty(); }
 
     /** Volta para o lado da cama de entrada ou, se ela sumiu, para o ponto de renascimento. */
     public static void leave(ServerPlayer player) {

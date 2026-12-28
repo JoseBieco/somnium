@@ -17,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Areia prateada do Phantom Abissal. */
 public class SandBolt extends ThrowableItemProjectile {
-    private static final float DAMAGE = 5, SPEED = 1.4F;
+    static final float DAMAGE = 5;
+    private static final float SPEED = 1.4F;
     private static final int SLOW_TICKS = 60;
 
     public SandBolt(EntityType<? extends SandBolt> type, Level level) {

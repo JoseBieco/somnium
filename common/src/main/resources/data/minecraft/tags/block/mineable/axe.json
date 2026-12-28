@@ -1,5 +1,13 @@
 {
   "values": [
-    "somnium:paralysis_branch"
+    "somnium:paralysis_branch",
+    "somnium:striped_wallpaper",
+    "somnium:faded_wallpaper",
+    "somnium:letter_block",
+    "somnium:torn_wallpaper",
+    "somnium:picture_frame",
+    "somnium:wardrobe",
+    "somnium:bedside_table",
+    "somnium:small_music_box"
   ]
 }

@@ -1,7 +1,8 @@
 """Gera as texturas 16x16 dos blocos e itens. Rodar da raiz do projeto: python docs/ferramentas/texturas.py"""
 import math
+import os
 import random
-from PIL import Image
+from PIL import Image, ImageDraw
 
 OUT = 'common/src/main/resources/assets/somnium/textures/'
 WOOD = [(74, 60, 112), (94, 78, 136), (120, 102, 164), (139, 121, 183), (160, 143, 201)]
@@ -859,7 +860,7 @@ MINERAL_ICONS = {
 
 # Um molde por peça, nas proporções dos itens do jogo; cada metal muda as cores e alguns pixels.
 # o d m l w: metal, do contorno ao brilho. k s S: cabo. a A: detalhe.
-GEAR = {
+GEAR_ROWS = {
     'helmet': [
         '................',
         '................',
@@ -1077,7 +1078,7 @@ GEAR_MARKS = {
 
 
 def gear_icon(kind, piece, pal):
-    rows = [list(row) for row in GEAR[piece]]
+    rows = [list(row) for row in GEAR_ROWS[piece]]
     for mark in GEAR_MARKS[kind].get(piece, '').split():
         x, y, c = mark.split(',')
         rows[int(y)][int(x)] = c
@@ -1251,7 +1252,7 @@ def minerals():
     for kind, pal in MINERAL.items():
         save(mineral_ore(kind), f'block/{kind}_ore'); save(mineral_block(kind), f'block/{kind}_block'); save(mineral_raw_block(kind), f'block/raw_{kind}_block')
         for name, rows in MINERAL_ICONS[kind].items(): save(mineral_icon(rows, pal), f'item/raw_{kind}' if name == 'raw' else f'item/{kind}_{name}')
-        for piece in GEAR: save(gear_icon(kind, piece, pal), f'item/{kind}_{piece}')
+        for piece in GEAR_ROWS: save(gear_icon(kind, piece, pal), f'item/{kind}_{piece}')
         save(spear_in_hand(pal, '3,3,A 4,4,A 4,5,a 5,6,A 6,6,a' if kind == 'umbrite' else ''), f'item/{kind}_spear_in_hand')
         save(worn(WORN, WORN_MARKS[kind], pal), f'entity/equipment/humanoid/{kind}'); save(worn(WORN_LEGS, WORN_LEGS_MARKS[kind], pal), f'entity/equipment/humanoid_leggings/{kind}')
     gold = VIGIL | {'a': VIGIL['g'], 'A': VIGIL['y'], 'S': (126, 102, 80)}
@@ -1259,7 +1260,235 @@ def minerals():
     save(spear_in_hand(gold), 'item/wakefulness_spear_in_hand')
 
 
+# O Casarão dos Armários: as mesmas lãs desbotadas do Bicho-Papão.
+PETROL = [(22, 40, 50), (32, 56, 66), (46, 76, 84), (66, 100, 104), (96, 132, 130)]
+WINE = [(48, 20, 34), (74, 32, 48), (102, 48, 62), (134, 72, 80)]
+MUSTARD = [(98, 68, 32), (142, 102, 48), (182, 140, 70), (214, 178, 106)]
+PAPER = [(92, 88, 92), (116, 112, 110), (140, 136, 128), (164, 160, 146)]
+
+
+def wallpaper(faded):
+    """Listras de 4 com um losango miúdo na clara. O desbotado perde contraste e ganha manchas de umidade."""
+    im = new(); dark, mid, light, gem = (PAPER[0], PAPER[1], PAPER[2], PAPER[3]) if faded else (PETROL[1], PETROL[2], PETROL[3], MUSTARD[2])
+    for y in range(16):
+        for x in range(16):
+            col = x % 8
+            color = dark if col in (0, 7) else mid if col in (1, 6) else light if col in (2, 5) else mid
+            if col in (3, 4) and y % 8 in (3, 4): color = gem
+            elif col in (2, 5) and y % 8 in (3, 4): color = dark
+            elif col in (3, 4) and y % 8 in (2, 5): color = light
+            im.putpixel((x, y), rgba(color))
+    if faded:
+        for cx, cy, r in ((5, 11, 2.8), (12, 3, 1.8)):
+            for y in range(16):
+                for x in range(16):
+                    if math.hypot(x - cx, (y - cy) * .7) < r: im.putpixel((x, y), rgba(((78, 74, 74), (98, 92, 86), (118, 111, 100), (118, 111, 100))[PAPER.index(im.getpixel((x, y))[:3])]))
+    return im
+
+
+def lit_window(light=False):
+    """Quatro vidros âmbar e uma cruz de madeira. A claridade é maior embaixo, como de vela."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            frame = x in (0, 15) or y in (0, 15) or x in (7, 8) or y in (7, 8)
+            if frame:
+                if not light: im.putpixel((x, y), rgba(DEAD[3] if y in (0, 7) or x in (0, 7) else DEAD[1]))
+            else: im.putpixel((x, y), rgba(AMBER[2] if y in (5, 6, 13, 14) and x % 8 in (3, 4) else AMBER[1] if y % 8 > 3 else AMBER[0]))
+    return im
+
+
+def patchwork():
+    """Quatro retalhos: liso, xadrez, listra e bolinha. A linha clara corre por dentro da emenda."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            u, v, which = x % 8, y % 8, (x // 8) + 2 * (y // 8)
+            pal = (WINE, PETROL[1:], MUSTARD, PETROL)[which]
+            tone = (2, 1 + (u // 2 + v // 2) % 2, 1 + (v % 4 < 2), 1 + (u in (2, 3) and v in (2, 3) or u in (5, 6) and v in (5, 6)) * 2)[which]
+            if u == 7 or v == 7: tone = 0
+            im.putpixel((x, y), rgba(PAPER[3] if (u == 0 and v % 3 == 1) or (v == 0 and u % 3 == 1) else pal[tone]))
+    return im
+
+
+GLYPHS = {'a': ('.##.', '#..#', '#..#', '####', '#..#', '#..#'), 'b': ('###.', '#..#', '###.', '#..#', '#..#', '###.'), 'z': ('####', '...#', '..#.', '.#..', '#...', '####'), 'question': ('.##.', '#..#', '...#', '..#.', '....', '..#.')}
+
+
+def letter_block(kind):
+    """Cubo de madeira clara com moldura pintada, uma cor por letra, e a tinta gasta nas quinas."""
+    im = new(); pal = {'a': PETROL, 'b': WINE, 'z': MUSTARD, 'question': PETROL}[kind]; ink = {'a': WINE[2], 'b': PETROL[3], 'z': PETROL[1], 'question': MUSTARD[2]}[kind]
+    for y in range(16):
+        for x in range(16):
+            rim, corner = min(x, y, 15 - x, 15 - y), min(x, 15 - x) + min(y, 15 - y)
+            color = pal[1 if rim == 0 else 2] if rim < 2 else PAPER[3 if (x + y * 3) % 7 else 2]
+            if corner < 2: color = PAPER[1]
+            if rim == 2: color = PAPER[2]
+            im.putpixel((x, y), rgba(color))
+    for y, row in enumerate(GLYPHS[kind]):
+        for x, mark in enumerate(row):
+            if mark == '#': im.putpixel((6 + x, 5 + y), rgba(ink)); im.putpixel((5 + x, 5 + y), rgba(ink))
+    return im
+
+
+def giant_books():
+    """Quatro lombadas do tamanho de gente sobre uma prateleira."""
+    im = new(); at = 0
+    for wide, top, pal in ((5, 1, WINE), (3, 3, MUSTARD), (4, 0, PETROL), (4, 2, PAPER)):
+        for x in range(wide):
+            for y in range(14):
+                band = y in (top + 2, 11)
+                color = DEAD[0] if y < top else pal[0] if x == wide - 1 else pal[-1] if band else pal[2 if x == 0 else 1]
+                im.putpixel((at + x, y), rgba(color))
+        at += wide
+    for x in range(16):
+        im.putpixel((x, 14), rgba(DEAD[3])); im.putpixel((x, 15), rgba(DEAD[1]))
+    return im
+
+
+def lamp_brass():
+    im = new()
+    for y in range(16):
+        for x in range(16): im.putpixel((x, y), rgba(BRASS[0 if y in (0, 15) else 3 if x % 8 == 2 else 2 if x % 8 in (1, 3) else 1]))
+    return im
+
+
+def lamp_shade(lit, golden=False):
+    """Pano plissado com barra. Aceso, a claridade vem de baixo; dourado, vem do pano todo."""
+    im = new(); pal = [(255, 215, 94), (255, 233, 143), (255, 251, 214)] if golden else [AMBER[0], AMBER[1], AMBER[2]] if lit else [WINE[1], WINE[2], WINE[3]]
+    for y in range(16):
+        for x in range(16): im.putpixel((x, y), rgba(MUSTARD[1] if y in (0, 1) else pal[0] if x % 4 == 0 else pal[2] if x % 4 == 2 and (y > 7 or not lit) else pal[1]))
+    return im
+
+
+def music_box():
+    """Madeira laqueada com moldura de latão e uma lua no meio."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            moon = math.hypot(x - 7.5, y - 8) < 3.6 and math.hypot(x - 9, y - 7) > 2.9
+            im.putpixel((x, y), rgba(BRASS[1] if edge else BRASS[3] if moon else PETROL[1 if (y + x // 5) % 4 else 0]))
+    return im
+
+
+def hx(code): return tuple(int(code[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def hanger():
+    """O Cabide do Papão, na diagonal: o gancho de arame é o cabo, e a madeira curva abre para o alto."""
+    im = new(); wood = [hx('#6b5747'), hx('#97826c'), hx('#c3ae92')]; wire = [hx('#6f7486'), hx('#aab0c2')]
+    def line(a, b, color):
+        n = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
+        for i in range(n + 1): im.putpixel((round(a[0] + (b[0] - a[0]) * i / n), round(a[1] + (b[1] - a[1]) * i / n)), rgba(color))
+    line((4, 2), (13, 11), wood[0]); line((5, 2), (13, 10), wood[1])
+    line((6, 8), (4, 2), wood[1]); line((7, 8), (5, 3), wood[2]); line((7, 9), (13, 11), wood[1]); line((8, 8), (13, 10), wood[2])
+    line((5, 10), (3, 12), wire[1]); line((2, 12), (2, 14), wire[0]); line((3, 14), (4, 14), wire[1])
+    im.putpixel((6, 9), rgba(BUTTON)); im.putpixel((7, 9), rgba(hx('#fff0c8'))); im.putpixel((6, 8), rgba(hx('#fff0c8'))); im.putpixel((7, 8), rgba(BUTTON))
+    solid = {(x, y) for x in range(16) for y in range(16) if im.getpixel((x, y))[3]}
+    for x, y in solid:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + dy) not in solid and 0 <= x + dx < 16 and 0 <= y + dy < 16: im.putpixel((x + dx, y + dy), rgba(hx('#2a2028')))
+    return im
+
+
+BUTTON = hx('#ffb94f')
+
+
+def courage():
+    """Coragem: um botão aceso, com raios."""
+    im = Image.new('RGBA', (18, 18))
+    for y in range(18):
+        for x in range(18):
+            r, a = math.hypot(x - 8.5, y - 8.5), math.degrees(math.atan2(y - 8.5, x - 8.5)) % 45
+            hole = (abs(x - 8.5) in (1.5,) and abs(y - 8.5) in (1.5,))
+            if hole: color = hx('#6b3a1c')
+            elif r < 4.2: color = hx('#ffe9a8') if x + y < 16 else hx('#ffcf6a')
+            elif r < 5.4: color = hx('#e8963a') if x + y > 17 else hx('#ffc24d')
+            elif 6.4 < r < 8.8 and (a < 11 or a > 34): color = hx('#ffd98a') if r < 7.6 else hx('#e8963a')
+            else: continue
+            im.putpixel((x, y), rgba(color))
+    return im
+
+
+def sleeve():
+    """A manga do braço que sai da cama: listras de vinho e uma costura."""
+    im = new(); pal = [hx('#4e273e'), hx('#632c3e'), hx('#7b3e47')]
+    for y in range(16):
+        for x in range(16):
+            band = pal[0] if y % 8 < 3 else pal[1]
+            im.putpixel((x, y), rgba(hx('#c0a580') if x == 8 and y % 4 < 2 else pal[2] if y % 8 == 3 and x % 3 else band))
+    return im
+
+
+def torn_wallpaper():
+    """O papel desbotado, arrancado em duas tiras que deixam ver a tábua."""
+    im, wood = wallpaper(True), planks(DEAD)
+    left, right = (4, 4, 5, 5, 6, 5, 4, 3, 3, 2, 2, 3, 2, 1, 1, 0), (0, 0, 0, 1, 1, 2, 2, 4, 5, 5, 6, 7, 6, 6, 7, 7)
+    for y in range(16):
+        for x in range(16):
+            a, b = left[y], 16 - right[y]
+            if 0 < a and 1 <= x < 1 + a or x >= b: im.putpixel((x, y), wood.getpixel((x, y))[:3] + (255,))
+            elif a and x == 1 + a or x == b - 1 and right[y]: im.putpixel((x, y), rgba(PAPER[3]))  # a beirada enrolada pega a luz
+    return im
+
+
+def tiles(light, dark, seed):
+    """Quatro ladrilhos de 8 com rejunte, luz no alto à esquerda e uma quina lascada."""
+    im = new()
+    for y in range(16):
+        for x in range(16):
+            u, v, pal = x % 8, y % 8, light if (x // 8 + y // 8) % 2 == 0 else dark
+            tone = 0 if u == 7 or v == 7 else 3 if u == 0 or v == 0 else 1 if (x * 5 + y * 3 + seed) % 11 == 0 else 2
+            im.putpixel((x, y), rgba(pal[tone]))
+    for x, y in ((8, 6), (9, 6), (8, 5), (6, 14)): im.putpixel((x, y), rgba(DEAD[1]))
+    return im
+
+
+def porcelain():
+    """Azulejo branco com uma florzinha petróleo no encontro das quatro peças."""
+    white = [(132, 134, 140), (176, 178, 180), (196, 198, 196), (218, 219, 212)]; im = tiles(white, white, 4)
+    for cx, cy in ((3, 3), (11, 11)):
+        for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0)): im.putpixel((cx + dx, cy + dy), rgba(PETROL[3]))
+        im.putpixel((cx, cy), rgba(MUSTARD[2]))
+    return im
+
+
+PICTURES = 6
+
+
+def picture(which):
+    """Quem morava aqui. Ninguém tem rosto."""
+    im = new(); d = ImageDraw.Draw(im); box = lambda a, b, color: d.rectangle((*a, *b), fill=rgba(color))
+    skin, night = PAPER[3], [(24, 26, 48), (38, 44, 72)]
+    box((0, 0), (15, 15), PETROL[1] if which in (0, 2) else WINE[0] if which in (1, 5) else night[0])
+    if which == 0:  # a dona da casa
+        box((5, 4), (10, 6), WINE[1]); box((6, 5), (9, 9), skin); box((5, 5), (5, 10), WINE[1]); box((10, 5), (10, 10), WINE[1]); box((3, 11), (12, 13), WINE[2]); box((6, 10), (9, 10), PAPER[1]); box((7, 11), (8, 11), MUSTARD[3])
+    elif which == 1:  # o de chapéu
+        box((5, 3), (10, 5), DEAD[0]); box((4, 5), (11, 5), DEAD[3]); box((6, 6), (9, 9), skin); box((4, 10), (11, 13), DEAD[2]); box((7, 10), (8, 12), PAPER[2]); box((7, 11), (7, 11), WINE[3])
+    elif which == 2:  # a criança e o ursinho
+        box((5, 5), (8, 6), MUSTARD[1]); box((5, 7), (8, 9), skin); box((4, 10), (9, 13), PETROL[3]); box((10, 9), (12, 13), MUSTARD[2]); box((10, 8), (10, 8), MUSTARD[1]); box((12, 8), (12, 8), MUSTARD[1]); box((11, 10), (11, 10), DEAD[0])
+    elif which == 3:  # a casa
+        box((2, 11), (13, 13), PETROL[0]); box((5, 7), (10, 11), DEAD[3]); box((6, 5), (9, 6), WINE[1]); box((7, 4), (8, 4), WINE[1]); box((6, 8), (6, 9), AMBER[1]); box((9, 8), (9, 9), AMBER[0]); box((11, 3), (12, 4), PAPER[3]); box((3, 4), (3, 4), PAPER[2])
+    elif which == 4:  # o armário entreaberto
+        box((4, 3), (11, 13), PETROL[2]); box((4, 3), (11, 3), WINE[2]); box((7, 4), (9, 13), DEAD[0]); box((7, 7), (7, 7), AMBER[1]); box((9, 7), (9, 7), AMBER[1]); box((6, 8), (6, 8), MUSTARD[3]); box((2, 13), (13, 13), DEAD[1])
+    else:  # a família, com um deles riscado
+        for x, color in ((2, PETROL[2]), (6, WINE[2]), (10, MUSTARD[1])): box((x + 1, 6), (x + 2, 8), skin); box((x, 9), (x + 3, 13), color)
+        for i in range(4): im.putpixel((10 + i, 5 + i), rgba(DEAD[0])); im.putpixel((13 - i, 5 + i), rgba(DEAD[0]))
+    for i in range(16):  # moldura
+        for x, y, tone in ((i, 0, 3), (0, i, 2), (i, 15, 1), (15, i, 1)): im.putpixel((x, y), rgba(MUSTARD[tone]))
+        if 0 < i < 15:
+            for x, y in ((i, 1), (1, i), (i, 14), (14, i)): im.putpixel((x, y), rgba(MUSTARD[0]))
+    return im
+
+
 def main():
+    save(torn_wallpaper(), 'block/torn_wallpaper'); save(tiles([PAPER[0], PAPER[1], PAPER[2], PAPER[3]], DEAD[:4], 0), 'block/checkered_tiles'); save(porcelain(), 'block/porcelain_tiles')
+    for i in range(PICTURES): save(picture(i), f'block/picture_{i}')
+    os.makedirs(OUT + 'mob_effect', exist_ok=True); save(hanger(), 'item/bogeyman_hanger'); save(courage(), 'mob_effect/courage'); save(sleeve(), 'entity/grabbing_sleeve')
+    save(wallpaper(False), 'block/striped_wallpaper'); save(wallpaper(True), 'block/faded_wallpaper'); save(lit_window(), 'block/lit_window'); save(patchwork(), 'block/patchwork')
+    for kind in GLYPHS: save(letter_block(kind), f'block/letter_block_{kind}')
+    save(giant_books(), 'block/giant_books')
+    save(lamp_brass(), 'block/giant_lamp_brass'); save(lamp_shade(False), 'block/giant_lamp_shade'); save(lamp_shade(True), 'block/giant_lamp_shade_lit'); save(lamp_shade(True, True), 'block/giant_lamp_shade_golden'); save(music_box(), 'block/music_box')
     minerals()
     save(spindle(), 'item/weaver_spindle'); save(disc(), 'item/music_disc_insomnia'); save(astral_clock(), 'item/astral_clock'); save(wings_item(), 'item/twilight_wings'); save(wings_item(True), 'item/twilight_wings_broken')
     save(wings_worn(), 'entity/equipment/wings/twilight_wings'); save(head_bone(), 'block/weaver_head'); save(head_eye(), 'block/weaver_head_eye'); save(facets(DEAD, 62), 'block/weaver_head_hollow')

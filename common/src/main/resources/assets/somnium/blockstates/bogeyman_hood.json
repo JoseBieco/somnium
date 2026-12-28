@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "somnium:block/bogeyman_hood"
+    },
+    "facing=east": {
+      "model": "somnium:block/bogeyman_hood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "somnium:block/bogeyman_hood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "somnium:block/bogeyman_hood",
+      "y": 270
+    }
+  }
+}

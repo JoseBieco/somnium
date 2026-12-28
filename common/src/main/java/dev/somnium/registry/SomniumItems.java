@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import dev.somnium.item.AstralClock;
+import dev.somnium.item.BogeymanHanger;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -53,6 +54,8 @@ public final class SomniumItems {
     public static Item MUSIC_DISC_INSOMNIA;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
+    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE;
+    public static DataComponentType<Integer> LOOSE_PAGE_NUMBER;
     public static SoundEvent HAND_BELL_RING;
 
     private SomniumItems() {}
@@ -82,6 +85,15 @@ public final class SomniumItems {
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
+        BOGEYMAN_HANGER = item(registrar, "bogeyman_hanger", BogeymanHanger::new, described("item.somnium.bogeyman_hanger", 2).durability(BogeymanHanger.USES).rarity(Rarity.EPIC));
+        WINDING_KEY = item(registrar, "winding_key", dev.somnium.item.WindingKey::new, described("item.somnium.winding_key", 2).durability(dev.somnium.item.WindingKey.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
+        SLUMBER_FEATHER = item(registrar, "slumber_feather", Item::new, new Item.Properties());
+        DREAM_JOURNAL = item(registrar, "dream_journal", dev.somnium.journal.JournalItem::new, described("item.somnium.dream_journal", 1).stacksTo(1));
+        LOOSE_PAGE_NUMBER = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("loose_page"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, dev.somnium.journal.Journal.LOOSE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        LOOSE_PAGE = item(registrar, "loose_page", dev.somnium.journal.LoosePageItem::new, described("item.somnium.loose_page", 1));
+        CLOUD_SADDLE = item(registrar, "cloud_saddle", Item::new, described("item.somnium.cloud_saddle", 1).stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.SADDLE).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+            .setAllowedEntities(SomniumEntities.MIST_RAM).setEquipOnInteract(true).setCanBeSheared(true).build()));
+        PATCHED_BEAR = item(registrar, "patched_bear", dev.somnium.item.PatchedBearItem::new, described("item.somnium.patched_bear", 2).stacksTo(1).fireResistant());
         registrar.creativeTab(Somnium.id("somnium"), () -> new ItemStack(SomniumBlocks.NIGHTMARE_BED));
     }
 

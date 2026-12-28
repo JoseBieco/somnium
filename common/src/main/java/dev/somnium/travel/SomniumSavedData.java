@@ -34,8 +34,12 @@ public class SomniumSavedData extends SavedData {
     public static final Codec<SomniumSavedData> CODEC = RecordCodecBuilder.create(i -> i.group(
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, ReturnPoint.CODEC).optionalFieldOf("return_points", Map.of()).forGetter(d -> d.returnPoints),
         Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("last_beds", Map.of()).forGetter(d -> d.lastBeds),
+        Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC).optionalFieldOf("wake_beds", Map.of()).forGetter(d -> d.wakeBeds),
         Codec.BOOL.optionalFieldOf("clearing_placed", false).forGetter(d -> d.clearingPlaced),
-        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors)
+        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_victors", Set.of()).forGetter(d -> d.weaverVictors),
+        UUIDUtil.CODEC_SET.optionalFieldOf("bogeyman_victors", Set.of()).forGetter(d -> d.bogeymanVictors),
+        UUIDUtil.CODEC_SET.optionalFieldOf("waker_victors", Set.of()).forGetter(d -> d.wakerVictors),
+        UUIDUtil.CODEC_SET.optionalFieldOf("weaver_plushes", Set.of()).forGetter(d -> d.weaverPlushes)
     ).apply(i, SomniumSavedData::new));
 
     // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
@@ -43,18 +47,24 @@ public class SomniumSavedData extends SavedData {
         new SavedDataType<>(Somnium.id("travel"), SomniumSavedData::new, CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
     private final Map<UUID, ReturnPoint> returnPoints;
-    private final Map<UUID, BlockPos> lastBeds;
+    private final Map<UUID, BlockPos> lastBeds, wakeBeds;
     private boolean clearingPlaced;
-    /** Quem já venceu o Tecelão. */
-    private final Set<UUID> weaverVictors;
+    /** Quem já venceu cada chefe. */
+    private final Set<UUID> weaverVictors, bogeymanVictors, wakerVictors;
+    /** Quem já ganhou a pelúcia do Tecelão: quem o venceu antes de ela existir ganha na próxima. */
+    private final Set<UUID> weaverPlushes;
 
-    public SomniumSavedData() { this(Map.of(), Map.of(), false, Set.of()); }
+    public SomniumSavedData() { this(Map.of(), Map.of(), Map.of(), false, Set.of(), Set.of(), Set.of(), Set.of()); }
 
-    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, boolean clearingPlaced, Set<UUID> weaverVictors) {
+    private SomniumSavedData(Map<UUID, ReturnPoint> returnPoints, Map<UUID, BlockPos> lastBeds, Map<UUID, BlockPos> wakeBeds, boolean clearingPlaced, Set<UUID> weaverVictors, Set<UUID> bogeymanVictors, Set<UUID> wakerVictors, Set<UUID> weaverPlushes) {
         this.returnPoints = new HashMap<>(returnPoints);
         this.lastBeds = new HashMap<>(lastBeds);
+        this.wakeBeds = new HashMap<>(wakeBeds);
         this.clearingPlaced = clearingPlaced;
         this.weaverVictors = new HashSet<>(weaverVictors);
+        this.bogeymanVictors = new HashSet<>(bogeymanVictors);
+        this.wakerVictors = new HashSet<>(wakerVictors);
+        this.weaverPlushes = new HashSet<>(weaverPlushes);
     }
 
     public static SomniumSavedData get(MinecraftServer server) {
@@ -75,12 +85,47 @@ public class SomniumSavedData extends SavedData {
         setDirty();
     }
 
+    /** A Cama em que ele chega na próxima vez, por ter sido acordado pelo Despertador. */
+    public void setWakeBed(UUID player, BlockPos bed) {
+        wakeBeds.put(player, bed.immutable());
+        setDirty();
+    }
+
+    /** Vale uma vez só. */
+    public Optional<BlockPos> takeWakeBed(UUID player) {
+        BlockPos bed = wakeBeds.remove(player);
+        if (bed != null) setDirty();
+        return Optional.ofNullable(bed);
+    }
+
     public boolean hasBeatenWeaver(UUID player) { return weaverVictors.contains(player); }
 
     /** @return se é a primeira vitória dele */
     public boolean markVictory(UUID player) {
         setDirty();
         return weaverVictors.add(player);
+    }
+
+    /** @return se é a primeira pelúcia dele */
+    public boolean markWeaverPlush(UUID player) {
+        setDirty();
+        return weaverPlushes.add(player);
+    }
+
+    public boolean hasBeatenBogeyman(UUID player) { return bogeymanVictors.contains(player); }
+
+    /** @return se é a primeira vitória dele */
+    public boolean markBogeymanVictory(UUID player) {
+        setDirty();
+        return bogeymanVictors.add(player);
+    }
+
+    public boolean hasBeatenWaker(UUID player) { return wakerVictors.contains(player); }
+
+    /** @return se é a primeira vitória dele */
+    public boolean markWakerVictory(UUID player) {
+        setDirty();
+        return wakerVictors.add(player);
     }
 
     public boolean isClearingPlaced() { return clearingPlaced; }

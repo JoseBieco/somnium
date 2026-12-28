@@ -7,6 +7,9 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.PlayState;
 import dev.somnium.registry.SomniumSounds;
+import dev.somnium.registry.SomniumBlocks;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -42,6 +45,9 @@ import net.minecraft.world.phys.Vec3;
 /** Passa por Carneiro de Névoa, mas nunca pisca nem come. De perto, abre a boca e investe. */
 public class SleeplessRam extends TruceMob {
     private static final double REVEAL_RANGE = 3;
+    /** Aceitou a Lavanda e espera o próximo toque, de quem acha que vai montar. Não vai para o disco: ele se cansa de esperar. */
+    private long fooledUntil;
+    public static final int FOOLED_TICKS = 600;
     private static final EntityDataAccessor<Boolean> REVEALED = SynchedEntityData.defineId(SleeplessRam.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), WALK = RawAnimation.begin().thenLoop("walk"),
         IDLE_REVEALED = RawAnimation.begin().thenLoop("idle_revealed"), WALK_REVEALED = RawAnimation.begin().thenLoop("walk_revealed");
@@ -85,6 +91,11 @@ public class SleeplessRam extends TruceMob {
         entityData.set(REVEALED, input.getBooleanOr("Revealed", false));
     }
 
+    private boolean isFooled() { return level().getGameTime() < fooledUntil; }
+
+    /** Com a Lavanda Gigante na mão, ele deixa chegar perto. */
+    private static boolean isOffering(Player player) { return player.isHolding(SomniumBlocks.GIANT_SPECTRAL_LAVENDER.asItem()); }
+
     /** Uma vez revelado, nunca mais se disfarça. */
     public boolean isRevealed() { return entityData.get(REVEALED); }
 
@@ -99,7 +110,7 @@ public class SleeplessRam extends TruceMob {
         super.customServerAiStep(level);
         if (isRevealed()) return;
         for (ServerPlayer player : level.players())
-            if (distanceTo(player) <= REVEAL_RANGE && isPrey(player) && hasLineOfSight(player)) {
+            if (distanceTo(player) <= REVEAL_RANGE && isPrey(player) && !isOffering(player) && !isFooled() && hasLineOfSight(player)) {
                 provoked(player);
                 return;
             }
@@ -107,7 +118,19 @@ public class SleeplessRam extends TruceMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!player.getItemInHand(hand).is(Items.SHEARS)) return super.mobInteract(player, hand);
+        ItemStack stack = player.getItemInHand(hand);
+        if (!isRevealed() && !isFooled() && stack.is(SomniumBlocks.GIANT_SPECTRAL_LAVENDER.asItem())) {
+            if (!(level() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
+            stack.consume(1, player);
+            fooledUntil = level.getGameTime() + FOOLED_TICKS;
+            level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.4, getZ(), 7, 0.4, 0.2, 0.4, 0);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        if (isFooled() && !isRevealed()) {
+            if (player instanceof ServerPlayer server) provoked(server);
+            return InteractionResult.SUCCESS;
+        }
+        if (!stack.is(Items.SHEARS)) return super.mobInteract(player, hand);
         if (player instanceof ServerPlayer server && !isRevealed() && isPrey(player)) provoked(server);
         return InteractionResult.CONSUME;
     }

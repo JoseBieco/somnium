@@ -147,6 +147,7 @@ public class WeaverAltarGameTest {
             if (now == 210) {
                 helper.assertTrue(altar.state() == State.SLEEPING && bosses(arena).isEmpty() && cocoon(arena) && altar.isCharged(), "não dormiu: " + altar.state());
                 seen[0] = altar.health();
+                helper.assertTrue(JournalGameTest.boss(player, "nightmare_weaver").equals("lutou, perdeu, SEEN"), "Diário: " + JournalGameTest.boss(player, "nightmare_weaver"));
                 player.setPos(arena.at(3, 1, 0));
             }
             if (now == 230) {
@@ -248,6 +249,7 @@ public class WeaverAltarGameTest {
                 helper.assertTrue(bosses.size() == 1 && bosses.getFirst().getHealth() == 200 && bosses.getFirst().phase() == 2 && altar.isCharged() && altar.maxHealth() == 350 && altar.participants().contains(player.getUUID()), "voltou com " + bosses.size() + " chefes, vida " + altar.health());
                 bosses.getFirst().kill(arena.level());
                 helper.assertTrue(altar.state() == State.REFORMING && !altar.isCharged(), "morto, o altar ficou em " + altar.state());
+                helper.assertTrue(JournalGameTest.boss(player, "nightmare_weaver").equals("lutou, STUDIED"), "Diário: " + JournalGameTest.boss(player, "nightmare_weaver"));
             }
             if (now == 600) reload(arena);
             if (now == 700) touch(arena, player, hourglass());

@@ -1,0 +1,28 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:bogeyman_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium.no_monsters.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.no_monsters.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "somnium:bogeyman_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "defeated"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

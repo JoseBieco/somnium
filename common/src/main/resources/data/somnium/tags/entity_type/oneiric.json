@@ -13,6 +13,8 @@
     "somnium:cuckoo",
     "somnium:cuckoo_bird",
     "somnium:nightmare_weaver",
-    "somnium:weaver_clone"
+    "somnium:weaver_clone",
+    "somnium:bogeyman",
+    "somnium:waker"
   ]
 }

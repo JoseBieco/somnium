@@ -744,6 +744,19 @@ def cloud_allay():
         '...ttttttsstt...', '.........sr.....', '.........st.....', '................'], {'w': PUFF[4], 'q': PUFF[2], 'p': PUFF[0], 'K': (52, 70, 128), 'c': GLOW[0], 'r': DAWN[2], 's': DAWN[1], 't': DAWN[0]})
 
 
+def patched_bear():
+    """Só os ícones: o modelo vem do Blockbench."""
+    colors = {'d': (92, 66, 28), 'f': (160, 124, 58), 'h': (192, 154, 82), 'c': (214, 184, 124), 'y': (255, 185, 79), 'k': (42, 32, 40), 'r': (102, 48, 64), 'b': (74, 122, 130), 'l': (203, 191, 230), 'v': (156, 142, 196)}
+    rows = ['..ddd.....ddd...', '..dcfddddbbcd...', '..dffhhhhbbfd...', '...dhfffffbd....', '...dyyffffyd....', '...dykfccfyd....', '...dffckkcfd....',
+            '....dfcccfd.....', '...drrrrrrrd....', '..dfdfrrfdvl....', '..dfdfccrdll....', '..dcdfcccdvl....', '...ddfcccfd.....', '..dffdddffbd....', '..dccd..dbbd....', '...dd....dd.....']
+    icon = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != '.': icon.putpixel((x, y), colors[c] + (255,))
+    icon.save(ASSETS + 'textures/item/patched_bear.png')
+    egg('patched_bear', [(92, 66, 28), (126, 94, 42), (160, 124, 58), (192, 154, 82), (214, 184, 124)], ['................'] * 6 + ['.....yy..y......', '.....yk..y......', '.......kk.......', '......ccck......', '....rrrrrrrr....', '......rrc.......', '...bb.crc..ll...', '...bb.ccc..lv...', '................', '................'], colors)
+
+
 def memory_firefly():
     """Enxame de vagalumes que carrega três lembranças: retratos quebrados girando no meio da luz."""
     swarm = Creature('memory_firefly', 64, 64)
@@ -1056,4 +1069,5 @@ if __name__ == '__main__':
     bark_eye()
     cuckoo()
     cloud_allay()
+    patched_bear()
     memory_firefly()

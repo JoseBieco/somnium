@@ -1,5 +1,106 @@
 # Histórico
 
+## 2.0.0
+
+"Sonhos Recorrentes": dois chefes novos com as casas deles, uma montaria, um Diário com a história e um lugar que engana. Funciona em mundos da 1.1: nada do que está neles se perde, e os lugares novos nascem em áreas ainda não exploradas.
+
+**O que a 2.0 traz desde a 1.1**
+
+- **O Despertador e a Torre da Alvorada**, no Sonho.
+- **O Bicho-Papão e o Casarão dos Armários**, no Pesadelo.
+- **Uma Clareira falsa**, longe do centro.
+- **Carneiro de Névoa montável, Coruja-Travesseiro e Ursinho Remendado.**
+- **Diário de Sonhos**, com 35 páginas e nove folhas soltas.
+- **Blocos, móveis e pelúcias**, e sons e músicas próprios.
+
+Os detalhes de cada parte estão nas versões alpha, abaixo.
+
+**Desde a alpha.7**
+
+- **Observatório, Moinho e Cripta com cara nova.** A Cripta agora se entra pela boca de um rosto adormecido. Os que ficaram pela metade na borda do que você explorou terminam com a aparência antiga.
+- **Seis conquistas novas**, 25 no total. Em mundos já começados, quem venceu o Despertador ou completou o Diário recebe a conquista ao entrar.
+- **O tema do Casarão toca sozinho** dentro da casa e dá lugar à música do chefe na luta.
+- **Consertos:** a Coruja pousa no galho em vez de cair ao lado da copa; o Cabide do Papão não se perde mais se você morrer ou sair com ele sobre o vazio; de dentro de um armário aberto, seu golpe acerta o Bicho-Papão; o aviso do Toque aparece a quem chega no meio da luta; o funil enche o Guarda-roupa; os quartos do Falso Despertar recomeçam a cada visita, e o baú espera quem já os resolveu.
+- **O efeito Silêncio** não aparece mais no inventário.
+
+## 2.0.0-alpha.7
+
+O Falso Despertar. Longe do centro, no Pesadelo, há uma Clareira quase igual à verdadeira, só em áreas novas do mundo.
+
+- **A Clareira falsa:** runas espelhadas, quatro árvores idênticas, um Carneiro que não se mexe, silêncio e passos que voltam meio segundo depois. O arco dela não acorda ninguém.
+- **Três quartos:** um, dois e três objetos errados, entre nove, sorteados a cada visita. Tocar no errado conserta; tocar no certo muda os erros de lugar. Nada fere.
+- **Sempre há saída:** a porta se abre sozinha depois de 2 minutos no quarto, e deitar na cama devolve ao gramado. No fim há uma escada e um arco de verdade.
+- **Prêmio, uma vez por jogador em cada Clareira falsa:** Cristais de Vigília, às vezes um livro de Despertar II ou III, e a página solta 9, que encerra a história do Diário.
+- **Diário:** a página do lugar só aparece para quem já caiu no truque.
+
+## 2.0.0-alpha.6
+
+O Diário de Sonhos, que conta o que você já descobriu sem estragar o que falta. Vale também em mundos já começados.
+
+- **Diário de Sonhos:** Livro, Lavanda Espectral e Pena-de-sono, ou às vezes no barril da Cama Esquecida. Quatro abas: 14 criaturas, 17 lugares, três chefes e as pistas. Cada página começa como um vulto, ganha o desenho e uma frase quando você vê, e os números e uma dica quando você estuda.
+- **O progresso é do jogador, não do livro.** Perder o Diário não apaga nada, e as criaturas que você já derrotou aparecem estudadas.
+- **Chefes aos poucos:** lutar mostra a vida, perder ensina a regra, vencer revela tudo.
+- **Oito páginas soltas,** cada uma no baú de um lugar diferente, contam quem escreveu o Diário. Use a página com o livro na mochila: ela é copiada e continua com você, para mostrar a outro jogador.
+- **Pistas:** o próximo passo da aventura, em uma frase.
+
+## 2.0.0-alpha.5
+
+O Carneiro de Névoa vira montaria, e uma Coruja mora no Bosque. As Corujas nascem também em mundos já começados.
+
+- **Montar o Carneiro:** Lavanda Gigante até ele confiar em você, e a Sela de Nuvem. Corre a 7 blocos por segundo, pula 2,5 blocos e plana sobre vãos de 12. Nenhum dos dois se fere em quedas; abaixo das ilhas, voltam em névoa ao último chão firme, uma vez por minuto.
+- **Sino de Mão** chama o seu Carneiro a até 64 blocos.
+- **Carneiro Insone:** aceita a Lavanda, deixa chegar perto e se revela para quem tenta montar.
+- **Coruja-Travesseiro:** dorme nos galhos, troca de lugar com barulho e solta Penas-de-sono. Com Frutas Brilhantes, vira amiga: vai no seu ombro e pia quando um hostil do mod chega a até 12 blocos, mesmo escondido. Agache e pule para ela descer.
+- **Quatro pelúcias:** Carneiro, que pisca; Sentinela, que cobre o rosto quando a olham; Coruja, que abre um olho ao toque; e Tecelão, de fios acesos, na próxima vitória contra ele. Todas as pelúcias fazem um som ao toque.
+- **Despertador:** o primeiro Toque de cada luta avisa "Acerte os dois sinos!", e o sino que falta calar brilha.
+
+## 2.0.0-alpha.4
+
+A Torre da Alvorada e o Despertador, o chefe do Sonho. A Torre nasce sozinha nos Campos de Lavanda, a 300 blocos ou mais do centro, só em áreas novas do mundo.
+
+- **A Torre:** jardim com relógio de sol, Relojoaria, poço com um pêndulo que empurra sem ferir, Casa de máquinas e mirante. Um Sino chama os Allays do jardim, que levam até a sacada. Depois da primeira chegada ao mirante, uma coluna de ar sobe do térreo ao alto.
+- **O Despertador:** dois golpes nos sinos o acordam. São oito ataques, nenhum duas vezes seguidas, e golpear no compasso causa 50% mais dano.
+- **O Toque:** acerte os dois sinos a tempo para calá-lo. No terceiro Toque ouvido, você acorda na Superfície sem perder nada, e na próxima vez chega direto na Torre. Um olho na tela mostra quantos faltam.
+- **Prêmio no baú do mirante, guardado para cada jogador:** Corda do Despertador, que zera a recarga da Ampulheta, do Pêndulo, do Sino de Mão, das Asas e do Relógio Astral; Despertador de Mesa; Pelúcia; Lunarita; Engrenagens. 800 de experiência na primeira vitória e 250 nas seguintes.
+- **Treze blocos:** Tijolos da Alvorada com escada, laje e muro, talhados, Pilar, Vidro, Esmalte e Mostrador, que se junta em 3×3 e marca a hora; Bloco, Grade, Moldura e Luminária de Latão.
+- **Mapa da Torre** em metade dos baús do Labirinto de Lavanda.
+- **Sons e música próprios**, com legendas: um tema para a Torre e outro para a luta.
+
+## 2.0.0-alpha.3
+
+O Casarão dos Armários inteiro, em volta do Quarto. Ele nasce sozinho na Floresta da Paralisia, a 800 blocos ou mais do centro, só em áreas novas do mundo.
+
+- **A casa:** jardim, hall, sala de jantar, cozinha, biblioteca, corredor dos armários, torre, sótão e a escada por fora até o Quarto. O Quarto e os abajures não se quebram; o resto, sim.
+- **O corredor ensina a luz:** no escuro, os armários se abrem devagar, e de dois deles sai um Rastejante. Com luz diante da porta, param.
+- **Ursinho Remendado:** mora no Hall. Uma Lã Onírica conserta o braço, e ele segue você pela casa. Na luta, acende um abajur a cada 10 segundos e aponta por onde o Bicho-Papão vai sair; no Esconde-esconde, só cobre os olhos. Não morre. Depois da vitória, agachar e clicar com a mão vazia o leva para casa, onde ele guarda 1 item.
+- **Quatro blocos:** Papel de Parede Rasgado, Piso Xadrez, Azulejo de Porcelana e Quadro, com seis imagens.
+- **Três móveis:** Guarda-roupa, com 27 espaços; Criado-mudo, com 9; e Caixinha de Música, que toca o tema do Casarão ou os discos do mod.
+- **Bicho-Papão:** vida de 400 para 440.
+- **Mapa do Casarão** em metade dos baús do Quarto Trancado.
+
+## 2.0.0-alpha.2
+
+O Bicho-Papão depois da primeira partida. Para jogar, `/place template somnium:giant_room` numa área livre; os quartos da alpha.1 não servem mais para a luta: coloque um novo.
+
+- **Cinco ataques novos:** Puxão, um braço que sai da cama; Caixa-surpresa, do baú; Cabides, que vão e voltam; Do Teto; e Esconde-esconde, em que só um dos cinco esconderijos é o verdadeiro. Nenhum ataque sai duas vezes seguidas.
+- **Coragem:** com os seis abajures acesos, todos no quarto causam 30% mais dano e recebem 20% menos.
+- **Quarto mais escuro** com as luzes apagadas: as janelas não clareiam mais o chão.
+- **Cama e baú:** a cama encosta na parede, o armário de trás saiu, e o baú de brinquedos virou esconderijo. A colcha e a tampa se mexem antes de ele sair.
+- **Prêmio no baú, guardado para cada jogador:** Cabide do Papão, que se arremessa e volta à mão; Abajur de Cabeceira, que afasta os hostis do mod; Capuz; Pelúcia; Umbrita; Essência de Vigília; e às vezes o livro Lucidez II.
+- **Experiência:** 1.000 na primeira vitória e 300 nas seguintes. O Tecelão sobe para 1.500 e 450.
+- **Lado de fora:** o quarto virou a ala alta de um casarão, com telhado torto, chaminé, venezianas e varanda.
+
+## 2.0.0-alpha.1
+
+Primeira parte da 2.0, "Sonhos Recorrentes": um chefe e o quarto dele. Ainda não aparece sozinho no mundo; para jogar, `/place template somnium:giant_room` e dar corda na caixa de música.
+
+- **Bicho-Papão:** chefe feito de roupas e cabides. Entra num armário e sai por outro, com a porta entreaberta como aviso. Bote, Varrida, Mãos sob a cama e Sopro, que apaga os abajures.
+- **Luz e portas são a defesa:** ele só se fere de verdade na luz ou atordoado. Segurar uma porta aberta a tranca; trancá-la com ele dentro o derruba.
+- **Quarto Gigante:** cama, quatro armários, estante, cavalinho e baú de brinquedos no dobro do tamanho. Nada nele se quebra.
+- **Cinco blocos novos com receita:** Papel de Parede Listrado e Desbotado, Janela Acesa, Retalhos e Bloco de Letras.
+- **Floresta da Paralisia:** a névoa fecha a 96 blocos, e não mais a 72.
+- Música própria da luta e 20 sons novos, todos com legenda.
+
 ## 1.1.0
 
 O que muda para quem vem da 1.0:
