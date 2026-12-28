@@ -1,0 +1,91 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+def fabricTests = project(':fabric').file('src/gametest')
+
+// Os testes do Fabric rodam aqui também; os de tela usam a API de cliente dele e ficam de fora.
+sourceSets {
+    gametest {
+        java.srcDir new File(fabricTests, 'java')
+        java.exclude '**/*ClientTest.java', '**/AmbientMeasure.java', '**/DawnWorldsMeasure.java', '**/ManorWorldsMeasure.java', '**/RamLatencyMeasure.java', '**/RamReopenMeasure.java', '**/BootGameTest.java'
+        resources.srcDir new File(fabricTests, 'resources')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = neoforge_version
+    // O GeckoLib acrescenta interfaces a classes do jogo; sem isto, os renderizadores não compilam aqui.
+    interfaceInjectionData.from(project(':common').file('interface_injections.json'))
+
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+        "${mod_id}_test" { sourceSet sourceSets.gametest }
+    }
+    runs {
+        client {
+            loadedMods = [mods."${mod_id}"]
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            loadedMods = [mods."${mod_id}"]
+            server()
+            gameDirectory = file('runs/server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('build/run/gameTest')
+            // -Ptests=somnium_test:ritual_hint_* roda só parte da suíte.
+            if (project.hasProperty('tests')) programArguments.addAll('--tests', project.property('tests'))
+        }
+    }
+}
+
+dependencies {
+    implementation("com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}")
+}
+
+// O servidor de GameTest ignora dimensões de datapack: o preset de teste recebe a definição real da dimensão.
+tasks.named('processGametestResources') {
+    def dimension = project(':common').file('src/main/resources/data/somnium/dimension/insomnia_plane.json')
+    inputs.file(dimension)
+    filesMatching('**/flat_all_dimensions.json') {
+        filter { it.replace('"@insomnia_plane@"', dimension.text) }
+    }
+    // A lista de classes de teste é a mesma do Fabric, com outro nome para o NeoForge não a confundir.
+    filesMatching('fabric.mod.json') { name = 'somnium_test_list.json' }
+}
+
+// Cada execução começa em mundo novo, e o build só passa se os testes passarem.
+tasks.named('runGameTestServer') {
+    def world = layout.buildDirectory.dir('run/gameTest/world')
+    doFirst { world.get().asFile.deleteDir() }
+}
+tasks.named('check') { dependsOn 'runGameTestServer' }
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'neoforge')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'neoforge')
+            }
+        }
+    }
+}

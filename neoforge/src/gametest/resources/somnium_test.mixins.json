@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.somnium.neoforge.test.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["MockPlayerMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

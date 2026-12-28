@@ -8,11 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import dev.somnium.journal.JournalWatch;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.Unique;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import dev.somnium.entity.OwlPerch;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -24,19 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(Player.class)
-abstract class PlayerMixin implements OwlPerch {
-    @Unique
-    private static final EntityDataAccessor<Byte> SOMNIUM$OWLS = SynchedEntityData.defineId(Player.class, EntityDataSerializers.BYTE);
-
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void somnium$defineOwls(SynchedEntityData.Builder builder, CallbackInfo ci) { builder.define(SOMNIUM$OWLS, (byte) 0); }
-
-    @Override
-    public int somnium$owls() { return ((Player) (Object) this).getEntityData().get(SOMNIUM$OWLS); }
-
-    @Override
-    public void somnium$perch(int side, boolean owl) { ((Player) (Object) this).getEntityData().set(SOMNIUM$OWLS, (byte) (owl ? somnium$owls() | side : somnium$owls() & ~side)); }
-
+abstract class PlayerMixin {
     @Inject(method = "interactOn", at = @At("HEAD"))
     private void somnium$journalTouch(Entity entity, InteractionHand hand, Vec3 at, CallbackInfoReturnable<InteractionResult> cir) {
         if ((Object) this instanceof ServerPlayer player) JournalWatch.onTouch(player, entity);

@@ -30,11 +30,11 @@ jobs:
 
       # "build" also runs the GameTests: a failed test stops the release here.
       - name: Build and test
-        run: ./gradlew :fabric:build
+        run: ./gradlew :fabric:build :neoforge:build
 
-      # Only the mod jar, not the sources or javadoc ones. Fails if the tag (v2.0.0) and the version in gradle.properties (2.0.0) differ.
-      - name: Upload the mod jar
+      # Only the mod jars, not the sources or javadoc ones. Fails if the tag (v2.0.0) and the version in gradle.properties (2.0.0) differ.
+      - name: Upload the mod jars
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" fabric/build/libs/somnium-fabric-*-"${TAG#v}".jar --clobber
+        run: gh release upload "$TAG" fabric/build/libs/somnium-fabric-*-"${TAG#v}".jar neoforge/build/libs/somnium-neoforge-*-"${TAG#v}".jar --clobber

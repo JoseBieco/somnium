@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.Vec3;
 
 public class RitualHintGameTest {
@@ -20,6 +21,23 @@ public class RitualHintGameTest {
         long hints = ((TestPlayers.Listener) player).heard.stream().filter(message -> message.toString().contains("somnium.ritual.hint")).count();
         TestPlayers.leave(player);
         helper.assertTrue(hints == 1, "avisos: " + hints);
+        helper.succeed();
+    }
+
+    /** O NeoForge somava dois por tick, e o ritual abria na metade do tempo. */
+    @GameTest
+    public void insoniaContaUmPorTick(GameTestHelper helper) {
+        var level = helper.getLevel();
+        boolean before = level.getGameRules().get(GameRules.ADVANCE_TIME);
+        level.getGameRules().set(GameRules.ADVANCE_TIME, true, level.getServer());
+        var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
+        var stat = Stats.CUSTOM.get(Stats.TIME_SINCE_REST);
+        int start = player.getStats().getValue(stat);
+        for (int i = 0; i < 10; i++) player.doTick();
+        int gained = player.getStats().getValue(stat) - start;
+        level.getGameRules().set(GameRules.ADVANCE_TIME, before, level.getServer());
+        TestPlayers.leave(player);
+        helper.assertTrue(gained == 10, "10 ticks somaram " + gained);
         helper.succeed();
     }
 

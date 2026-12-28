@@ -7,7 +7,8 @@
 <p>
   <img src="https://img.shields.io/badge/Minecraft-26.4.1-251F3A?style=for-the-badge&labelColor=181426&color=F0C46E" alt="Minecraft 26.4.1" />
   <img src="https://img.shields.io/badge/Fabric-0.20.1%2B-251F3A?style=for-the-badge&labelColor=181426&color=96BEF0" alt="Fabric Loader 0.20.1+" />
-  <img src="https://img.shields.io/badge/Requires-Fabric%20API%20%26%20GeckoLib%205.6%2B-251F3A?style=for-the-badge&labelColor=181426&color=965AD2" alt="Requires Fabric API and GeckoLib 5.6+" />
+  <img src="https://img.shields.io/badge/NeoForge-26.4.1.7%2B-251F3A?style=for-the-badge&labelColor=181426&color=96BEF0" alt="NeoForge 26.4.1.7-beta or newer" />
+  <img src="https://img.shields.io/badge/Requires-GeckoLib%205.6%2B-251F3A?style=for-the-badge&labelColor=181426&color=965AD2" alt="Requires GeckoLib 5.6+ (and Fabric API on Fabric)" />
   <img src="https://img.shields.io/badge/Side-Client%20%26%20Server-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="Client and Server" />
   <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PT--BR-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="English and Brazilian Portuguese" />
   <img src="https://img.shields.io/badge/License-MIT-251F3A?style=for-the-badge&labelColor=181426&color=F0C46E" alt="MIT License" />
@@ -437,9 +438,19 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 
 ### Installation
 
-1. Install **[Fabric Loader](https://fabricmc.net/use/)** (`0.20.1` or newer) for **Minecraft 26.4.1**.
-2. Drop **Somnium**, **Fabric API**, and **GeckoLib** (`5.6` or newer) into your `mods` folder.
+Somnium runs on **Fabric** or **NeoForge**, for **Minecraft 26.4.1**. Download the file that matches your loader.
+
+**Fabric**
+
+1. Install **[Fabric Loader](https://fabricmc.net/use/)** (`0.20.1` or newer).
+2. Drop the **Somnium Fabric** jar, **Fabric API**, and **GeckoLib** (`5.6` or newer, Fabric build) into your `mods` folder.
 3. On multiplayer servers, install all three on both **client and server**.
+
+**NeoForge**
+
+1. Install **[NeoForge](https://neoforged.net/)** (`26.4.1.7-beta` or newer). NeoForge for this Minecraft version is still in beta.
+2. Drop the **Somnium NeoForge** jar and **GeckoLib** (`5.6` or newer, NeoForge build) into your `mods` folder.
+3. On multiplayer servers, install both on **client and server**.
 
 **Existing Worlds & Upgrading**
 - Works seamlessly in existing worlds because the Insomnia Plane is a brand-new dimension.
@@ -470,7 +481,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 
 | Question | Answer |
 | :--- | :--- |
-| **Is there a Forge, NeoForge or Bedrock version?** | No — Fabric for Java Edition only. |
+| **Is there a Forge, NeoForge or Bedrock version?** | Fabric and NeoForge, both for Java Edition. There is no Forge or Bedrock version. |
 | **Does it modify the Overworld, Nether or End?** | No. Everything new generates inside the Insomnia Plane. |
 | **Does it work in multiplayer?** | Yes. Bosses scale health per player, and every participant gets their own reward. |
 | **I stayed awake, why didn't the ritual trigger?** | Hold the **Clock** in your hand when using the bed. Sleeping early or dying resets the 3-night count. |
@@ -486,13 +497,14 @@ Made by **José Bieco**. All textures, models, sounds and music are original. An
 
 ## Building from source
 
-Requires Java 25. The jar ends up in `fabric/build/libs`.
+Requires Java 25. The jars end up in `fabric/build/libs` and `neoforge/build/libs`.
 
 ```bash
-./gradlew build                      # jar
+./gradlew build                      # both jars, with the in-game tests
 ./gradlew :common:test               # pure rules, texts and sound files
-./gradlew :fabric:runGameTest        # in-game tests, no window
+./gradlew :fabric:runGameTest        # in-game tests on Fabric, no window
+./gradlew :neoforge:runGameTestServer # the same tests on NeoForge
 ./gradlew :fabric:runClientGameTest  # tests with a window
 ```
 
-`common/` is the mod itself, `fabric/` connects it to the loader and holds the in-game tests, and `docs/` holds the audio credits (`docs/creditos-audio.md`), Blockbench source models (`docs/modelos/`), README illustrations (`docs/readme/`), and asset generators (`docs/ferramentas/`).
+`common/` is the mod itself, `fabric/` and `neoforge/` connect it to each loader (`fabric/` also holds the in-game tests), and `docs/` holds the audio credits (`docs/creditos-audio.md`), Blockbench source models (`docs/modelos/`), README illustrations (`docs/readme/`), and asset generators (`docs/ferramentas/`).
