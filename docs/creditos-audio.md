@@ -84,4 +84,6 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/waker`
 
+**travel:** `travel/arrive`, `travel/fall`, `travel/rise`
+
 **records:** `records/insomnia`, `records/insomnia_box`, `records/manor`

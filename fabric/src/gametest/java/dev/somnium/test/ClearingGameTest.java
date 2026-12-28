@@ -155,11 +155,11 @@ public class ClearingGameTest {
         helper.assertTrue(player.position().distanceTo(new Vec3(0.5, 101, 8.5)) < 0.01, "chegou em " + player.position());
         helper.assertTrue(player.fallDistance == 0, "queda não foi zerada");
 
-        standInPortal(player, 39);
-        helper.assertTrue(player.level() == plane(helper), "saiu antes de 40 ticks");
+        standInPortal(player, DreamTransitions.CROSSING_TICKS - 1);
+        helper.assertTrue(player.level() == plane(helper), "saiu antes da hora");
         player.setPos(0.5, 101, 5.5);
         player.doTick();
-        standInPortal(player, 39);
+        standInPortal(player, DreamTransitions.CROSSING_TICKS - 1);
         helper.assertTrue(player.level() == plane(helper), "sair do portal não zerou a contagem");
         standInPortal(player, 1);
         helper.assertTrue(player.level() == helper.getLevel(), "não saiu do Plano");

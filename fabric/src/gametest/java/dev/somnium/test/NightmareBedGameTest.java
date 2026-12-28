@@ -3,8 +3,8 @@ package dev.somnium.test;
 import java.util.List;
 
 import dev.somnium.Somnium;
-import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.travel.DreamTransitions;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -72,16 +71,37 @@ public class NightmareBedGameTest {
 
     private static boolean dreaming(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }
 
+    /** O que a tela sabe da travessia, ou -1. */
+    private static int crossing(ServerPlayer player) {
+        var effect = player.getEffect(SomniumEffects.CROSSING);
+        return effect == null ? -1 : effect.isVisible() || effect.showIcon() ? 99 : effect.getAmplifier();
+    }
+
     @GameTest
-    public void escurece(GameTestHelper helper) {
+    public void adormece(GameTestHelper helper) {
         var player = nextToBed(helper);
         use(helper, player, 1);
-        var dark = player.getEffect(MobEffects.BLINDNESS);
-        boolean hidden = dark != null && !dark.isVisible() && !dark.showIcon();
-        for (int i = 0; i < 39; i++) DreamTransitions.tick(player);
-        boolean arrived = dreaming(player), clear = !player.hasEffect(MobEffects.BLINDNESS);
+        int asleep = crossing(player);
+        for (int i = 0; i < DreamTransitions.CROSSING_TICKS - 2; i++) DreamTransitions.tick(player);
+        boolean early = dreaming(player), blind = player.hasEffect(MobEffects.BLINDNESS);
+        DreamTransitions.tick(player);
+        boolean arrived = dreaming(player);
+        int landed = crossing(player);
         TestPlayers.leave(player);
-        helper.assertTrue(hidden && arrived && clear, "escureceu " + dark + ", chegou " + arrived + ", clareou " + clear);
+        helper.assertTrue(asleep == 0 && !early && !blind && arrived && landed == DreamTransitions.LANDED, "adormecendo " + asleep + ", cedo " + early + ", cego " + blind + ", chegou " + arrived + " com " + landed);
+        helper.succeed();
+    }
+
+    /** Quem volta por outro caminho, como acordado pelo Despertador, também tem a chegada. */
+    @GameTest
+    public void acorda(GameTestHelper helper) {
+        var player = nextToBed(helper);
+        use(helper, player, DreamTransitions.CROSSING_TICKS);
+        DreamTransitions.leave(player);
+        int landed = crossing(player);
+        boolean home = !dreaming(player);
+        TestPlayers.leave(player);
+        helper.assertTrue(home && landed == (DreamTransitions.LANDED | DreamTransitions.WAKING), "voltou " + home + " com " + landed);
         helper.succeed();
     }
 
@@ -89,29 +109,30 @@ public class NightmareBedGameTest {
     public void cancelada(GameTestHelper helper) {
         var player = nextToBed(helper);
         use(helper, player, 10);
+        int before = crossing(player);
         player.hurtTime = 10;
         DreamTransitions.tick(player);
-        boolean hurt = player.hasEffect(MobEffects.BLINDNESS);
+        int hurt = crossing(player);
         player.hurtTime = 0;
         use(helper, player, 10);
         player.setPos(player.position().add(3, 0, 0));
         DreamTransitions.tick(player);
-        boolean walked = player.hasEffect(MobEffects.BLINDNESS);
+        int walked = crossing(player);
         TestPlayers.leave(player);
-        helper.assertTrue(!hurt && !walked, "continuou escuro: dano " + hurt + ", andou " + walked);
+        helper.assertTrue(before == 0 && hurt == -1 && walked == -1, "antes " + before + ", dano " + hurt + ", andou " + walked);
         helper.succeed();
     }
 
-    /** O jogo salva o jogador logo depois: a tela escura voltaria com ele. */
+    /** O jogo salva o jogador logo depois: a tela fechada voltaria com ele. */
     @GameTest
     public void saiuDoJogoNaEspera(GameTestHelper helper) {
         var player = nextToBed(helper);
         use(helper, player, 10);
-        boolean dark = player.hasEffect(MobEffects.BLINDNESS);
+        int during = crossing(player);
         player.disconnect();
-        boolean after = player.hasEffect(MobEffects.BLINDNESS);
+        int after = crossing(player);
         TestPlayers.leave(player);
-        helper.assertTrue(dark && !after, "escuro na espera " + dark + ", salvo com ele " + after);
+        helper.assertTrue(during == 0 && after == -1, "na espera " + during + ", salvo com ele " + after);
         helper.succeed();
     }
 
@@ -133,19 +154,6 @@ public class NightmareBedGameTest {
         boolean during = player.hasEffect(MobEffects.BLINDNESS);
         TestPlayers.leave(player);
         helper.assertTrue(before && during, "a que existia " + before + ", a que chegou " + during);
-        helper.succeed();
-    }
-
-    @GameTest
-    public void elmoDeVigilia(GameTestHelper helper) {
-        var player = nextToBed(helper);
-        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(WakefulnessItems.HELMET));
-        use(helper, player, 1);
-        boolean dark = player.hasEffect(MobEffects.BLINDNESS);
-        for (int i = 0; i < 39; i++) DreamTransitions.tick(player);
-        boolean arrived = dreaming(player);
-        TestPlayers.leave(player);
-        helper.assertTrue(!dark && arrived, "escureceu " + dark + ", chegou " + arrived);
         helper.succeed();
     }
 

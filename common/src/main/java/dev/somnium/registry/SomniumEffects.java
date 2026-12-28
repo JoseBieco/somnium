@@ -17,6 +17,9 @@ public final class SomniumEffects {
     /** Não faz nada: cala o ambiente e devolve os passos em quem está na Clareira falsa. */
     public static Holder<MobEffect> HUSH;
 
+    /** Não faz nada: conta à tela que a pessoa atravessa entre a Superfície e o Plano. O nível é {@link dev.somnium.travel.DreamTransitions#WAKING} e {@link dev.somnium.travel.DreamTransitions#LANDED}. */
+    public static Holder<MobEffect> CROSSING;
+
     private SomniumEffects() {}
 
     public static void register(Registrar registrar) {
@@ -26,5 +29,7 @@ public final class SomniumEffects {
         WAKING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(waking);
         var hush = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("hush"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xB9B4C4) {});
         HUSH = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(hush);
+        var crossing = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("crossing"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0x8F78C8) {});
+        CROSSING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(crossing);
     }
 }

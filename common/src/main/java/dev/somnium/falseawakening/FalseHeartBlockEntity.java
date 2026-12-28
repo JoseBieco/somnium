@@ -8,6 +8,7 @@ import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
+import dev.somnium.travel.DreamTransitions;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -31,7 +32,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -51,7 +51,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
     public static final int ROOMS = 3, DOOR_TICKS = 2400, EMPTY_TICKS = 200;
     /** O piso dos quartos, contado do gramado, e a distância de um quarto ao outro. */
     public static final int FLOOR = -14, STEP = 10;
-    private static final int FLICKER_TICKS = 30, ASK_TICKS = 200, HELD_TICKS = 6, DARK_TICKS = 50, HUSH_TICKS = 60, REACH = 24, HUSH_REACH = 26, HUSH_TOP = 30;
+    private static final int FLICKER_TICKS = 30, ASK_TICKS = 200, HELD_TICKS = 6, HUSH_TICKS = 60, REACH = 24, HUSH_REACH = 26, HUSH_TOP = 30;
     private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     /** Consertados nesta visita: não voltam a errar nos quartos seguintes. */
@@ -146,7 +146,6 @@ public class FalseHeartBlockEntity extends BlockEntity {
         // Resolvidos e vazios, os quartos ainda esperariam o reinício.
         if (!visited || isOpen(ROOMS - 1) && dreamers(level).isEmpty()) begin(level);
         move(player, in(0, new BlockPos(2, 1, 3)), 135);
-        level.playSound(null, player.blockPosition(), SomniumSounds.of("block.false_awakening.wake"), SoundSource.BLOCKS, 0.8F, 1);
         Journal.Page page = Journal.page("false_clearing");
         if (Journal.state(player.getStats(), page) == Journal.State.UNKNOWN) JournalWatch.fell(player, page);
     }
@@ -156,7 +155,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
 
     private void move(ServerPlayer player, BlockPos to, float yaw) {
         player.stopRiding();
-        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DARK_TICKS, 0, false, false, false));
+        DreamTransitions.land(player, true);
         Vec3 feet = SafeSpot.near(player.level(), to).orElseGet(() -> clear(player.level(), to));
         player.teleportTo(player.level(), feet.x, feet.y, feet.z, Set.of(), yaw + turn().ordinal() * 90, 0, true);
         player.resetFallDistance();

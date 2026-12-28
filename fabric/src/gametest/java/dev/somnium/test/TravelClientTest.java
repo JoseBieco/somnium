@@ -131,7 +131,7 @@ public class TravelClientTest implements FabricClientGameTest {
             server(p -> { if (p.level().dimension() == Level.OVERWORLD) use(p, FOOT); });
             client.waitTicks(4);
         }
-        waitForPlane(20);
+        waitForPlane(40);
         server(p -> {
             check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "a) chegou em " + p.position());
             check(p.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)) >= 5000, "f) zerou a insônia");
@@ -141,8 +141,8 @@ public class TravelClientTest implements FabricClientGameTest {
         // b) a volta, por uma Cama dentro do Plano
         placeBed(PLANE_BED);
         server(p -> { p.teleportTo(10.5, 101, 11.5); use(p, PLANE_BED); });
-        client.waitTicks(30);
-        server(p -> check(p.level().dimension() == Somnium.INSOMNIA_PLANE, "b) saiu antes de 40 ticks"));
+        client.waitTicks(DreamTransitions.CROSSING_TICKS - 10);
+        server(p -> check(p.level().dimension() == Somnium.INSOMNIA_PLANE, "b) saiu antes da hora"));
         client.waitTicks(20);
         server(p -> check(nearBed(p), "b) voltou para " + p.position()));
 
@@ -159,7 +159,7 @@ public class TravelClientTest implements FabricClientGameTest {
         BlockPos nether = new BlockPos(0, 100, 0);
         placeBed(nether);
         server(p -> { p.teleportTo(0.5, 100, 2.5); use(p, nether); });
-        client.waitTicks(60);
+        client.waitTicks(80);
         server(p -> {
             check(p.level().dimension() == Level.NETHER, "e) foi transportado");
             check(p.level().getBlockState(nether).is(SomniumBlocks.NIGHTMARE_BED) && p.level().getBlockState(nether.below()).is(Blocks.STONE), "e) a Cama sumiu ou explodiu");
@@ -173,7 +173,7 @@ public class TravelClientTest implements FabricClientGameTest {
         world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 179 -4 304 179 4 stone");
         placeBed(FAR_BED);
         server(p -> { p.teleportTo(300.5, 180, 2.5); use(p, FAR_BED); });
-        client.waitTicks(50);
+        client.waitTicks(70);
         server(p -> check(nearBed(p), "a) voltou para " + p.position()));
         enterByBed();
         server(p -> check(nearFarBed(p), "a) chegou em " + p.position()));
@@ -181,7 +181,7 @@ public class TravelClientTest implements FabricClientGameTest {
         // e) sair pelo portal não muda o ponto salvo
         client.waitTicks(20);
         server(p -> p.teleportTo(0.5, 101, 0.5));
-        client.waitTicks(60);
+        client.waitTicks(80);
         server(p -> check(nearBed(p), "e) o portal levou a " + p.level().dimension().identifier() + " " + p.position()));
 
         // b) o mesmo destino pelo ritual
@@ -208,7 +208,7 @@ public class TravelClientTest implements FabricClientGameTest {
     private void enterByBed() {
         prepare(SomniumBlocks.NIGHTMARE_BED, "noon");
         server(p -> use(p, FOOT));
-        waitForPlane(60);
+        waitForPlane(80);
     }
 
     private void goToFarBed() {
@@ -225,7 +225,7 @@ public class TravelClientTest implements FabricClientGameTest {
         server(p -> use(p, FOOT));
         client.waitTicks(20);
         server(interruption);
-        client.waitTicks(60);
+        client.waitTicks(80);
         server(p -> check(p.level().dimension() == Level.OVERWORLD, name + " foi transportado"));
     }
 

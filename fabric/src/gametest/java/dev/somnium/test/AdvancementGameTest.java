@@ -222,7 +222,7 @@ public class AdvancementGameTest {
 
     private static void travel(ServerPlayer player, BlockPos bed) {
         DreamTransitions.beginBed(player, bed);
-        for (int i = 0; i < 40; i++) DreamTransitions.tick(player);
+        for (int i = 0; i < DreamTransitions.CROSSING_TICKS; i++) DreamTransitions.tick(player);
     }
 
     @GameTest

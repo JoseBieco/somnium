@@ -1658,6 +1658,48 @@ def false_tick(rng, i):
     return out
 
 
+# ---- Passagem entre a Superfície e o Plano.
+
+def drift(rng, path, seconds, chord):
+    """Ar que passa e um acorde que escorrega junto: {path} em semitons, do começo ao fim."""
+    out = silence(seconds)
+    put(out, 0, swell(whoosh(rng, seconds, 160, 1500, .55), .7), .5)
+    for k, note in enumerate(chord):
+        hz = glide([(x, freq(note + step)) for x, step in path], seconds * .96)
+        put(out, 0, swell(osc(hz, ((1, 1), (2, .28), (3, .08))), .8), .3 - .04 * k)
+    return out
+
+
+@sound('travel/fall')
+def travel_fall(rng, i):
+    """A coberta, um fôlego, e a queda: o acorde desce uma oitava e o relógio do quarto fica para trás."""
+    out = silence(4)
+    put(out, 0, cloth(rng, .8, 250, 2200, 18), .5)
+    put(out, .35, shaped(noise(rng, .9, 300, 1600), .5, 2), .22)
+    put(out, .9, drift(rng, ((0, 0), (.35, -2), (1, -12)), 3.1, (57, 64, 69, 73)), .9)
+    for k in range(7): put(out, .2 + .45 * k, struck(1500 * .93 ** k, WOOD, .06, rng), .3 * .74 ** k)
+    return room(out, 1.1, .35, 4200)
+
+
+@sound('travel/rise')
+def travel_rise(rng, i):
+    """O contrário: o acorde sobe e o relógio vem chegando."""
+    out = silence(4)
+    put(out, 0, cloth(rng, .6, 250, 2200, 14), .35)
+    put(out, .7, drift(rng, ((0, -12), (.6, -3), (1, 0)), 3.2, (60, 64, 67, 72)), .9)
+    for k in range(7): put(out, .8 + .42 * k, struck(1000 * 1.07 ** k, WOOD, .06, rng), .05 * 1.35 ** k)
+    return room(out, 1, .3, 5200)
+
+
+@sound('travel/arrive')
+def travel_arrive(rng, i):
+    """Três sininhos e um fôlego: os olhos se abrem no Plano."""
+    out = silence(3)
+    put(out, 0, shaped(noise(rng, .8, 400, 2200), .5, 2), .18)
+    for k, n in enumerate((69, 76, 81)): put(out, .1 + .16 * k, struck(freq(n), BOX, 1.8, soft=.006), .5 - .08 * k)
+    return room(out, 2.2, .4, 5000)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

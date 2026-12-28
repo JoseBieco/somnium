@@ -1,5 +1,12 @@
 # Histórico
 
+## Próxima versão
+
+- **Adormecer de verdade.** A Cama do Pesadelo, o ritual do Relógio e o arco da Clareira não escurecem mais a tela com Cegueira: você se deita, os olhos se fecham, cai por um vazio lilás e abre os olhos no Plano. A volta sobe por um vazio dourado, e a queda cobre o carregamento.
+- **Sons próprios** para a queda, a subida e a chegada, e partículas na Cama para quem está por perto.
+- **A travessia pela Cama e pelo arco leva 3 segundos** antes do carregamento, em vez de 2. Levar dano continua cancelando na Cama.
+- **Com os Efeitos de distorção em zero**, nas opções do jogo, a câmera não se mexe e só os olhos se fecham e se abrem.
+
 ## 2.0.0
 
 "Sonhos Recorrentes": dois chefes novos com as casas deles, uma montaria, um Diário com a história e um lugar que engana. Funciona em mundos da 1.1: nada do que está neles se perde, e os lugares novos nascem em áreas ainda não exploradas.

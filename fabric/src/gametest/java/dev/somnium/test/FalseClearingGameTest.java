@@ -316,8 +316,18 @@ public class FalseClearingGameTest {
             Journal.Page page = Journal.page(ID);
             dev.somnium.journal.JournalWatch.visit(site.player);
             helper.assertTrue(Journal.state(site.player.getStats(), page) == Journal.State.UNKNOWN, "o Diário entregou o truque no gramado");
+            // Os dois arcos avisam a tela do mesmo jeito, e sair do vão desiste.
+            var signs = new java.util.ArrayList<Integer>();
+            for (int[] arch : new int[][] {{0, 1, 0}, {0, 1, 8}, {0, -13, -20}, {0, 1, 8}}) {
+                site.stand(arch[0], arch[1], arch[2]);
+                DreamTransitions.tick(site.player);
+                var sign = site.player.getEffect(dev.somnium.registry.SomniumEffects.CROSSING);
+                signs.add(sign == null ? -1 : sign.getAmplifier());
+            }
+            helper.assertTrue(signs.equals(java.util.List.of(1, -1, 1, -1)), "avisos dos arcos: " + signs);
             site.stand(0, 1, 0);
-            for (int i = 0; i < 40; i++) DreamTransitions.tick(site.player);
+            for (int i = 0; i < DreamTransitions.CROSSING_TICKS; i++) DreamTransitions.tick(site.player);
+            helper.assertTrue(site.player.getEffect(dev.somnium.registry.SomniumEffects.CROSSING).getAmplifier() == (DreamTransitions.LANDED | DreamTransitions.WAKING) && !site.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS), "o arco falso não acorda como o de verdade");
             helper.assertTrue(site.where().equals(site.heart.at(2, -13, 13)) && site.player.level() == site.plane, "o arco falso levou a " + site.where());
             helper.assertTrue(data.returnPoint(id).equals(java.util.Optional.of(home)) && data.lastBed(id).equals(java.util.Optional.of(new BlockPos(5, 90, 5))), "mudou a volta ou a última Cama");
             helper.assertTrue(Journal.state(site.player.getStats(), page) == Journal.State.SEEN, "o Diário não reparou");
@@ -332,7 +342,7 @@ public class FalseClearingGameTest {
             helper.assertTrue(site.where().equals(site.heart.at(0, 1, 8)) && site.heart.wrong(0).equals(before), "a cama não devolveu ao gramado: " + site.where());
 
             site.stand(0, -13, -20);
-            for (int i = 0; i < 40; i++) DreamTransitions.tick(site.player);
+            for (int i = 0; i < DreamTransitions.CROSSING_TICKS; i++) DreamTransitions.tick(site.player);
             helper.assertTrue(site.player.level().dimension() == Level.OVERWORLD, "o arco de verdade não acordou");
         } finally { site.close(); }
         helper.succeed();

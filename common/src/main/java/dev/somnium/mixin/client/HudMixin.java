@@ -1,5 +1,6 @@
 package dev.somnium.mixin.client;
 
+import dev.somnium.client.CrossingOverlay;
 import dev.somnium.client.WakerOverlay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,4 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class HudMixin {
     @Inject(method = "extractCameraOverlays", at = @At("TAIL"))
     private void somnium$waker(GuiGraphicsExtractor graphics, CallbackInfo ci) { WakerOverlay.extract(Minecraft.getInstance(), graphics); }
+
+    /** Por cima de tudo, e também com a interface escondida. */
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void somnium$crossing(GuiGraphicsExtractor graphics, CallbackInfo ci) { CrossingOverlay.extract(Minecraft.getInstance(), graphics); }
 }

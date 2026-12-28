@@ -162,6 +162,7 @@ public final class SomniumSounds {
         "block.plush.owl",
         "block.plush.sentinel",
         "block.false_awakening.wake", "block.false_awakening.fix", "block.false_awakening.miss", "block.false_awakening.open", "block.false_awakening.locked", "block.false_awakening.tick",
+        "travel.fall", "travel.rise", "travel.arrive",
         "music.waker",
         "music.dawn_tower",
         "music.manor",

@@ -7,14 +7,15 @@ import java.util.WeakHashMap;
 import dev.somnium.Somnium;
 import dev.somnium.falseawakening.FalseHeartBlockEntity;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData.ReturnPoint;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +24,12 @@ import net.minecraft.world.phys.Vec3;
 
 /** Entrada e saída do Plano da Insônia. Só roda no servidor. */
 public final class DreamTransitions {
-    private static final int PORTAL_TICKS = 40, RITUAL_TICKS = 100, BED_TICKS = 40, DARK_TICKS = BED_TICKS + 20;
+    /** Do toque na Cama, ou do primeiro passo no arco, até sair do lugar: os olhos se fecham e a queda começa. */
+    public static final int CROSSING_TICKS = 60;
+    /** Partes do nível de {@link dev.somnium.registry.SomniumEffects#CROSSING}: quem volta à Superfície, e quem já chegou. */
+    public static final int WAKING = 1, LANDED = 2;
+    /** O aviso de chegada dura mais que qualquer carregamento comum: a tela só precisa vê-lo uma vez. */
+    private static final int RITUAL_TICKS = 100, LANDED_TICKS = 200, WISP_TICKS = 3;
     private static final double BED_MAX_DISTANCE = 2;
 
     /** Contagens só em memória: sair do jogo cancela a travessia. */
@@ -33,8 +39,7 @@ public final class DreamTransitions {
 
     private static final Map<ServerPlayer, BedUse> USING_BED = new WeakHashMap<>();
 
-    /** @param darkened se a Cegueira que o jogador tem veio daqui */
-    private record BedUse(BlockPos bed, Vec3 start, int ticks, boolean darkened) {}
+    private record BedUse(BlockPos bed, Vec3 start, int ticks) {}
 
     private DreamTransitions() {}
 
@@ -48,8 +53,13 @@ public final class DreamTransitions {
         var inside = player.level().getBlockState(player.blockPosition());
         boolean lie = inside.is(SomniumBlocks.FALSE_AWAKENING_PORTAL);
         if (lie && player.isSpectator()) return;
-        if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) IN_PORTAL.remove(player);
-        else if (IN_PORTAL.merge(player, 1, Integer::sum) >= PORTAL_TICKS) {
+        if (!lie && !inside.is(SomniumBlocks.AWAKENING_PORTAL)) {
+            if (IN_PORTAL.remove(player) != null) giveUp(player);
+            return;
+        }
+        int ticks = IN_PORTAL.merge(player, 1, Integer::sum);
+        if (ticks == 1) sign(player, WAKING, CROSSING_TICKS + LANDED_TICKS);
+        if (ticks >= CROSSING_TICKS) {
             if (!lie) {
                 // Dentro de uma Clareira falsa, o único arco de verdade é o do fim.
                 FalseHeartBlockEntity.near(player.level(), player.blockPosition()).ifPresent(heart -> heart.exit(player));
@@ -64,8 +74,11 @@ public final class DreamTransitions {
     private static void tickRitual(ServerPlayer player) {
         BlockPos bed = RITUAL.get(player);
         if (bed == null) return;
-        if (!player.isSleeping()) RITUAL.remove(player);
-        else if (player.getSleepTimer() >= RITUAL_TICKS) {
+        if (player.isSleeping() && player.getSleepTimer() == RITUAL_TICKS - CROSSING_TICKS) sign(player, 0, CROSSING_TICKS + LANDED_TICKS);
+        if (!player.isSleeping()) {
+            RITUAL.remove(player);
+            giveUp(player);
+        } else if (player.getSleepTimer() >= RITUAL_TICKS) {
             RITUAL.remove(player);
             player.stopSleepInBed(true, true);
             enter(player, new ReturnPoint(player.level().dimension(), bed));
@@ -76,12 +89,15 @@ public final class DreamTransitions {
         BedUse use = USING_BED.remove(player);
         if (use == null) return;
         boolean cancelled = player.hurtTime > 0 || player.position().distanceTo(use.start) > BED_MAX_DISTANCE || !player.level().getBlockState(use.bed).is(SomniumBlocks.NIGHTMARE_BED);
-        if (!cancelled && use.ticks + 1 < BED_TICKS) {
-            USING_BED.put(player, new BedUse(use.bed, use.start, use.ticks + 1, use.darkened));
+        if (cancelled) {
+            giveUp(player);
             return;
         }
-        if (use.darkened) brighten(player);
-        if (cancelled) return;
+        if (use.ticks % WISP_TICKS == 0) player.level().sendParticles(ParticleTypes.REVERSE_PORTAL, use.bed.getX() + 0.5, use.bed.getY() + 0.6, use.bed.getZ() + 0.5, 4, 0.5, 0.1, 0.5, 0.05);
+        if (use.ticks + 1 < CROSSING_TICKS) {
+            USING_BED.put(player, new BedUse(use.bed, use.start, use.ticks + 1));
+            return;
+        }
         if (inPlane(player)) {
             SomniumSavedData.get(player.level().getServer()).setLastBed(player.getUUID(), use.bed);
             leave(player);
@@ -91,21 +107,25 @@ public final class DreamTransitions {
         }
     }
 
-    /** Quem sai do jogo durante a espera desiste da Cama. */
+    /** Quem sai do jogo durante a espera desiste, e o aviso não é salvo com ele. */
     public static void onDisconnect(ServerPlayer player) {
-        BedUse use = USING_BED.remove(player);
-        if (use != null && use.darkened) brighten(player);
+        USING_BED.remove(player);
+        player.removeEffect(SomniumEffects.CROSSING);
     }
 
-    private static boolean darken(ServerPlayer player) {
-        return !player.hasEffect(MobEffects.BLINDNESS) && player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DARK_TICKS, 0, false, false, false));
+    /** Conta à tela em que parte da travessia o jogador está. O aviso anterior sai antes, porque um nível menor não o substituiria. */
+    private static void sign(ServerPlayer player, int level, int ticks) {
+        player.removeEffect(SomniumEffects.CROSSING);
+        player.addEffect(new MobEffectInstance(SomniumEffects.CROSSING, ticks, level, false, false, false));
     }
 
-    /** Uma Cegueira que chegou durante a espera mostra ícone, e essa fica. */
-    private static void brighten(ServerPlayer player) {
-        var blindness = player.getEffect(MobEffects.BLINDNESS);
-        if (blindness != null && !blindness.showIcon()) player.removeEffect(MobEffects.BLINDNESS);
+    private static void giveUp(ServerPlayer player) {
+        var crossing = player.getEffect(SomniumEffects.CROSSING);
+        if (crossing != null && crossing.getAmplifier() < LANDED) player.removeEffect(SomniumEffects.CROSSING);
     }
+
+    /** O jogador chegou, por qualquer caminho: a tela pode abrir os olhos. */
+    public static void land(ServerPlayer player, boolean waking) { sign(player, waking ? LANDED | WAKING : LANDED, LANDED_TICKS); }
 
     private static boolean inPlane(ServerPlayer player) { return player.level().dimension() == Somnium.INSOMNIA_PLANE; }
 
@@ -120,7 +140,10 @@ public final class DreamTransitions {
         }
         // Segurar o botão usa a Cama várias vezes: só a primeira conta.
         BedUse current = USING_BED.get(player);
-        if (current == null || !current.bed.equals(bed)) USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0, darken(player) || current != null && current.darkened));
+        if (current == null || !current.bed.equals(bed)) {
+            USING_BED.put(player, new BedUse(bed.immutable(), player.position(), 0));
+            sign(player, inPlane(player) ? WAKING : 0, CROSSING_TICKS + LANDED_TICKS);
+        }
     }
 
     /** Leva ao Plano: ao lado da Cama que o Despertador lhe deixou ou da última usada lá para sair ou, sem ela, à Clareira. */
@@ -162,6 +185,7 @@ public final class DreamTransitions {
     private static void teleport(ServerPlayer player, TeleportTransition destination) {
         IN_PORTAL.remove(player);
         player.stopRiding();
+        land(player, destination.newLevel().dimension() != Somnium.INSOMNIA_PLANE);
         player.teleport(destination);
         player.resetFallDistance();
     }

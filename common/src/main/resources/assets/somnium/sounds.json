@@ -1149,5 +1149,23 @@
       "somnium:block/false_awakening/tick1",
       "somnium:block/false_awakening/tick2"
     ]
+  },
+  "travel.fall": {
+    "subtitle": "subtitles.somnium.travel.fall",
+    "sounds": [
+      "somnium:travel/fall"
+    ]
+  },
+  "travel.rise": {
+    "subtitle": "subtitles.somnium.travel.rise",
+    "sounds": [
+      "somnium:travel/rise"
+    ]
+  },
+  "travel.arrive": {
+    "subtitle": "subtitles.somnium.travel.arrive",
+    "sounds": [
+      "somnium:travel/arrive"
+    ]
   }
 }

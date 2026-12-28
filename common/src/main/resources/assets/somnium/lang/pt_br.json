@@ -689,5 +689,9 @@
   "journal.somnium.loose.9": "Acordei. O café ainda estava quente. Escrevi isto antes de reparar que o relógio andava para trás.",
   "journal.somnium.loose": "Página solta %s",
   "journal.somnium.loose.missing": "Falta uma página aqui.",
-  "journal.somnium.loose.tally": "Páginas soltas: %s de %s"
+  "journal.somnium.loose.tally": "Páginas soltas: %s de %s",
+  "effect.somnium.crossing": "Atravessando",
+  "subtitles.somnium.travel.fall": "Você adormece",
+  "subtitles.somnium.travel.rise": "Você começa a acordar",
+  "subtitles.somnium.travel.arrive": "Você abre os olhos no Plano"
 }

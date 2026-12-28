@@ -689,5 +689,9 @@
   "journal.somnium.loose.9": "I woke up. The coffee was still warm. I wrote this before I noticed the clock was running backwards.",
   "journal.somnium.loose": "Loose page %s",
   "journal.somnium.loose.missing": "A page is missing here.",
-  "journal.somnium.loose.tally": "Loose pages: %s of %s"
+  "journal.somnium.loose.tally": "Loose pages: %s of %s",
+  "effect.somnium.crossing": "Crossing",
+  "subtitles.somnium.travel.fall": "You fall asleep",
+  "subtitles.somnium.travel.rise": "You start to wake",
+  "subtitles.somnium.travel.arrive": "You open your eyes in the Plane"
 }
