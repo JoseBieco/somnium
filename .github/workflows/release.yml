@@ -1,0 +1,40 @@
+name: Build and Upload Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # "build" also runs the GameTests: a failed test stops the release here.
+      - name: Build and test
+        run: ./gradlew :fabric:build
+
+      # Only the mod jar, not the sources or javadoc ones. Fails if the tag (v2.0.0) and the version in gradle.properties (2.0.0) differ.
+      - name: Upload the mod jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" fabric/build/libs/somnium-fabric-*-"${TAG#v}".jar --clobber
