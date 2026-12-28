@@ -495,4 +495,4 @@ Requires Java 25. The jar ends up in `fabric/build/libs`.
 ./gradlew :fabric:runClientGameTest  # tests with a window
 ```
 
-`common/` is the mod itself, `fabric/` connects it to the loader and holds the in-game tests, and `docs/` has the design documents (in Portuguese) and the generators for textures, models, structures, sounds and the README illustrations (`docs/ferramentas/vitrine.py` and `docs/ferramentas/banners_readme.py`).
+`common/` is the mod itself, `fabric/` connects it to the loader and holds the in-game tests, and `docs/` holds the audio credits (`docs/creditos-audio.md`), Blockbench source models (`docs/modelos/`), README illustrations (`docs/readme/`), and asset generators (`docs/ferramentas/`).
