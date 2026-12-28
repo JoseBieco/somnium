@@ -1,420 +1,402 @@
-![Somnium: Insomnia Plane](docs/readme/banner.jpg)
+<div align="center">
 
-# Somnium: Insomnia Plane
+<img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/banner.jpg" alt="Somnium: Insomnia Plane" width="100%" />
 
-**Stay awake for three nights. Then lie down holding a clock.**
+<h3><em>Stay awake for three nights. Then lie down holding a clock.</em></h3>
 
-Somnium adds the **Insomnia Plane**, a dimension of floating islands you first reach by going without sleep. At its heart lies the **Dream**: cloud groves, lavender fields and mostly gentle creatures. The farther you walk, the closer you get to the **Nightmare**: statues that move only while you look away, clocks that drag your steps, a thing that lives in wardrobes, and the one behind it all, the **Nightmare Weaver**.
+<p>
+  <img src="https://img.shields.io/badge/Minecraft-26.4.1-251F3A?style=for-the-badge&labelColor=181426&color=F0C46E" alt="Minecraft 26.4.1" />
+  <img src="https://img.shields.io/badge/Fabric-0.20.1%2B-251F3A?style=for-the-badge&labelColor=181426&color=96BEF0" alt="Fabric Loader 0.20.1+" />
+  <img src="https://img.shields.io/badge/Requires-Fabric%20API%20%26%20GeckoLib%205.6%2B-251F3A?style=for-the-badge&labelColor=181426&color=965AD2" alt="Requires Fabric API and GeckoLib 5.6+" />
+  <img src="https://img.shields.io/badge/Side-Client%20%26%20Server-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="Client and Server" />
+  <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PT--BR-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="English and Brazilian Portuguese" />
+  <img src="https://img.shields.io/badge/License-MIT-251F3A?style=for-the-badge&labelColor=181426&color=F0C46E" alt="MIT License" />
+</p>
+
+<p>
+  <strong>Somnium</strong> adds the <strong>Insomnia Plane</strong>, a dimension of floating islands you first reach by going without sleep.<br />
+  At its heart lies the <strong>Dream</strong>: cloud groves, lavender fields and mostly gentle creatures.<br />
+  The farther you walk, the closer you get to the <strong>Nightmare</strong>: statues that move only while you look away, clocks that drag your steps, a thing that lives in wardrobes, and the one behind it all — the <strong>Nightmare Weaver</strong>.
+</p>
+
+<br />
+
+<img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/highlights.png" alt="Somnium 2.0 Highlights: 4 Biomes, 14 Mobs and 3 Bosses, 17 Structures, 80+ Blocks and 25 Advancements" width="100%" />
+
+<p>
+  <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
+  <a href="#biomes">Biomes</a> &nbsp;·&nbsp;
+  <a href="#creatures">Creatures</a> &nbsp;·&nbsp;
+  <a href="#structures">Structures</a> &nbsp;·&nbsp;
+  <a href="#bosses">Bosses</a> &nbsp;·&nbsp;
+  <a href="#the-dream-journal">Dream Journal</a> &nbsp;·&nbsp;
+  <a href="#items-and-recipes">Items &amp; Recipes</a> &nbsp;·&nbsp;
+  <a href="#enchantments">Enchantments</a> &nbsp;·&nbsp;
+  <a href="#blocks">Blocks</a> &nbsp;·&nbsp;
+  <a href="#advancements">Advancements</a> &nbsp;·&nbsp;
+  <a href="#installing">Installing &amp; FAQ</a>
+</p>
+
+<img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+
+</div>
+
+<a id="getting-started"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-getting-started.png" alt="Getting Started" width="100%" />
+</div>
+
+<br />
 
 | | |
-|---|---|
-| **Minecraft** | Java Edition 26.4.1 |
-| **Loader** | Fabric Loader 0.20.1 or newer |
-| **Requires** | Fabric API, GeckoLib 5.6 or newer |
-| **Side** | Client **and** server |
-| **Languages** | English, Brazilian Portuguese |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/awakening-portal.jpg" alt="The Awakening Portal" width="460" /> | **How to enter the Insomnia Plane**<br /><br />1. **Stay awake for three nights.** The game sends you a message when you are ready.<br />2. **Lie down in any bed while holding a Clock.** After five seconds you wake up in the Awakening Clearing. The Clock is not consumed.<br />3. **Look around the Dream.** No hostile creature spawns within 200 blocks of the center. Past that, watch for Sleepwalkers and for a ram that never blinks.<br />4. **Go home** through the Awakening Portal in the Clearing.<br />5. **Build a Nightmare Bed.** It takes you there and back whenever you like, with no need to stay awake. |
 
-**What you get**
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/progression-path.png" alt="Progression Path through the Insomnia Plane" width="100%" />
+  <br /><br />
+</div>
 
-- A new dimension with **4 biomes**, original music and ambience
-- **14 creatures** and **three bosses**, each with rules of its own
-- **17 structures** to explore, from an abandoned bed to a haunted manor and a clock tower
-- A **ram you can ride** across the gaps between islands, an owl that watches from your shoulder and a patched teddy bear that helps you in a fight
-- A **Dream Journal** that fills in as you explore and tells a story in nine loose pages
-- **Two new ores**, Lunarite and Umbrite, each strong in the other's half of the Plane
-- **Wakefulness gear**, an alternative to Netherite rather than a tier above it
-- Items that change how you move and fight: a time-slowing hourglass, a pendulum that cheats death, wings that need no fireworks
-- **4 treasure enchantments**, over 80 blocks and **25 advancements** that double as a guide
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-nightmare-bed.png" alt="Nightmare Bed recipe" width="440" /> | **The Nightmare Bed**<br /><br />Crafted from **Dream Wool** and **Dream Planks**, the Nightmare Bed is your reusable gateway between the Overworld and the Insomnia Plane.<br /><br />Ordinary beds do not work in the Plane, but they do not explode either. If you die in the Plane, you respawn safely in the Overworld. |
 
-**Contents:** [Getting started](#getting-started) · [Biomes](#biomes) · [Creatures](#creatures) · [Structures](#structures) · [Bosses](#bosses) · [The Dream Journal](#the-dream-journal) · [Items and recipes](#items-and-recipes) · [Enchantments](#enchantments) · [Blocks](#blocks) · [Advancements](#advancements) · [Installing](#installing) · [FAQ](#faq)
-
----
-
-## Getting started
-
-![The Awakening Portal](docs/readme/awakening-portal.jpg)
-
-1. **Stay awake for three nights.** The game sends you a message when you are ready.
-2. **Lie down in any bed while holding a Clock.** After five seconds you wake up in the Awakening Clearing. The Clock is not consumed.
-3. **Look around the Dream.** No hostile creature spawns within 200 blocks of the center. Past that, watch for Sleepwalkers and for a ram that never blinks.
-4. **Go home** through the Awakening Portal in the Clearing.
-5. **Build a Nightmare Bed.** It takes you there and back whenever you like, with no need to stay awake.
-
-![Nightmare Bed recipe](docs/readme/recipe-nightmare-bed.png)
-
-Ordinary beds do not work in the Plane, but they do not explode either. If you die there, you respawn in the Overworld.
-
-### A path to the end
+<details>
+<summary><b>🧭 Step-by-step path to the end (spoiler-light guide)</b></summary>
 
 The Waker's tower and the Bogeyman's manor stand on their own: visit them whenever you feel ready.
 
-1. Gather Dream Wool and Dream Logs, then craft the Nightmare Bed.
-2. Mine Lunarite in the Dream and make your first set. It is strongest in the Nightmare, and one piece is enough to calm the hostile creatures of the Dream.
-3. Walk past 600 blocks from the center and bring back Wakefulness Crystals and Essence from the Nightmare.
-4. Forge Wakefulness gear from Lunarite or Umbrite pieces.
-5. Find a Forgotten Observatory. Its chest always holds a map to the boss arena.
-6. Craft a Dream Hourglass and break it on the altar of the Broken Dial.
-7. Defeat the Nightmare Weaver and use its Spindle to craft the Astral Clock or the Twilight Wings.
+1. Gather **Dream Wool** and **Dream Logs**, then craft the **Nightmare Bed**.
+2. Mine **Lunarite** in the Dream and make your first set. It is strongest in the Nightmare, and **one piece** is enough to calm the hostile creatures of the Dream.
+3. Walk past **600 blocks** from the center and bring back **Wakefulness Crystals** and **Essence** from the Nightmare.
+4. Forge **Wakefulness gear** at a Smithing Table from Lunarite or Umbrite pieces.
+5. Find a **Forgotten Observatory**. Its chest always holds a map to the boss arena.
+6. Craft a **Dream Hourglass** and break it on the altar of the **Broken Dial**.
+7. Defeat the **Nightmare Weaver** and use its **Spindle** to craft the **Astral Clock** or the **Twilight Wings**.
 
----
+</details>
 
-## Biomes
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-The first 600 blocks around the center are always the Dream. Beyond that the Nightmare takes over little by little, and past 1,000 blocks the Abyss begins to appear.
+<a id="biomes"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-biomes.png" alt="Biomes" width="100%" />
+</div>
 
-### Cloudgrove
+<p align="center">
+  The first <strong>600 blocks</strong> around the center are always the <strong>Dream</strong>. Beyond that the <strong>Nightmare</strong> takes over little by little, and past <strong>1,000 blocks</strong> the <strong>Abyss</strong> begins to appear.
+</p>
 
-![Cloudgrove](docs/readme/biome-cloudgrove.jpg)
+| The Dream · 0–600 blocks | The Dream · 0–600 blocks |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/biome-cloudgrove.jpg" alt="Cloudgrove" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/biome-spectral-lavender-fields.jpg" alt="Spectral Lavender Fields" width="100%" /> |
+| **Cloudgrove**<br />Crooked cloud-topped trees in three sizes, glowing strands of light and still ponds. | **Spectral Lavender Fields**<br />A sea of lavender under a pink sky, with petals drifting in the wind. |
 
-Crooked cloud-topped trees in three sizes, glowing strands of light and still ponds.
+| The Nightmare · 600+ blocks | The Abyss · 1,000+ blocks |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/biome-paralysis-forest.jpg" alt="Paralysis Forest" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/biome-broken-clock-abyss.jpg" alt="Broken Clock Abyss" width="100%" /> |
+| **Paralysis Forest**<br />Trees shaped like frozen people, hands for branches, low mist and eyes in the bark. Something here moves when you are not looking. | **Broken Clock Abyss**<br />Shattered gears and giant clock hands in amber air, with sand that falls upward. |
 
-### Spectral Lavender Fields
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-![Spectral Lavender Fields](docs/readme/biome-spectral-lavender-fields.jpg)
+<a id="creatures"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-creatures.png" alt="Creatures and Companions" width="100%" />
+</div>
 
-A sea of lavender under a pink sky, with petals drifting in the wind.
-
-### Paralysis Forest
-
-![Paralysis Forest](docs/readme/biome-paralysis-forest.jpg)
-
-Trees shaped like frozen people, hands for branches, low mist and eyes in the bark. Something here moves when you are not looking.
-
-### Broken Clock Abyss
-
-![Broken Clock Abyss](docs/readme/biome-broken-clock-abyss.jpg)
-
-Shattered gears and giant clock hands in amber air, with sand that falls upward.
-
----
-
-## Creatures
-
-### The Dream
-
-| | |
-|---|---|
-| ![Cloud Allay](docs/readme/mob-cloud-allay.png) | **Cloud Allay**<br>20 HP, peaceful<br><br>Ring a Spectral Hand Bell nearby and it opens a rising draft that lifts you through the air. |
-| ![Mist Ram](docs/readme/mob-mist-ram.png) | **Mist Ram**<br>8 HP, peaceful<br><br>Shear it for 1 to 3 Dream Wool and breed it with Spectral Lavender. When hit, it dissolves into mist and reappears a few blocks away. Giant Spectral Lavender earns its trust: see [Riding a Mist Ram](#riding-a-mist-ram). |
-| ![Memory Firefly](docs/readme/mob-memory-firefly.png) | **Memory Firefly**<br>Cannot be hurt<br><br>Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo, a Windmill, a Cloud Nursery or a Lavender Maze. |
-| ![Pillow Owl](docs/readme/mob-pillow-owl.png) | **Pillow Owl**<br>10 HP, peaceful<br><br>Sleeps in the cloud trees and changes branches when noise wakes it. Offer Glow Berries and it becomes your friend. On your shoulder, it hoots when a hostile creature of the Plane comes within 12 blocks, even a hidden one. Sneak and jump to set it down.<br><br>**Drops:** Slumber Feathers |
-| ![Patched Bear](docs/readme/mob-patched-bear.png) | **Patched Bear**<br>Cannot die<br><br>Waits in the hall of the Wardrobe Manor. Mend its arm with Dream Wool and it follows you around the house. In the Bogeyman fight it lights lamps and points at where he will come out. After you win, sneak and use an empty hand to take it home. |
-| ![Sleepwalker](docs/readme/mob-sleepwalker.png) | **Sleepwalker**<br>26 HP, 5 damage<br><br>Walks in its sleep and wakes to noise: walking nearby, running, jumping, breaking or placing blocks. It goes to where it *heard* you, so stop, sneak and step aside.<br><br>**Drops:** 0 to 1 Raw Lunarite, rarely a Cloud Step book |
-| ![Sleepless Ram](docs/readme/mob-sleepless-ram.png) | **Sleepless Ram**<br>16 HP, 6 damage<br><br>Hides among Mist Rams, but never blinks or grazes. Come within 3 blocks, or try to shear it, and it opens its mouth and charges in a straight line.<br><br>**Drops:** 1 to 3 Dream Wool |
-
-### The Nightmare
+### Riding & Companions
 
 | | |
-|---|---|
-| ![Abyssal Phantom](docs/readme/mob-abyssal-phantom.png) | **Abyssal Phantom**<br>30 HP, 5 damage<br><br>Circles overhead and shoots from a distance. Spectral Lavender keeps it 12 blocks away.<br><br>**Drops:** 0 to 2 Stellar Membranes |
-| ![Crawling Phantom](docs/readme/mob-crawling-phantom.png) | **Crawling Phantom**<br>24 HP, 7 damage<br><br>Nearly invisible on the ground until you step within 4 blocks. Sneak to get much closer, or ring the Hand Bell to reveal it.<br><br>**Drops:** 0 to 1 Phantom Membrane |
-| ![Distorted Vex](docs/readme/mob-distorted-vex.png) | **Distorted Vex**<br>14 HP, 6 damage<br><br>Attacks through walls. The sound of a bell or of amethyst stuns it for 3 seconds.<br><br>**Drops:** 0 to 1 Amethyst Shard |
-| ![Paralysis Sentinel](docs/readme/mob-paralysis-sentinel.png) | **Paralysis Sentinel**<br>40 HP, 10 damage<br><br>Frozen while anyone watches it, fast when nobody does. A frozen Sentinel takes only a quarter of the damage, unless you use a Wakefulness weapon. It is open for 1.5 seconds after it strikes.<br><br>**Drops:** 1 Wakefulness Essence |
-| ![Pendulum Specter](docs/readme/mob-pendulum-specter.png) | **Pendulum Specter**<br>45 HP, 6 damage<br><br>Bends time within 6 blocks. Every 4 seconds its aura switches between speeding everything up and slowing everything down.<br><br>**Drops:** 1 to 2 Spectral Gears, 0 to 2 Time Sand |
-| ![Bark Eye](docs/readme/mob-bark-eye.png) | **Bark Eye**<br>18 HP, 4 damage per tear<br><br>Closed, it is just another knot in a Paralysis tree. When you step in front of it, it opens, shoots tears and calls Crawling Phantoms and Vexes.<br><br>**Drops:** 0 to 2 Raw Umbrite |
-| ![Cuckoo](docs/readme/mob-cuckoo.png) | **Cuckoo**<br>20 HP, 6 damage<br><br>A little house on the ground. It creaks, then the bird leaps up to 12 blocks. Closed, the house takes a quarter of the damage: strike while the door is open. A Pendulum Specter's aura changes its rhythm.<br><br>**Drops:** 0 to 1 Spectral Gear |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/companions.jpg" alt="A Patched Bear, a Pillow Owl and a saddled Mist Ram" width="460" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-cloud-saddle.png" alt="Cloud Saddle recipe" width="440" /> |
 
-### Riding a Mist Ram
-
-![A Patched Bear, a Pillow Owl and a saddled Mist Ram](docs/readme/companions.jpg)
-
-![Cloud Saddle recipe](docs/readme/recipe-cloud-saddle.png)
-
-1. Offer **Giant Spectral Lavender** to an adult ram until hearts appear. It now has 20 HP and is yours.
+**Riding a Mist Ram:**
+1. Offer **Giant Spectral Lavender** to an adult Mist Ram until hearts appear. It now has **20 HP** and is yours.
 2. Put a **Cloud Saddle** on it and mount with an empty hand.
-3. Hold jump to charge a leap of up to 2.5 blocks. Hold jump again in the air to glide. It clears gaps of 12 blocks.
+3. Hold jump to charge a leap of up to **2.5 blocks**, and hold jump again in mid-air to **glide across 12-block gaps**.
 
-Neither of you takes fall damage. If you drop below the islands, both of you return in mist to the last solid ground, once a minute. Sneak and use an empty hand to make it stay or wander, and ring the Hand Bell to call it from up to 64 blocks. Anyone can ride a saddled ram.
+Neither of you takes fall damage. If you drop below the islands, both of you return in mist to the last solid ground (once a minute). Sneak and use an empty hand to make it stay or wander, and ring the **Spectral Hand Bell** to call it from up to **64 blocks** away. Anyone can ride a saddled ram.
 
-### The truce
+### Creatures of the Dream
 
-Wear **one piece of Lunarite armor** and Sleepwalkers and Sleepless Rams leave you alone. **One piece of Umbrite armor** does the same with Bark Eyes and Cuckoos. Hit one of them and that pair hunts you again for 30 seconds. The other creatures, and the bosses, do not care what you wear.
+| Portrait | Details |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-cloud-allay.png" alt="Cloud Allay" width="135" /> | **Cloud Allay** · `20 HP` · *Peaceful*<br />Ring a Spectral Hand Bell nearby and it opens a rising draft that lifts you through the air. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-mist-ram.png" alt="Mist Ram" width="135" /> | **Mist Ram** · `8 HP (20 HP tamed)` · *Peaceful · Mount*<br />Shear it for 1–3 Dream Wool and breed it with Spectral Lavender. When hit, it dissolves into mist and reappears a few blocks away. Giant Spectral Lavender earns its trust. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-memory-firefly.png" alt="Memory Firefly" width="135" /> | **Memory Firefly** · `Invulnerable` · *Guide*<br />Hold a Clock in your off hand and it guides you to the portal. If you are already near the portal, it leads you to a Gazebo, Windmill, Cloud Nursery or Lavender Maze. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-pillow-owl.png" alt="Pillow Owl" width="135" /> | **Pillow Owl** · `10 HP` · *Peaceful · Shoulder Companion*<br />Sleeps in the cloud trees and changes branches when noise wakes it. Offer Glow Berries to befriend it. On your shoulder, it hoots when a hostile creature of the Plane comes within 12 blocks — even a hidden one. Sneak and jump to set it down.<br />**Drops:** Slumber Feathers |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-patched-bear.png" alt="Patched Bear" width="135" /> | **Patched Bear** · `Cannot die` · *Companion*<br />Waits in the hall of the Wardrobe Manor. Mend its arm with Dream Wool and it follows you around the house. In the Bogeyman fight it lights lamps and points at where he will come out. After you win, sneak and use an empty hand to take it home. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-sleepwalker.png" alt="Sleepwalker" width="135" /> | **Sleepwalker** · `26 HP` · `5 DMG`<br />Walks in its sleep and wakes to noise: walking nearby, running, jumping, breaking or placing blocks. It goes to where it *heard* you — stop, sneak and step aside.<br />**Drops:** 0–1 Raw Lunarite, rarely a Cloud Step book |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-sleepless-ram.png" alt="Sleepless Ram" width="135" /> | **Sleepless Ram** · `16 HP` · `6 DMG`<br />Hides among Mist Rams, but never blinks or grazes. Come within 3 blocks, or try to shear it, and it opens its mouth and charges in a straight line.<br />**Drops:** 1–3 Dream Wool |
 
----
+### Creatures of the Nightmare
 
-## Structures
+| Portrait | Details |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-abyssal-phantom.png" alt="Abyssal Phantom" width="135" /> | **Abyssal Phantom** · `30 HP` · `5 DMG`<br />Circles overhead and shoots from a distance. Spectral Lavender keeps it 12 blocks away.<br />**Drops:** 0–2 Stellar Membranes |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-crawling-phantom.png" alt="Crawling Phantom" width="135" /> | **Crawling Phantom** · `24 HP` · `7 DMG`<br />Nearly invisible on the ground until you step within 4 blocks. Sneak to get much closer, or ring the Hand Bell to reveal it.<br />**Drops:** 0–1 Phantom Membrane |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-distorted-vex.png" alt="Distorted Vex" width="135" /> | **Distorted Vex** · `14 HP` · `6 DMG`<br />Attacks through walls. The sound of a bell or of amethyst stuns it for 3 seconds.<br />**Drops:** 0–1 Amethyst Shard |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-paralysis-sentinel.png" alt="Paralysis Sentinel" width="135" /> | **Paralysis Sentinel** · `40 HP` · `10 DMG`<br />Frozen while anyone watches it, fast when nobody does. A frozen Sentinel takes only a quarter of the damage, unless you use a Wakefulness weapon. Open for 1.5 seconds after it strikes.<br />**Drops:** 1 Wakefulness Essence |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-pendulum-specter.png" alt="Pendulum Specter" width="135" /> | **Pendulum Specter** · `45 HP` · `6 DMG`<br />Bends time within 6 blocks. Every 4 seconds its aura switches between speeding everything up and slowing everything down.<br />**Drops:** 1–2 Spectral Gears, 0–2 Time Sand |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-bark-eye.png" alt="Bark Eye" width="135" /> | **Bark Eye** · `18 HP` · `4 DMG / tear`<br />Closed, it is just another knot in a Paralysis tree. Step in front of it and it opens, shoots tears and calls Crawling Phantoms and Vexes.<br />**Drops:** 0–2 Raw Umbrite |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-cuckoo.png" alt="Cuckoo" width="135" /> | **Cuckoo** · `20 HP` · `6 DMG`<br />A little house on the ground. It creaks, then the bird leaps up to 12 blocks. Closed, the house takes a quarter of the damage: strike while the door is open. A Pendulum Specter's aura changes its rhythm.<br />**Drops:** 0–1 Spectral Gear |
 
-### Allay Gazebo
+> **The Truce:** Wear **one piece of Lunarite armor** and Sleepwalkers and Sleepless Rams leave you alone. **One piece of Umbrite armor** does the same with Bark Eyes and Cuckoos. Hit one of them and that pair hunts you again for 30 seconds. The other creatures — and the bosses — do not care what you wear.
 
-![Allay Gazebo](docs/readme/structure-allay-gazebo.jpg)
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-A resting place in the Dream, home to two Cloud Allays. The chest holds Dream Wool, amethyst, Glow Berries and sometimes a Clock.
+<a id="structures"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-structures.png" alt="Structures" width="100%" />
+</div>
 
-### Hanging Windmill
-
-![Hanging Windmill](docs/readme/structure-hanging-windmill.jpg)
-
-A 28-block windmill with turning sails. Look inside for Slow Falling potions, Phantom Membranes and a chance at Cloud Step.
-
-### Forgotten Observatory
-
-![Forgotten Observatory](docs/readme/structure-forgotten-observatory.jpg)
-
-A cracked dome at the edge of the Dream, 600 to 1,200 blocks out. Its chest always contains a **map to a Broken Dial**.
-
-### Paralysis Crypt
-
-![Paralysis Crypt](docs/readme/structure-paralysis-crypt.jpg)
-
-A 40×40 labyrinth beneath the forest, guarded by Sentinels and Crawling Phantoms. Its four chests hold Wakefulness Crystals, Essence and enchanted books.
-
-### Inverted Pendulum Tower
-
-![Inverted Pendulum Tower](docs/readme/structure-inverted-pendulum-tower.jpg)
-
-Five floors hanging from the underside of an island. You climb *down*. The last chest always holds a Temporal Anchor book, and half the time a Dream Hourglass.
-
-### Broken Dial
-
-![Broken Dial](docs/readme/structure-broken-dial.jpg)
-
-A giant clock face ringed by pillars and rising drafts. This is where the Weaver sleeps.
-
-### Dawn Tower
-
-![Dawn Tower](docs/readme/structure-dawn-tower.jpg)
-
-A clock tower in the Spectral Lavender Fields, 300 blocks or more from the center. Climb past the workshop, the great pendulum and the machine room. **The Waker** sleeps at the top. Once anyone has reached it, a column of air takes you straight up. Half the Lavender Mazes hold a map to it.
-
-### Wardrobe Manor
-
-![Wardrobe Manor](docs/readme/structure-wardrobe-manor.jpg)
-
-A crooked house in the Paralysis Forest, 800 blocks or more from the center. In the dark, its wardrobes open slowly; a lit lamp holds them shut. **The Bogeyman's** bedroom is at the very top. Half the Locked Rooms hold a map to it.
-
-### A clearing you may recognize
-
-Far out in the Nightmare there is an Awakening Clearing with a portal home. Something about it is not quite right.
-
-### Smaller places
-
-You will find these far more often than the ones above.
+### Major Landmarks
 
 | | |
-|---|---|
-| ![Forgotten Bed](docs/readme/structure-forgotten-bed.jpg) | ![Empty Pen](docs/readme/structure-empty-pen.jpg) |
-| **Forgotten Bed** · Cloudgrove. Someone left a crumpled note in the barrel. | **Empty Pen** · Spectral Lavender Fields. The gate is open and four rams stayed. Look closely before you walk in. |
-| ![Cloud Nursery](docs/readme/structure-cloud-nursery.jpg) | ![Lavender Maze](docs/readme/structure-lavender-maze.jpg) |
-| **Cloud Nursery** · Cloudgrove. Three Cloud Allays and a staircase of cradles. The chest is in the highest one. | **Lavender Maze** · Spectral Lavender Fields. Every maze is different, and there is always a way to the middle. |
-| ![Statue Circle](docs/readme/structure-statue-circle.jpg) | ![Locked Room](docs/readme/structure-locked-room.jpg) |
-| **Statue Circle** · Paralysis Forest. Six Sentinels around a chest. Five are stone. | **Locked Room** · Paralysis Forest. A child's bedroom without a door. Something is under the bed. |
-| ![Fallen Hand](docs/readme/structure-fallen-hand.jpg) | ![Watchmaker's Workshop](docs/readme/structure-watchmaker-workshop.jpg) |
-| **Fallen Hand** · Broken Clock Abyss. A clock hand as tall as a tree, with a barrel at its foot. | **Watchmaker's Workshop** · Broken Clock Abyss. Three of the clocks still work. |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-allay-gazebo.jpg" alt="Allay Gazebo" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-hanging-windmill.jpg" alt="Hanging Windmill" width="100%" /> |
+| **Allay Gazebo** · *The Dream*<br />A resting place home to two Cloud Allays. Chest holds Dream Wool, amethyst, Glow Berries and sometimes a Clock. | **Hanging Windmill** · *The Dream*<br />A 28-block windmill with turning sails. Look inside for Slow Falling potions, Phantom Membranes and a chance at Cloud Step. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-forgotten-observatory.jpg" alt="Forgotten Observatory" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-paralysis-crypt.jpg" alt="Paralysis Crypt" width="100%" /> |
+| **Forgotten Observatory** · *600–1,200 blocks*<br />A cracked dome at the edge of the Dream. Its chest always contains a **map to a Broken Dial**. | **Paralysis Crypt** · *Paralysis Forest*<br />A 40×40 underground labyrinth guarded by Sentinels and Crawling Phantoms. Four chests with Wakefulness Crystals, Essence and enchanted books. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-inverted-pendulum-tower.jpg" alt="Inverted Pendulum Tower" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-broken-dial.jpg" alt="Broken Dial" width="100%" /> |
+| **Inverted Pendulum Tower** · *Broken Clock Abyss*<br />Five floors hanging from the underside of an island — you climb *down*. Last chest always holds Temporal Anchor, and half the time a Dream Hourglass. | **Broken Dial** · *Broken Clock Abyss*<br />A giant clock face ringed by pillars and rising drafts. This is where the Nightmare Weaver sleeps. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-dawn-tower.jpg" alt="Dawn Tower" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-wardrobe-manor.jpg" alt="Wardrobe Manor" width="100%" /> |
+| **Dawn Tower** · *Lavender Fields (300+ blocks)*<br />Climb past the workshop, great pendulum and machine room to reach **The Waker**. Once conquered, an air column lifts you straight up. Maps appear in half the Lavender Mazes. | **Wardrobe Manor** · *Paralysis Forest (800+ blocks)*<br />A crooked house where wardrobes open in the dark unless a lamp holds them shut. **The Bogeyman's** bedroom waits at the top. Maps appear in half the Locked Rooms. |
 
----
+> **A clearing you may recognize...**
+> Far out in the Nightmare there is an Awakening Clearing with a portal home. Something about it is not quite right.
 
-## Bosses
+### Smaller Places
 
-The Waker and the Bogeyman can be fought in any order. Each keeps a separate reward for every player who took part, and each gains 50% health for every extra player, up to 1,024 HP. None of them wakes on Peaceful difficulty.
+Found far more often across both halves of the Plane:
 
-### The Waker
+| | |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-forgotten-bed.jpg" alt="Forgotten Bed" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-empty-pen.jpg" alt="Empty Pen" width="100%" /> |
+| **Forgotten Bed** · *Cloudgrove*<br />Someone left a crumpled note in the barrel. | **Empty Pen** · *Spectral Lavender Fields*<br />The gate is open and four rams stayed. Look closely before you walk in. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-cloud-nursery.jpg" alt="Cloud Nursery" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-lavender-maze.jpg" alt="Lavender Maze" width="100%" /> |
+| **Cloud Nursery** · *Cloudgrove*<br />Three Cloud Allays and a staircase of cradles. The chest is in the highest one. | **Lavender Maze** · *Spectral Lavender Fields*<br />Every maze is different, and there is always a way to the middle. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-statue-circle.jpg" alt="Statue Circle" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-locked-room.jpg" alt="Locked Room" width="100%" /> |
+| **Statue Circle** · *Paralysis Forest*<br />Six Sentinels around a chest. Five are stone. | **Locked Room** · *Paralysis Forest*<br />A child's bedroom without a door. Something is under the bed. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-fallen-hand.jpg" alt="Fallen Hand" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/structure-watchmaker-workshop.jpg" alt="Watchmaker's Workshop" width="100%" /> |
+| **Fallen Hand** · *Broken Clock Abyss*<br />A clock hand as tall as a tree, with a barrel at its foot. | **Watchmaker's Workshop** · *Broken Clock Abyss*<br />Three of the clocks still work. |
 
-![The Waker](docs/readme/boss-waker.jpg)
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-**600 HP.** It does not hate you. It only wants you to get up. Strike one of its bells twice to start.
+<a id="bosses"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-bosses.png" alt="Bosses" width="100%" />
+</div>
 
-- **The Ring.** About every 25 seconds it crouches and rings. Hit **both bells** within 5 seconds to silence and stun it. Hear three Rings and you wake up in the Overworld, with nothing lost. The next time you enter the Plane, you arrive right at the Tower
-- **The beat.** It moves to a pulse. Hits that land on the beat deal 50% more damage
-- **Eight attacks**, never the same one twice in a row. If it lies down for "five more minutes", hit a bell before it heals
+<p align="center">
+  <strong>The Waker</strong> and <strong>The Bogeyman</strong> can be fought in any order. Every boss keeps a <strong>separate reward for each participating player</strong>, and scales by <strong>+50% HP per extra player</strong> (up to 1,024 HP). None of them wakes on Peaceful difficulty.
+</p>
 
-**Rewards.** Your first win guarantees the **Winding Key**, which resets the cooldown of the Hourglass, Pendulum, Hand Bell, Wings and Astral Clock, along with an **Alarm Clock** that tells the time and a plush.
+### 1. The Waker — `600 HP` · *Dawn Tower*
 
-### The Bogeyman
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/boss-waker.jpg" alt="The Waker" width="440" /> | *It does not hate you. It only wants you to get up.* Strike one of its bells twice to start.<br /><br />- **The Ring:** Every ~25 seconds it crouches and rings. Hit **both bells** within 5 seconds to silence and stun it. Hear three Rings and you wake up in the Overworld with nothing lost — next time you enter the Plane, you arrive right at the Tower.<br />- **The Beat:** It moves to a pulse. Strikes landing on the beat deal **+50% damage**.<br />- **Eight Attacks:** Never the same twice in a row. If it lies down for *"five more minutes"*, hit a bell before it heals.<br /><br />**Guaranteed First-Win Rewards:** **Winding Key** (resets cooldowns of Hourglass, Pendulum, Hand Bell, Wings and Astral Clock), **Alarm Clock** and plush. |
 
-![The Bogeyman](docs/readme/boss-bogeyman.jpg)
+### 2. The Bogeyman — `440 HP` · *Wardrobe Manor*
 
-**440 HP.** A coat full of hangers that goes into one wardrobe and comes out of another. Wind up the music box to start.
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/boss-bogeyman.jpg" alt="The Bogeyman" width="440" /> | *A coat full of hangers that goes into one wardrobe and comes out of another.* Wind up the music box to start.<br /><br />- **Light Is Your Weapon:** In the dark he takes a fifth of the damage, and arrows do nothing. Lure him near lit lamps.<br />- **Full Illumination:** All six lamps lit grant everyone **+30% damage dealt** and **−20% damage taken**.<br />- **Hold a Door Shut:** Trap him inside a wardrobe and he falls out stunned.<br />- **Nine Attacks:** When every hiding place shows glowing eyes, the real ones are buttons of two different sizes.<br /><br />**Guaranteed First-Win Rewards:** **Bogeyman's Hanger** (boomerang weapon hitting on throw and return), **Bedside Lamp** (keeps Plane hostiles away), hood and plush. |
 
-- **Light is your weapon.** In the dark he takes a fifth of the damage, and arrows do nothing. Lure him near lit lamps
-- **All six lamps lit** give everyone in the room 30% more damage and 20% less damage taken
-- **Hold a door shut.** Trap him inside a wardrobe and he falls out stunned
-- **Nine attacks.** When every hiding place shows glowing eyes, the real ones are buttons of two different sizes
+### 3. The Nightmare Weaver — `350 HP` · *Broken Dial*
 
-**Rewards.** Your first win guarantees the **Bogeyman's Hanger**, which you throw and which hits again on its way back to your hand, a **Bedside Lamp** that keeps the Plane's hostile creatures away, a hood and a plush.
+| | |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/nightmare-weaver-arena.jpg" alt="The Nightmare Weaver over its arena" width="480" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/mob-nightmare-weaver.png" alt="Nightmare Weaver" width="230" /> |
 
-### The Nightmare Weaver
-
-![The Nightmare Weaver over its arena](docs/readme/nightmare-weaver-arena.jpg)
-
-Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you lose, trying again is free.
-
-![Nightmare Weaver](docs/readme/mob-nightmare-weaver.png)
-
-- **350 HP**, plus 50% for each extra player, up to 1,024
-- In flight it takes only **a quarter of the damage**. Strike when it hovers, when it is stunned or when it is exhausted
+Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you lose, trying again is free. In flight it takes only **a quarter of the damage** — strike when it hovers, when stunned, or when exhausted.
 
 | Phase | Health | What to expect |
-|---|---|---|
-| **1** | 100% to 65% | Volleys of needles, temporal webs and dives. Lure a dive into a pillar or block it with a shield to open the boss up. |
-| **2** | 65% to 30% | Two copies join in. Ring the Hand Bell to break the illusion. It also calls the Nightmare's creatures. |
-| **3** | 30% to 0% | Gravity flips, pockets of slow time appear, and it ends in a spiral of dives. |
+| :---: | :---: | :--- |
+| **Phase 1** | `100% → 65%` | Volleys of needles, temporal webs and dives. Lure a dive into a pillar or block it with a shield to open the boss up. |
+| **Phase 2** | `65% → 30%` | Two copies join in. Ring the **Spectral Hand Bell** to break the illusion. Calls the Nightmare's creatures. |
+| **Phase 3** | `30% → 0%` | Gravity flips, pockets of slow time appear, ending in a spiral of dives. |
 
-**Rewards.** Every participant can claim their own **Weaver's Spindle** from the altar, with no time limit. Your first win also guarantees the **Weaver's Head** trophy and the **"Insomnia" music disc**. The boss itself drops Stellar Membranes, Wakefulness Crystals and, half the time, a Lucidity II or Cloud Step II book.
+> **Rewards:** Every participant can claim their own **Weaver's Spindle** from the altar with no time limit. Your first win also guarantees the **Weaver's Head** trophy and the **"Insomnia" music disc**. Drops Stellar Membranes, Wakefulness Crystals, and (50% chance) a Lucidity II or Cloud Step II book.
 
----
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-## The Dream Journal
+<a id="the-dream-journal"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-dream-journal.png" alt="The Dream Journal" width="100%" />
+</div>
 
-![Dream Journal recipe](docs/readme/recipe-dream-journal.png)
+<br />
 
-![The Dream Journal](docs/readme/dream-journal.jpg)
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/dream-journal.jpg" alt="The Dream Journal UI" width="470" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-dream-journal.png" alt="Dream Journal recipe" width="380" /><br /><br />A notebook with **four tabs**: creatures, places, bosses and clues. Every page begins as a silhouette — seeing something draws it in, and studying it reveals stats and a tip. Even losing to a boss teaches you something.<br /><br />Your progress belongs to **you**, not to the book, so losing the item costs nothing. **Nine loose pages** hidden across the Plane reveal the story of whoever wrote it. |
 
-A notebook with four tabs: creatures, places, bosses and clues. A page starts as a silhouette. Seeing something draws it in, and studying it adds the numbers and a tip. Losing to a boss teaches you something too.
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-Your progress belongs to you, not to the book, so losing it costs nothing. **Nine loose pages** hidden across the Plane tell the story of whoever wrote it.
+<a id="items-and-recipes"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-items.png" alt="Items, Gear and Recipes" width="100%" />
+</div>
 
----
+### Materials & Boss Relics
 
-## Items and recipes
-
-![Materials](docs/readme/items-materials.png)
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/items-materials.png" alt="Materials" width="88%" />
+</div>
 
 | Material | Where to find it |
-|---|---|
-| **Raw Lunarite** | Lunarite Ore in the Dream (stone pickaxe or better, works with Fortune) |
-| **Raw Umbrite** | Umbrite Ore in the Nightmare (iron pickaxe or better, works with Fortune) |
-| **Wakefulness Crystal** | Wakefulness Ore in the Nightmare (iron pickaxe or better, works with Fortune), Paralysis Crypts |
+| :--- | :--- |
+| **Raw Lunarite** | Lunarite Ore in the Dream (stone pickaxe+, works with Fortune) |
+| **Raw Umbrite** | Umbrite Ore in the Nightmare (iron pickaxe+, works with Fortune) |
+| **Wakefulness Crystal** | Wakefulness Ore in the Nightmare (iron pickaxe+, works with Fortune), Paralysis Crypts |
 | **Wakefulness Essence** | Paralysis Sentinels, Paralysis Crypts |
 | **Stellar Membrane** | Abyssal Phantoms, Inverted Towers, the Weaver |
 | **Spectral Gear** | Pendulum Specters, Inverted Towers |
 | **Weaver's Spindle** | The Nightmare Weaver |
 
-![Lunarite, Umbrite and Wakefulness gear, Cloud Mantle and Twilight Wings](docs/readme/gear.png)
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/items-journey.png" alt="Items from bosses and companions" width="88%" />
+</div>
 
-![Items from bosses and friends](docs/readme/items-journey.png)
+### Armor & Weapon Tiers
 
-### Lunarite and Umbrite gear
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/gear.png" alt="Lunarite, Umbrite and Wakefulness gear, Cloud Mantle and Twilight Wings" width="100%" />
+</div>
 
-Between Iron and Diamond, crafted from ingots with the usual shapes: sword, pickaxe, axe, shovel, hoe, spear and armor. Each metal is strong **in the other's home**: Lunarite in the Nightmare, Umbrite in the Dream.
+#### Lunarite & Umbrite Gear
 
-| Piece | In the opposite half of the Plane |
-|---|---|
-| **Sword, axe, spear** | +2 damage to the Plane's creatures (except the Weaver) |
-| **Pickaxe, axe, shovel, hoe** | 25% faster mining |
-| **Each armor piece** | 4% less damage from the Plane's creatures, the Weaver included |
+Between Iron and Diamond, crafted from ingots with standard shapes (sword, pickaxe, axe, shovel, hoe, spear and armor). Each metal is strongest **in the other's home**: Lunarite in the Nightmare, Umbrite in the Dream.
 
-![Lunarite and Umbrite gear](docs/readme/ore-gear.png)
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/ore-gear.png" alt="Lunarite and Umbrite gear" width="420" /> | **Bonus in the opposite half of the Plane**<br /><br />- **Sword, axe, spear:** +2 damage to the Plane's creatures (except the Weaver)<br />- **Pickaxe, axe, shovel, hoe:** 25% faster mining<br />- **Each armor piece:** 4% less damage from the Plane's creatures (Weaver included)<br /><br />*Ores appear only in newly generated land.* |
 
-The ores only appear in newly generated land. In an existing world, walk past what you have already explored.
+#### Wakefulness Gear
 
-### Wakefulness gear
+Diamond-level gear with specialized powers for the Plane, forged at a Smithing Table from **Wakefulness Essence**, a **Lunarite or Umbrite** piece, and a **Wakefulness Crystal**. *(Diamond pieces no longer work as a base.)*
 
-Diamond-level gear with powers made for the Plane. Forged at a Smithing Table from **Wakefulness Essence**, a **Lunarite or Umbrite** piece and a **Wakefulness Crystal**. Diamond pieces no longer work as a base.
+| | |
+| :---: | :--- |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/smithing-wakefulness.png" alt="Wakefulness gear recipes" width="380" /> | **Piece Effects**<br /><br />- **Sword:** +3 damage to Plane creatures (except Weaver); blocks passing through walls for 2s<br />- **Axe, spear:** +3 damage to Plane creatures (except Weaver)<br />- **Pickaxe:** Breaks Insomnia Stone & Time Sand instantly; grants Haste in the gloom<br />- **Shovel:** Breaks Time Sand instantly<br />- **Helmet:** Immunity to Blindness & Darkness; outlines the real Weaver among copies<br />- **Chestplate:** 20% less damage from Plane creatures<br />- **Leggings:** Slowness & Levitation last half as long; immune to Temporal Web slowing<br />- **Boots:** Ignore Insomnia Stone pull; 30% less fall damage (50% after Gravity Inversion)<br />- **Full set:** +10% speed in the gloom |
 
-![Wakefulness gear recipes](docs/readme/smithing-wakefulness.png)
+### Signature Artifacts & Mobility
 
-| Piece | Effect |
-|---|---|
-| **Sword** | +3 damage to the Plane's creatures (except the Weaver) and stops them from passing through walls for 2 seconds |
-| **Axe, spear** | +3 damage to the Plane's creatures (except the Weaver) |
-| **Pickaxe** | Breaks Insomnia Stone and Time Sand instantly. Grants Haste in the gloom |
-| **Shovel** | Breaks Time Sand instantly |
-| **Helmet** | Immunity to Blindness and Darkness. Outlines the real Weaver among its copies |
-| **Chestplate** | 20% less damage from the Plane's creatures |
-| **Leggings** | Slowness and Levitation last half as long. The Temporal Web cannot slow you |
-| **Boots** | Ignore the pull of Insomnia Stone. 30% less fall damage, or 50% after the Weaver's Gravity Inversion |
-| **Full set** | +10% speed in the gloom |
+| | |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-spectral-hand-bell.png" alt="Spectral Hand Bell recipe" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-dream-catcher.png" alt="Dream Catcher recipe" width="100%" /> |
+| **Spectral Hand Bell**<br />Stuns Distorted Vexes, reveals Crawling Phantoms, calls the Allays' wind and breaks the Weaver's illusions. `6s cooldown` | **Dream Catcher**<br />Hang on a wall in the Overworld to block Phantom spawns within 64 blocks. Can also replace the Clock in the sleep ritual. |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-dream-hourglass.png" alt="Dream Hourglass recipe" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-return-pendulum.png" alt="Pendulum of Return recipe" width="100%" /> |
+| **Dream Hourglass**<br />Creates a 5-block time bubble for 4 seconds: monsters crawl and projectiles freeze mid-air. Also wakes the Nightmare Weaver. `8 uses · 45s cooldown` | **Pendulum of Return**<br />Marks your position; use again within 5 seconds to rewind. While active, rescues you from lethal blows or void falls. `30s cooldown` |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-cloud-mantle.png" alt="Cloud Mantle recipe" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/smithing-twilight-wings.png" alt="Twilight Wings recipe" width="100%" /> |
+| **Cloud Mantle**<br />Light chest piece granting a mid-air double jump. Hold jump to glide for up to 3 seconds. | **Twilight Wings**<br />Everything an Elytra does, plus: **sneak + jump** launches ~8 blocks up; **jump in flight** boosts every 2s with **no fireworks**; **sneak in flight** descends slowly. |
 
-### Spectral Hand Bell
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/recipe-astral-clock.png" alt="Astral Clock recipe" width="460" /><br />
+  <strong>Astral Clock</strong> — Swaps day and night for 5 XP levels, or clears weather while sneaking for 3 levels (<code>60s cooldown</code>). Toggleable via <code>somnium:astral_clock</code> gamerule.
+</div>
 
-![Spectral Hand Bell recipe](docs/readme/recipe-spectral-hand-bell.png)
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-Stuns Distorted Vexes, reveals Crawling Phantoms, calls the Allays' wind and breaks the Weaver's illusions. 6-second cooldown.
+<a id="enchantments"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-enchantments.png" alt="Enchantments" width="100%" />
+</div>
 
-### Dream Catcher
+<p align="center">
+  Treasure enchantments never appear at the Enchanting Table — find the books in Plane structures and boss rewards.
+</p>
 
-![Dream Catcher recipe](docs/readme/recipe-dream-catcher.png)
+| Enchantment | Max Level | Gear | Effect |
+| :--- | :---: | :---: | :--- |
+| **Lucidity** | `I – II` | Helmet | Shortens Nausea, Slowness and Darkness; outlines hidden creatures within 8 or 16 blocks. |
+| **Cloud Step** | `I – II` | Boots | Walk off a ledge and keep stepping on air for a brief moment. |
+| **Awakening** | `I – V` | Sword, Bow | Extra damage to Plane creatures: +2.5/level with a sword, +1.5/level with a bow (+25% vs. Weaver). |
+| **Temporal Anchor** | `I – III` | Leggings | 20 / 40 / 60% knockback resistance; resists 33 / 66 / 100% of time distortion from Specters & Weaver. |
 
-Hang it on a wall in the Overworld and Phantoms stop spawning within 64 blocks. It can also stand in for the Clock in the sleep ritual.
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-### Dream Hourglass
+<a id="blocks"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-blocks.png" alt="Blocks and Furniture" width="100%" />
+</div>
 
-![Dream Hourglass recipe](docs/readme/recipe-dream-hourglass.png)
+<br />
 
-Creates a 5-block bubble for 4 seconds: monsters crawl and projectiles stop in mid-air. 8 uses, 45-second cooldown. It is also the key to the boss.
+| The Dream | The Nightmare |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/blocks-dream.png" alt="Blocks of the Dream" width="100%" /> | <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/blocks-nightmare.png" alt="Blocks of the Nightmare" width="100%" /> |
 
-### Pendulum of Return
+### Functional Blocks
 
-![Pendulum of Return recipe](docs/readme/recipe-return-pendulum.png)
-
-Marks your place. Use it again within 5 seconds to go back. While the mark is active, it also pulls you back from a killing blow or a fall into the void. 30-second cooldown.
-
-### Cloud Mantle
-
-![Cloud Mantle recipe](docs/readme/recipe-cloud-mantle.png)
-
-A light chest piece that lets you jump once in mid-air. Hold jump to glide for up to 3 seconds.
-
-### Twilight Wings
-
-![Twilight Wings recipe](docs/readme/smithing-twilight-wings.png)
-
-Everything an Elytra does, and more:
-
-- **Sneak and jump** to launch yourself about 8 blocks up
-- **Jump in flight** to beat your wings and speed up, every 2 seconds, with no fireworks
-- **Sneak in flight** to sink slowly
-
-### Astral Clock
-
-![Astral Clock recipe](docs/readme/recipe-astral-clock.png)
-
-Swaps day and night for 5 levels. Use it while sneaking to clear the weather for 3. 60-second cooldown. Server owners can turn it off with the `somnium:astral_clock` game rule.
-
----
-
-## Enchantments
-
-These never appear at the Enchanting Table. Look for the books in the Plane's structures and in what the bosses leave.
-
-| Enchantment | Goes on | Effect |
-|---|---|---|
-| **Lucidity** I to II | Helmet | Shortens Nausea, Slowness and Darkness, and outlines hidden creatures within 8 or 16 blocks |
-| **Cloud Step** I to II | Boots | Walk off a ledge and keep walking on air for a moment |
-| **Awakening** I to V | Sword, bow | Extra damage to the Plane's creatures: +2.5 per level with a sword, +1.5 with a bow (the Weaver takes 25% more instead) |
-| **Temporal Anchor** I to III | Leggings | 20, 40 or 60% knockback resistance. Resists 33, 66 or 100% of the slowing and rushing caused by Specters and the Weaver |
-
----
-
-## Blocks
-
-![Blocks of the Dream](docs/readme/blocks-dream.png)
-
-![Blocks of the Nightmare](docs/readme/blocks-nightmare.png)
-
-Some of them do more than decorate:
-
-| Block | What it does |
-|---|---|
+| Block | Behavior |
+| :--- | :--- |
 | **Dense Cloud** | Cancels all fall damage |
-| **Spectral Lavender** | Glows, and keeps Abyssal and Crawling Phantoms away |
-| **Giant Spectral Lavender** | Touch it for a few seconds of Slow Falling |
-| **Light Strand** | Hangs from leaves and gives off a soft light |
-| **Solid Mist** | You can walk through it. Monsters cannot see through it, and your own view blurs inside |
-| **Insomnia Stone** | Stand still for 3 seconds and it slows you down. The polished and brick versions are safe |
-| **Time Sand** | Falls upward |
-| **Spectral Cobweb** | Slows you like a cobweb. Cut it with a sword or shears |
+| **Spectral Lavender** | Glows softly and keeps Abyssal & Crawling Phantoms away |
+| **Giant Spectral Lavender** | Touch for a few seconds of Slow Falling |
+| **Light Strand** | Hangs from leaves and emits gentle light |
+| **Solid Mist** | Walkable mist; blocks monster sight and blurs your view inside |
+| **Insomnia Stone** | Standing still for 3 seconds slows you down (polished and brick variants are safe) |
+| **Time Sand** | Falls **upward** |
+| **Spectral Cobweb** | Slows like a cobweb; cut cleanly with sword or shears |
 
-![Building sets](docs/readme/blocks-building.png)
+### Building Sets, Architecture & Furniture
 
-Dream and Paralysis wood, polished Insomnia Stone and Insomnia Bricks are crafted just like their vanilla counterparts. The stone sets, and the Stone Gear, also work in the Stonecutter.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/blocks-building.png" alt="Building sets" width="94%" />
+  <p><em>Dream &amp; Paralysis wood, polished Insomnia Stone, Insomnia Bricks and Stone Gears (Stonecutter supported).</em></p>
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/blocks-manor-tower.png" alt="Blocks of the Manor and the Dawn Tower" width="94%" />
+  <p><em>Wallpaper, checkered &amp; porcelain tiles, letter blocks, Dawn Bricks and brass. Clock Faces merge into a working 3×3 dial.</em></p>
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/furniture.png" alt="Furniture and plushes" width="94%" />
+  <p><em>Wardrobe (27 slots), Bedside Table (9 slots), Small Music Box (plays the Manor's theme or discs), and interactive plushes that make a sound when touched.</em></p>
+</div>
 
-![Blocks of the Manor and the Dawn Tower](docs/readme/blocks-manor-tower.png)
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-Wallpaper, tiles, letter blocks, Dawn Bricks and brass, for building houses that feel slightly off. Clock Faces join into a 3×3 dial that tells the time.
+<a id="advancements"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-advancements.png" alt="Advancements" width="100%" />
+</div>
 
-![Furniture and plushes](docs/readme/furniture.png)
+<p align="center">
+  <strong>25 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
+</p>
 
-The Wardrobe has 27 slots and the Bedside Table has 9. The Small Music Box plays the Manor's theme or the mod's disc. Touch a plush to hear it.
+<details>
+<summary><b>🏆 Click to view all 25 Advancements</b></summary>
 
----
-
-## Advancements
-
-The 25 advancements form a trail from your first sleepless night to the last craft.
-
-| Advancement | How |
-|---|---|
+| Advancement | How to unlock |
+| :--- | :--- |
 | **Three Nights Awake** | Go three nights without sleep, then lie down holding a Clock |
 | **Silver of Dreams** | Mine Lunarite from the stone of the Dream |
 | **Against the Current** | Enter the Nightmare in full Lunarite armor |
@@ -441,73 +423,76 @@ The 25 advancements form a trail from your first sleepless night to the last cra
 | **The End of Insomnia** | Defeat the Nightmare Weaver |
 | **Lord of Time and Skies** | Craft the Astral Clock and the Twilight Wings |
 
----
+</details>
 
-## Installing
+<div align="center">
+  <br />
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/divider.png" alt="" width="100%" />
+</div>
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.4.1.
-2. Put **Somnium**, **Fabric API** and **GeckoLib** in your `mods` folder.
-3. On a server, install all three there as well.
+<a id="installing"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/JoseBieco/somnium/main/docs/readme/header-installing.png" alt="Installing and FAQ" width="100%" />
+</div>
 
-It works in existing worlds, because the dimension is new.
+### Installation
 
-**Coming from 1.1?** The Dawn Tower, the Wardrobe Manor and the other new place only appear in land you have not explored yet. Pillow Owls also move into the Cloudgrove you already know, and the Journal counts the creatures you have already defeated.
+1. Install **[Fabric Loader](https://fabricmc.net/use/)** (`0.20.1` or newer) for **Minecraft 26.4.1**.
+2. Drop **Somnium**, **Fabric API**, and **GeckoLib** (`5.6` or newer) into your `mods` folder.
+3. On multiplayer servers, install all three on both **client and server**.
 
-**Coming from 1.0?** The ores, the smaller places, the Sleepless Ram and the Bark Eye only appear in land you have not explored yet.
+**Existing Worlds & Upgrading**
+- Works seamlessly in existing worlds because the Insomnia Plane is a brand-new dimension.
+- **Upgrading from 1.1:** Dawn Tower, Wardrobe Manor and the new secret clearing generate in unexplored chunks. Pillow Owls also move into existing Cloudgroves, and the Dream Journal counts creatures you have already defeated.
+- **Upgrading from 1.0:** Ores, smaller structures, Sleepless Rams and Bark Eyes appear in newly explored chunks.
 
-**Before removing the mod, back up your world.** Somnium blocks and items are lost for good, even inside chests. Return to the Overworld first: anyone who logged out in the Plane reappears at the same coordinates, which may be mid-air or inside stone.
+> **⚠️ Before removing the mod, back up your world.** Somnium blocks and items are permanently deleted (even inside chests). Return to the Overworld first: players who log out inside the Plane reappear at the same coordinates, which may be mid-air or inside stone.
 
-### Tested with
+### Compatibility & Known Limits
 
-With 2.0: Sodium, Iris (with Complementary Reimagined) and Just Enough Items (JEI), all together. Xaero's Minimap and Mod Menu were last tested with 1.0.
+- **Tested with (2.0):** Sodium, Iris (with Complementary Reimagined) and Just Enough Items (JEI), all together. *(Xaero's Minimap and Mod Menu were last tested with 1.0.)*
 
-### Known limits
+<details>
+<summary><b>📋 View Known Limits</b></summary>
 
 - With shaders, Solid Mist may not blur your view from inside
 - The Cloud Allay's cooldown resets when the server restarts
 - You cannot strip the mod's logs while sneaking
 - A pond at the edge of the central Clearing may spill
-- At the edge of land you explored in an older version, a new structure may be cut off
+- At the edge of land explored in an older version, a new structure may be cut off
 - If your last Nightmare Bed is walled in against the portal, you may arrive inside the portal
 - Dispenser arrows and poison hurt the Weaver even with no player around
 - A boat pushed against it can block one of the Bogeyman's hiding places
 
----
+</details>
 
-## FAQ
+### FAQ
 
-**Is there a Forge, NeoForge or Bedrock version?**
-No, only Fabric for Java Edition.
+| Question | Answer |
+| :--- | :--- |
+| **Is there a Forge, NeoForge or Bedrock version?** | No — Fabric for Java Edition only. |
+| **Does it modify the Overworld, Nether or End?** | No. Everything new generates inside the Insomnia Plane. |
+| **Does it work in multiplayer?** | Yes. Bosses scale health per player, and every participant gets their own reward. |
+| **I stayed awake, why didn't the ritual trigger?** | Hold the **Clock** in your hand when using the bed. Sleeping early or dying resets the 3-night count. |
+| **Can I include Somnium in a modpack?** | Yes! Somnium is released under the MIT licence. |
 
-**Does it change the Overworld, the Nether or the End?**
-No. Everything new generates in the Insomnia Plane.
+### Credits & Licence
 
-**Does it work in multiplayer?**
-Yes. Bosses gain health with each player, and everyone who fights gets their own reward.
-
-**I stayed awake but nothing happens when I sleep.**
-Hold the Clock when you use the bed. Any sleep resets the count, and so does dying.
-
-**Can I use it in a modpack?**
-Yes, the mod is under the MIT licence.
-
----
-
-## Credits and licence
-
-Made by **José Bieco**. Textures, models, sounds and music are original. Animations use [GeckoLib](https://github.com/bernie-g/geckolib), by Bernie and contributors. Released under the [MIT licence](LICENSE).
+Made by **José Bieco**. All textures, models, sounds and music are original. Animations powered by [GeckoLib](https://github.com/bernie-g/geckolib) (Bernie & contributors). Released under the [MIT licence](https://github.com/JoseBieco/somnium/blob/main/LICENSE).
 
 <!-- Not for CurseForge: from here on it is only for the source repository. -->
+
+---
 
 ## Building from source
 
 Requires Java 25. The jar ends up in `fabric/build/libs`.
 
-```
+```bash
 ./gradlew build                      # jar
 ./gradlew :common:test               # pure rules, texts and sound files
 ./gradlew :fabric:runGameTest        # in-game tests, no window
 ./gradlew :fabric:runClientGameTest  # tests with a window
 ```
 
-`common/` is the mod itself, `fabric/` connects it to the loader and holds the in-game tests, and `docs/` has the design documents (in Portuguese) and the generators for textures, models, structures, sounds and the pictures above.
+`common/` is the mod itself, `fabric/` connects it to the loader and holds the in-game tests, and `docs/` has the design documents (in Portuguese) and the generators for textures, models, structures, sounds and the README illustrations (`docs/ferramentas/vitrine.py` and `docs/ferramentas/banners_readme.py`).
