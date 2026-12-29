@@ -5,7 +5,7 @@ import java.util.List;
 import dev.somnium.block.GiantLampBlock;
 import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
-import dev.somnium.boss.bogeyman.MusicBoxBlockEntity.State;
+import dev.somnium.boss.BossHost.State;
 import dev.somnium.boss.bogeyman.RoomLayout;
 import dev.somnium.registry.SomniumBlocks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;

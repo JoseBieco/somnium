@@ -3,7 +3,7 @@ package dev.somnium.test;
 import java.util.Set;
 
 import dev.somnium.boss.waker.DawnHubBlockEntity;
-import dev.somnium.boss.waker.DawnHubBlockEntity.State;
+import dev.somnium.boss.BossHost.State;
 import dev.somnium.boss.waker.TowerLayout;
 import dev.somnium.boss.waker.Waker;
 import dev.somnium.boss.waker.WakerPart;

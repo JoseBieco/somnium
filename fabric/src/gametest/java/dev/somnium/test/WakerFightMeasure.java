@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import dev.somnium.boss.waker.ClockHand;
-import dev.somnium.boss.waker.DawnHubBlockEntity.State;
+import dev.somnium.boss.BossHost.State;
 import dev.somnium.boss.waker.RollingGear;
 import dev.somnium.boss.waker.Waker;
 import dev.somnium.boss.waker.WakerBird;
