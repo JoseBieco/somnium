@@ -6,6 +6,7 @@ import java.util.stream.Stream;
 import dev.somnium.boss.bogeyman.Bogeyman;
 import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
 import dev.somnium.boss.bogeyman.RoomLayout;
+import dev.somnium.boss.sandman.Sandman;
 import dev.somnium.boss.waker.Waker;
 import dev.somnium.mixin.client.ClientLevelAccessor;
 import dev.somnium.mixin.client.LevelEventHandlerAccessor;
@@ -21,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
 public final class BossMusic {
-    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker");
+    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker"), SANDMAN = track("music.sandman");
     /** Na Torre, com ele dormindo. */
     public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
     /** No Casarão, fora da luta. */
@@ -47,7 +48,7 @@ public final class BossMusic {
             mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
             return null;
         }
-        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
     /** A barra diz que há luta; quem está à vista diz com quem. */
@@ -56,6 +57,7 @@ public final class BossMusic {
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof Bogeyman) return BOGEYMAN;
             if (entity instanceof Waker boss && boss.act() != Waker.Act.SLEEP) return WAKER;
+            if (entity instanceof Sandman boss && boss.act() != Sandman.Act.SLEEP && boss.act() != Sandman.Act.REST) return SANDMAN;
         }
         return mc.level.dimension() == Somnium.INSOMNIA_PLANE ? WEAVER : null;
     }

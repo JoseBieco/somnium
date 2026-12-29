@@ -1167,5 +1167,202 @@
     "sounds": [
       "somnium:travel/arrive"
     ]
+  },
+  "entity.sandman.snore": {
+    "subtitle": "subtitles.somnium.sandman.snore",
+    "sounds": [
+      "somnium:entity/sandman/snore1",
+      "somnium:entity/sandman/snore2"
+    ]
+  },
+  "entity.sandman.wake": {
+    "subtitle": "subtitles.somnium.sandman.wake",
+    "sounds": [
+      "somnium:entity/sandman/wake"
+    ]
+  },
+  "entity.sandman.yawn": {
+    "subtitle": "subtitles.somnium.sandman.yawn",
+    "sounds": [
+      "somnium:entity/sandman/yawn"
+    ]
+  },
+  "entity.sandman.nap": {
+    "subtitle": "subtitles.somnium.sandman.nap",
+    "sounds": [
+      "somnium:entity/sandman/nap"
+    ]
+  },
+  "entity.sandman.scoop": {
+    "subtitle": "subtitles.somnium.sandman.scoop",
+    "sounds": [
+      "somnium:entity/sandman/scoop"
+    ]
+  },
+  "entity.sandman.throw": {
+    "subtitle": "subtitles.somnium.sandman.throw",
+    "sounds": [
+      "somnium:entity/sandman/throw"
+    ]
+  },
+  "entity.sandman.draw": {
+    "subtitle": "subtitles.somnium.sandman.draw",
+    "sounds": [
+      "somnium:entity/sandman/draw"
+    ]
+  },
+  "entity.sandman.thrust": {
+    "subtitle": "subtitles.somnium.sandman.thrust",
+    "sounds": [
+      "somnium:entity/sandman/thrust"
+    ]
+  },
+  "entity.sandman.open": {
+    "subtitle": "subtitles.somnium.sandman.open",
+    "sounds": [
+      "somnium:entity/sandman/open"
+    ]
+  },
+  "entity.sandman.spin": {
+    "subtitle": "subtitles.somnium.sandman.spin",
+    "sounds": [
+      "somnium:entity/sandman/spin1",
+      "somnium:entity/sandman/spin2"
+    ]
+  },
+  "entity.sandman.block": {
+    "subtitle": "subtitles.somnium.sandman.block",
+    "sounds": [
+      "somnium:entity/sandman/block1",
+      "somnium:entity/sandman/block2"
+    ]
+  },
+  "entity.sandman.tear": {
+    "subtitle": "subtitles.somnium.sandman.tear",
+    "sounds": [
+      "somnium:entity/sandman/tear"
+    ]
+  },
+  "entity.sandman.pat": {
+    "subtitle": "subtitles.somnium.sandman.pat",
+    "sounds": [
+      "somnium:entity/sandman/pat"
+    ]
+  },
+  "entity.sandman.sprout": {
+    "subtitle": "subtitles.somnium.sandman.sprout",
+    "sounds": [
+      "somnium:entity/sandman/sprout1",
+      "somnium:entity/sandman/sprout2"
+    ]
+  },
+  "entity.sandman.tide": {
+    "subtitle": "subtitles.somnium.sandman.tide",
+    "sounds": [
+      "somnium:entity/sandman/tide"
+    ]
+  },
+  "entity.sandman.wave": {
+    "subtitle": "subtitles.somnium.sandman.wave",
+    "sounds": [
+      "somnium:entity/sandman/wave1",
+      "somnium:entity/sandman/wave2"
+    ]
+  },
+  "entity.sandman.stir": {
+    "subtitle": "subtitles.somnium.sandman.stir",
+    "sounds": [
+      "somnium:entity/sandman/stir"
+    ]
+  },
+  "entity.sandman.whirl": {
+    "subtitle": "subtitles.somnium.sandman.whirl",
+    "sounds": [
+      "somnium:entity/sandman/whirl"
+    ]
+  },
+  "entity.sandman.count": {
+    "subtitle": "subtitles.somnium.sandman.count",
+    "sounds": [
+      "somnium:entity/sandman/count"
+    ]
+  },
+  "entity.sand_sheep.bleat": {
+    "subtitle": "subtitles.somnium.sand_sheep.bleat",
+    "sounds": [
+      "somnium:entity/sand_sheep/bleat1",
+      "somnium:entity/sand_sheep/bleat2"
+    ]
+  },
+  "entity.sandman.hum": {
+    "subtitle": "subtitles.somnium.sandman.hum",
+    "sounds": [
+      "somnium:entity/sandman/hum"
+    ]
+  },
+  "entity.sandman.sing": {
+    "subtitle": "subtitles.somnium.sandman.sing",
+    "sounds": [
+      "somnium:entity/sandman/sing1",
+      "somnium:entity/sandman/sing2"
+    ]
+  },
+  "entity.sandman.hush": {
+    "subtitle": "subtitles.somnium.sandman.hush",
+    "sounds": [
+      "somnium:entity/sandman/hush"
+    ]
+  },
+  "entity.sandman.stun": {
+    "subtitle": "subtitles.somnium.sandman.stun",
+    "sounds": [
+      "somnium:entity/sandman/stun"
+    ]
+  },
+  "entity.sandman.shovel": {
+    "subtitle": "subtitles.somnium.sandman.shovel",
+    "sounds": [
+      "somnium:entity/sandman/shovel"
+    ]
+  },
+  "entity.sandman.bury": {
+    "subtitle": "subtitles.somnium.sandman.bury",
+    "sounds": [
+      "somnium:entity/sandman/bury"
+    ]
+  },
+  "entity.sandman.hurt": {
+    "subtitle": "subtitles.somnium.sandman.hurt",
+    "sounds": [
+      "somnium:entity/sandman/hurt1",
+      "somnium:entity/sandman/hurt2"
+    ]
+  },
+  "block.sand_hub.turn": {
+    "subtitle": "subtitles.somnium.sand_hub.turn",
+    "sounds": [
+      "somnium:block/sand_hub/turn"
+    ]
+  },
+  "block.sand_fountain.wash": {
+    "subtitle": "subtitles.somnium.sand_fountain.wash",
+    "sounds": [
+      "somnium:block/sand_fountain/wash"
+    ]
+  },
+  "block.sand_fountain.dig": {
+    "subtitle": "subtitles.somnium.sand_fountain.dig",
+    "sounds": [
+      "somnium:block/sand_fountain/dig1",
+      "somnium:block/sand_fountain/dig2"
+    ]
+  },
+  "music.sandman": {
+    "sounds": [
+      {
+        "name": "somnium:music/sandman",
+        "stream": true
+      }
+    ]
   }
 }

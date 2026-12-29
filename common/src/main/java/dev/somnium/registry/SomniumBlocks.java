@@ -172,6 +172,8 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
+    public static Block SAND_HUB, SAND_FOUNTAIN, SAND_SPIRE;
+    public static BlockEntityType<dev.somnium.boss.sandman.SandHubBlockEntity> SAND_HUB_ENTITY;
 
     /** Torre da Alvorada. */
     public static Block DAWN_BRICKS, DAWN_BRICK_STAIRS, DAWN_BRICK_SLAB, DAWN_BRICK_WALL, CHISELED_DAWN_BRICKS, DAWN_PILLAR, DAWN_GLASS, ENAMEL_BLOCK, CLOCK_FACE, BRASS_BLOCK, BRASS_GRATE, BRASS_TRIM, BRASS_LAMP, ALARM_CLOCK, WAKER_PLUSH, DAWN_CHEST;
@@ -313,6 +315,10 @@ public final class SomniumBlocks {
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
         MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
         DAWN_HUB = block(registrar, "dawn_hub", DawnHubBlock::new, arena().mapColor(MapColor.GOLD));
+        SAND_HUB = block(registrar, "sand_hub", dev.somnium.block.SandHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 7));
+        SAND_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("sand_hub"), () -> new BlockEntityType<>(dev.somnium.boss.sandman.SandHubBlockEntity::new, Set.of(SAND_HUB)));
+        SAND_FOUNTAIN = block(registrar, "sand_fountain", dev.somnium.block.SandFountainBlock::new, arena().mapColor(MapColor.SAND).noOcclusion());
+        SAND_SPIRE = block(registrar, "sand_spire", dev.somnium.block.SandSpireBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.6F).sound(BlockSoundSets.SAND).noLootTable().pushReaction(PushReaction.POPPED));
         DAWN_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("dawn_hub"), () -> new BlockEntityType<>(dev.somnium.boss.waker.DawnHubBlockEntity::new, Set.of(DAWN_HUB)));
 
         DAWN_CHEST = block(registrar, "dawn_chest", dev.somnium.block.DawnChestBlock::new, arena().mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.WOOD).noOcclusion());

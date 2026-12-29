@@ -94,6 +94,8 @@ public final class WakefulnessItems {
 
     private static boolean wears(LivingEntity entity, EquipmentSlot slot, Item piece) { return entity.getItemBySlot(slot).is(piece); }
 
+    public static boolean wearsHelmet(LivingEntity entity) { return wears(entity, EquipmentSlot.HEAD, HELMET); }
+
     public static boolean wearsBoots(LivingEntity entity) { return wears(entity, EquipmentSlot.FEET, BOOTS); }
 
     private static boolean wearsAll(LivingEntity entity) {

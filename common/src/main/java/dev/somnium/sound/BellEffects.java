@@ -33,6 +33,7 @@ public final class BellEffects {
     /** @param ringer quem tocou o Sino de Mão, para as conquistas */
     public static void ring(ServerLevel level, Vec3 pos, Source source, @Nullable ServerPlayer ringer) {
         for (CloudAllay allay : near(level, pos, CloudAllay.class)) if (allay.hearBell(level) && ringer != null) SomniumTriggers.BELL_UPDRAFT.trigger(ringer);
+        near(level, pos, dev.somnium.boss.sandman.Sandman.class, WEAVER_RADIUS).forEach(dev.somnium.boss.sandman.Sandman::hearBell);
         if (source == Source.NOTE_BLOCK) return;
         for (CrawlingPhantom phantom : near(level, pos, CrawlingPhantom.class)) phantom.addEffect(new MobEffectInstance(MobEffects.GLOWING, REVEAL_TICKS));
         for (DistortedVex vex : near(level, pos, DistortedVex.class)) vex.stun(level, DistortedVex.STUN_TICKS);

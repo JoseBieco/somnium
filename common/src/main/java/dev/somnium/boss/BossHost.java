@@ -78,6 +78,9 @@ public abstract class BossHost extends BlockEntity {
         return why != null;
     }
 
+    // shortcut: a página do João Pestana chega com o castelo (Entrega 19); tirar isto quando todo chefe tiver a sua.
+    private boolean inJournal() { return Journal.page(boss) != null; }
+
     protected void begin() {
         state = State.FIGHTING;
         away = 0;
@@ -90,7 +93,7 @@ public abstract class BossHost extends BlockEntity {
         restUntil = level.getGameTime() + REST_TICKS;
         boolean first = false;
         for (UUID id : fighters) first |= reward(level, id);
-        Journal.won(level, fighters, boss);
+        if (inJournal()) Journal.won(level, fighters, boss);
         return first;
     }
 
@@ -112,7 +115,7 @@ public abstract class BossHost extends BlockEntity {
         return true;
     }
 
-    protected void lose(ServerLevel level) { Journal.lost(level, fighters, boss); }
+    protected void lose(ServerLevel level) { if (inJournal()) Journal.lost(level, fighters, boss); }
 
     protected void tickRest(ServerLevel level) {
         if (state != State.RESTING || level.getGameTime() < restUntil) return;
@@ -124,7 +127,7 @@ public abstract class BossHost extends BlockEntity {
     protected void enlist() {
         for (ServerPlayer player : players()) if (!player.isCreative()) {
             fighters.add(player.getUUID());
-            Journal.fight(player, Journal.page(boss));
+            if (inJournal()) Journal.fight(player, Journal.page(boss));
         }
     }
 

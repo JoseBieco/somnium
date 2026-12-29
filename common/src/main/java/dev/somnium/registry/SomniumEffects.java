@@ -1,10 +1,14 @@
 package dev.somnium.registry;
 
+import java.util.List;
+
 import dev.somnium.Somnium;
 import dev.somnium.platform.Registrar;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.effect.MobEffectCategory;
 
 public final class SomniumEffects {
@@ -23,6 +27,12 @@ public final class SomniumEffects {
     /** Não faz nada: conta à tela quantos grãos de areia há nos olhos. O nível é um a menos que os grãos. */
     public static Holder<MobEffect> SAND;
 
+    /** Deita quem cochila na luta com o João Pestana: sem andar, pular nem alcançar nada. */
+    public static Holder<MobEffect> NAP;
+
+    /** Só age contra o João Pestana; a conta está em {@link dev.somnium.boss.sandman.SandmanRules}. */
+    public static Holder<MobEffect> CLEAR_EYES;
+
     private SomniumEffects() {}
 
     public static void register(Registrar registrar) {
@@ -36,5 +46,13 @@ public final class SomniumEffects {
         CROSSING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(crossing);
         var sand = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("sand_in_eyes"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xE2CCA6) {});
         SAND = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(sand);
+        var nap = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("nap"), () -> {
+            MobEffect effect = new MobEffect(MobEffectCategory.NEUTRAL, 0x3A4880) {};
+            for (var attribute : List.of(Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH, Attributes.BLOCK_INTERACTION_RANGE, Attributes.ENTITY_INTERACTION_RANGE)) effect.addAttributeModifier(attribute, Somnium.id("nap"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+            return effect;
+        });
+        NAP = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(nap);
+        var clear = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("clear_eyes"), () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x7FD4E8) {});
+        CLEAR_EYES = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(clear);
     }
 }

@@ -85,6 +85,10 @@ public final class SomniumEntities {
     public static EntityType<Hideout> HIDEOUT;
     public static EntityType<ShadowHand> SHADOW_HAND;
     public static EntityType<Waker> WAKER;
+    public static EntityType<dev.somnium.boss.sandman.Sandman> SANDMAN;
+    public static EntityType<dev.somnium.boss.sandman.SandSheep> SAND_SHEEP;
+    public static EntityType<dev.somnium.boss.sandman.Whirlpool> WHIRLPOOL;
+    public static EntityType<dev.somnium.boss.sandman.SandWave> SAND_WAVE;
     public static EntityType<WakerPart> WAKER_PART;
     public static EntityType<ClockHand> CLOCK_HAND;
     public static EntityType<WakerBird> WAKER_BIRD;
@@ -128,6 +132,11 @@ public final class SomniumEntities {
         THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         WAKER = entity(registrar, "waker", EntityType.Builder.of(Waker::new, MobCategory.MONSTER).sized(1.9F, 3.2F).eyeHeight(2.2F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(WAKER, Waker.createAttributes());
+        SANDMAN = entity(registrar, "sandman", EntityType.Builder.of(dev.somnium.boss.sandman.Sandman::new, MobCategory.MONSTER).sized(1.1F, 3.5F).eyeHeight(3).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(SANDMAN, dev.somnium.boss.sandman.Sandman.createAttributes());
+        SAND_SHEEP = prop(registrar, "sand_sheep", dev.somnium.boss.sandman.SandSheep::new, 1.4F, 1.3F);
+        SAND_WAVE = prop(registrar, "sand_wave", dev.somnium.boss.sandman.SandWave::new, 3, 0.5F);
+        WHIRLPOOL = prop(registrar, "whirlpool", dev.somnium.boss.sandman.Whirlpool::new, 3, 0.5F);
         WAKER_PART = prop(registrar, "waker_part", WakerPart::new, 1, 1);
         CLOCK_HAND = prop(registrar, "clock_hand", ClockHand::new, 1, 1);
         WAKER_BIRD = prop(registrar, "waker_bird", WakerBird::new, 0.7F, 0.7F);

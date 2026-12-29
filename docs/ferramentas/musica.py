@@ -413,7 +413,44 @@ def dawn_tower():
     return master(mix.finish(2.4, 3600), -24)
 
 
-TRACKS = {'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+# A valsa do Pestana, em lá menor: (baixo, três vozes) por compasso e a melodia em (tempo, nota, duração).
+DUNE = [(45, 60, 64, 69), (41, 60, 65, 69), (48, 60, 64, 67), (43, 59, 62, 67), (45, 60, 64, 69), (38, 57, 62, 65), (40, 56, 59, 64), (45, 57, 60, 64)]
+CRADLE = [[(0, 76, 1.5), (1.5, 74, .5), (2, 72, 1)], [(0, 72, 1), (1, 77, 2)], [(0, 76, 2), (2, 79, 1)], [(0, 74, 3)], [(0, 76, 1), (1, 81, 1.5), (2.5, 79, .5)], [(0, 77, 2), (2, 74, 1)], [(0, 71, 1.5), (1.5, 72, .5), (2, 74, 1)], [(0, 69, 3)]]
+
+
+def sandman():
+    """Uma cantiga em três tempos que não deixa dormir: caixinha, pratos de areia e um baixo que caminha. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(41), 60 / 138, 72
+    mix = Mix(bars * 3 * beat, circular=True)
+    thump, rim = struck(58, ((1, 1, 8), (1.6, .4, 13)), .6), struck(420, WOOD, .12, rng)
+    grain = [band(rng.normal(size=int(.12 * RATE)), 3500, 9000) * np.exp(-times(.12) * k) for k in (60, 34)]
+
+    def pluck(note, length):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1900) * np.minimum(1, t / .004) * np.exp(-t * 7)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, DUNE[bar % 8], CRADLE[bar % 8]
+        quiet, hot = 32 <= bar < 40, bar >= 40
+        for k in range(6): mix.add(at + k * beat / 2, grain[k % 2 == 0], .1 if k % 2 == 0 else .05, .4 if k % 2 else -.4, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b), 4 * beat, rng, 950), .32, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2), .26, .1, .6)
+            continue
+        mix.add(at, pluck(root, .6), .5, 0, .12); mix.add(at, thump, .5, 0, .15)
+        for k in (1, 2):
+            mix.add(at + k * beat, rim, .12, .25, .25)
+            for note in (a, b, c): mix.add(at + k * beat, pluck(note, .25), .1, -.3, .3)
+        if hot: mix.add(at + 1.5 * beat, thump, .28, 0, .15); mix.add(at + 2.5 * beat, pluck(root + 12, .3), .3, 0, .15)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, box(note + 12 * (bar >= 56), 1.5), .24, .3, .45)
+                if bar >= 16: mix.add(at + start * beat, breath(note - 12, max(.5, length * beat), rng), .1, -.2, .45)
+        if bar >= 24 and bar % 2 == 0: mix.add(at, pad((a, b, c), 6 * beat, rng, 800), .12, 0, .5)
+    return master(mix.finish(1.8, 4000), -22.5)
+
+
+TRACKS = {'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

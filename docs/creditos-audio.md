@@ -60,6 +60,14 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **entity/hideout:** `entity/hideout/creak1`, `entity/hideout/creak2`, `entity/hideout/hold1`, `entity/hideout/hold2`, `entity/hideout/lid`, `entity/hideout/open`, `entity/hideout/shut`
 
+**entity/sandman:** `entity/sandman/block1`, `entity/sandman/block2`, `entity/sandman/bury`, `entity/sandman/count`, `entity/sandman/draw`, `entity/sandman/hum`, `entity/sandman/hurt1`, `entity/sandman/hurt2`, `entity/sandman/hush`, `entity/sandman/nap`, `entity/sandman/open`, `entity/sandman/pat`, `entity/sandman/scoop`, `entity/sandman/shovel`, `entity/sandman/sing1`, `entity/sandman/sing2`, `entity/sandman/snore1`, `entity/sandman/snore2`, `entity/sandman/spin1`, `entity/sandman/spin2`, `entity/sandman/sprout1`, `entity/sandman/sprout2`, `entity/sandman/stir`, `entity/sandman/stun`, `entity/sandman/tear`, `entity/sandman/throw`, `entity/sandman/thrust`, `entity/sandman/tide`, `entity/sandman/wake`, `entity/sandman/wave1`, `entity/sandman/wave2`, `entity/sandman/whirl`, `entity/sandman/yawn`
+
+**entity/sand_sheep:** `entity/sand_sheep/bleat1`, `entity/sand_sheep/bleat2`
+
+**block/sand_hub:** `block/sand_hub/turn`
+
+**block/sand_fountain:** `block/sand_fountain/dig1`, `block/sand_fountain/dig2`, `block/sand_fountain/wash`
+
 **entity/waker:** `entity/waker/alarm`, `entity/waker/beat`, `entity/waker/clank1`, `entity/waker/clank2`, `entity/waker/coil`, `entity/waker/crank`, `entity/waker/cuckoo`, `entity/waker/gears`, `entity/waker/hammer`, `entity/waker/hands`, `entity/waker/hour`, `entity/waker/hurt1`, `entity/waker/hurt2`, `entity/waker/hurt3`, `entity/waker/jump`, `entity/waker/land`, `entity/waker/mute`, `entity/waker/pulse1`, `entity/waker/pulse2`, `entity/waker/raise`, `entity/waker/ring`, `entity/waker/snore1`, `entity/waker/snore2`, `entity/waker/strike`, `entity/waker/stun`, `entity/waker/wake`, `entity/waker/yawn`
 
 **entity/pillow_owl:** `entity/pillow_owl/ambient1`, `entity/pillow_owl/ambient2`, `entity/pillow_owl/ambient3`, `entity/pillow_owl/death`, `entity/pillow_owl/flap1`, `entity/pillow_owl/flap2`, `entity/pillow_owl/hurt1`, `entity/pillow_owl/hurt2`, `entity/pillow_owl/snore1`, `entity/pillow_owl/snore2`, `entity/pillow_owl/warn`
@@ -82,7 +90,9 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **item/winding_key:** `item/winding_key/use`
 
-**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/waker`
+**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sandman`, `music/waker`
+
+**block/false_awakening:** `block/false_awakening/fix`, `block/false_awakening/locked`, `block/false_awakening/miss`, `block/false_awakening/open`, `block/false_awakening/tick1`, `block/false_awakening/tick2`, `block/false_awakening/wake`
 
 **travel:** `travel/arrive`, `travel/fall`, `travel/rise`
 

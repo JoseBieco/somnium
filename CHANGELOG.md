@@ -1,5 +1,15 @@
 # Histórico
 
+## 2.1.0-alpha.1
+
+**João Pestana**, o primeiro dos chefes novos, para testar a luta. O castelo, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, o pátio se põe com `/place template somnium:sand_court`.
+
+- Um velho de 3,5 blocos com um guarda-chuva e uma ampulheta no peito, que mostra a vida dele.
+- **Areia nos olhos:** cada grão fecha um pouco as pálpebras; o quinto faz você cochilar por 3 segundos. As quatro fontes do pátio lavam o rosto, e quem lava com 3 ou 4 grãos bate 50% mais forte por 10 segundos.
+- **Nove ataques**, cada um com a sua resposta: virar o rosto, dar a volta, subir, passar entre os carneiros, fazer barulho.
+- Não morre: vencido, senta e dorme. A primeira vitória dá 800 de experiência; as seguintes, 250.
+- Música e sons próprios, com legenda em cada ataque.
+
 ## 2.0.0
 
 **Também para NeoForge e Forge:** além do Fabric, o mod tem agora um jar para NeoForge (26.4.1.7-beta ou mais novo) e um para Forge (68.0.2 ou mais novo).

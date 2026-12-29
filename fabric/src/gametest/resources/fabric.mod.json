@@ -86,6 +86,8 @@
             "dev.somnium.test.WakerGameTest",
             "dev.somnium.test.WakerAttackGameTest",
             "dev.somnium.test.DawnRewardGameTest",
+            "dev.somnium.test.SandmanGameTest",
+            "dev.somnium.test.SandmanAttackGameTest",
             "dev.somnium.test.RamRidingGameTest",
             "dev.somnium.test.PillowOwlGameTest",
             "dev.somnium.test.FalseClearingGameTest"
