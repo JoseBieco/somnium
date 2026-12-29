@@ -7,7 +7,8 @@ from estruturas import Model
 
 HALF, WALL, HIGH, FOUNTAIN = 15, 17, 5, 8  # as medidas de CourtLayout.java
 C = WALL + 2  # o meio
-FLOOR, TILE, SOLID, CUT, CARVED = 'mc:smooth_sandstone', 'mc:cut_sandstone', 'mc:sandstone', 'mc:cut_sandstone', 'mc:chiseled_sandstone'
+FLOOR, SOLID, CUT, CARVED, WET = 'mc:smooth_sandstone', 'castle_sand_bricks', 'mc:cut_sandstone', 'molded_castle_sand', 'wet_castle_sand'
+PAIL = 14
 
 
 def court(towers=True):
@@ -45,6 +46,7 @@ def court(towers=True):
             x, z = C + sx * FOUNTAIN, C + sz * FOUNTAIN
             m.fill(x - 1, 1, z - 1, x + 1, 1, z + 1, FLOOR)
             m.set(x, 2, z, 'sand_fountain[water=full]')
+    m.set(C, 1, C - PAIL, 'sand_pail[facing=south,open=false]')
     m.set(C, 1, C, 'sand_hub[facing=south]', {'id': 'somnium:sand_hub'})
     return m
 
@@ -52,8 +54,8 @@ def court(towers=True):
 WIDE, LONG, BACK = 29, 42, 4  # meia largura e meio comprimento da ilha; o meio dela fica 4 ao norte do pátio
 YARD, BALCONY, TOP = 12, 28, 47  # o piso do pátio, a sacada e a ponta da concha
 SHELL = -31  # o eixo da torre-concha
-CREAM, PINK, SHADE, LAMP = 'mc:white_terracotta', 'mc:pink_terracotta', 'mc:sandstone', 'mc:ochre_froglight'
-STEP = 'mc:smooth_sandstone_slab[type=bottom]'
+CREAM, PINK, LAMP, STICK = 'mc:white_terracotta', 'mc:pink_terracotta', 'shell_lamp', 'popsicle_planks'
+STEP = 'castle_sand_brick_slab[type=bottom,waterlogged=false]'
 BUCKETS = ((20, 19, 26, 5.8, 'red'), (-20, 19, 22, 5.8, 'cyan'), (20, -21, 23, 5.8, 'yellow'), (-20, -21, 30, 5.8, 'red'),
            (22, -1, 16, 3.4, None), (-22, -1, 18, 3.4, 'yellow'), (7, 21, 17, 3, 'cyan'), (-7, 21, 17, 3, 'red'))  # x, z, altura, raio e bandeira
 
@@ -62,6 +64,8 @@ class Castle(Model):
     def __init__(self): super().__init__(2 * WIDE + 1, 56, 2 * LONG + 1)
 
     def put(self, x, y, z, block, nbt=None): self.set(x + WIDE, y, z + LONG + BACK, block, nbt)
+
+    def loot(self, x, y, z, name, facing): self.chest(x + WIDE, y, z + LONG + BACK, name, facing)
 
     def at(self, x, y, z): return self.get(x + WIDE, y, z + LONG + BACK)
 
@@ -88,7 +92,12 @@ def beach(t):
         for z in range(-LONG - BACK, LONG - BACK + 1):
             e = ((x / WIDE) ** 4 + ((z + BACK) / LONG) ** 4) ** .25
             if e <= .98: t.put(x, 0, z, 'dense_cloud' if e > .9 + .03 * math.sin(turn(x, z) / 7) else 'mc:smooth_sandstone' if e > .82 else 'mc:sand')
-    t.box(-2, 0, 21, 2, 0, 37, lambda x, y, z: 'mc:birch_planks' if z % 2 else 'mc:stripped_birch_wood')
+    t.box(-2, 0, 21, 2, 0, 37, lambda x, y, z: STICK)
+    for x, z, colour in ((-3, 24, 'red'), (3, 28, 'cyan'), (-3, 32, 'yellow'), (3, 36, 'pink')):  # bandeirinhas de papel na ponte
+        t.box(x, 1, z, x, 3, z, 'mc:birch_fence'); t.put(x, 4, z, f'mc:{colour}_wool')
+    for i in range(9): t.put(7 + i + i // 3, 0, 34 - i - i % 2, WET)  # pegadas que somem no meio
+    for y in range(1, 3): t.disc(y, -11, 31, 1.8 - y * .3, 'mc:light_blue_concrete')  # um balde virado
+    for x, z in ((-7, 28), (12, 33), (-16, 27), (17, 27), (-22, 24), (22, -30), (-19, -34)): t.put(x, 0, z, LAMP); t.put(x + 1, 0, z, CARVED)
 
 
 def body(t):
@@ -180,6 +189,7 @@ def rooms(t):
     t.box(-2, 1, 18, 2, 6, 20, 'air')
     for x in (-3, 3): t.box(x, 1, 20, x, 7, 21, CARVED); t.put(x, 8, 21, LAMP)
     t.box(-3, 7, 21, 3, 7, 21, PINK)
+    for x, colour in ((-2, 'red'), (-1, 'yellow'), (1, 'cyan'), (2, 'pink')): t.put(x, 6, 21, f'mc:{colour}_wool')
     t.box(-5, 1, 10, 5, 7, 18, 'air')
     t.box(-6, 1, 13, -6, 4, 15, 'air')
     t.box(-18, 1, 2, -7, 10, 18, 'air')  # Salão dos Baldes
@@ -198,10 +208,47 @@ def rooms(t):
         for x in range(x0 + 1, x1 + 1, 5):
             for z in range(z0 + 2, z1, 5): t.put(x, y, z, LAMP)
     for cx, cz, r, high, colour in ((-14, 12, 3, 7, 'red'), (-10, 6, 2, 4, 'cyan')):  # os baldes virados
-        for y in range(1, high + 1): t.disc(y, cx, cz, r + (.7 if y == 1 else 0) - y * .06, f'mc:{colour}_concrete', r - 1.4 if y < high else -1)
+        for y in range(1, high + 1): t.disc(y, cx, cz, r + (.7 if y == 1 else 0) - y * .06, 'mc:white_concrete' if y in (1, high - 1) else f'mc:{colour}_concrete', r - 1.4 if y < high else -1)
     t.box(-12, 1, 12, -10, 2, 12, 'air')
-    for i, (x, z, colour) in enumerate(((-15, -2, 'red'), (-10, -4, 'light_blue'), (-15, -7, 'yellow'), (-10, -9, 'lime'), (-15, -12, 'magenta'), (-10, -14, 'orange'), (-15, -16, 'black'))):
-        t.disc(9, x, z, 2, f'mc:{colour}_wool'); t.put(x, 10, z, f'mc:{colour}_wool'); t.box(x, 7, z, x, 8, z, 'mc:birch_fence')
+    # alguém morou no balde vermelho: cama, vela, janelinhas e o baú
+    for i, part in enumerate(('foot', 'head')): t.put(-15, 1, 12 + i, f'nightmare_bed[facing=south,part={part}]')
+    t.loot(-13, 1, 13, 'sand_castle_common', 'west'); t.put(-14, 1, 13, 'mc:pink_carpet')
+    for x, z in ((-14, 9), (-14, 15), (-17, 12)): t.put(x, 3, z, 'mc:orange_stained_glass')
+    t.put(-14, 6, 12, 'mc:lantern[hanging=true,waterlogged=false]'); t.put(-14, 7, 12, LAMP); t.put(-10, 4, 6, LAMP)
+    t.disc(1, -17, 5, 1.6, 'mc:yellow_concrete'); t.disc(2, -17, 5, 1.2, 'mc:yellow_concrete')
+    # Galeria: um sonho pintado dentro de cada guarda-chuva; o último, sobre a saída, é preto
+    dreams = 0
+    for z in (-1, -5, -9, -13, -17):
+        for x in (-16, -12, -8):
+            black = (x, z) == (-8, -9)
+            for half, y in (('lower', 7), ('upper', 8)): t.put(x, y, z, f'gallery_parasol[dream={4 if black else dreams % 4},half={half}]')
+            dreams += not black
+    for z in range(-17, 0, 4): t.put(-19, 4, z, LAMP)
+    # Depósito: estantes de potes com sonhos de areia; o do Relojoeiro está vazio
+    colours = ('pink', 'light_blue', 'yellow', 'lime', 'purple', 'orange', 'white', 'cyan')
+    for x, z0, z1 in ((-3, -5, 6), (4, -14, 6)):
+        t.box(x, 1, z0, x, 1, z1, STICK); t.box(x, 3, z0, x, 3, z1, STICK); t.box(x, 5, z0, x, 5, z1, STICK)
+        for z in range(z0, z1 + 1):
+            for y in (2, 4): t.put(x, y, z, (LAMP if y == 4 else STICK) if (z - z0) % 4 == 0 else f'mc:{colours[(z * 3 + y + x) % 8]}_stained_glass')
+    t.put(4, 2, -4, 'mc:glass')
+    for z, name in ((5, 'sheep'), (1, 'kite'), (-4, 'watchmaker'), (-9, 'snow')):
+        lines = [{'text': ''}, {'translate': 'somnium.sand_castle.jar.' + name}, {'text': ''}, {'text': ''}]
+        t.put(3, 3, z, 'mc:birch_wall_sign[facing=west,waterlogged=false]', {'id': 'minecraft:sign', 'front_text': {'messages': lines, 'color': 'brown'}, 'is_waxed': 1})
+    t.loot(7, 1, -16, 'sand_castle_rare', 'south')
+    for x, z in ((-4, 7), (7, 7), (-4, -16)): t.put(x, 1, z, 'mc:barrel[facing=up,open=false]')
+
+
+def slide(t):
+    """Do terraço do portão à praia dos fundos, por baixo da crista da concha. Só se desce."""
+    t.box(9, YARD + 1, -22, 13, YARD + 2, -22, 'air'); t.put(10, YARD + 1, -21, 'air')
+    for x in (10, 11): t.put(x, YARD, -23, PINK); t.put(x, YARD + 1, -23, PINK)
+    for i in range(12):
+        z, y = -23 - i, YARD - i
+        for x in (12, 13):
+            if y > 1: t.box(x, 1, z, x, y - 1, z, SOLID)
+            t.put(x, y, z, 'castle_slide[facing=north]')
+            for up in range(1, 4): t.put(x, y + up, z, 'air')
+        for x in (11, 14): t.box(x, 1, z, x, y, z, SOLID); t.put(x, y + 1, z, PINK)
 
 
 def spade(t):
@@ -216,7 +263,7 @@ def castle():
     t = Castle()
     beach(t); body(t)
     for b in BUCKETS: bucket(t, *b)
-    shell(t); climb(t); rooms(t); spade(t)
+    shell(t); climb(t); rooms(t); slide(t); spade(t)
     return t
 
 

@@ -179,6 +179,7 @@ public final class SomniumSounds {
         "item.winding_key.use",
         "block.alarm_clock.ring",
         "block.dawn_chest.open",
+        "block.sand_pail.open",
         "entity.pillow_owl.ambient",
         "entity.pillow_owl.snore",
         "entity.pillow_owl.warn",
@@ -188,6 +189,7 @@ public final class SomniumSounds {
         "block.plush.squeak",
         "block.plush.bogeyman",
         "block.plush.waker",
+        "block.plush.sandman",
         "block.plush.weaver",
         "block.plush.ram",
         "block.plush.owl",
@@ -195,7 +197,7 @@ public final class SomniumSounds {
         "block.false_awakening.wake", "block.false_awakening.fix", "block.false_awakening.miss", "block.false_awakening.open", "block.false_awakening.locked", "block.false_awakening.tick",
         "travel.fall", "travel.rise", "travel.arrive",
         "music.waker",
-        "music.dawn_tower",
+        "music.dawn_tower", "music.sand_castle",
         "music.manor",
     };
     private static final Map<String, SoundEvent> EVENTS = new HashMap<>();

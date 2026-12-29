@@ -27,7 +27,9 @@ public final class BossMusic {
     public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
     /** No Casarão, fora da luta. */
     public static final Music MANOR = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.manor")), 300, 600, true);
-    private static final double TOWER_REACH = 28;
+    /** No Castelo, com ele dormindo. */
+    public static final Music CASTLE = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.sand_castle")), 600, 1800, true);
+    private static final double TOWER_REACH = 28, CASTLE_REACH = 42;
     /** Os cantos da casa a partir da caixa de música do Quarto, que na planta fica em 24, 19, 29. O jardim fica de fora. */
     private static final Vec3i MANOR_LOW = new Vec3i(-23, -19, -24), MANOR_HIGH = new Vec3i(23, 39, 15);
     private static final int MANOR_CHUNKS = 3;
@@ -39,7 +41,8 @@ public final class BossMusic {
     public static @Nullable Music pick(Minecraft mc, @Nullable Music normal) { 
         if (Hush.on(mc.player)) return null;
         Music fight = fight(mc);
-        if (fight == null && isAtTower(mc)) return TOWER;
+        if (fight == null && isNear(mc, Waker.class, TOWER_REACH)) return TOWER;
+        if (fight == null && isNear(mc, Sandman.class, CASTLE_REACH)) return CASTLE;
         AABB manor = fight == null ? manor(mc) : null;
         if (manor != null) {
             // Quem ficou nos outros cômodos não vê a barra, mas a luta é na mesma casa.
@@ -48,7 +51,7 @@ public final class BossMusic {
             mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
             return null;
         }
-        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, TOWER).anyMatch(mc.getMusicManager()::isPlayingMusic));
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, TOWER, CASTLE).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
     /** A barra diz que há luta; quem está à vista diz com quem. */
@@ -62,10 +65,10 @@ public final class BossMusic {
         return mc.level.dimension() == Somnium.INSOMNIA_PLANE ? WEAVER : null;
     }
 
-    /** Ele dorme no alto da Torre, e o jogo o mostra a quem está em qualquer andar. */
-    private static boolean isAtTower(Minecraft mc) {
+    /** O chefe dorme no alto do lugar dele, e o jogo o mostra a quem está em qualquer andar. */
+    private static boolean isNear(Minecraft mc, Class<?> boss, double reach) {
         if (mc.level == null || mc.player == null) return false;
-        for (var entity : mc.level.entitiesForRendering()) if (entity instanceof Waker boss && boss.position().subtract(mc.player.position()).horizontalDistance() < TOWER_REACH) return true;
+        for (var entity : mc.level.entitiesForRendering()) if (boss.isInstance(entity) && entity.position().subtract(mc.player.position()).horizontalDistance() < reach) return true;
         return false;
     }
 

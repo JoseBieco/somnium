@@ -1760,6 +1760,24 @@ def sandman_nap(rng, i):
     return room(out, 2, .4, 3600)
 
 
+@sound('block/plush/sandman')
+def plush_sandman(rng, i):
+    out = silence(1.5)
+    put(out, 0, swell(hum(((69, .2), (76, .3), (62, .7)), rng), .6), .7)
+    put(out, .9, shaped(pour(rng, .5), .1), .3)
+    return toy(rng, out, high=700, low=420)
+
+
+@sound('block/sand_pail/open')
+def sand_pail_open(rng, i):
+    """Plástico oco que tomba e a areia que escorre."""
+    out = silence(2)
+    for k, gain in ((0, 1), (.22, .5), (.36, .25)): put(out, k, struck(240, ((1, 1, 16), (2.3, .5, 22)), .3, rng), .7 * gain)
+    put(out, .1, shaped(pour(rng, 1.4), .15), .5)
+    for k, n in enumerate((76, 81, 84)): put(out, .5 + .1 * k, struck(freq(n), BOX, 1.1, soft=.002), .4)
+    return room(out, 1.2, .25, 5200)
+
+
 @sound('entity/sandman/scoop')
 def sandman_scoop(rng, i): return shaped(pour(rng, .7, 1400, 6000), .4)
 

@@ -75,6 +75,19 @@
     "somnium:false_window",
     "somnium:false_bed",
     "somnium:false_door",
-    "somnium:false_chest"
+    "somnium:false_chest",
+    "somnium:castle_sand_bricks",
+    "somnium:castle_sand_brick_stairs",
+    "somnium:castle_sand_brick_slab",
+    "somnium:castle_sand_brick_wall",
+    "somnium:molded_castle_sand",
+    "somnium:wet_castle_sand",
+    "somnium:shell_lamp",
+    "somnium:castle_slide",
+    "somnium:popsicle_planks",
+    "somnium:sand_pail",
+    "somnium:painted_parasol",
+    "somnium:sandman_plush",
+    "somnium:sandman_nightcap"
   ]
 }

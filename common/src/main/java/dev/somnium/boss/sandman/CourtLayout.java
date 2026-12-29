@@ -14,6 +14,8 @@ import net.minecraft.world.phys.Vec3;
 public final class CourtLayout {
     public static final double HALF = 15.5, BOSS_HALF = 13.5;
     private static final double HEADROOM = 14;
+    /** A quantos blocos da Ampulheta fica o baldinho, do lado contrário ao portão. */
+    public static final int PAIL = 14;
     private static final int BEHIND = 4, F = SandmanRules.FOUNTAIN;
     /** As bacias ficam um bloco acima da borda de cada fonte. */
     private static final List<Vec3i> FOUNTAINS = List.of(new Vec3i(-F, 1, -F), new Vec3i(F, 1, -F), new Vec3i(-F, 1, F), new Vec3i(F, 1, F));

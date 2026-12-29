@@ -150,6 +150,7 @@ final class StructureSite {
                 if (free(plane, at.above(2))) next.add(to.above());
                 for (int drop = 1; drop <= 3 && free(plane, to) && free(plane, to.above()) && free(plane, to.below(drop)); drop++) next.add(to.below(drop));
             }
+            next.removeIf(to -> to.getY() > at.getY() && plane.getBlockState(to.below()).is(dev.somnium.registry.SomniumBlocks.CASTLE_SLIDE)); // o escorregador empurra para baixo
             for (BlockPos to : next) if (limits.isInside(to) && free(plane, to) && free(plane, to.above()) && (stands(plane, to) || climbs(plane, to)) && seen.add(to)) queue.add(to);
         }
         return seen;

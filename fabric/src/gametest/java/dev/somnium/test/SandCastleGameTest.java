@@ -25,7 +25,7 @@ public class SandCastleGameTest {
     private static final String ID = "sand_castle";
     private static final int YARD = 12;
     private static final List<Spot> PATH = List.of(new Spot("portão", 0, 1, 17), new Spot("Salão dos Baldes", -8, 1, 15), new Spot("dentro do balde", -14, 1, 12), new Spot("Galeria", -12, 1, -10), new Spot("Depósito", 2, 1, 0),
-        new Spot("pé da concha", 0, 1, -24), new Spot("sacada", 0, 29, -22), new Spot("terraço", 0, 13, -18), new Spot("pátio", 0, 13, 5), new Spot("fim do atalho", 11, 1, -19));
+        new Spot("pé da concha", 0, 1, -24), new Spot("sacada", 0, 29, -22), new Spot("terraço", 0, 13, -18), new Spot("pátio", 0, 13, 5), new Spot("fim do atalho", 11, 1, -19), new Spot("alto do escorregador", 12, 13, -22), new Spot("meio do escorregador", 13, 7, -29));
 
     private record Spot(String name, int x, int y, int z) {}
 
@@ -53,7 +53,10 @@ public class SandCastleGameTest {
             var hub = StructureSite.find(plane, start, SomniumBlocks.SAND_HUB);
             boolean owner = hub.equals(List.of(at(start, 0, YARD + 1, 0))) && plane.getBlockEntity(hub.getFirst()) instanceof SandHubBlockEntity box && at(start, 0, YARD + 1, 0).relative(box.gate(), 18).equals(at(start, 0, YARD + 1, -18))
                 && dev.somnium.boss.sandman.CourtLayout.fountains(hub.getFirst()).stream().allMatch(pos -> plane.getBlockState(pos).is(SomniumBlocks.SAND_FOUNTAIN));
+            var hidden = StructureSite.find(plane, start, state -> state.is(net.minecraft.world.level.block.Blocks.CHEST) || state.is(SomniumBlocks.NIGHTMARE_BED)).stream().filter(pos -> !StructureSite.reaches(walked, pos)).toList();
+            boolean pail = plane.getBlockState(at(start, 0, YARD + 1, dev.somnium.boss.sandman.CourtLayout.PAIL)).is(SomniumBlocks.SAND_PAIL);
             StructureSite.release(plane, start);
+            helper.assertTrue(hidden.isEmpty() && pail, Rotation.values()[i] + ": não se alcança " + hidden + ", baldinho no lugar: " + pail);
             helper.assertTrue(missed.isEmpty(), Rotation.values()[i] + ": não se chega a " + missed + ", de " + walked.size() + " lugares");
             helper.assertTrue(!skipped, Rotation.values()[i] + ": dá para chegar ao pátio sem passar pela sacada");
             helper.assertTrue(owner, Rotation.values()[i] + ": Ampulheta em " + hub + ", ou o portão e as fontes fora do lugar");

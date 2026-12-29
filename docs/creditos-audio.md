@@ -54,7 +54,7 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **block/dawn_chest:** `block/dawn_chest/open`
 
-**block/plush:** `block/plush/bogeyman`, `block/plush/owl`, `block/plush/ram`, `block/plush/sentinel`, `block/plush/squeak`, `block/plush/waker`, `block/plush/weaver`
+**block/plush:** `block/plush/bogeyman`, `block/plush/owl`, `block/plush/ram`, `block/plush/sentinel`, `block/plush/squeak`, `block/plush/sandman`, `block/plush/waker`, `block/plush/weaver`
 
 **entity/bogeyman:** `entity/bogeyman/blow`, `entity/bogeyman/breath`, `entity/bogeyman/ceiling`, `entity/bogeyman/climb`, `entity/bogeyman/death`, `entity/bogeyman/fall`, `entity/bogeyman/giggle`, `entity/bogeyman/grab`, `entity/bogeyman/grab_warn`, `entity/bogeyman/hands`, `entity/bogeyman/hangers`, `entity/bogeyman/hurt1`, `entity/bogeyman/hurt2`, `entity/bogeyman/hurt3`, `entity/bogeyman/jack`, `entity/bogeyman/jingle`, `entity/bogeyman/leap`, `entity/bogeyman/lunge`, `entity/bogeyman/peek`, `entity/bogeyman/reach`, `entity/bogeyman/seek`, `entity/bogeyman/slip`, `entity/bogeyman/step1`, `entity/bogeyman/step2`, `entity/bogeyman/step3`, `entity/bogeyman/sweep`, `entity/bogeyman/swipe`, `entity/bogeyman/throw`, `entity/bogeyman/trapped`
 
@@ -67,6 +67,8 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 **block/sand_hub:** `block/sand_hub/turn`
 
 **block/sand_fountain:** `block/sand_fountain/dig1`, `block/sand_fountain/dig2`, `block/sand_fountain/wash`
+
+**block/sand_pail:** `block/sand_pail/open`
 
 **entity/waker:** `entity/waker/alarm`, `entity/waker/beat`, `entity/waker/clank1`, `entity/waker/clank2`, `entity/waker/coil`, `entity/waker/crank`, `entity/waker/cuckoo`, `entity/waker/gears`, `entity/waker/hammer`, `entity/waker/hands`, `entity/waker/hour`, `entity/waker/hurt1`, `entity/waker/hurt2`, `entity/waker/hurt3`, `entity/waker/jump`, `entity/waker/land`, `entity/waker/mute`, `entity/waker/pulse1`, `entity/waker/pulse2`, `entity/waker/raise`, `entity/waker/ring`, `entity/waker/snore1`, `entity/waker/snore2`, `entity/waker/strike`, `entity/waker/stun`, `entity/waker/wake`, `entity/waker/yawn`
 
@@ -90,7 +92,7 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **item/winding_key:** `item/winding_key/use`
 
-**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sandman`, `music/waker`
+**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sand_castle`, `music/sandman`, `music/waker`
 
 **block/false_awakening:** `block/false_awakening/fix`, `block/false_awakening/locked`, `block/false_awakening/miss`, `block/false_awakening/open`, `block/false_awakening/tick1`, `block/false_awakening/tick2`, `block/false_awakening/wake`
 

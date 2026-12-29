@@ -13,6 +13,8 @@ import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
+import dev.somnium.registry.SomniumTriggers;
+import dev.somnium.block.SandPailBlock;
 import dev.somnium.travel.SomniumSavedData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +42,7 @@ public class SandHubBlockEntity extends BossHost {
     public static final int FIRST_EXPERIENCE = 800, NEXT_EXPERIENCE = 250;
     /** Entre a pergunta e a segunda virada: nem o mesmo clique, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
-    private static final int EFFECT_TICKS = 40, NEAR = 17, DIG_GAP = 10;
+    private static final int EFFECT_TICKS = 40, NEAR = 17, DIG_GAP = 10, GLITTER_TICKS = 10;
     private static final double HEARING = 32, BELOW = 1;
 
     /** Quem cava o quê: quando começou e quando foi o último toque. */
@@ -126,6 +128,7 @@ public class SandHubBlockEntity extends BossHost {
                 restart(level, pos, fountain.getBlock(), SandmanRules.FOUNTAIN_TICKS);
                 level.playSound(null, pos, SomniumSounds.of("block.sand_fountain.wash"), SoundSource.BLOCKS, 1.5F, 1);
                 level.sendParticles(ParticleTypes.SPLASH, player.getX(), player.getEyeY(), player.getZ(), 30, 0.3, 0.2, 0.3, 0.1);
+                if (washed == SandmanRules.CLEAR_SIGHT_GRAINS) SomniumTriggers.CLEAR_SIGHT.trigger(player);
                 if (washed >= SandmanRules.CLEAR_GRAINS) player.addEffect(new MobEffectInstance(SomniumEffects.CLEAR_EYES, SandmanRules.CLEAR_TICKS, 0, true, true, true));
             }
         }
@@ -166,12 +169,30 @@ public class SandHubBlockEntity extends BossHost {
         fighters.clear();
     }
 
-    // shortcut: toda vitória conta como a primeira, e ninguém a gasta antes de os prêmios existirem; gravar quando o castelo chegar (Entrega 19).
     @Override
-    protected boolean markVictory(SomniumSavedData data, UUID player) { return true; }
+    protected boolean markVictory(SomniumSavedData data, UUID player) { return data.markSandmanVictory(player); }
 
     @Override
-    protected void celebrate(ServerPlayer player) {}
+    protected void celebrate(ServerPlayer player) { SomniumTriggers.SANDMAN_DEFEATED.trigger(player); }
+
+    private BlockPos pail() { return worldPosition.relative(gate().getOpposite(), CourtLayout.PAIL); }
+
+    @Override
+    public boolean claim(ServerPlayer player) {
+        if (!super.claim(player)) return false;
+        level.playSound(null, pail(), SomniumSounds.of("block.sand_pail.open"), SoundSource.BLOCKS, 1.5F, 1);
+        return true;
+    }
+
+    /** O baldinho fica tombado enquanto alguém não veio buscar a parte dele. */
+    private void tendPail(ServerLevel level) {
+        BlockPos pail = pail();
+        BlockState state = level.getBlockState(pail);
+        if (!state.is(SomniumBlocks.SAND_PAIL)) return;
+        boolean open = !rewards.isEmpty() && !isFighting();
+        if (state.getValue(SandPailBlock.OPEN) != open) level.setBlockAndUpdate(pail, state.setValue(SandPailBlock.OPEN, open));
+        if (open && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, pail.getX() + 0.5, pail.getY() + 1, pail.getZ() + 0.5, 4, 0.6, 0.3, 0.6, 0);
+    }
 
     private void reset(State next) {
         if (!(level instanceof ServerLevel server)) return;
@@ -197,6 +218,7 @@ public class SandHubBlockEntity extends BossHost {
         }
         if (!reached && !players().isEmpty()) openShortcut(level);
         tickRest(level);
+        tendPail(level);
         if (!isFighting()) return;
         enlist();
         eyes.keySet().removeIf(id -> level.getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer player && player.isDeadOrDying());

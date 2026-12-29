@@ -172,7 +172,9 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
-    public static Block SAND_HUB, SAND_FOUNTAIN, SAND_SPIRE;
+    public static Block SAND_HUB, SAND_FOUNTAIN, SAND_SPIRE, SAND_PAIL, CASTLE_SLIDE;
+    public static Block CASTLE_SAND_BRICKS, CASTLE_SAND_BRICK_STAIRS, CASTLE_SAND_BRICK_SLAB, CASTLE_SAND_BRICK_WALL, MOLDED_CASTLE_SAND, WET_CASTLE_SAND, SHELL_LAMP, POPSICLE_PLANKS;
+    public static Block PAINTED_PARASOL, GALLERY_PARASOL, SANDMAN_NIGHTCAP, SANDMAN_PLUSH;
     public static BlockEntityType<dev.somnium.boss.sandman.SandHubBlockEntity> SAND_HUB_ENTITY;
 
     /** Torre da Alvorada. */
@@ -319,6 +321,20 @@ public final class SomniumBlocks {
         SAND_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("sand_hub"), () -> new BlockEntityType<>(dev.somnium.boss.sandman.SandHubBlockEntity::new, Set.of(SAND_HUB)));
         SAND_FOUNTAIN = block(registrar, "sand_fountain", dev.somnium.block.SandFountainBlock::new, arena().mapColor(MapColor.SAND).noOcclusion());
         SAND_SPIRE = block(registrar, "sand_spire", dev.somnium.block.SandSpireBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.6F).sound(BlockSoundSets.SAND).noLootTable().pushReaction(PushReaction.POPPED));
+        SAND_PAIL = block(registrar, "sand_pail", dev.somnium.block.SandPailBlock::new, arena().mapColor(MapColor.COLOR_RED).sound(BlockSoundSets.WOOD).noOcclusion());
+        CASTLE_SLIDE = block(registrar, "castle_slide", dev.somnium.block.SandSlideBlock::new, castle().mapColor(MapColor.DIRT).noLootTable().noOcclusion());
+        CASTLE_SAND_BRICKS = withItem(registrar, "castle_sand_bricks", Block::new, castle());
+        CASTLE_SAND_BRICK_STAIRS = withItem(registrar, "castle_sand_brick_stairs", p -> new StairBlock(CASTLE_SAND_BRICKS.defaultBlockState(), p) {}, castle());
+        CASTLE_SAND_BRICK_SLAB = withItem(registrar, "castle_sand_brick_slab", SlabBlock::new, castle());
+        CASTLE_SAND_BRICK_WALL = withItem(registrar, "castle_sand_brick_wall", WallBlock::new, castle().forceSolidOn());
+        MOLDED_CASTLE_SAND = withItem(registrar, "molded_castle_sand", Block::new, castle());
+        WET_CASTLE_SAND = withItem(registrar, "wet_castle_sand", Block::new, castle().mapColor(MapColor.DIRT));
+        SHELL_LAMP = withItem(registrar, "shell_lamp", Block::new, castle().mapColor(MapColor.COLOR_PINK).lightLevel(state -> 15));
+        POPSICLE_PLANKS = withItem(registrar, "popsicle_planks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava());
+        PAINTED_PARASOL = withItem(registrar, "painted_parasol", dev.somnium.block.ParasolBlock::new, plush(MapColor.COLOR_BLUE), SomniumItems.described("block.somnium.painted_parasol", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
+        GALLERY_PARASOL = block(registrar, "gallery_parasol", dev.somnium.block.ParasolBlock::new, arena().mapColor(MapColor.COLOR_BLUE).sound(BlockSoundSets.WOOL).noOcclusion());
+        SANDMAN_NIGHTCAP = withItem(registrar, "sandman_nightcap", properties -> new PlushBlock(PlushBlock.HOOD, "sandman", properties), plush(MapColor.COLOR_BLUE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+        SANDMAN_PLUSH = withItem(registrar, "sandman_plush", properties -> new dev.somnium.block.SandmanPlushBlock(properties), plush(MapColor.COLOR_BLUE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
         DAWN_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("dawn_hub"), () -> new BlockEntityType<>(dev.somnium.boss.waker.DawnHubBlockEntity::new, Set.of(DAWN_HUB)));
 
         DAWN_CHEST = block(registrar, "dawn_chest", dev.somnium.block.DawnChestBlock::new, arena().mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.WOOD).noOcclusion());
@@ -391,6 +407,9 @@ public final class SomniumBlocks {
     private static BlockBehaviour.Properties brass() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(BlockSoundSets.COPPER);
     }
+
+    /** Areia que não cai. */
+    private static BlockBehaviour.Properties castle() { return BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.8F).sound(BlockSoundSets.SAND); }
 
     /** Nada quebra a arena, e ela não vira item. */
     private static BlockBehaviour.Properties arena() {

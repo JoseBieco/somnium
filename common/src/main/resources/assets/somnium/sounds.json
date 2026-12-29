@@ -1364,5 +1364,25 @@
         "stream": true
       }
     ]
+  },
+  "block.plush.sandman": {
+    "subtitle": "subtitles.somnium.plush.sandman",
+    "sounds": [
+      "somnium:block/plush/sandman"
+    ]
+  },
+  "block.sand_pail.open": {
+    "subtitle": "subtitles.somnium.sand_pail.open",
+    "sounds": [
+      "somnium:block/sand_pail/open"
+    ]
+  },
+  "music.sand_castle": {
+    "sounds": [
+      {
+        "name": "somnium:music/sand_castle",
+        "stream": true
+      }
+    ]
   }
 }

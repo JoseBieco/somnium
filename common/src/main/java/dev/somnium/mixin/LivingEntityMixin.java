@@ -5,6 +5,7 @@ import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.travel.Rewind;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -12,6 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,8 +50,14 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
     private float somnium$armor(float damage, DamageSource source) {
         LivingEntity self = (LivingEntity) (Object) this;
+        // Qualquer golpe acorda quem o Saco de Areia adormeceu; o de alguém dói o dobro.
+        if (self instanceof Mob && self.removeEffect(SomniumEffects.NAP) && source.getEntity() != null) damage *= 2;
         return OreGear.protect(self, source, WakefulnessItems.protect(self, source, damage));
     }
+
+    /** Adormecido pelo Saco de Areia. O cochilo dos jogadores tem regra própria. */
+    @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
+    private boolean somnium$asleep(boolean immobile) { return immobile || (Object) this instanceof Mob mob && mob.hasEffect(SomniumEffects.NAP); }
 
     /** Antes do Totem, que assim continua na mão. */
     @Inject(method = "checkTotemDeathProtection", at = @At("HEAD"), cancellable = true)

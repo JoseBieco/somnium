@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class AdvancementGameTest {
     private static final List<String> ALL = List.of("root", "shortcut", "no_fall", "overworld_peace", "cloud_maestro", "dont_blink", "first_crystal", "spectral_awakening", "back_in_time", "to_the_dial", "wake_nightmare", "broken_illusion", "insomnia_end", "lord_of_time", "first_lunarite", "against_the_current", "truce", "black_sheep", "no_monsters",
-        "dear_diary", "last_page", "rude_awakening", "five_more_minutes", "still_dreaming", "counting_sheep");
+        "dear_diary", "last_page", "rude_awakening", "five_more_minutes", "still_dreaming", "counting_sheep", "sweet_dreams", "clear_sight");
 
     /** O primeiro Cristal rende a conquista e mostra tudo o que se faz com ele. */
     @GameTest

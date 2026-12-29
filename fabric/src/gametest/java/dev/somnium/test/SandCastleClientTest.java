@@ -48,12 +48,34 @@ public class SandCastleClientTest implements FabricClientGameTest {
             shot("costas", -34, 26, -62, 0, 18, -20);
             shot("portao", 0, 2, 17, -8, 3, 13);
             shot("baldes", -8, 3, 16, -14, 4, 9);
-            shot("galeria", -12, 2, 0, -13, 7, -12);
-            shot("deposito", 6, 3, 7, 0, 3, -12);
+            shot("balde", -11, 1, 12, -15, 2, 13);
+            shot("galeria", -12, 2, -3, -13, 8, -12);
+            shot("teto", -12, 1, -7, -10, 9, -9);
+            shot("praia", -8, 3, 38, -2, 3, 22);
+            shot("escorregador", 9, 5, -43, 12, 5, -28);
+            shot("patio", 0, 15, -6, 0, 14, 14);
+            shot("deposito", 0, 2, 7, 3, 3, -5);
             shot("concha", 0, 2, -25, -4, 6, -31);
             shot("sacada", 0, 30, -21, 0, 13, 2);
             shot("terraco", -6, 14, -20, 2, 15, -12);
             shot("descida", -14, 24, -20, 0, 18, -31);
+            world.getServer().runOnServer(server -> {
+                ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
+                BlockPos pail = at(3, 13, 13); // o do pátio se fecharia sozinho
+                plane.setBlockAndUpdate(pail, plane.getBlockState(at(0, 13, 14)).setValue(dev.somnium.block.SandPailBlock.OPEN, true));
+                var south = castle.door().rotate(net.minecraft.core.Direction.NORTH);
+                plane.setBlockAndUpdate(at(-4, 13, 12), SomniumBlocks.SANDMAN_PLUSH.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, south));
+                plane.setBlockAndUpdate(at(-3, 13, 12), SomniumBlocks.SANDMAN_NIGHTCAP.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, south));
+                var parasol = SomniumBlocks.PAINTED_PARASOL.defaultBlockState().setValue(dev.somnium.block.ParasolBlock.DREAM, 1);
+                plane.setBlock(at(8, 13, 12), parasol, 2);
+                plane.setBlock(at(8, 14, 12), parasol.setValue(dev.somnium.block.ParasolBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
+                var stand = new net.minecraft.world.entity.decoration.ArmorStand(plane, at(-6, 13, 12).getX() + 0.5, at(-6, 13, 12).getY(), at(-6, 13, 12).getZ() + 0.5);
+                stand.setYRot(south.toYRot());
+                stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(SomniumBlocks.SANDMAN_NIGHTCAP));
+                plane.addFreshEntity(stand);
+            });
+            shot("premios", 0, 14, 7, 0, 13, 13);
+            shot("chapeu", -5, 13, 9, -5, 14, 12);
             world.getServer().runOnServer(server -> {
                 ServerLevel plane = server.getLevel(Somnium.INSOMNIA_PLANE);
                 int strays = 0;

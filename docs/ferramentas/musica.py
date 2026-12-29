@@ -450,7 +450,26 @@ def sandman():
     return master(mix.finish(1.8, 4000), -22.5)
 
 
-TRACKS = {'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+def sand_castle():
+    """O Castelo antes da luta: a mesma cantiga, devagar, com o mar de nuvens indo e vindo."""
+    rng, beat, bars = np.random.default_rng(43), 60 / 84, 40
+    length = bars * 3 * beat + 6
+    mix = Mix(length)
+    for k in range(int(length / 7)):  # cada onda chega e se desfaz
+        t = times(6)
+        mix.add(k * 7 + rng.uniform(0, .8), band(rng.normal(size=len(t)), 300, 2400) * np.sin(np.pi * np.minimum(1, t / 6)) ** 2, .05, -.4 if k % 2 else .4, .5)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, DUNE[bar % 8], CRADLE[bar % 8]
+        if bar % 2 == 0: mix.add(at, pad((root + 12, a, b), 7 * beat, rng, 800), .26, -.1, .6)
+        mix.add(at, felt(root + 12), .16, -.2, .5)
+        for k, note in ((1, b), (2, c)): mix.add(at + k * beat, felt(note), .08, .2, .5)
+        if bar >= 4 and bar % 16 < 14:
+            for start, note, _ in phrase: mix.add(at + start * beat + rng.uniform(0, .02), box(note, 3) if bar >= 20 else felt(note - 12), .22, .15, .6)
+        if bar >= 20 and bar % 4 == 1: mix.add(at, breath(phrase[0][1] - 12, 3 * beat, rng), .07, .3, .6)
+    return master(mix.finish(2.4, 3600), -24)
+
+
+TRACKS = {'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

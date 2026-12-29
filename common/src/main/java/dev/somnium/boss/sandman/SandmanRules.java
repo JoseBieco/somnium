@@ -10,7 +10,7 @@ public final class SandmanRules {
     public enum Attack { HANDFUL, LUNGE, SPIN, CASTLES, TIDE, WHIRL, SHEEP, LULLABY, BURY }
 
     /** O quinto grão derruba. Com 3 ou mais, lavar o rosto rende Olhos Limpos. */
-    public static final int NAP_GRAINS = 5, CLEAR_GRAINS = 3;
+    public static final int NAP_GRAINS = 5, CLEAR_GRAINS = 3, CLEAR_SIGHT_GRAINS = 4;
     public static final int NAP_TICKS = 60, CLEAR_TICKS = 200, HELMET_TICKS = 200, FOUNTAIN_TICKS = 400, SPIRE_TICKS = 200;
     /** Quanto antes os avisos do chão aparecem para quem tem os olhos limpos. */
     public static final int EARLY = 10;

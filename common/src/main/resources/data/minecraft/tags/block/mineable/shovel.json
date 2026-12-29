@@ -2,6 +2,14 @@
   "values": [
     "somnium:dream_grass_block",
     "somnium:dream_dirt",
-    "somnium:time_sand"
+    "somnium:time_sand",
+    "somnium:castle_sand_bricks",
+    "somnium:castle_sand_brick_stairs",
+    "somnium:castle_sand_brick_slab",
+    "somnium:castle_sand_brick_wall",
+    "somnium:molded_castle_sand",
+    "somnium:wet_castle_sand",
+    "somnium:shell_lamp",
+    "somnium:castle_slide"
   ]
 }

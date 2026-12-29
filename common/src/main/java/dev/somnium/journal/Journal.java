@@ -51,7 +51,8 @@ public final class Journal {
             "paralysis_crypt", "locked_room", "wardrobe_manor", "fallen_hand", "inverted_pendulum_tower", "broken_dial"),
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver"),
         // No fim: o registro guarda a posição da última página, e as antigas não podem mudar de lugar.
-        pages(Kind.PLACE, false, "false_clearing", "sand_castle")).flatMap(Function.identity()).toList();
+        pages(Kind.PLACE, false, "false_clearing", "sand_castle"),
+        pages(Kind.BOSS, false, "sandman")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;
@@ -208,6 +209,10 @@ public final class Journal {
         if (data.hasBeatenWaker(player.getUUID())) {
             recall(player, SomniumEntities.WAKER);
             SomniumTriggers.WAKER_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenSandman(player.getUUID())) {
+            recall(player, SomniumEntities.SANDMAN);
+            SomniumTriggers.SANDMAN_DEFEATED.trigger(player);
         }
         checkComplete(player);
     }
