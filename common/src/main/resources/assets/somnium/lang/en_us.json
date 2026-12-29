@@ -693,5 +693,6 @@
   "effect.somnium.crossing": "Crossing",
   "subtitles.somnium.travel.fall": "You fall asleep",
   "subtitles.somnium.travel.rise": "You start to wake",
-  "subtitles.somnium.travel.arrive": "You open your eyes in the Plane"
+  "subtitles.somnium.travel.arrive": "You open your eyes in the Plane",
+  "effect.somnium.sand_in_eyes": "Sand in the Eyes"
 }

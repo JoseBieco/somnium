@@ -20,6 +20,9 @@ public final class SomniumEffects {
     /** Não faz nada: conta à tela que a pessoa atravessa entre a Superfície e o Plano. O nível é {@link dev.somnium.travel.DreamTransitions#WAKING} e {@link dev.somnium.travel.DreamTransitions#LANDED}. */
     public static Holder<MobEffect> CROSSING;
 
+    /** Não faz nada: conta à tela quantos grãos de areia há nos olhos. O nível é um a menos que os grãos. */
+    public static Holder<MobEffect> SAND;
+
     private SomniumEffects() {}
 
     public static void register(Registrar registrar) {
@@ -31,5 +34,7 @@ public final class SomniumEffects {
         HUSH = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(hush);
         var crossing = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("crossing"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0x8F78C8) {});
         CROSSING = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(crossing);
+        var sand = registrar.register(BuiltInRegistries.MOB_EFFECT, Somnium.id("sand_in_eyes"), () -> new MobEffect(MobEffectCategory.NEUTRAL, 0xE2CCA6) {});
+        SAND = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(sand);
     }
 }
