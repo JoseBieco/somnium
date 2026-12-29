@@ -1,0 +1,124 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+def fabricTests = project(':fabric').file('src/gametest')
+
+// Os mesmos testes do Fabric; os de tela usam a API de cliente dele e ficam de fora.
+// Ficam no conjunto "test" porque o ForgeGradle só cria execuções para "main" e "test".
+sourceSets {
+    test {
+        java.srcDir new File(fabricTests, 'java')
+        java.exclude '**/*ClientTest.java', '**/AmbientMeasure.java', '**/DawnWorldsMeasure.java', '**/ManorWorldsMeasure.java', '**/RamLatencyMeasure.java', '**/RamReopenMeasure.java', '**/BootGameTest.java'
+        resources.srcDir new File(fabricTests, 'resources')
+    }
+}
+// Não há testes JUnit aqui: o common já os roda.
+tasks.named('test') { enabled = false }
+
+minecraft {
+    runs {
+        configureEach {
+            // Fora do jar o manifesto não vale: os mixins entram por argumento.
+            args '--mixin.config', 'somnium.mixins.json', '--mixin.config', 'somnium.forge.mixins.json'
+        }
+        register('client') {
+            workingDir = layout.projectDirectory.dir('runs/client')
+        }
+        register('server') {
+            workingDir = layout.projectDirectory.dir('runs/server')
+            args '--nogui'
+        }
+        register('gameTestServer') {
+            workingDir = layout.buildDirectory.dir('run/gameTest')
+            args '--mixin.config', 'somnium_test.mixins.json'
+            // -Ptests=somnium_test:ritual_hint* roda só parte da suíte.
+            if (project.hasProperty('tests')) args '--tests', project.property('tests')
+            mods {
+                somnium { source sourceSets.main }
+                somnium_test { source sourceSets.test }
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation(minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}", {
+        accessTransformers.from(project.file('src/main/resources/META-INF/accesstransformer.cfg'))
+    }))
+    implementation("com.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+}
+
+// O ForgeGradle não injeta interfaces do GeckoLib nas classes do jogo, e sem isso os renderizadores não compilam aqui.
+// As classes de cliente vêm prontas do common; o resto continua compilado contra o Forge.
+// Os mixins de cliente têm de ser compilados aqui: o Mixin do Fabric, usado no common, grava anotações que o do Forge não lê.
+tasks.named('compileJava', JavaCompile) {
+    exclude { it.file.name.endsWith('.java') && it.relativePath.pathString.contains('/client/') && !it.relativePath.pathString.startsWith('dev/somnium/mixin/') }
+    classpath += files(project(':common').sourceSets.main.java.classesDirectory)
+    def common = project(':common').sourceSets.main.java.classesDirectory
+    inputs.dir(common)
+    doLast {
+        project.copy {
+            from(common) { include 'dev/somnium/**/client/**'
+                exclude 'dev/somnium/mixin/**' }
+            into destinationDirectory
+        }
+    }
+}
+
+// O Mixin que o Forge traz (0.8.7) só reconhece até JAVA_21.
+tasks.named('processResources') {
+    filesMatching('somnium.mixins.json') {
+        filter { it.replace('"JAVA_25"', '"JAVA_21"') }
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest.attributes('MixinConfigs': 'somnium.mixins.json,somnium.forge.mixins.json')
+}
+
+// O servidor de GameTest ignora dimensões de datapack: o preset de teste recebe a definição real da dimensão.
+tasks.named('processTestResources') {
+    def dimension = project(':common').file('src/main/resources/data/somnium/dimension/insomnia_plane.json')
+    inputs.file(dimension)
+    filesMatching('**/flat_all_dimensions.json') {
+        filter { it.replace('"@insomnia_plane@"', dimension.text) }
+    }
+    // A lista de classes de teste é a mesma do Fabric, com outro nome para o Forge não a confundir.
+    filesMatching('fabric.mod.json') { name = 'somnium_test_list.json' }
+}
+
+// Cada execução começa em mundo novo, e o build só passa se os testes passarem.
+tasks.matching { it.name == 'runTestGameTestServer' }.configureEach {
+    dependsOn 'testClasses'
+    def world = layout.buildDirectory.dir('run/gameTest')
+    doFirst { world.get().asFile.deleteDir(); world.get().asFile.mkdirs() }
+}
+tasks.named('check') { dependsOn tasks.matching { it.name == 'runTestGameTestServer' } }
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'forge')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'forge')
+            }
+        }
+    }
+}

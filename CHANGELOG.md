@@ -2,6 +2,8 @@
 
 ## 2.0.0
 
+**Também para NeoForge e Forge:** além do Fabric, o mod tem agora um jar para NeoForge (26.4.1.7-beta ou mais novo) e um para Forge (68.0.2 ou mais novo).
+
 "Sonhos Recorrentes": dois chefes novos com as casas deles, uma montaria, um Diário com a história e um lugar que engana. Funciona em mundos da 1.1: nada do que está neles se perde, e os lugares novos nascem em áreas ainda não exploradas.
 
 **O que a 2.0 traz desde a 1.1**

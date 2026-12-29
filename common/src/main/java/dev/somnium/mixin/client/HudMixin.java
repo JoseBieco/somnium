@@ -16,6 +16,6 @@ abstract class HudMixin {
     private void somnium$waker(GuiGraphicsExtractor graphics, CallbackInfo ci) { WakerOverlay.extract(Minecraft.getInstance(), graphics); }
 
     /** Por cima de tudo, e também com a interface escondida. */
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    @Inject(method = "extractRenderState", at = @At("RETURN"))
     private void somnium$crossing(GuiGraphicsExtractor graphics, CallbackInfo ci) { CrossingOverlay.extract(Minecraft.getInstance(), graphics); }
 }

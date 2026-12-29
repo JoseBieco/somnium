@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.somnium.forge.test.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["GameTestServerMixin", "RegistryDataLoaderMixin", "RegistryLoadTaskAccessor"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
