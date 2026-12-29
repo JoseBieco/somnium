@@ -57,6 +57,7 @@ class TranslationsTest {
         find(RESOURCES.resolve("data"), IN_JSON, used);
         for (String ore : List.of("lunarite", "umbrite")) for (String piece : List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots")) used.add("item.somnium." + ore + "_" + piece + ".desc.1");
         for (String ore : List.of("lunarite", "umbrite")) used.add("item.somnium." + ore + "_axe.desc.2");
+        for (String boss : List.of("music_box", "waker", "sandman")) for (String message : List.of("resting", "peaceful", "reward")) used.add("somnium." + boss + "." + message); // as que o BossHost monta
         DESCRIBED.forEach((item, lines) -> { for (int i = 1; i <= lines; i++) used.add(item + ".desc." + i); });
         for (String track : List.of("dream", "nightmare", "boss")) used.add("somnium.music." + track); // o jogo mostra em "tocando agora"
         assertTrue(used.size() > 40, "achou só " + used);

@@ -56,11 +56,20 @@ class SandmanRulesTest {
     @Test
     void noCochiloNoMaximoOitoDeDano() {
         var eyes = napping();
-        assertEquals(7, eyes.limit(7));
-        assertEquals(1, eyes.limit(5));
-        assertEquals(0, eyes.limit(5));
+        assertEquals(7, eyes.limit(7, 1));
+        assertEquals(1, eyes.limit(5, 1));
+        assertEquals(0, eyes.limit(5, 1));
         eyes.wake();
-        assertEquals(5, eyes.limit(5));
+        assertEquals(5, eyes.limit(5, 1));
+    }
+
+    /** O jogo multiplica por 1,5 depois: 5 e mais 5 param em 8 ao todo. */
+    @Test
+    void noDificilOCochiloTambemParaEmOito() {
+        var eyes = napping();
+        float scale = SandmanRules.scale(true);
+        assertEquals(8, (eyes.limit(5, scale) + eyes.limit(5, scale)) * scale, 0.001);
+        assertEquals(0, eyes.limit(5, scale));
     }
 
     @Test

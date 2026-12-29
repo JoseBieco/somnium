@@ -355,4 +355,19 @@ public class SandmanAttackGameTest {
             return false;
         });
     }
+
+    /** A torre que brota de novo no mesmo lugar dura os 200 ticks da última vez. */
+    @GameTest(maxTicks = 400)
+    public void torreRecomecaAContar(GameTestHelper helper) {
+        var log = new StringBuilder();
+        play(helper, 746, Attack.CASTLES, (arena, player, now) -> {
+            player.setHealth(20);
+            player.setPos(arena.at(0, 1, 5));
+            if (now > 100) boss(arena).stun(5);
+            if (now == 245 || now == 300) log.append(arena.level().getBlockState(BlockPos.containing(arena.at(0, 1, 5))).is(SomniumBlocks.SAND_SPIRE)).append(' ');
+            if (now < 300) return true;
+            helper.assertTrue(log.toString().equals("true false "), log.toString());
+            return false;
+        });
+    }
 }

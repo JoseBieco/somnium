@@ -28,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -124,7 +125,7 @@ public class Sandman extends ArenaBoss {
     /** @return se o golpe entrou: o escudo o segura, e o cochilo tem um limite */
     public boolean strike(ServerLevel level, LivingEntity victim, Attack by) {
         float damage = SandmanRules.damage(by);
-        if (victim instanceof ServerPlayer player && hub != null) damage = hub.eyes(player).limit(damage);
+        if (victim instanceof ServerPlayer player && hub != null) damage = hub.eyes(player).limit(damage, SandmanRules.scale(level.getDifficulty() == Difficulty.HARD));
         return damage > 0 && victim.hurtServer(level, damageSources().mobAttack(this), damage);
     }
 
@@ -281,8 +282,8 @@ public class Sandman extends ArenaBoss {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(level, source, damage);
-        // De fora do pátio ele não pode revidar.
-        if (!isFighting() || !(source.getEntity() instanceof LivingEntity attacker) || attacker == this || !CourtLayout.isInside(hub.getBlockPos(), attacker.position())) return false;
+        // De fora do pátio, ou alto demais, ele não pode revidar.
+        if (!isFighting() || !(source.getEntity() instanceof LivingEntity attacker) || attacker == this || !CourtLayout.isInside(hub.getBlockPos(), attacker.position()) || attacker.getY() - floor() > SandmanRules.TOP) return false;
         Entity direct = source.getDirectEntity() == null ? attacker : source.getDirectEntity();
         if (isCovered(direct.position())) {
             playSound(SomniumSounds.of("entity.sandman.block"), 1.5F, 1);

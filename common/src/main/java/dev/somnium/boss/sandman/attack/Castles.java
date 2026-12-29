@@ -1,5 +1,6 @@
 package dev.somnium.boss.sandman.attack;
 
+import dev.somnium.boss.sandman.SandHubBlockEntity;
 import dev.somnium.boss.sandman.Sandman;
 import dev.somnium.boss.sandman.SandmanAttack;
 import dev.somnium.boss.sandman.SandmanRules;
@@ -62,9 +63,12 @@ public class Castles implements SandmanAttack {
     }
 
     private static void raise(ServerLevel level, BlockPos pos) {
-        if (level.getBlockState(pos).is(SomniumBlocks.SAND_SPIRE)) level.removeBlock(pos, false); // recomeça a contar
+        if (level.getBlockState(pos).is(SomniumBlocks.SAND_SPIRE)) {
+            SandHubBlockEntity.restart(level, pos, SomniumBlocks.SAND_SPIRE, SandmanRules.SPIRE_TICKS);
+            return;
+        }
         if (!level.getBlockState(pos).canBeReplaced() || !level.getBlockState(pos.below()).isSolidRender() && !level.getBlockState(pos.below()).is(SomniumBlocks.SAND_SPIRE)) return;
         level.setBlockAndUpdate(pos, SomniumBlocks.SAND_SPIRE.defaultBlockState());
-        level.scheduleTick(pos, SomniumBlocks.SAND_SPIRE, SandmanRules.SPIRE_TICKS);
+        SandHubBlockEntity.restart(level, pos, SomniumBlocks.SAND_SPIRE, SandmanRules.SPIRE_TICKS);
     }
 }

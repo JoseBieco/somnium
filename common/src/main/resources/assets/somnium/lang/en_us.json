@@ -707,7 +707,7 @@
   "somnium.sandman.nap": "Your eyes fell shut. A friend can wake you with a touch",
   "somnium.sandman.noise": "He is about to sing: make some noise!",
   "somnium.sandman.buried": "The fountains are buried! Hold use on them to dig",
-  "somnium.sandman.defeated": "He went back to sleep. The little bucket is still empty: the prizes come with the castle",
+  "somnium.sandman.defeated": "The last grain has fallen. He went back to sleep.",
   "somnium.sand_fountain.dry": "The fountain ran dry. Wait for it to refill",
   "subtitles.somnium.sandman.snore": "Sandman snores",
   "subtitles.somnium.sandman.wake": "Sandman wakes up",
@@ -740,5 +740,7 @@
   "subtitles.somnium.sand_fountain.wash": "Face is washed",
   "subtitles.somnium.sand_fountain.dig": "Fountain is dug out",
   "somnium.sandman.resting": "He is truly asleep now. Not yet.",
-  "entity.somnium.sand_wave": "Sand Tide"
+  "entity.somnium.sand_wave": "Sand Tide",
+  "somnium.sandman.reward": "The little bucket is still empty: the prizes come with the castle.",
+  "somnium.sandman.peaceful": "On Peaceful difficulty, he does not wake up"
 }

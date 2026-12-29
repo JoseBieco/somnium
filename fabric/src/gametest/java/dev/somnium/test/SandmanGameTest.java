@@ -284,7 +284,7 @@ public class SandmanGameTest {
             if (now != 138) return;
             log.append(player.hasEffect(SomniumEffects.NAP)).append(' ').append(Math.abs(slept[0] - 60) <= 2);
             close(arena, player, friend);
-            helper.assertTrue(log.toString().equals("SLEEPING 0 true 12.0 STANDING false true"), log + ", dormiu " + slept[0]);
+            helper.assertTrue(log.toString().equals("SWIMMING 0 true 12.0 STANDING false true"), log + ", dormiu " + slept[0]);
             helper.succeed();
         });
     }
@@ -410,6 +410,79 @@ public class SandmanGameTest {
             int left = hub(arena).eyes(player).grains();
             close(arena, player);
             helper.assertTrue(left == 1, "grãos " + left);
+            helper.succeed();
+        });
+    }
+
+    /** De um pilar alto demais para os golpes dele, os do jogador também não valem. */
+    @GameTest(maxTicks = 60)
+    public void deCimaNaoConta(GameTestHelper helper) {
+        var arena = patio(helper, 743);
+        var player = arena.player(helper, 0, 5);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now != 25) return;
+            for (int up : new int[] {3, 6}) {
+                player.setPos(arena.at(0, 1 + up, 3));
+                float health = boss(arena).getHealth();
+                hit(arena, player, 10);
+                log.append(boss(arena).getHealth() < health).append(' ');
+            }
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("true false "), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** A fonte lavada, soterrada, cavada e lavada de novo conta os 400 ticks da última vez. */
+    @GameTest(maxTicks = 620)
+    public void fonteRecomecaAContar(GameTestHelper helper) {
+        var arena = patio(helper, 744);
+        var player = arena.player(helper, 0, 5);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now > 21) boss(arena).stun(5);
+            if (now == 25 || now == 200) {
+                if (now == 200) SandFountainBlock.set(arena.level(), fountain(arena, 0), Water.FULL); // como quem acabou de cavar
+                player.setPos(arena.at(-8, 2, -6.4));
+                grains(arena, player, 1);
+                use(arena, player, fountain(arena, 0));
+            }
+            if (now == 199 || now == 440 || now == 605) log.append(water(arena, 0)).append(' ');
+            if (now != 605) return;
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("DRY DRY FULL "), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** Quem morre perde a areia e o cochilo. E quem está debaixo do pátio não ouve nem apanha. */
+    @GameTest(maxTicks = 80)
+    public void morteLimpaOsOlhos(GameTestHelper helper) {
+        var arena = patio(helper, 745);
+        var player = arena.player(helper, 0, 5);
+        var friend = arena.player(helper, 2, 5);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            friend.setHealth(20);
+            wake(arena, player, now);
+            if (now > 21) boss(arena).stun(5);
+            if (now == 25) {
+                grains(arena, player, 3);
+                log.append(hub(arena).hearers().contains(friend)).append(' ');
+                friend.setPos(arena.at(2, -5, 5));
+                log.append(hub(arena).hearers().contains(friend)).append(' ');
+                friend.setPos(arena.at(2, 1, 5));
+                player.setHealth(0);
+            }
+            if (now != 28) return;
+            log.append(hub(arena).eyes(player).grains());
+            close(arena, player, friend);
+            helper.assertTrue(log.toString().equals("true false 0"), log.toString());
             helper.succeed();
         });
     }

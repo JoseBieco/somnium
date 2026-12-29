@@ -707,7 +707,7 @@
   "somnium.sandman.nap": "Seus olhos se fecharam. Um amigo pode acordar você com um toque",
   "somnium.sandman.noise": "Ele vai cantar: faça barulho!",
   "somnium.sandman.buried": "As fontes foram soterradas! Segure o uso nelas para cavar",
-  "somnium.sandman.defeated": "Ele voltou a dormir. O baldinho ainda está vazio: os prêmios chegam com o castelo",
+  "somnium.sandman.defeated": "O último grão caiu. Ele voltou a dormir.",
   "somnium.sand_fountain.dry": "A fonte secou. Espere encher de novo",
   "subtitles.somnium.sandman.snore": "João Pestana ronca",
   "subtitles.somnium.sandman.wake": "João Pestana acorda",
@@ -740,5 +740,7 @@
   "subtitles.somnium.sand_fountain.wash": "Rosto é lavado",
   "subtitles.somnium.sand_fountain.dig": "Fonte é desenterrada",
   "somnium.sandman.resting": "Ele dorme de verdade agora. Ainda não.",
-  "entity.somnium.sand_wave": "Maré de Areia"
+  "entity.somnium.sand_wave": "Maré de Areia",
+  "somnium.sandman.reward": "O baldinho ainda está vazio: os prêmios chegam com o castelo.",
+  "somnium.sandman.peaceful": "Na dificuldade Pacífica, ele não acorda"
 }

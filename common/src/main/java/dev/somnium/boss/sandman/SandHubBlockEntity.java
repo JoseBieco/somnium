@@ -26,7 +26,9 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -36,7 +38,7 @@ public class SandHubBlockEntity extends BossHost {
     /** Entre a pergunta e a segunda virada: nem o mesmo clique, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
     private static final int EFFECT_TICKS = 40, NEAR = 17, DIG_GAP = 10;
-    private static final double HEARING = 32;
+    private static final double HEARING = 32, BELOW = 1;
 
     /** Quem cava o quê: quando começou e quando foi o último toque. */
     private record Dig(BlockPos fountain, long since, long last) {}
@@ -68,7 +70,7 @@ public class SandHubBlockEntity extends BossHost {
 
     /** Todos os desta luta que ainda estão por perto: quem sai pelo portão no último instante não escapa do que já foi anunciado. */
     public List<ServerPlayer> hearers() {
-        return level instanceof ServerLevel server ? server.getPlayers(player -> fighters.contains(player.getUUID()) && player.isAlive() && !player.isCreative() && !player.isSpectator() && player.position().closerThan(center(), HEARING)) : List.of();
+        return level instanceof ServerLevel server ? server.getPlayers(player -> fighters.contains(player.getUUID()) && player.isAlive() && !player.isCreative() && !player.isSpectator() && player.getY() > center().y - BELOW && player.position().closerThan(center(), HEARING)) : List.of();
     }
 
     /** Vira a Ampulheta: a primeira vez pergunta, a segunda o acorda. */
@@ -116,12 +118,18 @@ public class SandHubBlockEntity extends BossHost {
                 if (washed == 0) return;
                 player.removeEffect(SomniumEffects.SAND);
                 SandFountainBlock.set(level, pos, SandFountainBlock.Water.DRY);
-                level.scheduleTick(pos, fountain.getBlock(), SandmanRules.FOUNTAIN_TICKS);
+                restart(level, pos, fountain.getBlock(), SandmanRules.FOUNTAIN_TICKS);
                 level.playSound(null, pos, SomniumSounds.of("block.sand_fountain.wash"), SoundSource.BLOCKS, 1.5F, 1);
                 level.sendParticles(ParticleTypes.SPLASH, player.getX(), player.getEyeY(), player.getZ(), 30, 0.3, 0.2, 0.3, 0.1);
                 if (washed >= SandmanRules.CLEAR_GRAINS) player.addEffect(new MobEffectInstance(SomniumEffects.CLEAR_EYES, SandmanRules.CLEAR_TICKS, 0, true, true, true));
             }
         }
+    }
+
+    /** Conta do zero: o jogo ignora um segundo agendamento do mesmo bloco no mesmo lugar. */
+    public static void restart(ServerLevel level, BlockPos pos, Block block, int ticks) {
+        level.getBlockTicks().clearArea(new BoundingBox(pos));
+        level.scheduleTick(pos, block, ticks);
     }
 
     /** O jogo repete o uso enquanto o botão fica apertado: a cova anda com o tempo entre o primeiro toque e o de agora. */
@@ -185,6 +193,7 @@ public class SandHubBlockEntity extends BossHost {
         tickRest(level);
         if (!isFighting()) return;
         enlist();
+        eyes.keySet().removeIf(id -> level.getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer player && player.isDeadOrDying());
         hearers().forEach(this::tend);
         if (isAbandoned(level, fighters().isEmpty())) reset(State.READY);
     }

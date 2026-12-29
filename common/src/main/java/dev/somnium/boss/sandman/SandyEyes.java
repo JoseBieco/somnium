@@ -35,12 +35,12 @@ public final class SandyEyes {
 
     public void wake() { nap = 0; }
 
-    /** Quanto deste golpe chega a quem talvez esteja cochilando. */
-    public float limit(float damage) {
+    /** Quanto deste golpe chega a quem talvez esteja cochilando. @param scale por quanto a dificuldade ainda vai multiplicá-lo */
+    public float limit(float damage, float scale) {
         if (!isNapping()) return damage;
-        float dealt = Math.min(damage, budget);
+        float dealt = Math.min(damage * scale, budget);
         budget -= dealt;
-        return dealt;
+        return dealt / scale;
     }
 
     /** @param jump se a tecla de pulo está apertada; só cada novo aperto encurta o cochilo */

@@ -34,7 +34,9 @@ TEXTS = {
     'effect.somnium.nap': ('Cochilo', 'Nap'), 'effect.somnium.clear_eyes': ('Olhos Limpos', 'Clear Eyes'),
     'somnium.sandman.sure': ('Ele dorme. Você também devia.', 'He is asleep. You should be too.'), 'somnium.sandman.nap': ('Seus olhos se fecharam. Um amigo pode acordar você com um toque', 'Your eyes fell shut. A friend can wake you with a touch'),
     'somnium.sandman.resting': ('Ele dorme de verdade agora. Ainda não.', 'He is truly asleep now. Not yet.'), 'somnium.sandman.noise': ('Ele vai cantar: faça barulho!', 'He is about to sing: make some noise!'), 'somnium.sandman.buried': ('As fontes foram soterradas! Segure o uso nelas para cavar', 'The fountains are buried! Hold use on them to dig'),
-    'somnium.sandman.defeated': ('Ele voltou a dormir. O baldinho ainda está vazio: os prêmios chegam com o castelo', 'He went back to sleep. The little bucket is still empty: the prizes come with the castle'),
+    'somnium.sandman.defeated': ('O último grão caiu. Ele voltou a dormir.', 'The last grain has fallen. He went back to sleep.'),
+    'somnium.sandman.reward': ('O baldinho ainda está vazio: os prêmios chegam com o castelo.', 'The little bucket is still empty: the prizes come with the castle.'),
+    'somnium.sandman.peaceful': ('Na dificuldade Pacífica, ele não acorda', 'On Peaceful difficulty, he does not wake up'),
     'somnium.sand_fountain.dry': ('A fonte secou. Espere encher de novo', 'The fountain ran dry. Wait for it to refill')}
 
 

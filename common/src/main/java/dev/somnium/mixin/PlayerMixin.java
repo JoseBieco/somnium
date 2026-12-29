@@ -35,7 +35,7 @@ abstract class PlayerMixin {
     private void somnium$nap(CallbackInfo ci) {
         Player self = (Player) (Object) this;
         if (!self.hasEffect(SomniumEffects.NAP)) return;
-        self.setPose(Pose.SLEEPING);
+        self.setPose(Pose.SWIMMING); // deitado, mas com corpo para o amigo tocar: dormindo, a caixa tem um palmo
         ci.cancel();
     }
 

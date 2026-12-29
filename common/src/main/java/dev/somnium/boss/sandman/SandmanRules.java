@@ -20,12 +20,18 @@ public final class SandmanRules {
     /** Do meio do pátio a cada fonte, em cada eixo; e a que distância do alvo a Maré exige um lugar alto. */
     public static final int FOUNTAIN = 8;
     public static final double HIGH_REACH = 10;
+    /** Até onde os golpes dele sobem. Quem está mais alto não apanha, e por isso também não fere. */
+    public static final double TOP = 5;
+    /** No Difícil, o jogo aumenta o que o jogador recebe de um monstro. */
+    private static final float HARD = 1.5F;
     private static final float BASE_HEALTH = 680, PER_EXTRA_PLAYER = 0.5F, HEALTH_CAP = 1024, BONUS = 1.5F;
     private static final int CHOICES = 3;
 
     private SandmanRules() {}
 
     public static float maxHealth(int players) { return Math.min(HEALTH_CAP, BASE_HEALTH * (1 + PER_EXTRA_PLAYER * Math.max(0, players - 1))); }
+
+    public static float scale(boolean hard) { return hard ? HARD : 1; }
 
     public static float dealt(float damage, boolean clear) { return clear ? damage * BONUS : damage; }
 
