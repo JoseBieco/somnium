@@ -83,6 +83,7 @@
             "dev.somnium.test.FurnitureGameTest",
             "dev.somnium.test.PatchedBearGameTest",
             "dev.somnium.test.DawnTowerGameTest",
+      "dev.somnium.test.SandCastleGameTest",
             "dev.somnium.test.WakerGameTest",
             "dev.somnium.test.WakerAttackGameTest",
             "dev.somnium.test.DawnRewardGameTest",

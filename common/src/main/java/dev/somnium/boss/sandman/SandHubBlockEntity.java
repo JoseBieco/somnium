@@ -9,6 +9,7 @@ import dev.somnium.block.SandFountainBlock;
 import dev.somnium.block.SandHubBlock;
 import dev.somnium.boss.BossHost;
 import dev.somnium.item.WakefulnessItems;
+import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumSounds;
@@ -29,6 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -47,6 +50,8 @@ public class SandHubBlockEntity extends BossHost {
     private final Map<UUID, Dig> digs = new HashMap<>();
     private long asked = -LATEST;
     private @Nullable Sandman boss;
+    /** Alguém já chegou ao pátio: o atalho está aberto. */
+    private boolean reached;
 
     public SandHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.SAND_HUB_ENTITY, pos, blockState, "sandman", "somnium.sandman"); }
 
@@ -190,12 +195,21 @@ public class SandHubBlockEntity extends BossHost {
             if (state != State.RESTING) reset(State.READY);
             boss = Sandman.asleep(level, this);
         }
+        if (!reached && !players().isEmpty()) openShortcut(level);
         tickRest(level);
         if (!isFighting()) return;
         enlist();
         eyes.keySet().removeIf(id -> level.getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer player && player.isDeadOrDying());
         hearers().forEach(this::tend);
         if (isAbandoned(level, fighters().isEmpty())) reset(State.READY);
+    }
+
+    private void openShortcut(ServerLevel level) {
+        reached = true;
+        setChanged();
+        BlockPos shaft = CourtLayout.shaft(worldPosition, gate());
+        // Um pátio sem castelo não tem atalho. A coluna começa enterrada, para o topo dela ficar logo acima do terraço.
+        if (level.getBlockState(shaft).is(SomniumBlocks.DENSE_CLOUD)) Updraft.spawn(level, Vec3.atBottomCenterOf(shaft.above(14)).subtract(0, Updraft.HEIGHT, 0), Updraft.PERMANENT);
     }
 
     /** Os olhos de cada um chegam à tela por efeitos curtos, renovados aqui: somem sozinhos para quem vai embora. */
@@ -213,5 +227,17 @@ public class SandHubBlockEntity extends BossHost {
         if (now != null && now.getAmplifier() == level && !now.endsWithin(EFFECT_TICKS / 2)) return;
         if (now != null && now.getAmplifier() > level) player.removeEffect(effect); // o jogo guardaria o mais forte
         player.addEffect(new MobEffectInstance(effect, ticks, level, true, false, false));
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("reached", reached);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        reached = input.getBooleanOr("reached", false);
     }
 }

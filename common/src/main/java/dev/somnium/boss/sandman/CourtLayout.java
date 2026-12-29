@@ -25,6 +25,9 @@ public final class CourtLayout {
     /** Onde ele dorme em pé: atrás da Ampulheta, para quem entra pelo portão. */
     public static Vec3 bed(BlockPos hub, Direction gate) { return center(hub).relative(gate.getOpposite(), BEHIND); }
 
+    /** O fundo do atalho do castelo, embaixo do terraço do portão. */
+    public static BlockPos shaft(BlockPos hub, Direction gate) { return hub.relative(gate, 19).relative(gate.getClockWise(), 11).below(13); }
+
     public static List<BlockPos> fountains(BlockPos hub) { return FOUNTAINS.stream().map(hub::offset).toList(); }
 
     /** Onde pode estar a Ampulheta de quem achou esta bacia. */

@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public class ManorIslandPiece extends StructurePiece {
     /** {@code shift} é quanto o meio da ilha fica à frente do centro da construção. A ordem vai para o disco. */
     public enum Shape {
-        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78), CLEARING(0, 24, 24, 48);
+        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78), CLEARING(0, 24, 24, 48), CASTLE(0, 29, 42, 60);
 
         private final int shift, wide, length, clear;
 

@@ -96,6 +96,7 @@ final class StructureSite {
             case "wardrobe_manor" -> 8600;
             case "dawn_tower" -> 9400;
             case "false_clearing" -> 10200;
+            case "sand_castle" -> 11200;
             default -> 0;
         };
     }

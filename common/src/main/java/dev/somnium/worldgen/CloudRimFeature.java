@@ -2,6 +2,7 @@ package dev.somnium.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.worldgen.structure.ManorStructure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -31,6 +32,8 @@ public record CloudRimFeature() implements Feature {
             int width = 2 + (int) Math.round(Math.sin(x * 0.35) * Math.cos(z * 0.35) * 1.4);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 if (!dropsAway(level, surface.relative(side))) continue;
+                // Um lugar com ilha própria já limpou o espaço dele, e a nuvem do chunk vizinho chegaria depois.
+                if (BuiltGround.near(level, surface, 3, structure -> structure instanceof ManorStructure)) break;
                 // Começa sob a própria borda: onde a ilha tem 1 bloco de espessura, a nuvem encostaria só pela quina.
                 for (int i = level.getBlockState(surface.below()).isAir() ? 0 : 1; i <= width; i++) {
                     BlockPos pos = surface.below().relative(side, i);
