@@ -56,7 +56,7 @@ public class JournalScreen extends Screen {
     private static final int PARTS_SIZE = 64;
 
     /** Asas, galhos e anéis que passam da caixa de colisão. */
-    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F);
+    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F, "sandman", 0.72F);
 
     /** Onde o livro foi fechado. */
     private static int chapter;
