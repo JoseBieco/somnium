@@ -42,6 +42,7 @@ public class SandCastleClientTest implements FabricClientGameTest {
                 if (found == null) throw new AssertionError("nenhum Castelo a até 100 regiões");
                 castle = (ManorIslandPiece) plane.getChunk(found.getFirst()).getStartForStructure(kind.value()).getPieces().getFirst();
             });
+            music();
             shot("longe", 34, 40, 72, 0, 14, -4);
             shot("frente", 14, 9, 44, 0, 13, 0);
             shot("lado", 60, 30, 10, 0, 14, -8);
@@ -86,6 +87,22 @@ public class SandCastleClientTest implements FabricClientGameTest {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();
         }
+    }
+
+    /** O tema vale nas salas e no alto da concha, e não na praia de longe. */
+    private void music() {
+        var log = new StringBuilder();
+        for (int[] at : new int[][] {{0, 2, 80}, {0, 1, 17}, {-14, 1, 8}, {-12, 1, -8}, {0, 1, -5}, {0, 2, -25}, {0, 30, -21}, {0, 13, 8}}) {
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.setGameMode(GameType.SPECTATOR);
+                look(player, Vec3.atBottomCenterOf(at(at[0], at[1], at[2])), Vec3.atCenterOf(at(0, 14, 0)));
+            });
+            client.waitTicks(60);
+            String heard = client.computeOnClient(mc -> { var music = mc.getSituationalMusic(); return music == null ? "nada" : music.sound().value().location().getPath(); });
+            log.append(heard).append(' ');
+        }
+        if (!log.toString().matches("(?!music.sand_castle)\\S+ (music.sand_castle ){7}")) throw new AssertionError("música: " + log);
     }
 
     private BlockPos at(int x, int y, int z) { return dev.somnium.worldgen.structure.SandCastleStructure.at(castle.center(), castle.door(), x, y, z); }
