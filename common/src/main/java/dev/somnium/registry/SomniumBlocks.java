@@ -172,6 +172,8 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
+    public static Block WATCH_HUB, ROSE_GLASS;
+    public static BlockEntityType<dev.somnium.boss.watchmaker.WatchHubBlockEntity> WATCH_HUB_ENTITY;
     public static Block SAND_HUB, SAND_FOUNTAIN, SAND_SPIRE, SAND_PAIL, CASTLE_SLIDE;
     public static Block CASTLE_SAND_BRICKS, CASTLE_SAND_BRICK_STAIRS, CASTLE_SAND_BRICK_SLAB, CASTLE_SAND_BRICK_WALL, MOLDED_CASTLE_SAND, WET_CASTLE_SAND, SHELL_LAMP, POPSICLE_PLANKS;
     public static Block PAINTED_PARASOL, GALLERY_PARASOL, SANDMAN_NIGHTCAP, SANDMAN_PLUSH;
@@ -317,6 +319,9 @@ public final class SomniumBlocks {
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
         MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
         DAWN_HUB = block(registrar, "dawn_hub", DawnHubBlock::new, arena().mapColor(MapColor.GOLD));
+        WATCH_HUB = block(registrar, "watch_hub", dev.somnium.block.WatchHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.WOOD).noOcclusion());
+        WATCH_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("watch_hub"), () -> new BlockEntityType<>(dev.somnium.boss.watchmaker.WatchHubBlockEntity::new, Set.of(WATCH_HUB)));
+        ROSE_GLASS = block(registrar, "rose_glass", dev.somnium.block.RoseGlassBlock::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.GLASS).lightLevel(state -> state.getValue(dev.somnium.block.RoseGlassBlock.LIT) ? 9 : 5));
         SAND_HUB = block(registrar, "sand_hub", dev.somnium.block.SandHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 7));
         SAND_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("sand_hub"), () -> new BlockEntityType<>(dev.somnium.boss.sandman.SandHubBlockEntity::new, Set.of(SAND_HUB)));
         SAND_FOUNTAIN = block(registrar, "sand_fountain", dev.somnium.block.SandFountainBlock::new, arena().mapColor(MapColor.SAND).noOcclusion());

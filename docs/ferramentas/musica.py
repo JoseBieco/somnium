@@ -469,7 +469,51 @@ def sand_castle():
     return master(mix.finish(2.4, 3600), -24)
 
 
-TRACKS = {'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+# Dó menor que nunca resolve: a hora que não passa. (baixo, três vozes)
+LATE = [(36, 60, 63, 67), (36, 60, 63, 68), (41, 60, 65, 68), (43, 59, 62, 67), (39, 58, 63, 67), (44, 60, 63, 68), (38, 60, 65, 68), (43, 59, 65, 67)]
+GRIEF = [[(0, 72, 1.5), (1.5, 75, .5), (2, 74, 1)], [(0, 72, 1), (1, 68, 2)], [(0, 77, 1.5), (1.5, 75, .5), (2, 72, 1)], [(0, 71, 3)],
+         [(0, 79, 1.5), (1.5, 77, .5), (2, 75, 1)], [(0, 72, 1), (1, 75, 2)], [(0, 74, 1), (1, 77, 1), (2, 72, 1)], [(0, 71, 1.5), (1.5, 74, 1.5)]]
+
+
+def watchmaker():
+    """Uma valsa de oficina que tropeça: a cada oito compassos, o tique falha. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(41), 60 / 138, 88
+    mix = Mix(bars * 3 * beat, circular=True)
+    tick_high, tock, thump = struck(2300, METAL, .05, rng), struck(560, WOOD, .12, rng), struck(50, ((1, 1, 8), (1.6, .4, 13)), .6)
+
+    def reed(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)) * (1 + .005 * np.sin(2 * np.pi * 5 * t)), HOLLOW), 60, 2100) * np.minimum(1, t / .05) * np.minimum(1, (n - t) / .08)
+
+    def pluck(note, length=.3):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1900) * np.minimum(1, t / .003) * np.exp(-t * 11)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, LATE[bar % 8], GRIEF[bar % 8]
+        quiet, hot, stumble = 40 <= bar < 48, bar >= 48, bar % 8 == 7
+        for k in range(3):
+            if not (stumble and k == 2): mix.add(at + k * beat, tock if k else tick_high, .17, -.3 + .3 * k, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b, c), 4 * beat, rng, 900), .3, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2.4), .24, .1, .6)
+            continue
+        mix.add(at, pluck(root, .5), .45, 0, .12); mix.add(at, thump, .5, 0, .15)
+        for k in (1, 2):
+            for note in (a, b, c): mix.add(at + k * beat, pluck(note, .22), .1, -.35 + .2 * k, .25)
+        if hot:
+            for k in range(6): mix.add(at + k * beat / 2, pluck((a, c, b)[k % 3] + 12, .16), .08, .5 - .15 * k, .3)
+            mix.add(at + 1.5 * beat, thump, .3, 0, .15)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, reed(note - 12, length), .13, .2, .4)
+                if bar >= 24: mix.add(at + start * beat, box(note + 12, 1.4), .13, -.35, .5)
+                if bar >= 64: mix.add(at + start * beat, reed(note, length), .07, -.2, .4)
+    return master(mix.finish(1.9, 3800), -22.5)
+
+
+TRACKS = {'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

@@ -1,0 +1,41 @@
+package dev.somnium.boss.watchmaker;
+
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
+
+/** A rosácea, 27 por 27, a partir do relógio de bolso, que fica no banquinho do meio. As medidas são as de {@code docs/ferramentas/catedral.py}. */
+public final class RoseLayout {
+    public static final int HALF = 13;
+    public static final double INSIDE = 13.5, BOSS_HALF = 11.5;
+    /** Do piso ao eixo do pêndulo quando ele está recolhido, e quanto ele desce para varrer o piso. */
+    public static final double PIVOT = 25, DROP = 10;
+    private static final double HEADROOM = 16;
+    private static final int BEHIND = 3, GEAR = 8, GEAR_FRONT = 4, GEAR_SIDE = 7;
+
+    private RoseLayout() {}
+
+    public static Vec3 center(BlockPos hub) { return Vec3.atBottomCenterOf(hub); }
+
+    /** Onde ele trabalha: atrás do relógio, para quem chega pela frente. */
+    public static Vec3 bench(BlockPos hub, Direction front) { return center(hub).relative(front.getOpposite(), BEHIND); }
+
+    /** As três engrenagens-mestras: uma no fundo e duas mais à frente, a uns 8 blocos do meio. */
+    public static List<Vec3> gears(BlockPos hub, Direction front) {
+        Vec3 near = center(hub).relative(front, GEAR_FRONT);
+        return List.of(center(hub).relative(front.getOpposite(), GEAR), near.relative(front.getClockWise(), GEAR_SIDE), near.relative(front.getCounterClockWise(), GEAR_SIDE));
+    }
+
+    public static boolean isInside(BlockPos hub, Vec3 pos) {
+        Vec3 way = pos.subtract(center(hub));
+        return Math.abs(way.x) <= INSIDE && Math.abs(way.z) <= INSIDE && way.y > -0.6 && way.y < HEADROOM;
+    }
+
+    /** O ponto do piso mais próximo deste em que cabe o chefe. */
+    public static Vec3 clamp(BlockPos hub, Vec3 pos) {
+        Vec3 center = center(hub);
+        return new Vec3(Math.clamp(pos.x, center.x - BOSS_HALF, center.x + BOSS_HALF), center.y, Math.clamp(pos.z, center.z - BOSS_HALF, center.z + BOSS_HALF));
+    }
+}

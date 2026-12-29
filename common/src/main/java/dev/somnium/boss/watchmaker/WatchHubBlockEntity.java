@@ -1,0 +1,197 @@
+package dev.somnium.boss.watchmaker;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+import dev.somnium.block.RoseGlassBlock;
+import dev.somnium.block.WatchHubBlock;
+import dev.somnium.boss.BossHost;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumSounds;
+import dev.somnium.registry.SomniumTriggers;
+import dev.somnium.travel.SomniumSavedData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/** O relógio de bolso da rosácea: dono da luta, da Volta e do que cada um fez nos últimos 100 ticks. */
+public class WatchHubBlockEntity extends BossHost {
+    public static final int FIRST_EXPERIENCE = 1000, NEXT_EXPERIENCE = 300;
+    /** Entre a pergunta e a segunda corda: nem o mesmo clique, nem um de outro dia. */
+    private static final int SOONEST = 10, LATEST = 200;
+
+    private final Map<UUID, Memory> memories = new HashMap<>();
+    /** Quem já leu nesta luta o que fazer com a Volta. */
+    private final Set<UUID> told = new HashSet<>();
+    private final List<MasterGear> gears = new ArrayList<>();
+    private long asked = -LATEST;
+    private int turnTick;
+    private @Nullable Watchmaker boss;
+
+    public WatchHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.WATCH_HUB_ENTITY, pos, blockState, "blind_watchmaker", "somnium.watchmaker"); }
+
+    public @Nullable Watchmaker boss() { return boss; }
+
+    public List<MasterGear> gears() { return List.copyOf(gears); }
+
+    /** Para que lado fica a chegada. */
+    public Direction front() { return getBlockState().getValue(WatchHubBlock.FACING); }
+
+    public Vec3 center() { return RoseLayout.center(worldPosition); }
+
+    Vec3 bench() { return RoseLayout.bench(worldPosition, front()); }
+
+    public int turnTick() { return turnTick; }
+
+    /** Adianta ou atrasa a próxima Volta. */
+    public void setTurnTick(int tick) { turnTick = tick; }
+
+    @Override
+    public List<ServerPlayer> players() {
+        return level instanceof ServerLevel server ? server.getPlayers(player -> player.isAlive() && !player.isSpectator() && RoseLayout.isInside(worldPosition, player.position())) : List.of();
+    }
+
+    public List<ServerPlayer> fighters() { return players().stream().filter(player -> !player.isCreative()).toList(); }
+
+    /** Dá corda: a primeira vez pergunta, a segunda o interrompe. */
+    public void wind(ServerLevel level, ServerPlayer player) {
+        if (isFighting() || boss == null || !RoseLayout.isInside(worldPosition, player.position()) || refuses(level, player)) return;
+        long since = level.getGameTime() - asked;
+        if (since < SOONEST) return;
+        level.playSound(null, worldPosition, SomniumSounds.of("block.watch_hub.wind"), SoundSource.BLOCKS, 1.5F, 1);
+        if (since >= LATEST) {
+            asked = level.getGameTime();
+            player.sendOverlayMessage(Component.translatable("somnium.watchmaker.sure"));
+            return;
+        }
+        asked = level.getGameTime() - LATEST;
+        begin();
+        turnTick = 0;
+        boss.wake(WatchmakerRules.maxHealth(fighters().size()));
+    }
+
+    /** O golpe entra na memória de quem o deu, para o Eco repetir. */
+    void remember(ServerPlayer player, Memory.Blow blow) { memories.computeIfAbsent(player.getUUID(), id -> new Memory()).blow(blow); }
+
+    void gearBroke(ServerLevel level) {
+        long broken = gears.stream().filter(gear -> gear.state() == MasterGear.State.BROKEN).count();
+        if (broken < WatchmakerRules.GEARS_TO_JAM) return;
+        turnTick = 0;
+        stopGears();
+        level.playSound(null, worldPosition, SomniumSounds.of("entity.watchmaker.jam"), SoundSource.HOSTILE, 3, 1);
+        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium.watchmaker.jammed"));
+        boss.stun(WatchmakerRules.JAM_TICKS);
+    }
+
+    private void stopGears() { for (MasterGear gear : gears) if (gear.state() == MasterGear.State.TURN) gear.set(MasterGear.State.STILL); }
+
+    /** O pêndulo grande sobe durante o aviso; quando chega ao alto, o tempo volta. */
+    private void tickTurn(ServerLevel level) {
+        turnTick++;
+        if (!WatchmakerRules.isTurnComing(turnTick)) return;
+        int since = turnTick - (WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_WARNING);
+        if (since == 0) {
+            gears.forEach(gear -> gear.set(MasterGear.State.TURN));
+            level.playSound(null, worldPosition, SomniumSounds.of("entity.watchmaker.rise"), SoundSource.HOSTILE, 3, 1);
+            for (ServerPlayer player : fighters()) if (told.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium.watchmaker.turn"));
+        }
+        boss.pendulum().hold(center().add(0, RoseLayout.PIVOT, 0), GreatPendulum.SWING * since / WatchmakerRules.TURN_WARNING);
+        if (!WatchmakerRules.isTurnDue(turnTick)) return;
+        turnTick = 0;
+        stopGears();
+        turnBack(level);
+    }
+
+    /** Os dois lados voltam ao que eram; ninguém perde vida com isso, e o que foi gasto fica gasto. */
+    private void turnBack(ServerLevel level) {
+        for (ServerPlayer player : fighters()) {
+            Memory memory = memories.get(player.getUUID());
+            if (memory == null || memory.isEmpty()) continue;
+            Memory.Moment then = memory.oldest();
+            Echo.of(level, player, memory.all(), boss);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.1);
+            player.setHealth(Math.max(player.getHealth(), then.health()));
+            if (level.noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(then.at()))) {
+                player.stopRiding();
+                player.teleportTo(level, then.at().x, then.at().y, then.at().z, Set.of(), then.yaw(), then.pitch(), true);
+                player.resetFallDistance();
+            }
+        }
+        memories.clear();
+        boss.turnBack(level);
+    }
+
+    /** Acende ou apaga os três sinais do piso. */
+    public void light(boolean on) {
+        if (!(level instanceof ServerLevel server)) return;
+        int half = RoseLayout.HALF;
+        for (BlockPos pos : BlockPos.betweenClosed(worldPosition.offset(-half, -1, -half), worldPosition.offset(half, -1, half))) {
+            BlockState state = server.getBlockState(pos);
+            if (state.is(SomniumBlocks.ROSE_GLASS) && state.getValue(RoseGlassBlock.LIT) != on) server.setBlock(pos, state.setValue(RoseGlassBlock.LIT, on), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    void onDefeated(ServerLevel level) {
+        for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium.watchmaker.defeated"));
+        ExperienceOrb.award(level, center().add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
+        reset(State.RESTING);
+        fighters.clear();
+    }
+
+    @Override
+    protected boolean markVictory(SomniumSavedData data, UUID player) { return data.markWatchmakerVictory(player); }
+
+    @Override
+    protected void celebrate(ServerPlayer player) { SomniumTriggers.WATCHMAKER_DEFEATED.trigger(player); }
+
+    private void reset(State next) {
+        if (!(level instanceof ServerLevel server)) return;
+        if (isFighting() && next == State.READY) lose(server);
+        memories.clear();
+        told.clear();
+        asked = -LATEST;
+        turnTick = 0;
+        state = next;
+        gears.forEach(gear -> gear.set(MasterGear.State.STILL));
+        if (boss != null && !boss.isRemoved()) boss.settle();
+        light(false);
+        setChanged();
+    }
+
+    public void tick(ServerLevel level) {
+        int near = RoseLayout.HALF + 2;
+        if (!level.hasChunksAt(worldPosition.getX() - near, worldPosition.getZ() - near, worldPosition.getX() + near, worldPosition.getZ() + near)) return;
+        if (boss == null || boss.isRemoved()) {
+            boss = null;
+            gears.clear();
+            // Um servidor que caiu no meio da luta deixou o piso aceso.
+            if (state != State.RESTING) reset(State.READY);
+            boss = Watchmaker.atWork(level, this);
+            for (Vec3 spot : RoseLayout.gears(worldPosition, front())) gears.add(MasterGear.raise(level, boss, spot));
+        }
+        tickRest(level);
+        if (!isFighting()) return;
+        enlist();
+        List<ServerPlayer> here = fighters();
+        // Quem saiu recomeça do primeiro passo aqui dentro.
+        memories.keySet().removeIf(id -> here.stream().noneMatch(player -> player.getUUID().equals(id)));
+        for (ServerPlayer player : here) memories.computeIfAbsent(player.getUUID(), id -> new Memory()).record(player.position(), player.getYRot(), player.getXRot(), player.getHealth(), player.isShiftKeyDown());
+        tickTurn(level);
+        if (isAbandoned(level, here.isEmpty())) reset(State.READY);
+    }
+}

@@ -50,6 +50,13 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.GRABBING_ARM, dev.somnium.boss.client.GrabbingArmRenderer::new);
         registrar.renderer(SomniumEntities.THROWN_HANGER, dev.somnium.boss.client.ThrownHangerRenderer::new);
         registrar.renderer(SomniumEntities.WAKER, dev.somnium.boss.client.WakerRenderer::new);
+        registrar.renderer(SomniumEntities.BLIND_WATCHMAKER, dev.somnium.boss.client.WatchmakerRenderer::new);
+        registrar.renderer(SomniumEntities.LATE_HOUR, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "blind_watchmaker", 3));
+        registrar.renderer(SomniumEntities.MASTER_GEAR, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "master_gear", 1));
+        registrar.renderer(SomniumEntities.GREAT_PENDULUM, dev.somnium.boss.client.GreatPendulumRenderer::new);
+        registrar.renderer(SomniumEntities.FLOOR_SPRING, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "floor_spring", 1));
+        registrar.renderer(SomniumEntities.DRAWER_WATCH, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "drawer_watch", 1));
+        registrar.renderer(SomniumEntities.BIG_PINCER, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "big_pincer", 12));
         registrar.renderer(SomniumEntities.SANDMAN, dev.somnium.boss.client.SandmanRenderer::new);
         registrar.renderer(SomniumEntities.SAND_SHEEP, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "sand_sheep"));
         registrar.renderer(SomniumEntities.WHIRLPOOL, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "whirlpool", 6));

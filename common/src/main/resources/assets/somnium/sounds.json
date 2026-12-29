@@ -1384,5 +1384,190 @@
         "stream": true
       }
     ]
+  },
+  "block.watch_hub.wind": {
+    "subtitle": "subtitles.somnium.watch_hub.wind",
+    "sounds": [
+      "somnium:block/watch_hub/wind"
+    ]
+  },
+  "entity.master_gear.hit": {
+    "subtitle": "subtitles.somnium.master_gear.hit",
+    "sounds": [
+      "somnium:entity/master_gear/hit1",
+      "somnium:entity/master_gear/hit2"
+    ]
+  },
+  "entity.master_gear.break": {
+    "subtitle": "subtitles.somnium.master_gear.break",
+    "sounds": [
+      "somnium:entity/master_gear/break"
+    ]
+  },
+  "entity.watchmaker.tinker": {
+    "subtitle": "subtitles.somnium.watchmaker.tinker",
+    "sounds": [
+      "somnium:entity/watchmaker/tinker1",
+      "somnium:entity/watchmaker/tinker2",
+      "somnium:entity/watchmaker/tinker3"
+    ]
+  },
+  "entity.watchmaker.wake": {
+    "subtitle": "subtitles.somnium.watchmaker.wake",
+    "sounds": [
+      "somnium:entity/watchmaker/wake"
+    ]
+  },
+  "entity.watchmaker.lens": {
+    "subtitle": "subtitles.somnium.watchmaker.lens",
+    "sounds": [
+      "somnium:entity/watchmaker/lens"
+    ]
+  },
+  "entity.watchmaker.reach": {
+    "subtitle": "subtitles.somnium.watchmaker.reach",
+    "sounds": [
+      "somnium:entity/watchmaker/reach"
+    ]
+  },
+  "entity.watchmaker.snap": {
+    "subtitle": "subtitles.somnium.watchmaker.snap",
+    "sounds": [
+      "somnium:entity/watchmaker/snap"
+    ]
+  },
+  "entity.watchmaker.lift": {
+    "subtitle": "subtitles.somnium.watchmaker.lift",
+    "sounds": [
+      "somnium:entity/watchmaker/lift"
+    ]
+  },
+  "entity.watchmaker.strike": {
+    "subtitle": "subtitles.somnium.watchmaker.strike",
+    "sounds": [
+      "somnium:entity/watchmaker/strike1",
+      "somnium:entity/watchmaker/strike2"
+    ]
+  },
+  "entity.watchmaker.coil": {
+    "subtitle": "subtitles.somnium.watchmaker.coil",
+    "sounds": [
+      "somnium:entity/watchmaker/coil"
+    ]
+  },
+  "entity.watchmaker.boing": {
+    "subtitle": "subtitles.somnium.watchmaker.boing",
+    "sounds": [
+      "somnium:entity/watchmaker/boing1",
+      "somnium:entity/watchmaker/boing2"
+    ]
+  },
+  "entity.watchmaker.crank": {
+    "subtitle": "subtitles.somnium.watchmaker.crank",
+    "sounds": [
+      "somnium:entity/watchmaker/crank"
+    ]
+  },
+  "entity.watchmaker.swoosh": {
+    "subtitle": "subtitles.somnium.watchmaker.swoosh",
+    "sounds": [
+      "somnium:entity/watchmaker/swoosh1",
+      "somnium:entity/watchmaker/swoosh2"
+    ]
+  },
+  "entity.watchmaker.light": {
+    "subtitle": "subtitles.somnium.watchmaker.light",
+    "sounds": [
+      "somnium:entity/watchmaker/light"
+    ]
+  },
+  "entity.watchmaker.shatter": {
+    "subtitle": "subtitles.somnium.watchmaker.shatter",
+    "sounds": [
+      "somnium:entity/watchmaker/shatter"
+    ]
+  },
+  "entity.watchmaker.tick": {
+    "subtitle": "subtitles.somnium.watchmaker.tick",
+    "sounds": [
+      "somnium:entity/watchmaker/tick"
+    ]
+  },
+  "entity.watchmaker.tock": {
+    "subtitle": "subtitles.somnium.watchmaker.tock",
+    "sounds": [
+      "somnium:entity/watchmaker/tock"
+    ]
+  },
+  "entity.watchmaker.freeze": {
+    "subtitle": "subtitles.somnium.watchmaker.freeze",
+    "sounds": [
+      "somnium:entity/watchmaker/freeze"
+    ]
+  },
+  "entity.watchmaker.drawer": {
+    "subtitle": "subtitles.somnium.watchmaker.drawer",
+    "sounds": [
+      "somnium:entity/watchmaker/drawer"
+    ]
+  },
+  "entity.watchmaker.kick": {
+    "subtitle": "subtitles.somnium.watchmaker.kick",
+    "sounds": [
+      "somnium:entity/watchmaker/kick1",
+      "somnium:entity/watchmaker/kick2"
+    ]
+  },
+  "entity.watchmaker.burst": {
+    "subtitle": "subtitles.somnium.watchmaker.burst",
+    "sounds": [
+      "somnium:entity/watchmaker/burst1",
+      "somnium:entity/watchmaker/burst2"
+    ]
+  },
+  "entity.watchmaker.rise": {
+    "subtitle": "subtitles.somnium.watchmaker.rise",
+    "sounds": [
+      "somnium:entity/watchmaker/rise"
+    ]
+  },
+  "entity.watchmaker.turn": {
+    "subtitle": "subtitles.somnium.watchmaker.turn",
+    "sounds": [
+      "somnium:entity/watchmaker/turn"
+    ]
+  },
+  "entity.watchmaker.jam": {
+    "subtitle": "subtitles.somnium.watchmaker.jam",
+    "sounds": [
+      "somnium:entity/watchmaker/jam"
+    ]
+  },
+  "entity.watchmaker.stun": {
+    "subtitle": "subtitles.somnium.watchmaker.stun",
+    "sounds": [
+      "somnium:entity/watchmaker/stun"
+    ]
+  },
+  "entity.watchmaker.hurt": {
+    "subtitle": "subtitles.somnium.watchmaker.hurt",
+    "sounds": [
+      "somnium:entity/watchmaker/hurt1",
+      "somnium:entity/watchmaker/hurt2"
+    ]
+  },
+  "entity.watchmaker.ask": {
+    "subtitle": "subtitles.somnium.watchmaker.ask",
+    "sounds": [
+      "somnium:entity/watchmaker/ask"
+    ]
+  },
+  "music.watchmaker": {
+    "sounds": [
+      {
+        "name": "somnium:music/watchmaker",
+        "stream": true
+      }
+    ]
   }
 }

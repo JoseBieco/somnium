@@ -13,7 +13,7 @@ public final class NoiseRules {
     private NoiseRules() {}
 
     /** O barulho que este jogador faz agora ao andar. */
-    static double radius(Player player) {
+    public static double radius(Player player) {
         Vec3 step = player.getKnownMovement();
         boolean moving = step.lengthSqr() > 1.0E-4;
         return radius(player.isShiftKeyDown(), moving, player.isSprinting() && moving || step.y > JUMP && !player.onGround());

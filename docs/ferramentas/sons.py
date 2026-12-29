@@ -1983,6 +1983,228 @@ def fountain_wash(rng, i):
 def fountain_dig(rng, i): return shaped(pour(rng, .32, 700 + 200 * i, 5000), .15)
 
 
+# ---- Relojoeiro Cego: oficina. Latão, corda e o silêncio entre dois tiques.
+
+@sound('block/watch_hub/wind')
+def watch_wind(rng, i): return room(ratchet(rng, 9, .09, .06, 1900), .5, .15, 5000)
+
+
+@sound('entity/watchmaker/tinker1', 'entity/watchmaker/tinker2', 'entity/watchmaker/tinker3')
+def watchmaker_tinker(rng, i):
+    out = silence(.9)
+    for k in range(3): put(out, .16 * k + rng.uniform(0, .03), struck((2300, 1900, 2600)[(k + i) % 3], METAL, .2, rng), .3 + .1 * k)
+    return room(out, .6, .15, 6000)
+
+
+@sound('entity/watchmaker/wake')
+def watchmaker_wake(rng, i):
+    """A bancada se ergue: madeira, ferramentas que caem e a lâmpada que range."""
+    out = silence(2.4)
+    put(out, 0, hinge(rng, [(0, 180), (1, 300)], .8), .6)
+    for k in range(9): put(out, .3 + rng.uniform(0, .9), struck(rng.uniform(900, 2800), METAL, .4, rng), rng.uniform(.2, .5))
+    put(out, 1.1, struck(72, ((1, 1, 7), (1.6, .5, 11)), .8), 1)
+    return room(out, 1.4, .25, 4500)
+
+
+@sound('entity/watchmaker/lens')
+def watchmaker_lens(rng, i):
+    out = silence(.6)
+    put(out, 0, ratchet(rng, 5, .035, .05, 2400), .7)
+    put(out, .22, struck(2900, METAL, .3, rng), .6)
+    return out
+
+
+@sound('entity/watchmaker/reach')
+def watchmaker_reach(rng, i):
+    """A corrente desce correndo."""
+    out = silence(1.5)
+    for k in range(22): put(out, .05 * k, struck(rng.uniform(700, 1100) * (1 + k * .02), METAL, .12, rng), .3 + .015 * k)
+    put(out, 0, whoosh(rng, 1.2, 200, 900, .9), .5)
+    return room(out, 1, .2, 5000)
+
+
+@sound('entity/watchmaker/snap')
+def watchmaker_snap(rng, i):
+    out = silence(1)
+    put(out, 0, struck(430, METAL, .7, rng), 1)
+    put(out, 0, struck(88, ((1, 1, 9), (1.7, .5, 15)), .5), 1)
+    put(out, .03, struck(1500, METAL, .4, rng), .5)
+    return room(out, .8, .18, 5500)
+
+
+@sound('entity/watchmaker/lift')
+def watchmaker_lift(rng, i):
+    out = silence(.9)
+    put(out, 0, ratchet(rng, 6, .07, .04, 1200), .6)
+    put(out, .1, whoosh(rng, .6, 180, 800, .8), .8)
+    return out
+
+
+@sound('entity/watchmaker/strike1', 'entity/watchmaker/strike2')
+def watchmaker_strike(rng, i):
+    out = silence(1.1)
+    put(out, 0, struck(66 + 6 * i, ((1, 1, 9), (1.6, .5, 14)), .6), 1.2)
+    put(out, 0, struck(820 + 90 * i, METAL, .7, rng), .7)
+    return room(out, 1, .22, 5000)
+
+
+@sound('entity/watchmaker/coil')
+def watchmaker_coil(rng, i):
+    """Dá corda numa mola que não queria mais."""
+    out = silence(1.7)
+    put(out, 0, ratchet(rng, 14, .12, .04, 1500), .7)
+    put(out, .3, spring(1.1, 200, 620, 9), .5)
+    return out
+
+
+@sound('entity/watchmaker/boing1', 'entity/watchmaker/boing2')
+def watchmaker_boing(rng, i): return spring(1.0, 320 + 60 * i, 130 + 20 * i, 17)
+
+
+@sound('entity/watchmaker/crank')
+def watchmaker_crank(rng, i):
+    """A manivela e um peso enorme que desce."""
+    out = silence(2.3)
+    put(out, 0, ratchet(rng, 16, .13, .1, 700), .7)
+    put(out, .2, grind(rng, 1.6, 10, 26, 130), .5)
+    put(out, 1.9, struck(58, ((1, 1, 6), (1.6, .5, 10)), .4), 1)
+    return room(out, 1.2, .25, 3500)
+
+
+@sound('entity/watchmaker/swoosh1', 'entity/watchmaker/swoosh2')
+def watchmaker_swoosh(rng, i): return whoosh(rng, 1.2, 70 + 15 * i, 520 + 60 * i, .5) + swell(noise(rng, 1.2, 40, 160)) * .6
+
+
+@sound('entity/watchmaker/light')
+def watchmaker_light(rng, i):
+    """O vitral acende fatia por fatia."""
+    out = silence(2.4)
+    for k, note in enumerate((62, 65, 69, 74, 77, 81)): put(out, .11 * k, struck(freq(note + 12), BOX, 1.6), .5)
+    put(out, 0, swell(noise(rng, 2, 3000, 9000)), .08)
+    return room(out, 1.6, .3, 7000)
+
+
+@sound('entity/watchmaker/shatter')
+def watchmaker_shatter(rng, i):
+    out = silence(1.9)
+    put(out, 0, noise(rng, .12, 1500, 11000) * np.exp(-times(.12) * 30), .9)
+    for k in range(34): put(out, rng.exponential(.22), struck(rng.uniform(2200, 6500), METAL, .3, rng), rng.uniform(.1, .4))
+    return room(out[:int(1.9 * RATE)], 1.1, .2, 9000)
+
+
+@sound('entity/watchmaker/tick')
+def watchmaker_tick(rng, i): return room(brass(1450, .6, .002) + np.pad(struck(3100, METAL, .1, rng), (0, int(.6 * RATE)))[:int(.6 * RATE)], .9, .25, 6000)
+
+
+@sound('entity/watchmaker/tock')
+def watchmaker_tock(rng, i): return room(brass(980, .6, .002) + np.pad(struck(520, WOOD, .15, rng), (0, int(.6 * RATE)))[:int(.6 * RATE)], .9, .25, 5000)
+
+
+@sound('entity/watchmaker/freeze')
+def watchmaker_freeze(rng, i):
+    """Tudo para: um golpe seco e um agudo que fica no ar."""
+    out = silence(1.5)
+    put(out, 0, struck(120, ((1, 1, 16), (2.2, .5, 22)), .3), 1.2)
+    t = times(1.3)
+    put(out, .02, (np.sin(2 * np.pi * 2093 * t) + .6 * np.sin(2 * np.pi * 2217 * t)) * np.exp(-t * 2.2) * np.minimum(1, t / .01), .35)
+    return out
+
+
+@sound('entity/watchmaker/drawer')
+def watchmaker_drawer(rng, i):
+    out = silence(1.4)
+    put(out, 0, grind(rng, .5, 30, 50, 380), .5)
+    put(out, .5, struck(240, WOOD, .3, rng), .9)
+    for k in range(8): put(out, .55 + rng.uniform(0, .5), brass(rng.uniform(1200, 2600), .3), .25)
+    return out
+
+
+@sound('entity/watchmaker/kick1', 'entity/watchmaker/kick2')
+def watchmaker_kick(rng, i): return brass(900 + 150 * i, .5, .002) + np.pad(struck(190, WOOD, .2, rng), (0, int(.5 * RATE)))[:int(.5 * RATE)]
+
+
+@sound('entity/watchmaker/burst1', 'entity/watchmaker/burst2')
+def watchmaker_burst(rng, i):
+    out = silence(1.1)
+    put(out, 0, struck(90 + 12 * i, ((1, 1, 10), (1.7, .5, 16)), .4), 1)
+    put(out, 0, spring(.8, 700, 200, 21), .5)
+    for k in range(7): put(out, .03 + rng.exponential(.12), struck(rng.uniform(1300, 3600), METAL, .3, rng), .3)
+    return out[:int(1.1 * RATE)]
+
+
+@sound('entity/watchmaker/rise')
+def watchmaker_rise(rng, i):
+    """Cinco segundos de aviso: o mecanismo se apressa para trás, cada vez mais agudo."""
+    out, at = silence(5.2), 0
+    while at < 4.9:
+        x = at / 4.9
+        put(out, at, struck(700 * 2 ** (1.3 * x), METAL, .12, rng), .25 + .5 * x)
+        put(out, at, struck(300 * 2 ** (1.3 * x), WOOD, .1, rng), .3)
+        at += .24 * (1 - .75 * x)
+    t = times(5)
+    put(out, 0, osc(glide([(0, 70), (1, 220)], 5), ((1, 1), (2, .5), (3, .3))) * (t[:int(5 * RATE)] / 5) ** 2, .4)
+    return room(out, 1, .2, 5000)
+
+
+@sound('entity/watchmaker/turn')
+def watchmaker_turn(rng, i):
+    """O tempo volta: um sino tocado ao contrário."""
+    bell = sum(brass(hz, 1.9) for hz in (294, 440, 587))[::-1]
+    out = silence(3)
+    put(out, 0, bell, .8)
+    put(out, 0, whoosh(rng, 1.8, 200, 4500, .95), .6)
+    put(out, 1.9, struck(52, ((1, 1, 5), (1.7, .5, 9)), .9), 1.2)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('entity/watchmaker/jam')
+def watchmaker_jam(rng, i):
+    """Dentes que mordem no lugar errado, e tudo cai."""
+    out = silence(2)
+    put(out, 0, grind(rng, .7, 60, 12, 260), .9)
+    put(out, .7, struck(330, METAL, .8, rng), 1)
+    put(out, .72, struck(70, ((1, 1, 7), (1.6, .5, 12)), .7), 1)
+    put(out, .9, ratchet(rng, 8, .04, .13, 1300), .4)
+    return room(out, 1, .2, 4500)
+
+
+@sound('entity/watchmaker/stun')
+def watchmaker_stun(rng, i):
+    out = silence(1.6)
+    put(out, 0, spring(1.3, 420, 160, 7), .6)
+    for k in range(4): put(out, .28 * k, brass(1300 - 110 * k, .4), .35)
+    return out
+
+
+@sound('entity/watchmaker/hurt1', 'entity/watchmaker/hurt2')
+def watchmaker_hurt(rng, i):
+    out = silence(.6)
+    put(out, 0, struck(210 + 30 * i, WOOD, .3, rng), 1)
+    put(out, .01, struck(1100 + 260 * i, METAL, .35, rng), .4)
+    return out
+
+
+@sound('entity/watchmaker/ask')
+def watchmaker_ask(rng, i):
+    """Pergunta as horas: duas badaladas que sobem, e uma que fica sem resposta."""
+    out = silence(3.6)
+    for k, note in enumerate((62, 69, 73)): put(out, .7 * k, struck(freq(note), BOX, 2.4), .7)
+    return room(out, 2, .35, 5000)
+
+
+@sound('entity/master_gear/hit1', 'entity/master_gear/hit2')
+def gear_hit(rng, i): return room(brass(620 + 90 * i, .7, .002), .6, .15, 6000)
+
+
+@sound('entity/master_gear/break')
+def gear_break(rng, i):
+    out = silence(1.5)
+    put(out, 0, struck(260, METAL, 1, rng), 1)
+    put(out, 0, struck(80, ((1, 1, 8), (1.6, .5, 13)), .6), 1)
+    for k in range(9): put(out, .05 + rng.exponential(.2), struck(rng.uniform(900, 2600), METAL, .3, rng), .35)
+    return room(out[:int(1.5 * RATE)], .9, .2, 5500)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

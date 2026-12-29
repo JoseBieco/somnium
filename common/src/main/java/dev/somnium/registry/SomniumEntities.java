@@ -85,6 +85,13 @@ public final class SomniumEntities {
     public static EntityType<Hideout> HIDEOUT;
     public static EntityType<ShadowHand> SHADOW_HAND;
     public static EntityType<Waker> WAKER;
+    public static EntityType<dev.somnium.boss.watchmaker.Watchmaker> BLIND_WATCHMAKER;
+    public static EntityType<dev.somnium.boss.watchmaker.MasterGear> MASTER_GEAR;
+    public static EntityType<dev.somnium.boss.watchmaker.GreatPendulum> GREAT_PENDULUM;
+    public static EntityType<dev.somnium.boss.watchmaker.FloorSpring> FLOOR_SPRING;
+    public static EntityType<dev.somnium.boss.watchmaker.DrawerWatch> DRAWER_WATCH;
+    public static EntityType<dev.somnium.boss.watchmaker.BigPincer> BIG_PINCER;
+    public static EntityType<dev.somnium.boss.watchmaker.LateHour> LATE_HOUR;
     public static EntityType<dev.somnium.boss.sandman.Sandman> SANDMAN;
     public static EntityType<dev.somnium.boss.sandman.SandSheep> SAND_SHEEP;
     public static EntityType<dev.somnium.boss.sandman.Whirlpool> WHIRLPOOL;
@@ -132,6 +139,14 @@ public final class SomniumEntities {
         THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         WAKER = entity(registrar, "waker", EntityType.Builder.of(Waker::new, MobCategory.MONSTER).sized(1.9F, 3.2F).eyeHeight(2.2F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(WAKER, Waker.createAttributes());
+        BLIND_WATCHMAKER = entity(registrar, "blind_watchmaker", EntityType.Builder.of(dev.somnium.boss.watchmaker.Watchmaker::new, MobCategory.MONSTER).sized(1.6F, 3.8F).eyeHeight(2.9F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(BLIND_WATCHMAKER, dev.somnium.boss.watchmaker.Watchmaker.createAttributes());
+        MASTER_GEAR = prop(registrar, "master_gear", dev.somnium.boss.watchmaker.MasterGear::new, 1.8F, 2.8F);
+        GREAT_PENDULUM = prop(registrar, "great_pendulum", dev.somnium.boss.watchmaker.GreatPendulum::new, 1, 1);
+        FLOOR_SPRING = prop(registrar, "floor_spring", dev.somnium.boss.watchmaker.FloorSpring::new, 1.2F, 0.4F);
+        DRAWER_WATCH = prop(registrar, "drawer_watch", dev.somnium.boss.watchmaker.DrawerWatch::new, 0.9F, 1.1F);
+        BIG_PINCER = prop(registrar, "big_pincer", dev.somnium.boss.watchmaker.BigPincer::new, 2, 4);
+        LATE_HOUR = prop(registrar, "late_hour", dev.somnium.boss.watchmaker.LateHour::new, 1.6F, 3.8F);
         SANDMAN = entity(registrar, "sandman", EntityType.Builder.of(dev.somnium.boss.sandman.Sandman::new, MobCategory.MONSTER).sized(1.1F, 3.5F).eyeHeight(3).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(SANDMAN, dev.somnium.boss.sandman.Sandman.createAttributes());
         SAND_SHEEP = prop(registrar, "sand_sheep", dev.somnium.boss.sandman.SandSheep::new, 1.4F, 1.3F);
