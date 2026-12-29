@@ -67,7 +67,7 @@ public class DawnRewardGameTest {
                 WakerGameTest.boss(arena).setInvulnerableTime(0);
                 WakerGameTest.hit(arena, first, WakerPart.Kind.KEY);
                 log.append(WakerGameTest.hub(arena).state()).append(' ');
-                xp[0] = arena.level().getEntitiesOfClass(ExperienceOrb.class, new AABB(arena.floor()).inflate(30)).stream().mapToInt(ExperienceOrb::getValue).sum();
+                xp[0] = TestOrbs.sum(arena.level().getEntitiesOfClass(ExperienceOrb.class, new AABB(arena.floor()).inflate(30)));
             }
             if (now == 30) {
                 log.append(isOpen(arena)).append(' ');

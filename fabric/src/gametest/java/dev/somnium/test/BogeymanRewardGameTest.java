@@ -39,7 +39,7 @@ public class BogeymanRewardGameTest {
                 helper.assertTrue(count(first, SomniumItems.BOGEYMAN_HANGER) == 0, "prêmio antes da vitória");
                 BogeymanGameTest.box(arena).boss().kill(arena.level());
             }
-            if (now == 12) xp[0] = arena.level().getEntitiesOfClass(ExperienceOrb.class, new AABB(arena.floor()).inflate(30)).stream().mapToInt(ExperienceOrb::getValue).sum() + first.totalExperience + second.totalExperience;
+            if (now == 12) xp[0] = TestOrbs.sum(arena.level().getEntitiesOfClass(ExperienceOrb.class, new AABB(arena.floor()).inflate(30))) + first.totalExperience + second.totalExperience;
             if (now == 90) {
                 first.interactOn(BogeymanGameTest.box(arena).hideouts().getFirst(), InteractionHand.MAIN_HAND, Vec3.ZERO);
                 first.interactOn(BogeymanGameTest.box(arena).hideouts().getFirst(), InteractionHand.MAIN_HAND, Vec3.ZERO);

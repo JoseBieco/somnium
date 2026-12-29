@@ -82,7 +82,7 @@ public class NightmareBlocksGameTest {
         helper.setBlock(POS, block);
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         player.gameMode.destroyBlock(helper.absolutePos(POS));
-        return helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, area).stream().mapToInt(ExperienceOrb::getValue).sum();
+        return TestOrbs.sum(helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, area));
     }
 
     @GameTest
