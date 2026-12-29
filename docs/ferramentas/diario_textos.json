@@ -578,5 +578,17 @@
   "somnium.journal.no_book": [
     "Falta um Diário de Sonhos para guardar esta página",
     "You need a Dream Journal to keep this page"
+  ],
+  "journal.somnium.sand_castle.name": [
+    "Castelo de Areia",
+    "Sand Castle"
+  ],
+  "journal.somnium.sand_castle.quote": [
+    "\"Alguém o refaz toda manhã. A maré também.\"",
+    "\"Someone rebuilds it every morning. So does the tide.\""
+  ],
+  "journal.somnium.sand_castle.tip": [
+    "O pátio só se alcança pela sacada da concha. Quem chega lá abre um atalho, à direita do portão.",
+    "The courtyard is only reached from the shell's balcony. Getting there opens a shortcut, right of the gate."
   ]
 }

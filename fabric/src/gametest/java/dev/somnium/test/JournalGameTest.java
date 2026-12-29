@@ -221,7 +221,7 @@ public class JournalGameTest {
         structures.keySet().stream().filter(id -> id.getNamespace().equals("somnium")).forEach(id -> helper.assertTrue(Journal.page(id.getPath()) != null, "sem página: " + id));
         for (var page : Journal.PAGES) if (page.kind() == Journal.Kind.PLACE)
             helper.assertTrue(net.minecraft.locale.Language.getInstance().has("journal.somnium." + page.name() + ".name"), "sem nome: " + page.name());
-        helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.PLACE).count() == 18, "não são 18 lugares");
+        helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.PLACE).count() == 19, "não são 19 lugares");
         helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.CREATURE).count() == 14, "não são 14 criaturas");
         helper.succeed();
     }

@@ -255,18 +255,22 @@ public class SandmanAttackGameTest {
         });
     }
 
-    /** No meio do vão entre dois, nada encosta. */
+    /** No meio do vão entre dois, nada encosta. As duas levas vêm do mesmo lado: de lados diferentes, cruzavam-se em cima do jogador. */
     @GameTest(maxTicks = 300)
     public void carneirinhosNoVao(GameTestHelper helper) {
+        var sides = new java.util.HashSet<Float>();
         play(helper, 733, Attack.SHEEP, (arena, player, now) -> {
-            var sheep = all(arena, SandSheep.class).stream().max(java.util.Comparator.comparingInt(one -> -one.tickCount)).orElse(null);
+            // A leva mais próxima das que ainda vêm: correr para o vão da outra seria atravessar esta.
+            java.util.function.ToDoubleFunction<SandSheep> far = one -> player.position().subtract(one.position()).dot(Vec3.directionFromRotation(0, one.getYRot()));
+            var sheep = all(arena, SandSheep.class).stream().filter(one -> far.applyAsDouble(one) > -1.5).min(java.util.Comparator.comparingDouble(far)).orElse(null);
             if (sheep != null) {
                 Vec3 ahead = Vec3.directionFromRotation(0, sheep.getYRot()), side = new Vec3(-ahead.z, 0, ahead.x), out = player.position().subtract(sheep.position());
                 double off = out.dot(side), want = (Math.floor(off / 4) + 0.5) * 4;
                 if (Math.abs(want - off) > 0.05) player.setPos(player.position().add(side.scale(Math.clamp(want - off, -0.25, 0.25))));
             }
+            all(arena, SandSheep.class).forEach(one -> sides.add(one.getYRot()));
             if (now < 160) return true;
-            helper.assertTrue(player.getHealth() == 20, "vida " + player.getHealth());
+            helper.assertTrue(player.getHealth() == 20 && sides.size() == 1, "vida " + player.getHealth() + ", lados " + sides);
             return false;
         });
     }

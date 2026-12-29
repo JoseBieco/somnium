@@ -10,7 +10,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
-/** Carneirinhos: cinco lado a lado atravessam o pátio aos saltos, duas vezes. Passa-se entre eles. */
+/** Carneirinhos: cinco lado a lado atravessam o pátio aos saltos, duas vezes e do mesmo lado: a segunda leva parte antes de a primeira chegar. Passa-se entre eles. */
 public class Sheep implements SandmanAttack {
     private static final int COUNT = 5, SECOND = 45, LEAD = 25, TICKS = 100;
     private static final double GAP = 4;
@@ -19,7 +19,6 @@ public class Sheep implements SandmanAttack {
     private double middle;
 
     private void aim(Sandman boss) {
-        way = Direction.Plane.HORIZONTAL.getRandomDirection(boss.getRandom());
         if (boss.target() == null) return;
         Vec3 out = boss.target().position().subtract(boss.center());
         Direction side = way.getClockWise();
@@ -39,7 +38,10 @@ public class Sheep implements SandmanAttack {
 
     @Override
     public void mark(Sandman boss, ServerLevel level, int tick) {
-        if (tick == -dev.somnium.boss.sandman.SandmanRules.EARLY) aim(boss);
+        if (tick == -dev.somnium.boss.sandman.SandmanRules.EARLY) {
+            way = Direction.Plane.HORIZONTAL.getRandomDirection(boss.getRandom());
+            aim(boss);
+        }
         lanes(boss, level, tick);
     }
 
