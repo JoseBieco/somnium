@@ -23,6 +23,7 @@ import dev.somnium.entity.NoiseRules;
 import dev.somnium.mixin.AbstractArrowAccessor;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumSounds;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -110,6 +111,10 @@ public class Watchmaker extends ArenaBoss {
         var boss = new Watchmaker(SomniumEntities.BLIND_WATCHMAKER, level);
         boss.hub = hub;
         boss.goToBench();
+        if (hub.state() == WatchHubBlockEntity.State.RESTING) { // já se despediu
+            boss.restTicks = FAREWELL_TICKS;
+            boss.setInvisible(true);
+        }
         level.addFreshEntity(boss);
         boss.pendulum = GreatPendulum.hang(level, boss);
         return boss;
@@ -169,6 +174,14 @@ public class Watchmaker extends ArenaBoss {
 
     public Vec3 clamp(Vec3 spot) { return RoseLayout.clamp(hub.getBlockPos(), spot); }
 
+    public Vec3 onFloor(Vec3 spot) { return RoseLayout.onFloor(hub.getBlockPos(), spot); }
+
+    /** O sinal do bloco sob os pés: é o que a pessoa vê, também nos blocos que a divisa corta. */
+    public Sign signUnder(Entity who) {
+        BlockPos way = who.blockPosition().subtract(hub.getBlockPos());
+        return WatchmakerRules.sign(way.getX(), way.getZ());
+    }
+
     /** Quem se move e aparece neste ataque: ele ou o Eco dele. */
     public Entity body() { return echoing && ghost != null ? ghost : this; }
 
@@ -195,7 +208,7 @@ public class Watchmaker extends ArenaBoss {
     public void hear(Vec3 where) { hear(where, Vec3.ZERO); }
 
     private void hear(Vec3 where, Vec3 step) {
-        heard = clamp(where);
+        heard = onFloor(where);
         heardStep = step.multiply(1, 0, 1);
     }
 
@@ -206,7 +219,7 @@ public class Watchmaker extends ArenaBoss {
     }
 
     /** Se este jogador está onde ele alcança. De fora, ou alto demais, ninguém o fere. */
-    boolean reaches(LivingEntity who) { return hub != null && RoseLayout.isInside(hub.getBlockPos(), who.position()) && who.getY() - floor() <= WatchmakerRules.TOP; }
+    boolean reaches(LivingEntity who) { return hub != null && RoseLayout.isInside(hub.getBlockPos(), who.position()) && who.getY() - floor() < WatchmakerRules.TOP; }
 
     public boolean strike(ServerLevel level, LivingEntity victim, Attack by) { return strike(level, victim, by, echoing); }
 
@@ -280,6 +293,7 @@ public class Watchmaker extends ArenaBoss {
         if (!hub.isFighting()) {
             if (hub.state() == WatchHubBlockEntity.State.RESTING) farewell(level);
             else {
+                if (act() == Act.REST) goToBench();
                 show(Act.WORK);
                 setInvisible(false);
                 if (level.getGameTime() % TINKER_EVERY == 0) playSound(SomniumSounds.of("entity.watchmaker.tinker"), 1, 1);
@@ -317,8 +331,8 @@ public class Watchmaker extends ArenaBoss {
 
     /** Vai até onde ouviu alguém. */
     private void stroll() {
-        turnLens(Lens.NONE);
-        Vec3 way = heard.subtract(position()).multiply(1, 0, 1);
+        if (ghostKind != Attack.GLASS) turnLens(Lens.NONE); // o sinal do vitral do Eco dele ainda vale
+        Vec3 way = clamp(heard).subtract(position()).multiply(1, 0, 1);
         face(heard);
         show(way.length() <= CLOSE ? Act.IDLE : Act.WALK);
         if (way.length() > CLOSE) setPos(clamp(position().add(way.normalize().scale(STRIDE))));
@@ -392,17 +406,22 @@ public class Watchmaker extends ArenaBoss {
     /** O golpe do Eco de um jogador. Não gasta a trégua entre golpes, que é de quem está lutando. */
     void echoed(ServerLevel level, Echo echo, float damage) {
         if (!isFighting()) return;
+        hurtAside(level, damageSources().mobAttack(echo), damage);
+    }
+
+    private void hurtAside(ServerLevel level, DamageSource source, float damage) {
         int rest = damageCooldownTime;
+        float hit = lastHurt;
         damageCooldownTime = 0;
-        super.hurtServer(level, damageSources().mobAttack(echo), damage);
+        super.hurtServer(level, source, damage);
         damageCooldownTime = rest;
+        lastHurt = hit;
     }
 
     /** Um reloginho dele, chutado de volta. */
-    void burst(ServerLevel level, ServerPlayer kicker) {
+    public void burst(ServerLevel level, ServerPlayer kicker) {
         if (!isFighting()) return;
-        damageCooldownTime = 0;
-        super.hurtServer(level, damageSources().explosion(this, kicker), WatchmakerRules.OWN_BURST);
+        hurtAside(level, damageSources().explosion(this, kicker), WatchmakerRules.OWN_BURST);
     }
 
     @Override
@@ -411,8 +430,10 @@ public class Watchmaker extends ArenaBoss {
         if (!isFighting() || !(source.getEntity() instanceof LivingEntity attacker) || attacker == this || !reaches(attacker)) return false;
         boolean hurt = super.hurtServer(level, source, damage);
         if (!hurt || !isFighting()) return hurt;
-        hear(attacker.position());
-        if (attacker instanceof ServerPlayer player) hub.remember(player, new Memory.Blow(damage, source.getDirectEntity() != attacker));
+        // Só quem ele pode ferir o chama: um lobo não serve de isca.
+        if (!(attacker instanceof ServerPlayer player)) return true;
+        hear(player.position());
+        hub.remember(player, new Memory.Blow(damage, source.getDirectEntity() != attacker));
         return true;
     }
 

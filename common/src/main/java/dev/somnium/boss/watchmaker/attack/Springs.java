@@ -25,7 +25,7 @@ public class Springs implements WatchmakerAttack {
             boss.playSound(SomniumSounds.of("entity.watchmaker.coil"), 1.5F, 1);
             for (int i = 0; i < TRIES && spots.size() < COUNT; i++) {
                 double angle = boss.getRandom().nextDouble() * Math.PI * 2, far = AWAY + boss.getRandom().nextDouble() * SPREAD;
-                Vec3 spot = boss.clamp(boss.heard().add(Math.cos(angle) * far, 0, Math.sin(angle) * far));
+                Vec3 spot = boss.onFloor(boss.heard().add(Math.cos(angle) * far, 0, Math.sin(angle) * far));
                 // Nem uma em cima da outra, nem dentro do banquinho, nem já embaixo de alguém.
                 if (spots.stream().allMatch(other -> other.distanceTo(spot) > APART) && spot.distanceTo(boss.center()) > AWAY && boss.targets().stream().allMatch(player -> player.position().distanceTo(spot) > AWAY)) spots.add(spot);
             }

@@ -236,4 +236,42 @@ public class WatchmakerAttackGameTest {
             return false;
         });
     }
+
+    /** O canto da mureta não é abrigo: o som de lá é ouvido lá. */
+    @GameTest(maxTicks = 160)
+    public void oCantoNaoAbriga(GameTestHelper helper) {
+        play(helper, 814, Attack.PINCER, (arena, player, now) -> {
+            if (now == 0) {
+                player.setPos(boss(arena).center().add(13.1, 0, 13.1));
+                boss(arena).hear(player.position());
+            }
+            if (now == 29) {
+                check(helper, player, 13);
+                player.setHealth(20);
+                player.damageCooldownTime = 0;
+                boss(arena).begin(Attack.HAMMER);
+                boss(arena).hear(player.position());
+            }
+            if (now < 48) return true;
+            check(helper, player, 14);
+            return false;
+        });
+    }
+
+    /** O sinal que vale é o do bloco sob os pés, também nos blocos que a divisa corta. */
+    @GameTest(maxTicks = 160)
+    public void vitralValeOBloco(GameTestHelper helper) {
+        play(helper, 815, Attack.GLASS, (arena, player, now) -> {
+            if (now == 10) {
+                var safe = shown(arena);
+                Vec3 middle = boss(arena).center(), best = null;
+                for (int x = -9; x <= 9; x++) for (int z = -9; z <= 9; z++) for (double a : new double[] {-0.45, 0.45}) for (double b : new double[] {-0.45, 0.45})
+                    if (WatchmakerRules.sign(x, z) == safe && WatchmakerRules.sign(x + a, z + b) != safe && Math.hypot(x, z) > 4) best = middle.add(x + a, 0, z + b);
+                player.setPos(best);
+            }
+            if (now < 54) return true;
+            check(helper, player, 20);
+            return false;
+        });
+    }
 }

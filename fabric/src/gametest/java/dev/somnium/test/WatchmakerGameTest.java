@@ -336,4 +336,107 @@ public class WatchmakerGameTest {
             helper.succeed();
         });
     }
+
+    /** De um pilar a que os golpes dele não chegam, ninguém o fere; um bloco abaixo, os dois se alcançam. */
+    @GameTest(maxTicks = 80)
+    public void pilar(GameTestHelper helper) {
+        var arena = rose(helper, 789);
+        var player = arena.player(helper, 0, 3);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now != 25) return;
+            for (int high : new int[] {5, 4}) {
+                float before = boss(arena).getHealth();
+                player.setPos(arena.at(0, 1 + high, 3));
+                hit(arena, player, 10);
+                log.append(boss(arena).getHealth() < before).append(' ');
+            }
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("false true "), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** A Volta não larga ninguém sobre uma mola, ao lado de um reloginho, nem no ar sem amparo. */
+    @GameTest(maxTicks = 200)
+    public void aVoltaNaoArmaCilada(GameTestHelper helper) {
+        var arena = rose(helper, 790);
+        var player = arena.player(helper, 0, 5);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now < 21) return;
+            if (now < 130) boss(arena).stun(5);
+            if (now == 22) player.setPos(arena.at(5, 7, 5));
+            if (now == 25) hub(arena).setTurnTick(WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_BACK - 1);
+            if (now == 40) player.setPos(arena.at(-6, 1, 6));
+            if (now == 110) {
+                dev.somnium.boss.watchmaker.FloorSpring.set(arena.level(), boss(arena), arena.at(5, 1, 5));
+                dev.somnium.boss.watchmaker.DrawerWatch.drop(arena.level(), boss(arena), arena.at(4, 1, 5));
+            }
+            if (now != 126) return;
+            log.append(player.getY() > arena.floor().getY() + 5).append(' ').append(player.hasEffect(net.minecraft.world.effect.MobEffects.SLOW_FALLING)).append(' ').append(all(arena, dev.somnium.boss.watchmaker.FloorSpring.class).size() + all(arena, dev.somnium.boss.watchmaker.DrawerWatch.class).size());
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("true true 0"), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** O golpe do Eco e o do reloginho não mexem na trégua de quem luta. */
+    @GameTest(maxTicks = 80)
+    public void aTreguaEDeQuemLuta(GameTestHelper helper) {
+        var arena = rose(helper, 791);
+        var player = arena.player(helper, 0, 5);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now != 25) return;
+            Watchmaker boss = boss(arena);
+            boss.damageCooldownTime = 0;
+            boss.burst(arena.level(), player);
+            float before = boss.getHealth();
+            boss.hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 8);
+            boolean open = boss.getHealth() < before;
+            close(arena, player);
+            helper.assertTrue(open, "o estouro engoliu o golpe do jogador");
+            helper.succeed();
+        });
+    }
+
+    /** Passado o descanso, ele volta à bancada; e recarregado em pleno descanso, não se despede de novo. */
+    @GameTest(maxTicks = 260)
+    public void voltaDoDescanso(GameTestHelper helper) {
+        var arena = rose(helper, 792);
+        var player = arena.player(helper, 0, 6);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 25) {
+                boss(arena).setPos(arena.at(6, 1, 6));
+                hit(arena, player, 9000);
+            }
+            if (now == 40 || now == 60) {
+                BlockPos pos = arena.floor().above();
+                var saved = hub(arena).saveWithFullMetadata(arena.level().registryAccess());
+                arena.level().removeBlockEntity(pos);
+                arena.level().setBlockEntity(BlockEntity.loadStatic(pos, arena.level().getBlockState(pos), saved, arena.level().registryAccess()));
+            }
+            if (now == 50) log.append(boss(arena).isInvisible()).append(' ');
+            if (now == 70) {
+                boss(arena).setPos(arena.at(6, 1, 6));
+                var saved = hub(arena).saveWithFullMetadata(arena.level().registryAccess());
+                saved.putLong("rest_until", 0);
+                hub(arena).loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, arena.level().registryAccess(), saved));
+            }
+            if (now != 75) return;
+            log.append(hub(arena).state()).append(' ').append(boss(arena).position().distanceTo(hub(arena).bench()) < 0.1).append(' ').append(boss(arena).isInvisible());
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("true READY true false"), log.toString());
+            helper.succeed();
+        });
+    }
 }

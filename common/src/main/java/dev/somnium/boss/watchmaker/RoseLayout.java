@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 /** A rosácea, 27 por 27, a partir do relógio de bolso, que fica no banquinho do meio. As medidas são as de {@code docs/ferramentas/catedral.py}. */
 public final class RoseLayout {
     public static final int HALF = 13;
-    public static final double INSIDE = 13.5, BOSS_HALF = 11.5;
+    public static final double INSIDE = 13.5, BOSS_HALF = 11.5, FLOOR = 13.2;
     /** Do piso ao eixo do pêndulo quando ele está recolhido, e quanto ele desce para varrer o piso. */
     public static final double PIVOT = 25, DROP = 10;
     private static final double HEADROOM = 16;
@@ -34,8 +34,13 @@ public final class RoseLayout {
     }
 
     /** O ponto do piso mais próximo deste em que cabe o chefe. */
-    public static Vec3 clamp(BlockPos hub, Vec3 pos) {
+    public static Vec3 clamp(BlockPos hub, Vec3 pos) { return clamp(hub, pos, BOSS_HALF); }
+
+    /** O ponto do piso mais próximo deste, até o pé da mureta: onde alguém pode estar, e portanto onde um golpe pode cair. */
+    public static Vec3 onFloor(BlockPos hub, Vec3 pos) { return clamp(hub, pos, FLOOR); }
+
+    private static Vec3 clamp(BlockPos hub, Vec3 pos, double half) {
         Vec3 center = center(hub);
-        return new Vec3(Math.clamp(pos.x, center.x - BOSS_HALF, center.x + BOSS_HALF), center.y, Math.clamp(pos.z, center.z - BOSS_HALF, center.z + BOSS_HALF));
+        return new Vec3(Math.clamp(pos.x, center.x - half, center.x + half), center.y, Math.clamp(pos.z, center.z - half, center.z + half));
     }
 }

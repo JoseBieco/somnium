@@ -113,6 +113,11 @@ public class WatchmakerClientTest implements FabricClientGameTest {
             client.getInput().pressKey(options -> options.keyToggleGui);
             client.waitTicks(10);
             photo("eco_tela");
+            // Na tela, o Eco não pode ficar no caminho da espada.
+            if (!client.computeOnClient(mc -> {
+                var echoes = mc.level.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, mc.player.getBoundingBox().inflate(20));
+                return !echoes.isEmpty() && echoes.stream().noneMatch(echo -> echo.isPickable() || echo.isPushable());
+            })) throw new AssertionError("o Eco engole golpes, ou sumiu");
             if (!client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(BossMusic.WATCHMAKER))) throw new AssertionError("a luta não tem a música dela");
             client.getInput().pressKey(options -> options.keyToggleGui);
             server((level, player) -> {

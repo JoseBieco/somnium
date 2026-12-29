@@ -26,6 +26,10 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -33,6 +37,8 @@ import org.jspecify.annotations.Nullable;
 public class WatchHubBlockEntity extends BossHost {
     public static final int FIRST_EXPERIENCE = 1000, NEXT_EXPERIENCE = 300;
     /** Entre a pergunta e a segunda corda: nem o mesmo clique, nem um de outro dia. */
+    /** Quem volta no ar desce devagar por tanto tempo. */
+    private static final int SOFT_LANDING = 100;
     private static final int SOONEST = 10, LATEST = 200;
 
     private final Map<UUID, Memory> memories = new HashMap<>();
@@ -54,7 +60,7 @@ public class WatchHubBlockEntity extends BossHost {
 
     public Vec3 center() { return RoseLayout.center(worldPosition); }
 
-    Vec3 bench() { return RoseLayout.bench(worldPosition, front()); }
+    public Vec3 bench() { return RoseLayout.bench(worldPosition, front()); }
 
     public int turnTick() { return turnTick; }
 
@@ -119,6 +125,8 @@ public class WatchHubBlockEntity extends BossHost {
 
     /** Os dois lados voltam ao que eram; ninguém perde vida com isso, e o que foi gasto fica gasto. */
     private void turnBack(ServerLevel level) {
+        // Ninguém volta para cima de uma mola armada depois, nem para o lado de um reloginho.
+        level.getEntities((Entity) null, new AABB(center(), center()).inflate(RoseLayout.INSIDE, RoseLayout.PIVOT, RoseLayout.INSIDE), prop -> prop instanceof FloorSpring || prop instanceof DrawerWatch).forEach(Entity::discard);
         for (ServerPlayer player : fighters()) {
             Memory memory = memories.get(player.getUUID());
             if (memory == null || memory.isEmpty()) continue;
@@ -130,6 +138,7 @@ public class WatchHubBlockEntity extends BossHost {
                 player.stopRiding();
                 player.teleportTo(level, then.at().x, then.at().y, then.at().z, Set.of(), then.yaw(), then.pitch(), true);
                 player.resetFallDistance();
+                if (level.noCollision(player, player.getBoundingBox().move(0, -1, 0))) player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SOFT_LANDING, 0, false, false, true));
             }
         }
         memories.clear();

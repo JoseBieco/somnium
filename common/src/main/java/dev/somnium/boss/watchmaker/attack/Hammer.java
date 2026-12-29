@@ -18,7 +18,7 @@ public class Hammer implements WatchmakerAttack {
 
     /** Aponta, desliza até perto e desce o martelo; {@code left} é quanto falta para o golpe. */
     private void aim(Watchmaker boss, ServerLevel level, int left) {
-        if (left >= LOCK) spot = boss.clamp(boss.heard().add(boss.heardStep().scale(LOCK * LEAD)));
+        if (left >= LOCK) spot = boss.onFloor(boss.heard().add(boss.heardStep().scale(LOCK * LEAD)));
         boss.turnTo(spot);
         Vec3 way = spot.subtract(boss.body().position()).multiply(1, 0, 1);
         if (left <= LOCK && way.length() > SHORT) boss.slide(boss.clamp(spot.subtract(way.normalize().scale(SHORT))), left);

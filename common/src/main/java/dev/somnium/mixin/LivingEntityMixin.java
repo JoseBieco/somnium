@@ -14,6 +14,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.Mannequin;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -54,6 +55,10 @@ public abstract class LivingEntityMixin {
         if (self instanceof Mob && self.removeEffect(SomniumEffects.NAP) && source.getEntity() != null) damage *= 2;
         return OreGear.protect(self, source, WakefulnessItems.protect(self, source, damage));
     }
+
+    /** Para o cliente, o Eco é um Manequim comum, e engoliria os golpes de quem luta ao lado dele. Estas três marcas juntas só ele tem. */
+    @ModifyReturnValue(method = {"isPickable", "isPushable"}, at = @At("RETURN"))
+    private boolean somnium$echo(boolean solid) { return solid && !((Object) this instanceof Mannequin echo && echo.isNoGravity() && echo.isSilent() && echo.isCurrentlyGlowing()); }
 
     /** Adormecido pelo Saco de Areia. O cochilo dos jogadores tem regra própria. */
     @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))

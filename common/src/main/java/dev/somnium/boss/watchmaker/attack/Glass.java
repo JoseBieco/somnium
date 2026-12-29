@@ -41,7 +41,7 @@ public class Glass implements WatchmakerAttack {
         }
         if (tick > 0) return tick < REST;
         level.playSound(null, boss.hub().getBlockPos(), SomniumSounds.of("entity.watchmaker.shatter"), boss.getSoundSource(), 2, 1);
-        for (var player : boss.targets()) if (WatchmakerRules.sign(player.getX() - center.x, player.getZ() - center.z) != safe && player.getY() - center.y < WatchmakerRules.TOP) boss.strike(level, player, Attack.GLASS);
+        for (var player : boss.targets()) if (boss.signUnder(player) != safe && player.getY() - center.y < WatchmakerRules.TOP) boss.strike(level, player, Attack.GLASS);
         return true;
     }
 

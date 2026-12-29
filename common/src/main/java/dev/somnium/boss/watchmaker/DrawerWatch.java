@@ -52,7 +52,7 @@ public class DrawerWatch extends BossProp<Watchmaker> {
             return;
         }
         if (slide.lengthSqr() > 1.0E-3) {
-            setPos(boss.clamp(position().add(slide)));
+            setPos(boss.onFloor(position().add(slide)));
             slide = slide.scale(DRAG);
             // Chutado contra ele, estoura ali mesmo.
             if (kicker != null && position().subtract(boss.position()).horizontalDistance() < BUMP) fuse = 1;

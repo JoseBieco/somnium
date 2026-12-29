@@ -25,7 +25,7 @@ public class Drawers implements WatchmakerAttack {
     public boolean run(Watchmaker boss, ServerLevel level, int tick) {
         if (tick % EVERY == 0 && tick / EVERY < COUNT) {
             double angle = Math.PI * 2 * (tick / EVERY) / COUNT + boss.getRandom().nextDouble(), far = 1 + boss.getRandom().nextDouble() * SPREAD;
-            Vec3 spot = boss.clamp(boss.heard().add(Math.cos(angle) * far, 0, Math.sin(angle) * far));
+            Vec3 spot = boss.onFloor(boss.heard().add(Math.cos(angle) * far, 0, Math.sin(angle) * far));
             DrawerWatch.drop(level, boss, spot.add(0, HIGH, 0));
         }
         return tick < COUNT * EVERY + REST;
