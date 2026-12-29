@@ -116,7 +116,7 @@ public class AdvancementGameTest {
             helper.assertTrue(advancement.value().display().isPresent(), "sem texto: " + id);
         }
         long total = advancements.getAllAdvancements().stream().filter(one -> one.id().getNamespace().equals(Somnium.MOD_ID) && one.value().display().isPresent()).count();
-        helper.assertTrue(total == 25, "são " + total + " conquistas");
+        helper.assertTrue(total == 27, "são " + total + " conquistas");
         helper.assertTrue(advancements.get(Somnium.id("no_monsters")).value().parent().orElseThrow().equals(Somnium.id("root")), "a do Bicho-Papão não sai da raiz");
         helper.succeed();
     }

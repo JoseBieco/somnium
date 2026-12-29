@@ -330,7 +330,7 @@ public final class SomniumBlocks {
         MOLDED_CASTLE_SAND = withItem(registrar, "molded_castle_sand", Block::new, castle());
         WET_CASTLE_SAND = withItem(registrar, "wet_castle_sand", Block::new, castle().mapColor(MapColor.DIRT));
         SHELL_LAMP = withItem(registrar, "shell_lamp", Block::new, castle().mapColor(MapColor.COLOR_PINK).lightLevel(state -> 15));
-        POPSICLE_PLANKS = withItem(registrar, "popsicle_planks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava());
+        POPSICLE_PLANKS = withItem(registrar, "popsicle_planks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava(), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         PAINTED_PARASOL = withItem(registrar, "painted_parasol", dev.somnium.block.ParasolBlock::new, plush(MapColor.COLOR_BLUE), SomniumItems.described("block.somnium.painted_parasol", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
         GALLERY_PARASOL = block(registrar, "gallery_parasol", dev.somnium.block.ParasolBlock::new, arena().mapColor(MapColor.COLOR_BLUE).sound(BlockSoundSets.WOOL).noOcclusion());
         SANDMAN_NIGHTCAP = withItem(registrar, "sandman_nightcap", properties -> new PlushBlock(PlushBlock.HOOD, "sandman", properties), plush(MapColor.COLOR_BLUE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
@@ -374,7 +374,7 @@ public final class SomniumBlocks {
         registrar.flammable(TORN_WALLPAPER, 5, 20);
         for (Block block : new Block[] {PARALYSIS_PLANKS, PARALYSIS_STAIRS, PARALYSIS_SLAB, PARALYSIS_FENCE}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {PARALYSIS_LOG, PARALYSIS_WOOD, PARALYSIS_BRANCH}) registrar.flammable(block, 5, 5);
-        for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE}) registrar.flammable(block, 5, 20);
+        for (Block block : new Block[] {DREAM_PLANKS, DREAM_STAIRS, DREAM_SLAB, DREAM_FENCE, DREAM_FENCE_GATE, POPSICLE_PLANKS}) registrar.flammable(block, 5, 20);
         for (Block block : new Block[] {DREAM_LOG, STRIPPED_DREAM_LOG, DREAM_WOOD, STRIPPED_DREAM_WOOD}) registrar.flammable(block, 5, 5);
         for (Block block : new Block[] {DREAM_TALL_GRASS, LIGHT_STRAND}) registrar.flammable(block, 60, 100);
         for (Block block : new Block[] {STRIPED_WALLPAPER, FADED_WALLPAPER, LETTER_BLOCK}) registrar.flammable(block, 5, 20);

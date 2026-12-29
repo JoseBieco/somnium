@@ -24,6 +24,7 @@ TEXTS = {
     'block.somnium.gallery_parasol': ('Guarda-chuva da Galeria', 'Gallery Umbrella'), 'block.somnium.sandman_nightcap': ('Gorro de Dormir', 'Nightcap'), 'block.somnium.sandman_plush': ('Pelúcia do João Pestana', 'Sandman Plush'),
     'item.somnium.sand_pouch': ('Saco de Areia', 'Sand Pouch'), 'item.somnium.sand_pouch.desc.1': ('Põe um monstro para dormir, a até 8 blocos', 'Puts a monster to sleep, up to 8 blocks away'),
     'item.somnium.sand_pouch.desc.2': ('O golpe que o acorda dói o dobro', 'The hit that wakes it hurts twice as much'), 'somnium.sand_pouch.nothing': ('Ninguém para adormecer aí', 'No one to put to sleep there'),
+    'filled_map.somnium.sand_castle': ('Mapa do Castelo de Areia', 'Sand Castle Map'),
     'somnium.sand_castle.jar.sheep': ('Carneirinhos', 'Little Sheep'), 'somnium.sand_castle.jar.kite': ('Pipa', 'Kite'), 'somnium.sand_castle.jar.watchmaker': ('Relojoeiro', 'Watchmaker'), 'somnium.sand_castle.jar.snow': ('Neve', 'Snow'),
     'somnium.sandman.nothing': ('Não há nada seu aqui', 'Nothing here is yours'), 'somnium.sandman.reward': ('O baldinho do pátio tombou. A sua parte está lá.', 'The pail in the courtyard has tipped over. Your share is inside.'),
     'advancements.somnium.sweet_dreams.title': ('Bons Sonhos', 'Sweet Dreams'), 'advancements.somnium.sweet_dreams.description': ('Vença o João Pestana e deixe-o dormir de verdade', 'Defeat the Sandman and let him truly sleep'),

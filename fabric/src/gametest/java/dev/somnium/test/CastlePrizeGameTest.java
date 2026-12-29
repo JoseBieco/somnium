@@ -170,6 +170,48 @@ public class CastlePrizeGameTest {
         });
     }
 
+    /** Pavio aceso se apaga com o sono, slime dormindo não fere quem encosta, e bicho manso não é alvo. */
+    @GameTest(maxTicks = 200)
+    public void sacoSoEmMonstro(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 774);
+        var player = arena.player(helper, 0, 0);
+        var pouch = new ItemStack(SomniumItems.SAND_POUCH);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pouch);
+        var reason = net.minecraft.world.entity.EntitySpawnReason.COMMAND;
+        var cow = EntityTypes.COW.create(arena.level(), reason);
+        var creeper = EntityTypes.CREEPER.create(arena.level(), reason);
+        var slime = EntityTypes.SLIME.create(arena.level(), reason);
+        slime.setSize(2, true);
+        cow.setPos(arena.at(0, 1, 3));
+        creeper.setPos(arena.at(3, 1, 0));
+        slime.setPos(arena.at(-3, 1, 0));
+        for (var mob : List.of(cow, creeper, slime)) { mob.setPersistenceRequired(); arena.level().addFreshEntity(mob); }
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setPos(arena.at(0, 1, 0));
+            if (now == 2) {
+                throwSand(player, pouch, cow);
+                log.append(pouch.getDamageValue());
+                creeper.setSwellDir(1);
+            }
+            if (now == 10) {
+                throwSand(player, pouch, creeper);
+                throwSand(player, pouch, slime);
+                log.append(pouch.getDamageValue()).append(' ');
+                player.setHealth(20);
+            }
+            if (now == 20) slime.playerTouch(player);
+            if (now != 100) return;
+            log.append(creeper.isAlive()).append(player.getHealth() == 20);
+            cow.discard();
+            creeper.discard();
+            slime.discard();
+            TestPlayers.leave(player);
+            helper.assertTrue(log.toString().equals("02 truetrue"), log.toString());
+            helper.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 80)
     public void sacoNaoAdormeceChefe(GameTestHelper helper) {
         var arena = SandmanGameTest.patio(helper, 773);
@@ -244,6 +286,7 @@ public class CastlePrizeGameTest {
         WoodGameTest.craft(helper, 1, 2, List.of(slab, slab), SomniumBlocks.MOLDED_CASTLE_SAND, 1);
         WoodGameTest.craft(helper, 3, 3, List.of(none, shell, none, shell, glow, shell, none, shell, none), SomniumBlocks.SHELL_LAMP, 4);
         WoodGameTest.craft(helper, 3, 3, List.of(stick, stick, stick, stick, lavender, stick, stick, stick, stick), SomniumBlocks.POPSICLE_PLANKS, 4);
+        helper.assertTrue(new ItemStack(SomniumBlocks.POPSICLE_PLANKS).has(net.minecraft.core.component.DataComponents.COOKING_FUEL), "as Tábuas de Palito não queimam na fornalha");
         var blocks = List.of(SomniumBlocks.CASTLE_SAND_BRICKS, SomniumBlocks.CASTLE_SAND_BRICK_STAIRS, SomniumBlocks.CASTLE_SAND_BRICK_SLAB, SomniumBlocks.CASTLE_SAND_BRICK_WALL, SomniumBlocks.MOLDED_CASTLE_SAND, SomniumBlocks.WET_CASTLE_SAND, SomniumBlocks.SHELL_LAMP, SomniumBlocks.POPSICLE_PLANKS);
         for (int i = 0; i < blocks.size(); i++) helper.setBlock(new BlockPos(i % 4 * 2, 4, i / 4 * 4), blocks.get(i));
         helper.runAfterDelay(10, () -> {

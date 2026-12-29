@@ -23,7 +23,7 @@
 
 <br />
 
-<img src="docs/readme/highlights.png" alt="Somnium 2.0 Highlights: 4 Biomes, 14 Mobs and 3 Bosses, 17 Structures, 80+ Blocks and 25 Advancements" width="100%" />
+<img src="docs/readme/highlights.png" alt="Somnium 2.1 Highlights: 4 Biomes, 14 Mobs and 4 Bosses, 18 Structures, 90+ Blocks and 27 Advancements" width="100%" />
 
 <p>
   <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
@@ -67,7 +67,7 @@
 <details>
 <summary><b>🧭 Step-by-step path to the end (spoiler-light guide)</b></summary>
 
-The Waker's tower and the Bogeyman's manor stand on their own: visit them whenever you feel ready.
+The Waker's tower, the Sandman's castle and the Bogeyman's manor stand on their own: visit them whenever you feel ready.
 
 1. Gather **Dream Wool** and **Dream Logs**, then craft the **Nightmare Bed**.
 2. Mine **Lunarite** in the Dream and make your first set. It is strongest in the Nightmare, and **one piece** is enough to calm the hostile creatures of the Dream.
@@ -175,6 +175,10 @@ Neither of you takes fall damage. If you drop below the islands, both of you ret
 | <img src="docs/readme/structure-dawn-tower.jpg" alt="Dawn Tower" width="100%" /> | <img src="docs/readme/structure-wardrobe-manor.jpg" alt="Wardrobe Manor" width="100%" /> |
 | **Dawn Tower** · *Lavender Fields (300+ blocks)*<br />Climb past the workshop, great pendulum and machine room to reach **The Waker**. Once conquered, an air column lifts you straight up. Maps appear in half the Lavender Mazes. | **Wardrobe Manor** · *Paralysis Forest (800+ blocks)*<br />A crooked house where wardrobes open in the dark unless a lamp holds them shut. **The Bogeyman's** bedroom waits at the top. Maps appear in half the Locked Rooms. |
 
+| | |
+| :---: | :--- |
+| <img src="docs/readme/structure-sand-castle.jpg" alt="Sand Castle" width="480" /> | **Sand Castle** · *Cloudgrove*<br />A beach on a cloud, a popsicle-stick bridge and a castle turned out of buckets. Cross the Bucket Hall, the Umbrella Gallery and the store of bottled dreams, climb inside a giant shell, and **The Sandman** is asleep in the courtyard below. A slide takes you back to the beach. Maps appear in half the Cloud Nurseries. |
+
 > **A clearing you may recognize...**
 > Far out in the Nightmare there is an Awakening Clearing with a portal home. Something about it is not quite right.
 
@@ -204,7 +208,7 @@ Found far more often across both halves of the Plane:
 </div>
 
 <p align="center">
-  <strong>The Waker</strong> and <strong>The Bogeyman</strong> can be fought in any order. Every boss keeps a <strong>separate reward for each participating player</strong>, and scales by <strong>+50% HP per extra player</strong> (up to 1,024 HP). None of them wakes on Peaceful difficulty.
+  <strong>The Waker</strong>, <strong>The Sandman</strong> and <strong>The Bogeyman</strong> can be fought in any order. Every boss keeps a <strong>separate reward for each participating player</strong>, and scales by <strong>+50% HP per extra player</strong> (up to 1,024 HP). None of them wakes on Peaceful difficulty.
 </p>
 
 ### 1. The Waker — `600 HP` · *Dawn Tower*
@@ -213,13 +217,19 @@ Found far more often across both halves of the Plane:
 | :---: | :--- |
 | <img src="docs/readme/boss-waker.jpg" alt="The Waker" width="440" /> | *It does not hate you. It only wants you to get up.* Strike one of its bells twice to start.<br /><br />- **The Ring:** Every ~25 seconds it crouches and rings. Hit **both bells** within 5 seconds to silence and stun it. Hear three Rings and you wake up in the Overworld with nothing lost — next time you enter the Plane, you arrive right at the Tower.<br />- **The Beat:** It moves to a pulse. Strikes landing on the beat deal **+50% damage**.<br />- **Eight Attacks:** Never the same twice in a row. If it lies down for *"five more minutes"*, hit a bell before it heals.<br /><br />**Guaranteed First-Win Rewards:** **Winding Key** (resets cooldowns of Hourglass, Pendulum, Hand Bell, Wings and Astral Clock), **Alarm Clock** and plush. |
 
-### 2. The Bogeyman — `440 HP` · *Wardrobe Manor*
+### 2. The Sandman — `680 HP` · *Sand Castle*
+
+| | |
+| :---: | :--- |
+| <img src="docs/readme/boss-sandman.jpg" alt="The Sandman" width="440" /> | *He puts everyone to sleep and never gets any himself.* Turn the hourglass in the courtyard twice to start.<br /><br />- **Sand in Your Eyes:** Every grain pulls your eyelids down. At **five** you doze off for 3 seconds; a friend can wake you with a touch.<br />- **Wash Your Face:** The four fountains clear your sight. Wash with 3 or 4 grains to get **Clear Eyes**: **+50% damage** for 10 seconds.<br />- **Nine Attacks, Nine Answers:** Look away from thrown sand, go around the spinning umbrella, climb out of the tide, make noise when he sings.<br />- **The Hourglass** in his chest is his health.<br /><br />**Guaranteed First-Win Rewards:** **Sand Pouch** (puts a monster to sleep; the hit that wakes it deals double), **Sandman's Parasol**, nightcap and plush. |
+
+### 3. The Bogeyman — `440 HP` · *Wardrobe Manor*
 
 | | |
 | :---: | :--- |
 | <img src="docs/readme/boss-bogeyman.jpg" alt="The Bogeyman" width="440" /> | *A coat full of hangers that goes into one wardrobe and comes out of another.* Wind up the music box to start.<br /><br />- **Light Is Your Weapon:** In the dark he takes a fifth of the damage, and arrows do nothing. Lure him near lit lamps.<br />- **Full Illumination:** All six lamps lit grant everyone **+30% damage dealt** and **−20% damage taken**.<br />- **Hold a Door Shut:** Trap him inside a wardrobe and he falls out stunned.<br />- **Nine Attacks:** When every hiding place shows glowing eyes, the real ones are buttons of two different sizes.<br /><br />**Guaranteed First-Win Rewards:** **Bogeyman's Hanger** (boomerang weapon hitting on throw and return), **Bedside Lamp** (keeps Plane hostiles away), hood and plush. |
 
-### 3. The Nightmare Weaver — `350 HP` · *Broken Dial*
+### 4. The Nightmare Weaver — `350 HP` · *Broken Dial*
 
 | | |
 | :---: | :---: |
@@ -368,6 +378,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 | **Insomnia Stone** | Standing still for 3 seconds slows you down (polished and brick variants are safe) |
 | **Time Sand** | Falls **upward** |
 | **Spectral Cobweb** | Slows like a cobweb; cut cleanly with sword or shears |
+| **Sandman's Parasol** | Touch it to change the dream painted inside |
 
 ### Building Sets, Architecture & Furniture
 
@@ -376,6 +387,8 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
   <p><em>Dream &amp; Paralysis wood, polished Insomnia Stone, Insomnia Bricks and Stone Gears (Stonecutter supported).</em></p>
   <img src="docs/readme/blocks-manor-tower.png" alt="Blocks of the Manor and the Dawn Tower" width="94%" />
   <p><em>Wallpaper, checkered &amp; porcelain tiles, letter blocks, Dawn Bricks and brass. Clock Faces merge into a working 3×3 dial.</em></p>
+  <img src="docs/readme/blocks-castle.png" alt="Blocks of the Sand Castle" width="94%" />
+  <p><em>Castle sand in bricks, molded and wet, Shell Lamps and Popsicle Planks. All craftable.</em></p>
   <img src="docs/readme/furniture.png" alt="Furniture and plushes" width="94%" />
   <p><em>Wardrobe (27 slots), Bedside Table (9 slots), Small Music Box (plays the Manor's theme or discs), and interactive plushes that make a sound when touched.</em></p>
 </div>
@@ -391,11 +404,11 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 </div>
 
 <p align="center">
-  <strong>25 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
+  <strong>27 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
 </p>
 
 <details>
-<summary><b>🏆 Click to view all 25 Advancements</b></summary>
+<summary><b>🏆 Click to view all 27 Advancements</b></summary>
 
 | Advancement | How to unlock |
 | :--- | :--- |
@@ -420,6 +433,8 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 | **Counting Sheep** | Clear a 12-block gap riding a Mist Ram |
 | **Rude Awakening** | Hear the Waker ring three times and wake up in the Overworld |
 | **Five More Minutes** | Defeat the Waker |
+| **Sweet Dreams** | Defeat the Sandman and let him truly sleep |
+| **Wash That Face** | Gain Clear Eyes with 4 grains of sand in your eyes |
 | **There Are No Monsters** | Defeat the Bogeyman in his own bedroom |
 | **Still Dreaming** | A secret. You will know when you get it |
 | **The End of Insomnia** | Defeat the Nightmare Weaver |
@@ -461,6 +476,7 @@ Somnium runs on **Fabric**, **NeoForge** or **Forge**, for **Minecraft 26.4.1**.
 
 **Existing Worlds & Upgrading**
 - Works seamlessly in existing worlds because the Insomnia Plane is a brand-new dimension.
+- **Upgrading from 2.0:** Sand Castles generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 1.1:** Dawn Tower, Wardrobe Manor and the new secret clearing generate in unexplored chunks. Pillow Owls also move into existing Cloudgroves, and the Dream Journal counts creatures you have already defeated.
 - **Upgrading from 1.0:** Ores, smaller structures, Sleepless Rams and Bark Eyes appear in newly explored chunks.
 

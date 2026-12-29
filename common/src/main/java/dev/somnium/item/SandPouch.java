@@ -9,7 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
@@ -26,14 +29,20 @@ public class SandPouch extends Item {
 
     public SandPouch(Properties properties) { super(properties); }
 
+    /** O creeper aceso com isqueiro não tem como apagar, então não dorme. */
+    private static boolean canSleep(Entity target) {
+        return target instanceof Mob mob && mob instanceof Enemy && mob.isAlive() && !mob.is(DreamHourglass.BOSSES) && !(mob instanceof Creeper creeper && creeper.isIgnited());
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
-        if (!(ProjectileUtil.getHitResultOnViewVector(player, target -> target instanceof Mob mob && mob.isAlive() && !mob.is(DreamHourglass.BOSSES), REACH) instanceof EntityHitResult hit && hit.getEntity() instanceof Mob mob)) {
+        if (!(ProjectileUtil.getHitResultOnViewVector(player, SandPouch::canSleep, REACH) instanceof EntityHitResult hit && hit.getEntity() instanceof Mob mob)) {
             player.sendOverlayMessage(Component.translatable("somnium.sand_pouch.nothing"));
             return InteractionResult.FAIL;
         }
         mob.addEffect(new MobEffectInstance(SomniumEffects.NAP, SLEEP_TICKS), player);
+        if (mob instanceof Creeper creeper) creeper.setSwellDir(-1); // o pavio não é IA: dormindo, ele explodiria assim mesmo
         ItemStack pouch = player.getItemInHand(hand);
         player.getCooldowns().addCooldown(pouch, COOLDOWN_TICKS);
         pouch.hurtAndBreak(1, player, hand);

@@ -778,5 +778,6 @@
   "somnium.sand_castle.jar.sheep": "Carneirinhos",
   "somnium.sand_castle.jar.kite": "Pipa",
   "somnium.sand_castle.jar.watchmaker": "Relojoeiro",
-  "somnium.sand_castle.jar.snow": "Neve"
+  "somnium.sand_castle.jar.snow": "Neve",
+  "filled_map.somnium.sand_castle": "Mapa do Castelo de Areia"
 }

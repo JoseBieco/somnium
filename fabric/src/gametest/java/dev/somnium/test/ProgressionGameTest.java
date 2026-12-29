@@ -69,6 +69,7 @@ public class ProgressionGameTest {
         have.addAll(List.of(SomniumItems.WEAVER_SPINDLE, SomniumItems.MUSIC_DISC_INSOMNIA, SomniumBlocks.WEAVER_HEAD.asItem(), SomniumBlocks.WEAVER_PLUSH.asItem())); // o altar entrega na primeira vitória: WeaverRewardGameTest
         gather("Bicho-Papão", table -> table.startsWith("gameplay/bogeyman"));
         gather("Despertador", table -> table.startsWith("gameplay/waker"));
+        gather("João Pestana", table -> table.startsWith("gameplay/sandman"));
         have.add(SomniumItems.PATCHED_BEAR); // mora no Hall do Casarão: ManorGameTest e PatchedBearGameTest
         craft(helper);
         need(helper, "gastar o Fuso", SomniumItems.ASTRAL_CLOCK, SomniumItems.TWILIGHT_WINGS);

@@ -1,5 +1,19 @@
 # Histórico
 
+## 2.1.0
+
+**O João Pestana e o Castelo de Areia.** O castelo nasce no Bosque de Nuvens, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Castelo de Areia:** praia numa nuvem, ponte de palitos, Salão dos Baldes, Galeria dos Guarda-chuvas, Depósito de Sonhos e uma torre-concha que se sobe por dentro. Da sacada se vê o pátio, onde ele dorme. A primeira chegada abre um atalho, e um escorregador leva de volta à praia. Dois baús, e um mapa em metade dos Berçários de Nuvem.
+- **João Pestana**, o quarto chefe: areia nos olhos, quatro fontes e nove ataques, cada um com a sua resposta. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, no baldinho do pátio: o Saco de Areia (adormece um monstro, e o golpe que o acorda dói o dobro), o Guarda-sol do Pestana, o Gorro de Dormir e a pelúcia.
+- **Oito blocos novos**, todos com receita: a Areia de Castelo em tijolos, escada, laje, muro, moldada e molhada, a Luminária de Concha e as Tábuas de Palito.
+- **Duas conquistas**, 27 no total: Bons Sonhos e Lave Esse Rosto.
+- **Duas páginas novas no Diário**, 37 no total. Quem já o tinha completo não perde a conquista.
+- **Tema próprio** para o castelo, que dá lugar à música do chefe na luta.
+- **Mudou desde a alpha:** as duas levas de carneirinhos vêm do mesmo lado, uma atrás da outra.
+- **Conserto:** nuvens soltas não atravessam mais as construções das ilhas grandes, em áreas novas.
+
 ## 2.1.0-alpha.1
 
 **João Pestana**, o primeiro dos chefes novos, para testar a luta. O castelo, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, o pátio se põe com `/place template somnium:sand_court`.
