@@ -50,7 +50,12 @@ public class CathedralClientTest implements FabricClientGameTest {
             shot("rosacea", 0, 36, 10, 0, 40, -14);
             shot("cripta", 0, -5, -15, -5, -5, -23);
             shot("oficina", 13, 2, -2, 21, 3, -9);
+            shot("oficina2", 13, 3, -9, 22, 2, -4);
+            shot("campanario2", -14, 31, 11, -21, 30, 5);
+            shot("gaveta", 0, 36, -16, 0, 35, -22);
+            shot("pombos", -1, 3, 18, -9, 6, 25);
             shot("vista", -5, 24, -17, 4, 8, 4);
+            music();
         } finally {
             client.getInput().pressKey(options -> options.keyToggleGui);
             world.close();
@@ -58,6 +63,18 @@ public class CathedralClientTest implements FabricClientGameTest {
     }
 
     private BlockPos at(int x, int y, int z) { return dev.somnium.worldgen.structure.CathedralStructure.at(cathedral.center(), cathedral.door(), x, y, z); }
+
+    /** No adro, a música do Abismo; em qualquer cômodo, o tique-taque que não completa. */
+    private void music() {
+        var log = new StringBuilder();
+        for (int[] at : new int[][] {{0, 60, 80}, {0, 1, 8}, {0, -5, -18}, {18, 2, -6}, {-19, 30, 8}, {0, 36, 9}, {0, 36, 0}}) {
+            world.getServer().runOnServer(server -> look(server.getPlayerList().getPlayers().getFirst(), Vec3.atBottomCenterOf(at(at[0], at[1], at[2])), Vec3.atCenterOf(at(0, 20, 0))));
+            client.waitTicks(60);
+            log.append(client.<String, RuntimeException>computeOnClient(mc -> { var music = mc.getSituationalMusic(); return music == null ? "nada" : music.sound().value().location().getPath(); })).append(' ');
+        }
+        System.out.println("MEDE música: " + log);
+        if (!log.toString().matches("(?!music.still_cathedral)\\S+ (music.still_cathedral ){6}")) throw new AssertionError("música: " + log);
+    }
 
     private void look(net.minecraft.server.level.ServerPlayer player, Vec3 from, Vec3 to) {
         Vec3 way = to.subtract(from.add(0, player.getEyeHeight(), 0));

@@ -28,9 +28,9 @@ TEXTS = {'block.somnium.suspended_dust': ('Poeira Suspensa', 'Suspended Dust'), 
     'block.somnium.ticking_drawer': ('Gaveteiro que Tiquetaqueia', 'Ticking Drawers')}
 JOURNAL = {
     'journal.somnium.blind_watchmaker.quote': ('"Esta página está na minha letra. Eu não a escrevi."', '"This page is in my handwriting. I did not write it."'),
-    'journal.somnium.blind_watchmaker.rule': ('Ele só ouve: bata, agache e saia. Duas engrenagens travam a Volta.', 'He only hears: strike, sneak away. Two gears jam the Turn.'),
-    'journal.somnium.blind_watchmaker.tip': ('Indo mal, deixe o tempo voltar.', 'Losing? Let time turn back.'),
-    'journal.somnium.blind_watchmaker.letter': ('"A encomenda está pronta. Atrasou um pouco. Se alguém perguntar por mim, diga que fui dormir."', '"The order is ready. It ran a little late. If anyone asks for me, say I went to sleep."')}
+    'journal.somnium.blind_watchmaker.rule': ('Só ouve: bata, agache e saia.', 'He only hears: hit, then sneak.'),
+    'journal.somnium.blind_watchmaker.tip': ('Duas engrenagens travam a Volta.', 'Two gears jam the Turn.'),
+    'journal.somnium.blind_watchmaker.letter': ('"A encomenda está pronta. Se perguntarem por mim, diga que fui dormir."', '"The order is ready. If anyone asks for me, say I went to sleep."')}
 TURNS = (('north', 0), ('east', 90), ('south', 180), ('west', 270))
 IRON, WOOD, BRASS = [(58, 52, 78), (84, 76, 106), (112, 102, 134), (146, 136, 166)], [(52, 36, 40), (74, 52, 50), (98, 70, 60), (122, 90, 72)], [(120, 92, 52), (176, 140, 78), (222, 190, 118)]
 

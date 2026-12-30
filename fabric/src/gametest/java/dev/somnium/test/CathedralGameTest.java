@@ -57,7 +57,14 @@ public class CathedralGameTest {
             boolean skipped = StructureSite.walk(plane, at(start, 0, 1, 28), start.getBoundingBox(), 2).contains(at(start, 0, 35, 2));
             var hub = StructureSite.find(plane, start, SomniumBlocks.WATCH_HUB);
             boolean owner = hub.equals(List.of(at(start, 0, ROSE + 1, ROSE_Z))) && plane.getBlockEntity(hub.getFirst()) instanceof WatchHubBlockEntity watch && at(start, 0, ROSE + 1, ROSE_Z + 5).equals(hub.getFirst().relative(watch.front(), 5)) && RoseLayout.shaft(hub.getFirst(), watch.front()).equals(at(start, 7, 0, 10));
+            var hidden = StructureSite.find(plane, start, state -> state.is(net.minecraft.world.level.block.Blocks.CHEST) || state.is(SomniumBlocks.NIGHTMARE_BED)).stream().filter(pos -> !StructureSite.reaches(walked, pos)).toList();
+            var full = StructureSite.find(plane, start, SomniumBlocks.TICKING_DRAWER).stream().filter(pos -> StructureSite.hasLoot(plane, pos, "still_cathedral_drawer")).toList();
+            boolean robbed = full.size() == 6 && full.stream().allMatch(pos -> !plane.getBlockState(pos).getValue(dev.somnium.block.BedsideTableBlock.OPEN) && StructureSite.reaches(walked, pos));
+            boolean chests = StructureSite.hasLoot(plane, at(start, 0, -6, -23), "still_cathedral_common") && StructureSite.hasLoot(plane, at(start, 12, 1, -11), "still_cathedral_rare");
+            boolean drawer = plane.getBlockState(at(start, 0, ROSE + 1, ROSE_Z - RoseLayout.DRAWER)).is(SomniumBlocks.WATCH_DRAWER);
+            int birds = StructureSite.entities(plane, start, dev.somnium.entity.Cuckoo.class).size(), specters = StructureSite.entities(plane, start, dev.somnium.entity.PendulumSpecter.class).size();
             StructureSite.release(plane, start);
+            helper.assertTrue(hidden.isEmpty() && robbed && chests && drawer && birds == 3 && specters == 1, Rotation.values()[i] + ": escondidos " + hidden + ", gavetas cheias " + full.size() + " " + robbed + ", baús " + chests + ", gaveta do prêmio " + drawer + ", cucos " + birds + ", espectros " + specters);
             helper.assertTrue(missed.isEmpty(), Rotation.values()[i] + ": não se chega a " + missed + ", de " + walked.size() + " lugares");
             helper.assertTrue(falls.isEmpty(), Rotation.values()[i] + ": cai-se em chão duro em " + falls);
             helper.assertTrue(!skipped, Rotation.values()[i] + ": dá para chegar à rosácea sem passar pelo campanário");

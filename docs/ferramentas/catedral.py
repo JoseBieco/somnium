@@ -45,8 +45,8 @@ def rose():
         for y in range(1, 5): put(x, y, HALF + 1, CARVED if y == 4 else CUT)
         put(x, 5, HALF + 1, 'mc:soul_lantern')
     put(0, 1, 0, 'watch_hub[facing=south]', {'id': 'somnium:watch_hub'})
+    put(0, 1, -HALF - 1, 'watch_drawer[facing=south,open=false]')
     return m
-
 
 
 WIDE, DEEP, TALL = 33, 8, 72  # meia largura, quanto o modelo desce abaixo do piso e quanto sobe
@@ -62,7 +62,7 @@ def chance(x, y, z): return (math.sin(x * 12.9 + y * 78.2 + z * 37.7) * 43758.5)
 def masonry(x, y, z): return TRIM if y % 7 == 0 else WALL if chance(x, y, z) < .75 else STONE
 
 
-def pane(x, z, lit=True): return f'rose_glass[lit={str(lit).lower()},sign={sign(x, z)}]'
+def pane(x, z): return f'still_glass_{sign(x, z)}'
 
 
 class Cathedral(Model):
@@ -87,7 +87,7 @@ def window(put, cx, cy, z, r):
     for x in range(-r - 1, r + 2):
         for y in range(-r - 1, r + 2):
             far, turn = math.hypot(x, y), math.degrees(math.atan2(y, x)) % 30
-            if far <= r + 1.2: put(cx + x, cy + y, z, TRIM if far > r - .2 or 2.2 < far < 3 or far > 3 and (turn < 3 or turn > 27) else LIGHT if far <= 2.2 else pane(x, y))
+            if far <= r + 1.2: put(cx + x, cy + y, z, TRIM if far > r - .2 else 'cathedral_tracery' if 2.2 < far < 3 or far > 3 and (turn < 3 or turn > 27) else LIGHT if far <= 2.2 else pane(x, y))
 
 
 def nave():
@@ -271,10 +271,84 @@ def soften(m):
     m.put(SHAFT[0], 0, SHAFT[1], DUST)
 
 
+def prop(kind, facing): return f'still_prop[facing={facing},prop={kind}]'
+
+
+def yard(m):
+    """O adro: o bando de pombos que a explosão assustou, parado no meio do voo."""
+    for i, (x, y, z) in enumerate(((-5, 3, 21), (-6, 4, 23), (-8, 5, 22), (-9, 7, 25), (-7, 8, 27), (-11, 9, 24), (5, 3, 27), (6, 5, 29), (4, 7, 25), (3, 10, 28), (-4, 11, 29), (13, 8, 28))):
+        m.put(x, y, z, prop('pigeon', ('west', 'south', 'east', 'south')[i % 4]))
+    for x in (-3, 3):
+        for z in (23, 28): m.put(x, 1, z, TRIM); m.put(x, 2, z, 'still_candle')
+
+
+def benches(m):
+    """Bancos, velas e o lustre. Sobre a Poeira, onde se cai, não fica nada duro."""
+    hard = lambda x, z: m.at(x, 0, z) not in (None, 'air', DUST) and all(m.at(x, y, z) in (None, 'air') for y in (1, 2))
+    for z in range(-15, 13, 3):
+        for side in (-1, 1):
+            for x in range(3, 9):
+                if hard(side * x, z) and hard(side * x, z - 1): m.put(side * x, 1, z, 'mc:dark_oak_stairs[facing=south,half=bottom,shape=straight]')
+    for x, z in ((-9, -24), (9, -24), (-9, 12), (9, 13), (-10, 13), (10, 5)):
+        if hard(x, z): m.put(x, 1, z, TRIM); m.put(x, 2, z, 'still_candle')
+    for x in (-3, 0, 3): m.put(x, 2, -23, 'still_candle')
+    # o lustre caía: parou a um bloco do chão
+    m.put(0, 2, -5, 'brass_block')
+    for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1)): m.put(x, 2, -5 + z, 'brass_trim'); m.put(x, 3, -5 + z, 'still_candle')
+    for y in range(3, 7): m.put(0, y, -5, 'mc:iron_chain[axis=y,waterlogged=false]')
+    for x, y, z in ((-9, 1, 12), (9, 1, -23), (0, 1, 1)): m.entity(x + WIDE, y + DEEP, z + WIDE, 'cuckoo')
+
+
+FULL = {(-8, -5, -16), (8, -6, -22), (8, -5, -15), (-4, -5, -25), (5, -6, -25), (-8, -5, -21)}  # as gavetas que ninguém abriu
+
+
+def hours(m):
+    """A Cripta das Horas: paredes de gavetas saqueadas. As poucas fechadas ainda têm algo."""
+    walls = [(x, z, facing) for z in range(-24, -13) for x, facing in ((-8, 'east'), (8, 'west'))] + [(x, -25, 'south') for x in range(-7, 8)]
+    for x, z, facing in walls:
+        for y in range(-6, -2):
+            full = (x, y, z) in FULL
+            m.put(x, y, z, f'ticking_drawer[facing={facing},open={str(not full).lower()}]', {'id': 'somnium:furniture', 'LootTable': 'somnium:chests/still_cathedral_drawer'} if full else None)
+    for x, z in ((-6, -23), (6, -23), (6, -14), (-3, -14)): m.put(x, -6, z, 'still_candle')
+    m.put(0, -2, -19, 'mc:soul_lantern[hanging=true,waterlogged=false]')
+    m.chest(WIDE, DEEP - 6, WIDE - 23, 'still_cathedral_common')
+    m.entity(3 + WIDE, DEEP - 6, WIDE - 18, 'pendulum_specter')
+
+
+def order(m):
+    """A Oficina: a encomenda que falta terminar, e o café de três noites."""
+    for z in range(-9, -2):
+        m.put(22, 1, z, 'ticking_drawer[facing=west,open=false]' if z % 3 == 0 else 'mc:dark_oak_planks'); m.put(21, 1, z, 'mc:dark_oak_slab[type=top,waterlogged=false]')
+    for z, what in ((-9, 'brass_lamp'), (-8, prop('coffee', 'west')), (-7, prop('coffee', 'north')), (-4, prop('steam', 'west')), (-3, 'still_candle')): m.put(22, 2, z, what)
+    m.put(21, 2, -6, 'stone_gear[axis=y]'); m.put(20, 1, -6, 'mc:dark_oak_stairs[facing=west,half=bottom,shape=straight]')
+    # o mostrador inacabado, na parede do fundo; dois pedaços ainda não foram postos
+    for part in range(1, 10):
+        if part not in (3, 8): m.put(17 + (part - 1) % 3, 3 - (part - 1) // 3, -11, f'clock_face[facing=south,part={part}]', {'id': 'somnium:clock', 'stopped': 655})
+    for x, y in ((16, 1), (20, 1), (16, 2), (20, 2)): m.put(x, y, -11, TRIM)
+    m.put(16, 3, -11, 'still_candle'); m.put(19, 1, -9, 'stone_gear[axis=y]'); m.put(15, 1, -11, 'brass_block'); m.put(14, 1, -11, 'clock_hand')
+    m.chest(12 + WIDE, 1 + DEEP, WIDE - 11, 'still_cathedral_rare')
+    for i, part in enumerate(('foot', 'head')): m.put(14 + i, 1, -1, f'nightmare_bed[facing=east,part={part}]')
+    m.put(17, 1, -1, 'bedside_table[facing=north,open=false]'); m.put(17, 2, -1, 'still_candle')
+
+
+def bells(m):
+    """O campanário: o sino grande tombou de lado, e os dois pequenos rolaram."""
+    cx, cy, cz = BELL_X - 6, BELFRY + 3, BELL_Z - 3
+    for along in range(5):
+        r = (2.4, 2.1, 1.6, 1.4, .6)[along]
+        for y in range(-2, 3):
+            for z in range(-2, 3):
+                if r - 1.1 < math.hypot(y, z) <= r or along == 4 and (y, z) == (0, 0): m.put(cx + along, cy + y, cz + z, 'mc:waxed_copper_block' if along else 'mc:waxed_cut_copper')
+    m.put(cx - 1, cy - 2, cz, 'brass_lamp')
+    for x, z, facing in ((BELL_X + 2, BELL_Z - 4, 'north'), (BELL_X - 6, BELL_Z + 4, 'east')): m.put(x, BELFRY + 1, z, f'mc:bell[attachment=floor,facing={facing},powered=false]')
+    for x, z in ((BELL_X + 2, BELL_Z + 4), (BELL_X - 7, BELL_Z)): m.put(x, BELFRY + 1, z, 'still_candle')
+
+
 def cathedral():
     m = Cathedral()
     burst(m, nave())
     ground(m); crypt(m); workshop(m); tower(m); climb(m); arena(m); soften(m)
+    yard(m); benches(m); hours(m); order(m); bells(m)
     return m
 
 
