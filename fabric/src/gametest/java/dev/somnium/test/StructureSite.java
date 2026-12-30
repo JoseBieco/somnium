@@ -55,7 +55,7 @@ final class StructureSite {
     /** As primeiras {@code count} que servem, a partir de {@code from} blocos do centro, em grade de {@code step} chunks. */
     static List<StructureStart> starts(ServerLevel plane, String id, RandomState state, long seed, int count, int from, int step) {
         var found = new ArrayList<StructureStart>();
-        for (int r = from / 16 / step; r < 800 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+        for (int r = from / 16 / step; r < 1000 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
             if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
             var start = start(plane, id, state, seed, new ChunkPos(x * step, z * step));
             if (start != null) found.add(start);
@@ -98,6 +98,7 @@ final class StructureSite {
             case "false_clearing" -> 10200;
             case "sand_castle" -> 11200;
             case "still_cathedral" -> 12400;
+            case "mirror_house" -> 13600;
             default -> 0;
         };
     }

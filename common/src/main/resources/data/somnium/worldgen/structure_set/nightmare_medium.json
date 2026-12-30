@@ -49,6 +49,10 @@
       {
         "other_set": "somnium:still_cathedral",
         "chunk_count": 6
+      },
+      {
+        "other_set": "somnium:mirror_house",
+        "chunk_count": 6
       }
     ],
     "locate_offset": [

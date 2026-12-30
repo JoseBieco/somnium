@@ -630,5 +630,17 @@
   "journal.somnium.blind_watchmaker.letter": [
     "\"A encomenda está pronta. Se perguntarem por mim, diga que fui dormir.\"",
     "\"The order is ready. If anyone asks for me, say I went to sleep.\""
+  ],
+  "journal.somnium.mirror_house.name": [
+    "Casa do Lago",
+    "House on the Lake"
+  ],
+  "journal.somnium.mirror_house.quote": [
+    "\"A mesa estava posta para dois. Eu vim sozinho.\"",
+    "\"The table was set for two. I came alone.\""
+  ],
+  "journal.somnium.mirror_house.tip": [
+    "Mergulhe por baixo do convés: o fundo do lago é a mesma casa, de cabeça para baixo. A escada da varanda atravessa as duas.",
+    "Dive under the deck: the bottom of the lake is the same house, upside down. The porch ladder runs through both."
   ]
 }

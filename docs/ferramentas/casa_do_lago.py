@@ -1,6 +1,11 @@
-"""A Sala do Espelho, onde se luta com O Duplo (27 por 29): uma sala de cabeça para baixo, igual dos dois lados da moldura.
+"""A Casa do Lago, e dentro dela a Sala do Espelho. A casa está no fim deste arquivo.
+
+A Sala do Espelho, onde se luta com O Duplo (27 por 29): uma sala de cabeça para baixo, igual dos dois lados da moldura.
 x corre ao longo da moldura e z a partir dela, com a porta ao sul. As medidas são as de MirrorLayout.java.
 Rodar da raiz do projeto: python docs/ferramentas/casa_do_lago.py"""
+import math
+import re
+
 from estruturas import Model
 
 HALF, DEPTH, CEILING = 12, 13, 7
@@ -42,4 +47,123 @@ def mirror_room():
     return m
 
 
-if __name__ == '__main__': mirror_room().save('mirror_room')
+
+# ---------------------------------------------------------------- a casa
+# Medidas a partir do espelho do lago: y 0 é ele, positivo é a casa clara, negativo a escura. x e z a partir do meio da sala, com a porta ao sul.
+# Tudo se põe uma vez, com a altura h: put() faz a de cima em h e a de baixo em -h, virada e com a outra paleta.
+LAKE_Z, WATER, RIM = 3, 27, 29                      # o meio do lago, o raio da água e o da borda
+DECK_X, DECK_BACK, DECK_FRONT = 17, -18, 24
+GROUND, LOFT, COLLAR, TOP = 4, 11, 17, 30           # convés, forro (que embaixo é o piso da sala), forro do sótão e chaminé
+VERANDA, SPINE = 20, (5, 17)                        # onde a varanda acaba, e a escada que atravessa tudo
+PAIRS = {'wall': ('enamel_block', 'faded_wallpaper'), 'beam': ('stripped_dream_log', 'paralysis_log'), 'floor': ('mc:birch_planks', 'paralysis_planks'),
+         'roof': ('dream_planks', 'paralysis_planks'), 'tile': ('dream_stairs', 'paralysis_stairs'), 'trim': ('dawn_bricks', 'polished_insomnia_stone'),
+         'stone': ('dream_stone', 'insomnia_bricks'), 'fence': ('dream_fence', 'paralysis_fence')}
+# A sala já existe na paleta de baixo; estes são os pares dela.
+ROOM_UP = {'paralysis_planks': 'mc:birch_planks', 'paralysis_log': 'stripped_dream_log', 'faded_wallpaper': 'enamel_block', 'polished_insomnia_stone': 'dawn_bricks',
+           'dream_planks': 'enamel_block', 'striped_wallpaper': 'dream_wool', 'mc:dark_oak_slab': 'mc:birch_slab', 'mc:dark_oak_stairs': 'mc:birch_stairs',
+           'mirror_pane': 'air', 'mirror_hub': 'brass_trim'}
+SWAP = {'half=top': 'half=bottom', 'half=bottom': 'half=top', 'type=top': 'type=bottom', 'type=bottom': 'type=top'}
+
+
+def flip(block): return re.sub('|'.join(SWAP), lambda m: SWAP[m.group()], block)
+
+
+def lake_house():
+    m = Model(2 * RIM + 1, 2 * TOP + 1, 2 * RIM + 1)
+    def at(x, y, z, block, nbt=None): m.set(x + RIM, y + TOP, z - LAKE_Z + RIM, block, nbt)
+    def put(x, h, z, kind):
+        name, _, props = kind.partition('[')
+        up, down = PAIRS.get(name, (name, name))
+        props = '[' + props if props else ''
+        at(x, h, z, up + props); at(x, -h, z, flip(down + props))
+    def box(x0, x1, h0, h1, z0, z1, kind):
+        for x in range(x0, x1 + 1):
+            for h in range(h0, h1 + 1):
+                for z in range(z0, z1 + 1): put(x, h, z, kind)
+    def under_deck(x, z): return abs(x) < DECK_X and DECK_BACK < z < DECK_FRONT
+
+    # o lago: água em cima, nada embaixo, e o espelho entre os dois. Só sob o convés ele deixa passar: fora dali embaixo é o vazio
+    for x in range(-RIM, RIM + 1):
+        for z in range(LAKE_Z - RIM, LAKE_Z + RIM + 1):
+            r = math.hypot(x, z - LAKE_Z)
+            if r > RIM + .3: continue
+            if r > WATER:
+                at(x, 0, z, 'dawn_bricks')
+                for h in (1, 2): put(x, h, z, 'trim')
+                continue
+            at(x, 0, z, f'lake_mirror[solid={str(not under_deck(x, z)).lower()}]')
+            for h in (1, 2): at(x, h, z, 'mc:water[level=0]')
+
+    # estacas, convés e o gradil que não deixa ninguém sair pela beira, em cima ou embaixo
+    for x in (-16, -8, 0, 8, 16):
+        for z in (-17, -7, 3, 13, 23):
+            at(x, 0, z, 'stripped_dream_log')
+            for h in (1, 2, 3): put(x, h, z, 'beam')
+    box(-DECK_X, DECK_X, GROUND, GROUND, DECK_BACK, DECK_FRONT, 'floor')
+    for x in range(-DECK_X, DECK_X + 1):
+        for z in range(DECK_BACK, DECK_FRONT + 1):
+            if abs(x) != DECK_X and z not in (DECK_BACK, DECK_FRONT): continue
+            put(x, 3, z, 'fence')
+            if not (z == DECK_FRONT and abs(x) <= 1): put(x, 5, z, 'fence')
+    for z in range(DECK_FRONT + 1, LAKE_Z + WATER + 1):
+        for x in (-1, 0, 1): put(x, 4 if z < 28 else 3, z, 'floor')
+    for x in (-2, 2):
+        at(x, 0, 27, 'stripped_dream_log')
+        for h in (1, 2, 3, 4): put(x, h, 27, 'beam')
+
+    # o térreo: a Sala do Espelho, virada em cima
+    room = mirror_room()
+    for (x, y, z), block in room.blocks.items():
+        if y > CEILING: continue
+        x, z = x - HALF - 1, z - DEPTH - 1
+        door = z == DEPTH + 1 and abs(x) <= 1 and 1 <= y < CEILING
+        name, _, props = block.partition('[')
+        up = 'air' if door else flip(ROOM_UP.get(name, name) + ('[' + props if props and name != 'mirror_hub' else ''))
+        at(x, LOFT - y, z, up)
+        at(x, y - LOFT, z, 'air' if door else block, room.nbt.get((x + HALF + 1, y, z + DEPTH + 1)))
+
+    # a varanda, com o forro que embaixo é o chão diante da porta
+    box(-HALF - 1, HALF + 1, LOFT, LOFT, DEPTH + 2, VERANDA, 'floor')
+    for x in range(-HALF - 1, HALF + 2):
+        for z in range(DEPTH + 2, VERANDA + 1):
+            if abs(x) == HALF + 1 or z == VERANDA: put(x, LOFT - 1, z, 'fence')
+    for x in (-13, -7, 7, 13): box(x, x, GROUND + 1, LOFT - 1, VERANDA, VERANDA, 'beam')
+    for x in (-9, 0, 9): put(x, LOFT, 18, 'brass_lamp'); put(x, GROUND, 18, 'brass_lamp')
+
+    # o telhado de duas águas, a trapeira de cada lado, as empenas e o forro do sótão
+    def slope(x): return 26 - abs(x)
+    def dormer(z): return 20 - abs(z)
+    for x in range(-15, 16):
+        for z in range(-15, VERANDA + 2):
+            h = slope(x)
+            if 9 <= abs(x) <= 14 and abs(z) <= 5 and dormer(z) > h:
+                put(x, dormer(z), z, 'roof' if z == 0 else f"tile[facing={'south' if z < 0 else 'north'},half=bottom,shape=straight,waterlogged=false]")
+                put(x, dormer(z) - 1, z, 'roof')
+                if abs(x) == 13:
+                    for y in range(12, dormer(z) - 1): put(x, y, z, 'lit_window' if abs(z) <= 1 and 14 <= y <= 16 else 'wall')
+                continue
+            put(x, h, z, 'roof' if x == 0 else f"tile[facing={'east' if x < 0 else 'west'},half=bottom,shape=straight,waterlogged=false]")
+            put(x, h - 1, z, 'roof')
+            if z in (-14, VERANDA):
+                for y in range(12, h - 1): put(x, y, z, 'beam[axis=x]' if y == 12 else 'lit_window' if abs(x) in (1, 2) and 14 <= y <= 16 else 'wall')
+    box(-8, 8, COLLAR, COLLAR, -13, VERANDA - 1, 'floor')
+    for x in (-4, 4):
+        for z in (-9, 0, 9): put(x, COLLAR, z, 'brass_lamp')
+    box(4, 5, 20, TOP - 1, -8, -7, 'stone'); box(3, 6, TOP, TOP, -9, -6, 'trim')
+
+    # a escada, do sótão de cima ao de baixo, encostada numa estaca
+    x, z = SPINE
+    at(x, 0, z - 1, 'stripped_dream_log')
+    for h in range(1, COLLAR): put(x, h, z - 1, 'beam')
+    at(x, 0, z, 'mc:ladder[facing=south,waterlogged=false]')
+    for h in range(1, COLLAR):
+        at(x, h, z, f"mc:ladder[facing=south,waterlogged={'true' if h < 3 else 'false'}]")
+        at(x, -h, z, 'mc:ladder[facing=south,waterlogged=false]')
+    at(x, COLLAR, z, 'mc:ladder[facing=south,waterlogged=false]')  # só em cima há buraco: embaixo este forro é o piso
+    put(x, COLLAR, z - 1, 'beam')
+    return m
+
+
+if __name__ == '__main__':
+    mirror_room().save('mirror_room')
+    lake_house().save('mirror_house')

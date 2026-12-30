@@ -54,7 +54,8 @@ public final class Journal {
         pages(Kind.PLACE, false, "false_clearing", "sand_castle"),
         pages(Kind.BOSS, false, "sandman"),
         pages(Kind.PLACE, false, "still_cathedral"),
-        pages(Kind.BOSS, false, "blind_watchmaker")).flatMap(Function.identity()).toList();
+        pages(Kind.BOSS, false, "blind_watchmaker"),
+        pages(Kind.PLACE, false, "mirror_house")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;

@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public class ManorIslandPiece extends StructurePiece {
     /** {@code shift} é quanto o meio da ilha fica à frente do centro da construção. A ordem vai para o disco. */
     public enum Shape {
-        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78), CLEARING(0, 24, 24, 48), CASTLE(0, 29, 42, 60), CATHEDRAL(0, 30, 32, 72);
+        MANOR(10, 29, 40, 64), TOWER(0, 25, 25, 78), CLEARING(0, 24, 24, 48), CASTLE(0, 29, 42, 60), CATHEDRAL(0, 30, 32, 72), LAKE(0, 34, 34, 36);
 
         private final int shift, wide, length, clear;
 
@@ -37,6 +37,8 @@ public class ManorIslandPiece extends StructurePiece {
     }
 
     private static final int RAMP = 12, DEEPEST = 32;
+    /** O vão da casa de baixo, dentro da borda do lago. */
+    private static final int BASIN = 29, HOLLOW = 34;
 
     private final BlockPos center;
     private final Rotation door;
@@ -58,7 +60,7 @@ public class ManorIslandPiece extends StructurePiece {
 
     private static BoundingBox box(BlockPos center, Rotation door, Shape shape) {
         BlockPos reach = new BlockPos(shape.wide + RAMP, 0, shape.length + RAMP);
-        return BoundingBox.fromCorners(center.offset(new BlockPos(-reach.getX(), -DEEPEST, shape.shift - reach.getZ()).rotate(door)), center.offset(new BlockPos(reach.getX(), shape.clear, shape.shift + reach.getZ()).rotate(door)));
+        return BoundingBox.fromCorners(center.offset(new BlockPos(-reach.getX(), shape == Shape.LAKE ? -HOLLOW : -DEEPEST, shape.shift - reach.getZ()).rotate(door)), center.offset(new BlockPos(reach.getX(), shape.clear, shape.shift + reach.getZ()).rotate(door)));
     }
 
     @Override
@@ -93,11 +95,15 @@ public class ManorIslandPiece extends StructurePiece {
         for (int x = Math.max(boundingBox.minX(), chunkBox.minX()); x <= Math.min(boundingBox.maxX(), chunkBox.maxX()); x++)
             for (int z = Math.max(boundingBox.minZ(), chunkBox.minZ()); z <= Math.min(boundingBox.maxZ(), chunkBox.maxZ()); z++) {
                 double across = (turned ? z - middle.getZ() : x - middle.getX()) / (double) shape.wide, along = (turned ? x - middle.getX() : z - middle.getZ()) / (double) shape.length;
-                double edge = shape == Shape.CLEARING ? Math.hypot(across, along) : Math.pow(Math.pow(across, 4) + Math.pow(along, 4), 0.25);
+                double edge = shape == Shape.CLEARING || shape == Shape.LAKE ? Math.hypot(across, along) : Math.pow(Math.pow(across, 4) + Math.pow(along, 4), 0.25);
                 // Além da borda, um degrau por bloco.
                 int slope = edge <= 1 ? 0 : (int) Math.ceil((edge - 1) * shape.wide);
                 if (slope > RAMP) continue;
                 for (int y = slope + 1; y <= shape.clear; y++) if (!level.getBlockState(pos.set(x, center.getY() + y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                if (shape == Shape.LAKE && edge * shape.wide <= BASIN + 0.5) {
+                    for (int y = 0; y <= HOLLOW; y++) if (!level.getBlockState(pos.set(x, center.getY() - y, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                    continue;
+                }
                 if (shape != Shape.MANOR) turf(level, pos, x, z, slope);
                 int depth = slope == 0 ? Math.min(DEEPEST, shape == Shape.CLEARING ? 5 + (int) (24 * Math.sqrt(1 - edge * edge) + noise(x >> 1, z >> 1) * 3) : 3 + (int) (22 * (1 - edge * edge) + noise(x >> 1, z >> 1) * 5)) : ground(level, pos, x, z, slope);
                 for (int y = slope; y <= depth; y++)
