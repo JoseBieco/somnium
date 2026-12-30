@@ -5,7 +5,7 @@
 **O Relojoeiro Cego**, para testar a luta. A Catedral da Hora Parada, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, a rosácea se põe com `/place template somnium:fallen_rose`.
 
 - Um velho curvado que carrega a oficina nas costas. **Ele não vê:** ataca o último lugar em que ouviu alguém. Correr, bater e tocar sinos o chama; agachado, você não faz barulho.
-- **A Volta:** de tempos em tempos ele desfaz os últimos 5 segundos. A vida dele volta, e a sua e o seu lugar também. Fica um **Eco** seu, que repete os seus golpes com metade do dano. Quebrar duas das três engrenagens no aviso trava tudo e o deixa tonto.
+- **A Volta:** de tempos em tempos ele desfaz os últimos 5 segundos. A vida dele volta, e a sua e o seu lugar também. Fica um **Eco** seu, que repete os seus golpes com metade do dano. Quebrar duas das três engrenagens nos 6 segundos de aviso trava tudo e o deixa tonto.
 - **Abaixo da metade da vida**, a Volta traz também um Eco dele, que repete o último ataque.
 - **Sete ataques**, cada um com a sua resposta. A lupa da frente mostra qual vem.
 - Não morre: vencido, levanta as lupas e pergunta as horas. A primeira vitória dá 1.000 de experiência; as seguintes, 300.

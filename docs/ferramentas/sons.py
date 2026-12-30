@@ -2134,15 +2134,15 @@ def watchmaker_burst(rng, i):
 
 @sound('entity/watchmaker/rise')
 def watchmaker_rise(rng, i):
-    """Cinco segundos de aviso: o mecanismo se apressa para trás, cada vez mais agudo."""
-    out, at = silence(5.2), 0
-    while at < 4.9:
-        x = at / 4.9
+    """Seis segundos de aviso: o mecanismo se apressa para trás, cada vez mais agudo."""
+    out, at = silence(6.2), 0
+    while at < 5.9:
+        x = at / 5.9
         put(out, at, struck(700 * 2 ** (1.3 * x), METAL, .12, rng), .25 + .5 * x)
         put(out, at, struck(300 * 2 ** (1.3 * x), WOOD, .1, rng), .3)
         at += .24 * (1 - .75 * x)
-    t = times(5)
-    put(out, 0, osc(glide([(0, 70), (1, 220)], 5), ((1, 1), (2, .5), (3, .3))) * (t[:int(5 * RATE)] / 5) ** 2, .4)
+    t = times(6)
+    put(out, 0, osc(glide([(0, 70), (1, 220)], 6), ((1, 1), (2, .5), (3, .3))) * (t[:int(6 * RATE)] / 6) ** 2, .4)
     return room(out, 1, .2, 5000)
 
 

@@ -22,14 +22,14 @@ class WatchmakerRulesTest {
         assertEquals(1024, WatchmakerRules.maxHealth(40));
     }
 
-    /** O aviso ocupa os últimos 100 dos 500 ticks. */
+    /** Vinte segundos de calma e seis de aviso. */
     @Test
     void ritmoDaVolta() {
         assertFalse(WatchmakerRules.isTurnComing(399));
         assertTrue(WatchmakerRules.isTurnComing(400));
-        assertTrue(WatchmakerRules.isTurnComing(499));
-        assertFalse(WatchmakerRules.isTurnDue(499));
-        assertTrue(WatchmakerRules.isTurnDue(500));
+        assertTrue(WatchmakerRules.isTurnComing(519));
+        assertFalse(WatchmakerRules.isTurnDue(519));
+        assertTrue(WatchmakerRules.isTurnDue(520));
     }
 
     /** Instante não sai com nada no chão nem perto da Volta; o Pêndulo não disputa o dele com ela. */
@@ -40,7 +40,7 @@ class WatchmakerRulesTest {
         assertFalse(WatchmakerRules.fits(Attack.INSTANT, 360, false));
         assertFalse(WatchmakerRules.fits(Attack.PENDULUM, 300, false));
         assertTrue(WatchmakerRules.fits(Attack.PENDULUM, 100, true));
-        assertTrue(WatchmakerRules.fits(Attack.PINCER, 499, true));
+        assertTrue(WatchmakerRules.fits(Attack.PINCER, 519, true));
     }
 
     @Test

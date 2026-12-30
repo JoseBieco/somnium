@@ -103,7 +103,7 @@ public class WatchmakerClientTest implements FabricClientGameTest {
                 });
                 client.waitTicks(15);
             }
-            client.waitTicks(26);
+            client.waitTicks(46);
             server((level, player) -> {
                 hub(level).boss().stun(120);
                 look(player, 6, 1, 1, 0, 1.6, -2);

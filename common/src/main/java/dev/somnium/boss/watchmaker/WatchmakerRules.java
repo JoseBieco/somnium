@@ -14,8 +14,8 @@ public final class WatchmakerRules {
     public enum Sign { SUN, MOON, EYE }
 
     /** A Volta vem a cada tantos ticks, avisa nos últimos, e desfaz outros tantos. */
-    public static final int TURN_EVERY = 500, TURN_WARNING = 100, TURN_BACK = 100;
-    /** Duas engrenagens quebradas no aviso travam a Volta. A vida delas cabe em dois golpes de diamante: em 100 ticks é preciso chegar a duas. */
+    public static final int TURN_EVERY = 520, TURN_WARNING = 120, TURN_BACK = 100;
+    /** Duas engrenagens quebradas no aviso travam a Volta. A vida delas cabe em dois golpes de diamante: em 120 ticks é preciso chegar a duas. */
     public static final int GEARS_TO_JAM = 2, JAM_TICKS = 80;
     public static final float GEAR_HEALTH = 14;
     /** Quanto do dano o Eco repete, o seu e o dele. */

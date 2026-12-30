@@ -181,7 +181,7 @@ public class WatchmakerGameTest {
             if (now == 23) {
                 strikeGear(arena, player, 0, 99);
                 log.append(hub(arena).gears().getFirst().state()).append(' ');
-                hub(arena).setTurnTick(WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_BACK - 1);
+                hub(arena).setTurnTick(WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_WARNING - 1);
             }
             if (now == 30) {
                 hit(arena, player, 30);
@@ -210,13 +210,13 @@ public class WatchmakerGameTest {
         WeaverGameTest.ticks(helper, now -> {
             player.setHealth(20);
             wake(arena, player, now);
-            if (now == 23) hub(arena).setTurnTick(WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_BACK - 1);
-            if (now == 30) {
+            if (now == 23) hub(arena).setTurnTick(WatchmakerRules.TURN_EVERY - WatchmakerRules.TURN_WARNING - 1);
+            if (now == 50) {
                 hit(arena, player, 30);
                 health[0] = boss(arena).getHealth();
                 strikeGear(arena, player, 1, 99);
             }
-            if (now != 126) return;
+            if (now != 146) return;
             boolean back = boss(arena).getHealth() > health[0];
             int echoes = all(arena, Echo.class).size();
             close(arena, player);
