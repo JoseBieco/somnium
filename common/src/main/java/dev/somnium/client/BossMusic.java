@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
 public final class BossMusic {
-    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker"), SANDMAN = track("music.sandman"), WATCHMAKER = track("music.watchmaker");
+    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker"), SANDMAN = track("music.sandman"), WATCHMAKER = track("music.watchmaker"), DOUBLE = track("music.the_double");
     /** Na Torre, com ele dormindo. */
     public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
     /** No Casarão, fora da luta. */
@@ -54,7 +54,7 @@ public final class BossMusic {
             mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
             return null;
         }
-        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, TOWER, CASTLE, CATHEDRAL).anyMatch(mc.getMusicManager()::isPlayingMusic));
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, DOUBLE, TOWER, CASTLE, CATHEDRAL).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
     /** A barra diz que há luta; quem está à vista diz com quem. */
@@ -64,6 +64,7 @@ public final class BossMusic {
             if (entity instanceof Bogeyman) return BOGEYMAN;
             if (entity instanceof Waker boss && boss.act() != Waker.Act.SLEEP) return WAKER;
             if (entity instanceof Sandman boss && boss.act() != Sandman.Act.SLEEP && boss.act() != Sandman.Act.REST) return SANDMAN;
+            if (entity instanceof dev.somnium.boss.mirror.TheDouble boss && boss.act() != dev.somnium.boss.mirror.TheDouble.Act.MIRROR && boss.act() != dev.somnium.boss.mirror.TheDouble.Act.REST) return DOUBLE;
             if (entity instanceof dev.somnium.boss.watchmaker.Watchmaker boss && boss.act() != dev.somnium.boss.watchmaker.Watchmaker.Act.WORK && boss.act() != dev.somnium.boss.watchmaker.Watchmaker.Act.REST) return WATCHMAKER;
         }
         return mc.level.dimension() == Somnium.INSOMNIA_PLANE ? WEAVER : null;

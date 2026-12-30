@@ -176,6 +176,8 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
+    public static Block MIRROR_HUB, MIRROR_PANE;
+    public static BlockEntityType<dev.somnium.boss.mirror.MirrorHubBlockEntity> MIRROR_HUB_ENTITY;
     public static Block WATCH_HUB, ROSE_GLASS, WATCH_DRAWER, STILL_PROP;
     public static Block STILL_GLASS_SUN, STILL_GLASS_MOON, STILL_GLASS_EYE, CATHEDRAL_TRACERY, STILL_CANDLE, TICKING_DRAWER;
     public static Block WATCHMAKER_LOUPES, WATCHMAKER_PLUSH;
@@ -330,6 +332,9 @@ public final class SomniumBlocks {
         MUSIC_BOX = block(registrar, "music_box", MusicBoxBlock::new, arena().mapColor(MapColor.TERRACOTTA_CYAN).sound(BlockSoundSets.WOOD).noOcclusion());
         MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("music_box"), () -> new BlockEntityType<>(MusicBoxBlockEntity::new, Set.of(MUSIC_BOX)));
         DAWN_HUB = block(registrar, "dawn_hub", DawnHubBlock::new, arena().mapColor(MapColor.GOLD));
+        MIRROR_HUB = block(registrar, "mirror_hub", dev.somnium.block.MirrorHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 6));
+        MIRROR_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("mirror_hub"), () -> new BlockEntityType<>(dev.somnium.boss.mirror.MirrorHubBlockEntity::new, Set.of(MIRROR_HUB)));
+        MIRROR_PANE = block(registrar, "mirror_pane", dev.somnium.block.MirrorPaneBlock::new, arena().sound(BlockSoundSets.GLASS).noOcclusion());
         WATCH_HUB = block(registrar, "watch_hub", dev.somnium.block.WatchHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.WOOD).noOcclusion());
         WATCH_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("watch_hub"), () -> new BlockEntityType<>(dev.somnium.boss.watchmaker.WatchHubBlockEntity::new, Set.of(WATCH_HUB)));
         ROSE_GLASS = block(registrar, "rose_glass", dev.somnium.block.RoseGlassBlock::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.GLASS).lightLevel(state -> state.getValue(dev.somnium.block.RoseGlassBlock.LIT) ? 9 : 5));

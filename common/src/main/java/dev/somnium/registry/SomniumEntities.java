@@ -85,6 +85,10 @@ public final class SomniumEntities {
     public static EntityType<Hideout> HIDEOUT;
     public static EntityType<ShadowHand> SHADOW_HAND;
     public static EntityType<Waker> WAKER;
+    public static EntityType<dev.somnium.boss.mirror.TheDouble> THE_DOUBLE;
+    public static EntityType<dev.somnium.boss.mirror.Furniture> MIRROR_CHAIR, MIRROR_TABLE, MIRROR_LAMP, MIRROR_HOLE;
+    public static EntityType<dev.somnium.boss.mirror.GlassShard> GLASS_SHARD;
+    public static EntityType<dev.somnium.boss.mirror.GlassHand> GLASS_HAND;
     public static EntityType<dev.somnium.boss.watchmaker.Watchmaker> BLIND_WATCHMAKER;
     public static EntityType<dev.somnium.boss.watchmaker.MasterGear> MASTER_GEAR;
     public static EntityType<dev.somnium.boss.watchmaker.GreatPendulum> GREAT_PENDULUM;
@@ -139,6 +143,14 @@ public final class SomniumEntities {
         THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         WAKER = entity(registrar, "waker", EntityType.Builder.of(Waker::new, MobCategory.MONSTER).sized(1.9F, 3.2F).eyeHeight(2.2F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(WAKER, Waker.createAttributes());
+        THE_DOUBLE = entity(registrar, "the_double", EntityType.Builder.of(dev.somnium.boss.mirror.TheDouble::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(THE_DOUBLE, dev.somnium.boss.mirror.TheDouble.createAttributes());
+        MIRROR_CHAIR = prop(registrar, "mirror_chair", dev.somnium.boss.mirror.Furniture::new, 0.9F, 1.4F);
+        MIRROR_TABLE = prop(registrar, "mirror_table", dev.somnium.boss.mirror.Furniture::new, 1.2F, 1);
+        MIRROR_LAMP = prop(registrar, "mirror_lamp", dev.somnium.boss.mirror.Furniture::new, 0.8F, 2);
+        MIRROR_HOLE = prop(registrar, "mirror_hole", dev.somnium.boss.mirror.Furniture::new, 1.6F, 0.1F);
+        GLASS_SHARD = prop(registrar, "glass_shard", dev.somnium.boss.mirror.GlassShard::new, 0.3F, 0.3F);
+        GLASS_HAND = prop(registrar, "glass_hand", dev.somnium.boss.mirror.GlassHand::new, 1, 1);
         BLIND_WATCHMAKER = entity(registrar, "blind_watchmaker", EntityType.Builder.of(dev.somnium.boss.watchmaker.Watchmaker::new, MobCategory.MONSTER).sized(1.6F, 3.8F).eyeHeight(2.9F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(BLIND_WATCHMAKER, dev.somnium.boss.watchmaker.Watchmaker.createAttributes());
         MASTER_GEAR = prop(registrar, "master_gear", dev.somnium.boss.watchmaker.MasterGear::new, 1.8F, 2.8F);
