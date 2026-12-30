@@ -104,6 +104,11 @@
     "somnium:watch_drawer",
     "somnium:mirror_hub",
     "somnium:mirror_pane",
-    "somnium:lake_mirror"
+    "somnium:lake_mirror",
+    "somnium:silver_frame",
+    "somnium:pale_panel",
+    "somnium:dusk_panel",
+    "somnium:standing_mirror",
+    "somnium:double_plush"
   ]
 }

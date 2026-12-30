@@ -6,6 +6,7 @@ import dev.somnium.boss.mirror.DoubleRules;
 import dev.somnium.boss.mirror.MirrorLayout;
 import dev.somnium.boss.mirror.TheDouble;
 import dev.somnium.boss.mirror.TheDouble.Act;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -70,9 +71,11 @@ public class DoubleRenderer extends EntityRenderer<TheDouble, DoubleRenderer.Sta
         super.extractRenderState(boss, state, partialTick);
         BodyState body = state.body;
         AbstractClientPlayer player = boss.reflected() instanceof AbstractClientPlayer seen ? seen : null;
-        if (player != null) ((AvatarRenderer<AbstractClientPlayer>) entityRenderDispatcher.<AbstractClientPlayer>getRenderer(player)).extractRenderState(player, body, partialTick);
+        AbstractClientPlayer look = player != null ? player : Minecraft.getInstance().player;
+        if (look != null) ((AvatarRenderer<AbstractClientPlayer>) entityRenderDispatcher.<AbstractClientPlayer>getRenderer(look)).extractRenderState(look, body, partialTick);
+        // sem ninguém diante dele, como no Diário, é quem olha
+        if (look != null) flip(look, body);
         else if (body.skin == null) body.skin = DefaultPlayerSkin.getDefaultSkin();
-        if (player != null) flip(player, body);
         if (player != null && boss.act().mirrors()) reflect(boss, player, state, partialTick);
         else own(boss, body, partialTick);
         state.y -= boss.depth(partialTick);

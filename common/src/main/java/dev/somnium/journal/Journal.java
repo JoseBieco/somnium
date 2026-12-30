@@ -55,7 +55,8 @@ public final class Journal {
         pages(Kind.BOSS, false, "sandman"),
         pages(Kind.PLACE, false, "still_cathedral"),
         pages(Kind.BOSS, false, "blind_watchmaker"),
-        pages(Kind.PLACE, false, "mirror_house")).flatMap(Function.identity()).toList();
+        pages(Kind.PLACE, false, "mirror_house"),
+        pages(Kind.BOSS, false, "the_double")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;
@@ -220,6 +221,10 @@ public final class Journal {
         if (data.hasBeatenWatchmaker(player.getUUID())) {
             recall(player, SomniumEntities.BLIND_WATCHMAKER);
             SomniumTriggers.WATCHMAKER_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenDouble(player.getUUID())) {
+            recall(player, SomniumEntities.THE_DOUBLE);
+            SomniumTriggers.DOUBLE_DEFEATED.trigger(player);
         }
         checkComplete(player);
     }

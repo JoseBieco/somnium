@@ -31,7 +31,9 @@ public final class BossMusic {
     public static final Music CASTLE = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.sand_castle")), 600, 1800, true);
     /** Na Catedral não há música: só um tique-taque que nunca completa, que emenda em si mesmo. */
     public static final Music CATHEDRAL = track("music.still_cathedral");
-    private static final double TOWER_REACH = 28, CASTLE_REACH = 42, CATHEDRAL_REACH = 42;
+    /** Na Casa do Lago, em cima e embaixo. */
+    public static final Music LAKE = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.mirror_house")), 600, 1800, true);
+    private static final double LAKE_REACH = 32, TOWER_REACH = 28, CASTLE_REACH = 42, CATHEDRAL_REACH = 42;
     /** Os cantos da casa a partir da caixa de música do Quarto, que na planta fica em 24, 19, 29. O jardim fica de fora. */
     private static final Vec3i MANOR_LOW = new Vec3i(-23, -19, -24), MANOR_HIGH = new Vec3i(23, 39, 15);
     private static final int MANOR_CHUNKS = 3;
@@ -46,6 +48,7 @@ public final class BossMusic {
         if (fight == null && isNear(mc, Waker.class, TOWER_REACH)) return TOWER;
         if (fight == null && isNear(mc, Sandman.class, CASTLE_REACH)) return CASTLE;
         if (fight == null && isNear(mc, dev.somnium.boss.watchmaker.Watchmaker.class, CATHEDRAL_REACH)) return CATHEDRAL;
+        if (fight == null && isNear(mc, dev.somnium.boss.mirror.TheDouble.class, LAKE_REACH)) return LAKE;
         AABB manor = fight == null ? manor(mc) : null;
         if (manor != null) {
             // Quem ficou nos outros cômodos não vê a barra, mas a luta é na mesma casa.
@@ -54,7 +57,7 @@ public final class BossMusic {
             mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
             return null;
         }
-        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, DOUBLE, TOWER, CASTLE, CATHEDRAL).anyMatch(mc.getMusicManager()::isPlayingMusic));
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, DOUBLE, TOWER, CASTLE, CATHEDRAL, LAKE).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
     /** A barra diz que há luta; quem está à vista diz com quem. */

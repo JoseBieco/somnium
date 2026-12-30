@@ -1745,5 +1745,25 @@
         "stream": true
       }
     ]
+  },
+  "block.plush.double": {
+    "subtitle": "subtitles.somnium.plush.double",
+    "sounds": [
+      "somnium:block/plush/double"
+    ]
+  },
+  "item.pocket_mirror.use": {
+    "subtitle": "subtitles.somnium.pocket_mirror.use",
+    "sounds": [
+      "somnium:item/pocket_mirror/use"
+    ]
+  },
+  "music.mirror_house": {
+    "sounds": [
+      {
+        "name": "somnium:music/mirror_house",
+        "stream": true
+      }
+    ]
   }
 }

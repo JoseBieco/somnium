@@ -245,7 +245,7 @@ public final class SomniumSounds {
         "block.plush.bogeyman",
         "block.plush.waker",
         "block.plush.sandman",
-        "block.plush.watchmaker",
+        "block.plush.watchmaker", "block.plush.double", "item.pocket_mirror.use",
         "block.plush.weaver",
         "block.plush.ram",
         "block.plush.owl",
@@ -253,7 +253,7 @@ public final class SomniumSounds {
         "block.false_awakening.wake", "block.false_awakening.fix", "block.false_awakening.miss", "block.false_awakening.open", "block.false_awakening.locked", "block.false_awakening.tick",
         "travel.fall", "travel.rise", "travel.arrive",
         "music.waker",
-        "music.dawn_tower", "music.sand_castle", "music.still_cathedral",
+        "music.dawn_tower", "music.sand_castle", "music.still_cathedral", "music.mirror_house",
         "music.manor",
     };
     private static final Map<String, SoundEvent> EVENTS = new HashMap<>();

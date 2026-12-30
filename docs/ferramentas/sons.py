@@ -1777,6 +1777,24 @@ def plush_watchmaker(rng, i):
     return toy(rng, out, high=700, low=420)
 
 
+@sound('block/plush/double')
+def plush_double(rng, i):
+    """Duas notas, e as mesmas de trás para diante."""
+    out = silence(1.6)
+    for k, note in enumerate((79, 84, 84, 79)): put(out, .2 * k + (.12 if k > 1 else 0), struck(freq(note), BOX, .8), .7 if k < 2 else .45)
+    return toy(rng, out, high=700, low=420)
+
+
+@sound('item/pocket_mirror/use')
+def pocket_mirror_use(rng, i):
+    """A tampa se abre, um brilho ao contrário e o vidro que responde."""
+    out = silence(1.8)
+    put(out, 0, struck(1500, WOOD, .06, rng), .3)
+    put(out, .05, backwards(struck(freq(88), GLASS, .5, rng)), .5)
+    for k, note in enumerate((88, 83, 91)): put(out, .55 + .09 * k, struck(freq(note), GLASS, 1, rng), .55 - .1 * k)
+    return room(out, 1.4, .3, 6000)
+
+
 @sound('block/sand_pail/open')
 def sand_pail_open(rng, i):
     """Plástico oco que tomba e a areia que escorre."""

@@ -176,7 +176,10 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
-    public static Block MIRROR_HUB, MIRROR_PANE, LAKE_MIRROR;
+    public static Block MIRROR_HUB, MIRROR_PANE, LAKE_MIRROR, HOUSE_PROP;
+    public static Block SILVER_FRAME, PALE_PANEL, DUSK_PANEL, STANDING_MIRROR, DOUBLE_PLUSH;
+    public static BlockEntityType<dev.somnium.block.StandingMirrorBlockEntity> STANDING_MIRROR_ENTITY;
+    public static BlockEntityType<dev.somnium.block.DoublePlushBlockEntity> DOUBLE_PLUSH_ENTITY;
     public static BlockEntityType<dev.somnium.boss.mirror.MirrorHubBlockEntity> MIRROR_HUB_ENTITY;
     public static Block WATCH_HUB, ROSE_GLASS, WATCH_DRAWER, STILL_PROP;
     public static Block STILL_GLASS_SUN, STILL_GLASS_MOON, STILL_GLASS_EYE, CATHEDRAL_TRACERY, STILL_CANDLE, TICKING_DRAWER;
@@ -336,6 +339,14 @@ public final class SomniumBlocks {
         MIRROR_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("mirror_hub"), () -> new BlockEntityType<>(dev.somnium.boss.mirror.MirrorHubBlockEntity::new, Set.of(MIRROR_HUB)));
         MIRROR_PANE = block(registrar, "mirror_pane", dev.somnium.block.MirrorPaneBlock::new, arena().sound(BlockSoundSets.GLASS).noOcclusion());
         LAKE_MIRROR = block(registrar, "lake_mirror", dev.somnium.block.LakeMirrorBlock::new, arena().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 5));
+        HOUSE_PROP = block(registrar, "house_prop", dev.somnium.block.HousePropBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5F).noLootTable().sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED));
+        SILVER_FRAME = withItem(registrar, "silver_frame", p -> new HalfTransparentBlock(p) {}, wood().mapColor(MapColor.METAL).noOcclusion().isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
+        PALE_PANEL = withItem(registrar, "pale_panel", Block::new, wood().mapColor(MapColor.QUARTZ));
+        DUSK_PANEL = withItem(registrar, "dusk_panel", Block::new, wood().mapColor(MapColor.COLOR_PURPLE));
+        STANDING_MIRROR = withItem(registrar, "standing_mirror", dev.somnium.block.StandingMirrorBlock::new, wood().mapColor(MapColor.METAL).sound(BlockSoundSets.GLASS).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), SomniumItems.described("block.somnium.standing_mirror", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
+        STANDING_MIRROR_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("standing_mirror"), () -> new BlockEntityType<>(dev.somnium.block.StandingMirrorBlockEntity::new, Set.of(STANDING_MIRROR)));
+        DOUBLE_PLUSH = withItem(registrar, "double_plush", dev.somnium.block.DoublePlushBlock::new, plush(MapColor.WOOL), SomniumItems.described("block.somnium.double_plush", 1).rarity(net.minecraft.world.item.Rarity.RARE));
+        DOUBLE_PLUSH_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("double_plush"), () -> new BlockEntityType<>(dev.somnium.block.DoublePlushBlockEntity::new, Set.of(DOUBLE_PLUSH)));
         WATCH_HUB = block(registrar, "watch_hub", dev.somnium.block.WatchHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.WOOD).noOcclusion());
         WATCH_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("watch_hub"), () -> new BlockEntityType<>(dev.somnium.boss.watchmaker.WatchHubBlockEntity::new, Set.of(WATCH_HUB)));
         ROSE_GLASS = block(registrar, "rose_glass", dev.somnium.block.RoseGlassBlock::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.GLASS).lightLevel(state -> state.getValue(dev.somnium.block.RoseGlassBlock.LIT) ? 9 : 5));

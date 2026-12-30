@@ -577,7 +577,24 @@ def the_double():
     return master(mix.finish(2, 4200), -22.5)
 
 
-TRACKS = {'the_double': ('music/the_double', the_double), 'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+def mirror_house():
+    """A Casa do Lago: a frase do Duplo, ainda calma. À esquerda uma caixinha a toca; à direita, um compasso depois, a água a devolve de trás para diante."""
+    rng, beat, bars = np.random.default_rng(59), 60 / 66, 22
+    mix = Mix((bars * 4 + 6) * beat)
+    lines = [[(0, 76, 1.5), (1.5, 79, .5), (2, 78, 1), (3, 76, 1), (4, 71, 3)], [(0, 72, 1.5), (1.5, 76, .5), (2, 74, 1), (3, 72, 1), (4, 67, 3)], [(0, 71, 2), (2, 74, 1), (3, 79, 1), (4, 76, 3)], [(0, 74, 1.5), (1.5, 72, .5), (2, 71, 2), (4, 64, 4)]]
+    chords = [(40, 55, 59), (43, 55, 62), (45, 57, 60), (48, 55, 64), (43, 55, 59), (45, 57, 64), (47, 54, 59), (40, 55, 64)]
+    box, water = ((1, 1, 2.4), (3, .3, 5), (6.2, .1, 9)), ((1, 1, 1.6), (2, .15, 3), (2.76, .1, 5))
+    for bar in range(bars): mix.add(bar * 4 * beat, pad(chords[bar % 8], 5 * beat, rng, 700), .3, 0, .7)
+    for pair in range(1, bars // 2 - 1):
+        at, line = pair * 8 * beat, lines[(pair - 1) % 4]
+        for start, note, length in line:
+            mix.add(at + start * beat + rng.uniform(0, .02), struck(freq(note), box, 2.6), .24, -.45, .5)
+            mix.add(at + (8 - start - length) * beat + 4 * beat, struck(freq(note - 12), water, 3), .15, .5, .8)
+    for bar in range(3, bars - 2, 2): mix.add((bar * 4 + 2.5) * beat, struck(freq(88 + (0, 3, -2)[bar % 3]), water, 2), .05, .2, .9)
+    return master(mix.finish(3, 3600), -25)
+
+
+TRACKS = {'mirror_house': ('music/mirror_house', mirror_house), 'the_double': ('music/the_double', the_double), 'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

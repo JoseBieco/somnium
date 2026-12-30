@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import dev.somnium.block.HousePropBlock;
 import dev.somnium.block.LakeMirrorBlock;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEntities;
@@ -28,7 +29,7 @@ public class MirrorHouseGameTest {
     private static final String ID = "mirror_house";
     private static final int LAKE_Z = 3, RIM = 29, TOP = 30;
     private static final BlockPos SHORE = new BlockPos(0, 3, 33), LADDER = new BlockPos(5, 0, 17);
-    private static final List<Spot> PATH = List.of(new Spot("varanda", 0, 5, 20), new Spot("sala de cima", 0, 5, 4), new Spot("sótão", 0, 12, 0), new Spot("sótão alto", 0, 18, 0), new Spot("avesso do convés", 0, -3, 0), new Spot("varanda de baixo", 0, -10, 19), new Spot("Sala do Espelho", 0, -10, 11), new Spot("sótão de baixo", 0, -16, 0));
+    private static final List<Spot> PATH = List.of(new Spot("varanda", 0, 5, 20), new Spot("sala de cima", 0, 5, 4), new Spot("quarto de cima", 0, 12, -8), new Spot("baú de cima", 7, 12, -12), new Spot("baú de baixo", -7, -16, -12), new Spot("saleta de cima", 0, 12, 15), new Spot("sótão alto", 0, 18, 0), new Spot("avesso do convés", 0, -3, 0), new Spot("varanda de baixo", 0, -10, 19), new Spot("Sala do Espelho", 0, -10, 11), new Spot("sótão de baixo", 0, -16, 0));
 
     private record Spot(String name, int x, int y, int z) {}
 
@@ -70,15 +71,28 @@ public class MirrorHouseGameTest {
         ServerLevel plane = StructureSite.plane(helper);
         var start = fake(plane, new BlockPos(14000, 110, -6500), Rotation.NONE);
         var odd = new ArrayList<String>();
+        var changed = new java.util.TreeSet<String>();
+        int chests = 0;
         for (int x = -RIM; x <= RIM; x++) for (int z = LAKE_Z - RIM; z <= LAKE_Z + RIM; z++) for (int y = 1; y <= TOP && Math.hypot(x, z - LAKE_Z) <= RIM; y++) {
             var up = plane.getBlockState(at(start, x, y, z));
             var down = plane.getBlockState(at(start, x, -y, z));
             boolean stairs = !(up.getBlock() instanceof StairBlock) || down.getBlock() instanceof StairBlock && up.getValue(StairBlock.HALF) != down.getValue(StairBlock.HALF) && up.getValue(StairBlock.FACING) == down.getValue(StairBlock.FACING);
-            boolean empty = up.isAir() || up.is(net.minecraft.world.level.block.Blocks.WATER), hollow = down.isAir() || down.is(SomniumBlocks.MIRROR_PANE);
+            boolean empty = up.isAir() || up.is(net.minecraft.world.level.block.Blocks.WATER) || up.is(net.minecraft.world.level.block.Blocks.LILY_PAD), hollow = down.isAir() || down.is(SomniumBlocks.MIRROR_PANE);
+            if (up.is(SomniumBlocks.HOUSE_PROP) && down.is(SomniumBlocks.HOUSE_PROP)) {
+                var above = up.getValue(HousePropBlock.PROP);
+                var below = down.getValue(HousePropBlock.PROP);
+                if (above != below) changed.add(above.getSerializedName() + " e " + below.getSerializedName());
+                if (up.getValue(HousePropBlock.HALF) == down.getValue(HousePropBlock.HALF) || up.getValue(HousePropBlock.FACING) != down.getValue(HousePropBlock.FACING)) odd.add("virado: " + up + " e " + down);
+            }
+            if (up.is(net.minecraft.world.level.block.Blocks.CHEST) || down.is(net.minecraft.world.level.block.Blocks.CHEST)) {
+                chests++;
+                continue;
+            }
             if ((empty != hollow || !stairs) && !(x == LADDER.getX() && z == LADDER.getZ() && y == 17)) odd.add(x + ", " + y + ", " + z + ": " + up + " e " + down);
         }
         StructureSite.release(plane, start);
         helper.assertTrue(odd.isEmpty(), odd.size() + " diferenças: " + odd.stream().limit(5).toList());
+        helper.assertTrue(changed.toString().equals("[chair e fallen_chair, made_bed e slept_bed, set_place e used_place]") && chests == 2, "mudou " + changed + ", baús " + chests);
         helper.succeed();
     }
 

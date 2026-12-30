@@ -642,5 +642,17 @@
   "journal.somnium.mirror_house.tip": [
     "Mergulhe por baixo do convés: o fundo do lago é a mesma casa, de cabeça para baixo. A escada da varanda atravessa as duas.",
     "Dive under the deck: the bottom of the lake is the same house, upside down. The porch ladder runs through both."
+  ],
+  "journal.somnium.the_double.quote": [
+    "\"Dormia tão bem que não tive coragem de me acordar.\"",
+    "\"I slept so well that I had not the heart to wake me.\""
+  ],
+  "journal.somnium.the_double.rule": [
+    "Faça-o tropeçar em dois móveis.",
+    "Trip him on two pieces of furniture."
+  ],
+  "journal.somnium.the_double.tip": [
+    "Solto, ele sente tudo: bata.",
+    "Once out, he feels it all: strike."
   ]
 }

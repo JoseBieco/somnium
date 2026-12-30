@@ -74,6 +74,8 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.ROLLING_GEAR, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "rolling_gear"));
         registrar.renderer(SomniumEntities.TOWER_GEAR, dev.somnium.entity.client.TowerGearRenderer::new);
         registrar.blockRenderer(dev.somnium.registry.SomniumBlocks.CLOCK_ENTITY, dev.somnium.client.ClockRenderer::new);
+        registrar.blockRenderer(dev.somnium.registry.SomniumBlocks.STANDING_MIRROR_ENTITY, dev.somnium.client.StandingMirrorRenderer::new);
+        registrar.blockRenderer(dev.somnium.registry.SomniumBlocks.DOUBLE_PLUSH_ENTITY, dev.somnium.client.DoublePlushRenderer::new);
         registrar.renderer(SomniumEntities.TOWER_PENDULUM, dev.somnium.entity.client.TowerPendulumRenderer::new);
         registrar.renderer(SomniumEntities.SHADOW_HAND, dev.somnium.boss.client.ShadowHandRenderer::new);
         registrar.renderer(SomniumEntities.CRAWLING_PHANTOM, CrawlingPhantomRenderer::new);

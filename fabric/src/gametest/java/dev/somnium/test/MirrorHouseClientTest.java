@@ -37,6 +37,14 @@ public class MirrorHouseClientTest implements FabricClientGameTest {
                 if (found == null) throw new AssertionError("nenhuma Casa a até 100 regiões");
                 house = (ManorIslandPiece) plane.getChunk(found.getFirst()).getStartForStructure(kind.value()).getPieces().getFirst();
             });
+            // O mapa do baú da Clareira falsa, que só existe num mundo com construções
+            int maps = world.getServer().computeOnServer(server -> {
+                var table = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Somnium.id("gameplay/false_clearing"));
+                int found = 0;
+                for (int i = 0; i < 20; i++) for (var stack : dev.somnium.boss.VictoryRewards.roll(server.getLevel(Somnium.INSOMNIA_PLANE), at(0, 0, 200), table)) if (stack.is(net.minecraft.world.item.Items.FILLED_MAP)) found++;
+                return found;
+            });
+            if (maps < 3 || maps > 17) throw new AssertionError(maps + " mapas em 20");
             shot("longe", 40, 26, 62, 0, 4, 0);
             shot("frente", 14, 14, 48, 0, 10, 0);
             shot("costas", -40, 16, -38, 0, 10, 0);
@@ -44,6 +52,12 @@ public class MirrorHouseClientTest implements FabricClientGameTest {
             shot("pier", 0, 4, 32, 0, 8, 14);
             shot("sala", -9, 5, 11, 5, 6, -8);
             shot("sotao", 0, 18, 12, 0, 19, -12);
+            shot("quarto", 5, 12, -5, -4, 12, -13);
+            shot("estudo", 9, 12, 6, -5, 12, 1);
+            shot("saleta", 7, 12, 18, -5, 12, 12);
+            shot("quarto_de_baixo", 5, -16, -5, -4, -12, -13);
+            shot("saleta_de_baixo", 7, -16, 18, -5, -12, 12);
+            shot("mesa_de_baixo", 0, -9, 4, 4, -6, 7);
             shot("mergulho", 19, 1, 8, 6, 1, 0);
             shot("avesso", 12, -3, 20, -4, -3, -4);
             shot("varanda", -10, -10, 19, 6, -9, 14);

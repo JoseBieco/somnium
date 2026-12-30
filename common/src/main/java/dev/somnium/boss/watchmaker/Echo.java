@@ -13,16 +13,11 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
+import dev.somnium.entity.PlayerImage;
 import dev.somnium.mixin.LivingEntityAccessor;
 import dev.somnium.item.DreamHourglass;
 import dev.somnium.registry.SomniumTriggers;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.decoration.Mannequin;
-import net.minecraft.world.item.component.ResolvableProfile;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -30,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  * Repete os últimos ticks de um jogador, com a cara dele: na Volta do Relojoeiro, contra ele; pelo Relógio de Eco, contra quem ele atacou. Só existe no servidor: para o cliente é um Manequim do jogo, que já sabe
  * mostrar a aparência de qualquer jogador.
  */
-public class Echo extends Mannequin {
+public class Echo extends PlayerImage {
     private static final double REACH = 4, BESIDE = 1.5;
 
     private final ServerPlayer owner;
@@ -42,23 +37,18 @@ public class Echo extends Mannequin {
     private int at;
 
     private Echo(ServerPlayer owner, List<Memory.Moment> moments, @Nullable Watchmaker boss) {
-        super(EntityTypes.MANNEQUIN, owner.level());
+        super(owner);
         this.owner = owner;
         this.moments = moments;
         this.boss = boss;
         aside = Vec3.directionFromRotation(0, moments.getFirst().yaw() + 90).scale(BESIDE);
         noPhysics = true;
         setNoGravity(true);
-        setSilent(true);
         setGlowingTag(true);
     }
 
     public static Echo of(ServerLevel level, ServerPlayer player, List<Memory.Moment> moments, @Nullable Watchmaker boss) {
         var echo = new Echo(player, moments, boss);
-        echo.entityData.set(DATA_PROFILE, ResolvableProfile.createResolved(player.getGameProfile()));
-        echo.entityData.set(DATA_PLAYER_MODE_CUSTOMISATION, player.getEntityData().get(DATA_PLAYER_MODE_CUSTOMISATION));
-        echo.setMainArm(player.getMainArm());
-        for (EquipmentSlot slot : EquipmentSlot.values()) if (slot != EquipmentSlot.BODY && slot != EquipmentSlot.SADDLE) echo.setItemSlot(slot, player.getItemBySlot(slot).copy());
         echo.follow(moments.getFirst());
         level.addFreshEntity(echo);
         return echo;
@@ -115,20 +105,5 @@ public class Echo extends Mannequin {
     public void aiStep() {}
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) { return false; }
-
-    @Override
     public boolean isPickable() { return false; }
-
-    @Override
-    public boolean isPushable() { return false; }
-
-    @Override
-    protected void doPush(Entity entity) {}
-
-    @Override
-    public boolean shouldBeSaved() { return false; }
-
-    @Override
-    public boolean canUsePortal(boolean ignorePassenger) { return false; }
 }

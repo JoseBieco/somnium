@@ -10,6 +10,7 @@ import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,7 @@ public class MirrorHubBlockEntity extends BossHost {
     /** Entre os dois toques: nem o mesmo clique, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
     private static final double HEARING = 24;
+    private static final int GLITTER_TICKS = 10;
 
     private long asked = -LATEST;
     private @Nullable TheDouble boss;
@@ -51,6 +53,10 @@ public class MirrorHubBlockEntity extends BossHost {
 
     /** Toca a moldura: da primeira vez, o reflexo demora a tirar a mão; da segunda, ele não tira. */
     public void touch(ServerLevel level, ServerPlayer player) {
+        if (claim(player)) {
+            level.playSound(null, worldPosition, SomniumSounds.of("block.dawn_chest.open"), SoundSource.BLOCKS, 1, 1.2F);
+            return;
+        }
         if (isFighting() || boss == null || !layout().isInside(player.position()) || refuses(level, player)) return;
         long since = level.getGameTime() - asked;
         if (since < SOONEST) return;
@@ -99,7 +105,11 @@ public class MirrorHubBlockEntity extends BossHost {
             boss = TheDouble.behind(level, this);
         }
         tickRest(level);
-        if (!isFighting()) return;
+        if (!isFighting()) {
+            // há prêmio à espera de alguém
+            if (!rewards.isEmpty() && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.END_ROD, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, 3, 0.4, 0.2, 0.4, 0.01);
+            return;
+        }
         enlist();
         if (isAbandoned(level, fighters().isEmpty())) reset(State.READY);
     }

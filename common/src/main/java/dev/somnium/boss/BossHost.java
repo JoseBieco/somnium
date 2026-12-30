@@ -71,9 +71,6 @@ public abstract class BossHost extends BlockEntity {
 
     protected static ResourceKey<LootTable> table(String name) { return ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/" + name)); }
 
-    // shortcut: a página e o prêmio do Duplo chegam com a Casa do Lago; tirar isto quando todo chefe tiver os seus.
-    private boolean inJournal() { return Journal.page(boss) != null; }
-
     /** Diz por que a luta não pode começar agora, se não pode. */
     protected boolean refuses(ServerLevel level, ServerPlayer player) {
         String why = state == State.RESTING ? "resting" : level.getDifficulty() == Difficulty.PEACEFUL ? "peaceful" : null;
@@ -93,16 +90,16 @@ public abstract class BossHost extends BlockEntity {
         restUntil = level.getGameTime() + REST_TICKS;
         boolean first = false;
         for (UUID id : fighters) first |= reward(level, id);
-        if (inJournal()) Journal.won(level, fighters, boss);
+        Journal.won(level, fighters, boss);
         return first;
     }
 
     private boolean reward(ServerLevel level, UUID id) {
         boolean first = markVictory(SomniumSavedData.get(level.getServer()), id);
-        if (inJournal()) rewards.add(level, id, table(boss + (first ? "_first" : "_again")));
+        rewards.add(level, worldPosition, id, table(boss + (first ? "_first" : "_again")));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return first;
-        if (inJournal()) player.sendSystemMessage(Component.translatable(messages + ".reward"));
+        player.sendSystemMessage(Component.translatable(messages + ".reward"));
         celebrate(player);
         return first;
     }
@@ -115,7 +112,7 @@ public abstract class BossHost extends BlockEntity {
         return true;
     }
 
-    protected void lose(ServerLevel level) { if (inJournal()) Journal.lost(level, fighters, boss); }
+    protected void lose(ServerLevel level) { Journal.lost(level, fighters, boss); }
 
     protected void tickRest(ServerLevel level) {
         if (state != State.RESTING || level.getGameTime() < restUntil) return;
@@ -127,7 +124,7 @@ public abstract class BossHost extends BlockEntity {
     protected void enlist() {
         for (ServerPlayer player : players()) if (!player.isCreative()) {
             fighters.add(player.getUUID());
-            if (inJournal()) Journal.fight(player, Journal.page(boss));
+            Journal.fight(player, Journal.page(boss));
         }
     }
 

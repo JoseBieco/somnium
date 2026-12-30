@@ -42,8 +42,7 @@ public class SomniumSavedData extends SavedData {
         UUIDUtil.CODEC_SET.optionalFieldOf("weaver_plushes", Set.of()).forGetter(d -> d.weaverPlushes),
         UUIDUtil.CODEC_SET.optionalFieldOf("sandman_victors", Set.of()).forGetter(d -> d.sandmanVictors),
         UUIDUtil.CODEC_SET.optionalFieldOf("watchmaker_victors", Set.of()).forGetter(d -> d.watchmakerVictors),
-        // shortcut: vitórias da alfa, sem prêmio; com a Casa do Lago vira "double_victors", e todos recebem o primeiro prêmio.
-        UUIDUtil.CODEC_SET.optionalFieldOf("double_alpha_victors", Set.of()).forGetter(d -> d.doubleVictors)
+        UUIDUtil.CODEC_SET.optionalFieldOf("double_victors", Set.of()).forGetter(d -> d.doubleVictors)
     ).apply(i, SomniumSavedData::new));
 
     // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
@@ -144,6 +143,8 @@ public class SomniumSavedData extends SavedData {
     }
 
     public boolean hasBeatenWatchmaker(UUID player) { return watchmakerVictors.contains(player); }
+
+    public boolean hasBeatenDouble(UUID player) { return doubleVictors.contains(player); }
 
     /** @return se é a primeira vitória dele */
     public boolean markDoubleVictory(UUID player) {

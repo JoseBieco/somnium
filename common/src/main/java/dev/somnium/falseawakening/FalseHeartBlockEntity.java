@@ -278,7 +278,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
     boolean claim(ServerPlayer player) {
         if (!isOpen(ROOMS - 1) && !earned.contains(player.getUUID()) || !paid.add(player.getUUID())) return false;
         ServerLevel level = player.level();
-        VictoryRewards.roll(level, PRIZE).forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
+        VictoryRewards.roll(level, worldPosition, PRIZE).forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
         level.playSound(null, player.blockPosition(), SomniumSounds.of("block.dawn_chest.open"), SoundSource.BLOCKS, 1, 1);
         Journal.study(player, Journal.page("false_clearing"));
         setChanged();

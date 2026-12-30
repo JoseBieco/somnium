@@ -95,6 +95,7 @@
             "dev.somnium.test.WatchmakerAttackGameTest",
             "dev.somnium.test.DoubleGameTest",
             "dev.somnium.test.DoubleAttackGameTest",
+            "dev.somnium.test.MirrorPrizeGameTest",
             "dev.somnium.test.SandmanGameTest",
             "dev.somnium.test.SandmanAttackGameTest",
             "dev.somnium.test.RamRidingGameTest",

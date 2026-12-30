@@ -71,6 +71,7 @@ public class ProgressionGameTest {
         gather("Despertador", table -> table.startsWith("gameplay/waker"));
         gather("João Pestana", table -> table.startsWith("gameplay/sandman"));
         gather("Relojoeiro Cego", table -> table.startsWith("gameplay/blind_watchmaker"));
+        gather("O Duplo", table -> table.startsWith("gameplay/the_double"));
         have.add(SomniumItems.PATCHED_BEAR); // mora no Hall do Casarão: ManorGameTest e PatchedBearGameTest
         craft(helper);
         need(helper, "gastar o Fuso", SomniumItems.ASTRAL_CLOCK, SomniumItems.TWILIGHT_WINGS);
