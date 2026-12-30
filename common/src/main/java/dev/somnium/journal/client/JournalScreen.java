@@ -56,7 +56,7 @@ public class JournalScreen extends Screen {
     private static final int PARTS_SIZE = 64;
 
     /** Asas, galhos e anéis que passam da caixa de colisão. */
-    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F, "sandman", 0.72F);
+    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F, "sandman", 0.72F, "blind_watchmaker", 0.8F);
 
     /** Onde o livro foi fechado. */
     private static int chapter;
@@ -130,6 +130,7 @@ public class JournalScreen extends Screen {
         if (all) {
             if (written(key(page, "drops"))) lines.add(new Line(Component.translatable("journal.somnium.drops", Component.translatable(key(page, "drops"))), INK));
             lines.add(new Line(Component.translatable(key(page, "tip")), INK));
+            if (written(key(page, "letter"))) lines.add(new Line(Component.translatable(key(page, "letter")), ACCENT));
         }
         return lines;
     }

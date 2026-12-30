@@ -614,5 +614,21 @@
   "journal.somnium.still_cathedral.tip": [
     "Suba pelos destroços, a partir do altar. A poeira apara quem cai. Chegar à rosácea abre um atalho na nave.",
     "Climb the debris, starting at the altar. Dust breaks any fall. Reaching the rose window opens a shortcut in the nave."
+  ],
+  "journal.somnium.blind_watchmaker.quote": [
+    "\"Esta página está na minha letra. Eu não a escrevi.\"",
+    "\"This page is in my handwriting. I did not write it.\""
+  ],
+  "journal.somnium.blind_watchmaker.rule": [
+    "Ele só ouve: bata, agache e saia. Duas engrenagens travam a Volta.",
+    "He only hears: strike, sneak away. Two gears jam the Turn."
+  ],
+  "journal.somnium.blind_watchmaker.tip": [
+    "Indo mal, deixe o tempo voltar.",
+    "Losing? Let time turn back."
+  ],
+  "journal.somnium.blind_watchmaker.letter": [
+    "\"A encomenda está pronta. Atrasou um pouco. Se alguém perguntar por mim, diga que fui dormir.\"",
+    "\"The order is ready. It ran a little late. If anyone asks for me, say I went to sleep.\""
   ]
 }

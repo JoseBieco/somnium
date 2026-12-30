@@ -41,8 +41,7 @@ public class SomniumSavedData extends SavedData {
         UUIDUtil.CODEC_SET.optionalFieldOf("waker_victors", Set.of()).forGetter(d -> d.wakerVictors),
         UUIDUtil.CODEC_SET.optionalFieldOf("weaver_plushes", Set.of()).forGetter(d -> d.weaverPlushes),
         UUIDUtil.CODEC_SET.optionalFieldOf("sandman_victors", Set.of()).forGetter(d -> d.sandmanVictors),
-        // shortcut: vitórias da alfa, sem prêmio; na Entrega 21 vira "watchmaker_victors", e todos recebem o primeiro prêmio.
-        UUIDUtil.CODEC_SET.optionalFieldOf("watchmaker_alpha_victors", Set.of()).forGetter(d -> d.watchmakerVictors)
+        UUIDUtil.CODEC_SET.optionalFieldOf("watchmaker_victors", Set.of()).forGetter(d -> d.watchmakerVictors)
     ).apply(i, SomniumSavedData::new));
 
     // O jogo exige um tipo de conversão; o de armazenamento de comandos aceita qualquer conteúdo sem alterá-lo.
@@ -140,6 +139,8 @@ public class SomniumSavedData extends SavedData {
         setDirty();
         return sandmanVictors.add(player);
     }
+
+    public boolean hasBeatenWatchmaker(UUID player) { return watchmakerVictors.contains(player); }
 
     /** @return se é a primeira vitória dele */
     public boolean markWatchmakerVictory(UUID player) {

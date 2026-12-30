@@ -21,6 +21,7 @@ import com.mojang.datafixers.util.Either;
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
 import dev.somnium.item.CloudMantle;
+import dev.somnium.item.EchoWatch;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.TwilightWings;
 import dev.somnium.item.WakefulnessItems;
@@ -122,6 +123,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         WakefulnessItems.tick(self);
         OreGear.tick(self);
         Rewind.tick(self);
+        EchoWatch.tick(self);
         somnium$glided = CloudMantle.tick(self, somnium$glided);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);

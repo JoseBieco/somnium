@@ -1,0 +1,25 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:watchmaker_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium.end_of_shift.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.end_of_shift.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium:watchmaker_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

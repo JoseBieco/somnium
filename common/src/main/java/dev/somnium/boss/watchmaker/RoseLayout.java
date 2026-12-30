@@ -12,6 +12,8 @@ public final class RoseLayout {
     public static final double INSIDE = 13.5, BOSS_HALF = 11.5, FLOOR = 13.2;
     /** Do piso ao eixo do pêndulo quando ele está recolhido, e quanto ele desce para varrer o piso. */
     public static final double PIVOT = 25, DROP = 10;
+    /** Do relógio à gaveta do prêmio, no lado oposto ao da chegada. */
+    public static final int DRAWER = 14;
     private static final double HEADROOM = 16;
     private static final int BEHIND = 3, GEAR = 8, GEAR_FRONT = 4, GEAR_SIDE = 7;
 

@@ -25,7 +25,7 @@ public class DreamHourglass extends Item {
     public static final int USES = 8, BUBBLE_TICKS = 80;
     public static final float COOLDOWN_SECONDS = 45;
     private static final int BAR_WIDTH = 13;
-    static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
+    public static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
     private static final TimeZone BUBBLE = new TimeZone(5, 0.2, 0, entity -> !(entity instanceof Player) && !entity.is(BOSSES));
 
     public DreamHourglass(Properties properties) { super(properties); }

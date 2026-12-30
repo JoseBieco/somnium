@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import dev.somnium.block.RoseGlassBlock;
+import dev.somnium.block.WatchDrawerBlock;
 import dev.somnium.block.WatchHubBlock;
 import dev.somnium.boss.BossHost;
 import dev.somnium.entity.Updraft;
@@ -39,12 +40,13 @@ import org.jspecify.annotations.Nullable;
 /** O relógio de bolso da rosácea: dono da luta, da Volta e do que cada um fez nos últimos 100 ticks. */
 public class WatchHubBlockEntity extends BossHost {
     public static final int FIRST_EXPERIENCE = 1000, NEXT_EXPERIENCE = 300;
-    /** Entre a pergunta e a segunda corda: nem o mesmo clique, nem um de outro dia. */
     /** Duas colunas de ar, uma sobre a outra: juntas passam um pouco do patamar. */
     private static final int[] DRAFTS = {1, 12};
     /** Quem volta no ar desce devagar por tanto tempo. */
     private static final int SOFT_LANDING = 100;
+    /** Entre a pergunta e a segunda corda: nem o mesmo clique, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
+    private static final int GLITTER_TICKS = 10;
 
     private final Map<UUID, Memory> memories = new HashMap<>();
     /** Quem já leu nesta luta o que fazer com a Volta. */
@@ -175,6 +177,26 @@ public class WatchHubBlockEntity extends BossHost {
     @Override
     protected void celebrate(ServerPlayer player) { SomniumTriggers.WATCHMAKER_DEFEATED.trigger(player); }
 
+    private BlockPos drawer() { return worldPosition.relative(front().getOpposite(), RoseLayout.DRAWER); }
+
+    @Override
+    public boolean claim(ServerPlayer player) {
+        if (!super.claim(player)) return false;
+        level.playSound(null, drawer(), net.minecraft.sounds.SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1, 0.8F);
+        return true;
+    }
+
+    /** A gaveta fica aberta enquanto alguém não veio buscar a parte dele. */
+    private void tendDrawer(ServerLevel level) {
+        BlockPos drawer = drawer();
+        BlockState state = level.getBlockState(drawer);
+        if (!state.is(SomniumBlocks.WATCH_DRAWER)) return;
+        boolean open = !rewards.isEmpty() && !isFighting();
+        if (state.getValue(WatchDrawerBlock.OPEN) != open) level.setBlockAndUpdate(drawer, state.setValue(WatchDrawerBlock.OPEN, open));
+        Vec3 mouth = Vec3.atCenterOf(drawer).relative(front(), 0.7);
+        if (open && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, mouth.x, mouth.y, mouth.z, 3, 0.2, 0.2, 0.2, 0);
+    }
+
     private void reset(State next) {
         if (!(level instanceof ServerLevel server)) return;
         if (isFighting() && next == State.READY) lose(server);
@@ -222,6 +244,7 @@ public class WatchHubBlockEntity extends BossHost {
         }
         if (!reached && !players().isEmpty()) openShortcut(level);
         tickRest(level);
+        tendDrawer(level);
         if (!isFighting()) return;
         enlist();
         List<ServerPlayer> here = fighters();

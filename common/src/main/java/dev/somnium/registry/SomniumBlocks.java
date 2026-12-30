@@ -176,7 +176,9 @@ public final class SomniumBlocks {
     public static BlockEntityType<MusicBoxBlockEntity> MUSIC_BOX_ENTITY;
     public static Block DAWN_HUB;
     public static BlockEntityType<dev.somnium.boss.waker.DawnHubBlockEntity> DAWN_HUB_ENTITY;
-    public static Block WATCH_HUB, ROSE_GLASS;
+    public static Block WATCH_HUB, ROSE_GLASS, WATCH_DRAWER, STILL_PROP;
+    public static Block STILL_GLASS_SUN, STILL_GLASS_MOON, STILL_GLASS_EYE, CATHEDRAL_TRACERY, STILL_CANDLE, TICKING_DRAWER;
+    public static Block WATCHMAKER_LOUPES, WATCHMAKER_PLUSH;
     public static BlockEntityType<dev.somnium.boss.watchmaker.WatchHubBlockEntity> WATCH_HUB_ENTITY;
     public static Block SAND_HUB, SAND_FOUNTAIN, SAND_SPIRE, SAND_PAIL, CASTLE_SLIDE;
     public static Block CASTLE_SAND_BRICKS, CASTLE_SAND_BRICK_STAIRS, CASTLE_SAND_BRICK_SLAB, CASTLE_SAND_BRICK_WALL, MOLDED_CASTLE_SAND, WET_CASTLE_SAND, SHELL_LAMP, POPSICLE_PLANKS;
@@ -331,6 +333,16 @@ public final class SomniumBlocks {
         WATCH_HUB = block(registrar, "watch_hub", dev.somnium.block.WatchHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.WOOD).noOcclusion());
         WATCH_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("watch_hub"), () -> new BlockEntityType<>(dev.somnium.boss.watchmaker.WatchHubBlockEntity::new, Set.of(WATCH_HUB)));
         ROSE_GLASS = block(registrar, "rose_glass", dev.somnium.block.RoseGlassBlock::new, arena().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.GLASS).lightLevel(state -> state.getValue(dev.somnium.block.RoseGlassBlock.LIT) ? 9 : 5));
+        STILL_GLASS_SUN = stillGlass(registrar, "still_glass_sun", MapColor.COLOR_YELLOW);
+        STILL_GLASS_MOON = stillGlass(registrar, "still_glass_moon", MapColor.COLOR_LIGHT_BLUE);
+        STILL_GLASS_EYE = stillGlass(registrar, "still_glass_eye", MapColor.COLOR_PINK);
+        CATHEDRAL_TRACERY = withItem(registrar, "cathedral_tracery", p -> new HalfTransparentBlock(p) {}, insomnia().noOcclusion().isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
+        STILL_CANDLE = withItem(registrar, "still_candle", dev.somnium.block.StillCandleBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.1F).sound(BlockSoundSets.CANDLE).noOcclusion().lightLevel(state -> 12).pushReaction(PushReaction.POPPED));
+        WATCH_DRAWER = block(registrar, "watch_drawer", dev.somnium.block.WatchDrawerBlock::new, arena().mapColor(MapColor.PODZOL).sound(BlockSoundSets.WOOD));
+        STILL_PROP = block(registrar, "still_prop", dev.somnium.block.StillPropBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.3F).noLootTable().noCollision().noOcclusion().pushReaction(PushReaction.POPPED));
+        WATCHMAKER_LOUPES = withItem(registrar, "watchmaker_loupes", properties -> new PlushBlock(PlushBlock.HOOD, "watchmaker", properties), plush(MapColor.GOLD), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+        WATCHMAKER_PLUSH = withItem(registrar, "watchmaker_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "watchmaker", properties), plush(MapColor.STONE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
+        TICKING_DRAWER = withItem(registrar, "ticking_drawer", dev.somnium.block.TickingDrawerBlock::new, wood().mapColor(MapColor.PODZOL).strength(2.5F));
         SAND_HUB = block(registrar, "sand_hub", dev.somnium.block.SandHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 7));
         SAND_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("sand_hub"), () -> new BlockEntityType<>(dev.somnium.boss.sandman.SandHubBlockEntity::new, Set.of(SAND_HUB)));
         SAND_FOUNTAIN = block(registrar, "sand_fountain", dev.somnium.block.SandFountainBlock::new, arena().mapColor(MapColor.SAND).noOcclusion());
@@ -382,7 +394,7 @@ public final class SomniumBlocks {
         WARDROBE = withItem(registrar, "wardrobe", WardrobeBlock::new, deadWood().strength(2.5F).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
         BEDSIDE_TABLE = withItem(registrar, "bedside_table", BedsideTableBlock::new, deadWood().strength(2.5F).noOcclusion());
         SMALL_MUSIC_BOX = withItem(registrar, "small_music_box", SmallMusicBoxBlock::new, wood().mapColor(MapColor.TERRACOTTA_CYAN).strength(1).noOcclusion());
-        FURNITURE_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("furniture"), () -> new BlockEntityType<>(FurnitureBlockEntity::new, Set.of(WARDROBE, BEDSIDE_TABLE)));
+        FURNITURE_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("furniture"), () -> new BlockEntityType<>(FurnitureBlockEntity::new, Set.of(WARDROBE, BEDSIDE_TABLE, TICKING_DRAWER)));
         SMALL_MUSIC_BOX_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("small_music_box"), () -> new BlockEntityType<>(SmallMusicBoxBlockEntity::new, Set.of(SMALL_MUSIC_BOX)));
 
         registrar.flammable(TORN_WALLPAPER, 5, 20);
@@ -445,6 +457,11 @@ public final class SomniumBlocks {
 
     private static BlockBehaviour.Properties wood() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.WOOD).ignitedByLava();
+    }
+
+    private static Block stillGlass(Registrar registrar, String name, MapColor color) {
+        return withItem(registrar, name, p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(color).strength(0.3F).sound(BlockSoundSets.GLASS).noOcclusion()
+            .isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
     }
 
     private static Block withItem(Registrar registrar, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

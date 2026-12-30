@@ -1768,6 +1768,15 @@ def plush_sandman(rng, i):
     return toy(rng, out, high=700, low=420)
 
 
+@sound('block/plush/watchmaker')
+def plush_watchmaker(rng, i):
+    """Corda que gira, e a pergunta das horas em duas notas."""
+    out = silence(1.6)
+    for k in range(5): put(out, .06 * k, struck(900 + 60 * k, WOOD, .06, rng), .3)
+    for k, note in enumerate((74, 81)): put(out, .42 + .34 * k, struck(freq(note), BOX, .9), .7)
+    return toy(rng, out, high=700, low=420)
+
+
 @sound('block/sand_pail/open')
 def sand_pail_open(rng, i):
     """Plástico oco que tomba e a areia que escorre."""

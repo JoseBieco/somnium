@@ -53,7 +53,8 @@ public final class Journal {
         // No fim: o registro guarda a posição da última página, e as antigas não podem mudar de lugar.
         pages(Kind.PLACE, false, "false_clearing", "sand_castle"),
         pages(Kind.BOSS, false, "sandman"),
-        pages(Kind.PLACE, false, "still_cathedral")).flatMap(Function.identity()).toList();
+        pages(Kind.PLACE, false, "still_cathedral"),
+        pages(Kind.BOSS, false, "blind_watchmaker")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;
@@ -214,6 +215,10 @@ public final class Journal {
         if (data.hasBeatenSandman(player.getUUID())) {
             recall(player, SomniumEntities.SANDMAN);
             SomniumTriggers.SANDMAN_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenWatchmaker(player.getUUID())) {
+            recall(player, SomniumEntities.BLIND_WATCHMAKER);
+            SomniumTriggers.WATCHMAKER_DEFEATED.trigger(player);
         }
         checkComplete(player);
     }

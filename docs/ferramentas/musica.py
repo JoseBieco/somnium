@@ -513,7 +513,24 @@ def watchmaker():
     return master(mix.finish(1.9, 3800), -22.5)
 
 
-TRACKS = {'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+def still_cathedral():
+    """A Catedral não tem música: um relógio enorme que faz tique, começa o taque e para. E o ar parado."""
+    rng, length = np.random.default_rng(47), 66
+    mix = Mix(length)
+    t = times(length)
+    mix.add(0, band(rng.normal(size=len(t)), 90, 420) * (.6 + .4 * np.sin(2 * np.pi * t / 22) ** 2) * np.minimum(1, np.minimum(t, length - t) / 3), .05, 0, .5)
+    clank = lambda hz, seconds: struck(hz, ((1, 1, 9), (2.3, .5, 14), (4.1, .2, 26)), seconds)
+    for k in range(20):
+        at = 1.5 + k * 3
+        mix.add(at, clank(620, .7), .2, -.3, .7)
+        if k % 4 == 3: continue  # às vezes nem começa
+        half = clank(410, .7)[:int((.05 + .03 * (k % 3)) * RATE)]  # o taque é cortado no meio
+        mix.add(at + 1.1, half * np.linspace(1, 0, len(half)), .17, .3, .45)
+    for at, note in ((13, 48), (34, 51), (52, 47)): mix.add(at, pad((note, note + 7), 9, rng, 500), .1, 0, .7)
+    return master(mix.finish(3, 3000), -27)
+
+
+TRACKS = {'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

@@ -1569,5 +1569,19 @@
         "stream": true
       }
     ]
+  },
+  "block.plush.watchmaker": {
+    "subtitle": "subtitles.somnium.plush.watchmaker",
+    "sounds": [
+      "somnium:block/plush/watchmaker"
+    ]
+  },
+  "music.still_cathedral": {
+    "sounds": [
+      {
+        "name": "somnium:music/still_cathedral",
+        "stream": true
+      }
+    ]
   }
 }

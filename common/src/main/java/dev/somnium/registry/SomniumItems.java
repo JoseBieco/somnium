@@ -54,7 +54,7 @@ public final class SomniumItems {
     public static Item MUSIC_DISC_INSOMNIA;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
-    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE, SAND_POUCH;
+    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE, SAND_POUCH, ECHO_WATCH, WATCHMAKER_LENS;
     public static DataComponentType<Integer> LOOSE_PAGE_NUMBER;
     public static SoundEvent HAND_BELL_RING;
 
@@ -89,6 +89,8 @@ public final class SomniumItems {
         WINDING_KEY = item(registrar, "winding_key", dev.somnium.item.WindingKey::new, described("item.somnium.winding_key", 2).durability(dev.somnium.item.WindingKey.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
         SLUMBER_FEATHER = item(registrar, "slumber_feather", Item::new, new Item.Properties());
         SAND_POUCH = item(registrar, "sand_pouch", dev.somnium.item.SandPouch::new, described("item.somnium.sand_pouch", 2).durability(dev.somnium.item.SandPouch.USES).rarity(Rarity.EPIC));
+        ECHO_WATCH = item(registrar, "echo_watch", dev.somnium.item.EchoWatch::new, described("item.somnium.echo_watch", 2).durability(dev.somnium.item.EchoWatch.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
+        WATCHMAKER_LENS = item(registrar, "watchmaker_lens", Item::new, described("item.somnium.watchmaker_lens", 2).stacksTo(1).rarity(Rarity.EPIC));
         DREAM_JOURNAL = item(registrar, "dream_journal", dev.somnium.journal.JournalItem::new, described("item.somnium.dream_journal", 1).stacksTo(1));
         LOOSE_PAGE_NUMBER = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("loose_page"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, dev.somnium.journal.Journal.LOOSE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         LOOSE_PAGE = item(registrar, "loose_page", dev.somnium.journal.LoosePageItem::new, described("item.somnium.loose_page", 1));

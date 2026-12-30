@@ -92,6 +92,15 @@
     "somnium:gallery_parasol",
     "somnium:watch_hub",
     "somnium:rose_glass",
-    "somnium:suspended_dust"
+    "somnium:suspended_dust",
+    "somnium:still_glass_sun",
+    "somnium:still_glass_moon",
+    "somnium:still_glass_eye",
+    "somnium:cathedral_tracery",
+    "somnium:still_candle",
+    "somnium:ticking_drawer",
+    "somnium:watchmaker_plush",
+    "somnium:watchmaker_loupes",
+    "somnium:watch_drawer"
   ]
 }

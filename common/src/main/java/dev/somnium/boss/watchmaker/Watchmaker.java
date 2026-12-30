@@ -432,8 +432,13 @@ public class Watchmaker extends ArenaBoss {
         if (!hurt || !isFighting()) return hurt;
         // Só quem ele pode ferir o chama: um lobo não serve de isca.
         if (!(attacker instanceof ServerPlayer player)) return true;
+        // O Eco do Relógio de Eco faz barulho onde está: engana o ouvido dele.
+        if (source.getDirectEntity() instanceof Echo echo) {
+            hear(echo.position());
+            return true;
+        }
         hear(player.position());
-        hub.remember(player, new Memory.Blow(damage, source.getDirectEntity() != attacker));
+        hub.remember(player, new Memory.Blow(damage, source.getDirectEntity() != attacker, this));
         return true;
     }
 

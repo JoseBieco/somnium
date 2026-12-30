@@ -2,11 +2,14 @@ package dev.somnium.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.somnium.enchantment.SomniumEnchantments;
+import dev.somnium.boss.watchmaker.Echo;
+import dev.somnium.item.EchoWatch;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumEffects;
 import dev.somnium.travel.Rewind;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -55,6 +58,13 @@ public abstract class LivingEntityMixin {
         if (self instanceof Mob && self.removeEffect(SomniumEffects.NAP) && source.getEntity() != null) damage *= 2;
         return OreGear.protect(self, source, WakefulnessItems.protect(self, source, damage));
     }
+
+    @Inject(method = "hurtServer", at = @At("RETURN"))
+    private void somnium$recordBlow(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> hurt) { if (hurt.getReturnValue()) EchoWatch.onHurt((LivingEntity) (Object) this, source, damage); }
+
+    /** O golpe final. Aqui, e não em {@code die}, que os chefes trocam por inteiro. */
+    @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;die(Lnet/minecraft/world/damagesource/DamageSource;)V"))
+    private void somnium$dejaVu(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> hurt) { if (source.getDirectEntity() instanceof Echo echo) echo.onKill((LivingEntity) (Object) this); }
 
     /** Para o cliente, o Eco é um Manequim comum, e engoliria os golpes de quem luta ao lado dele. Estas três marcas juntas só ele tem. */
     @ModifyReturnValue(method = {"isPickable", "isPushable"}, at = @At("RETURN"))

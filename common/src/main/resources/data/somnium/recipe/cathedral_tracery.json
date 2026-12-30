@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium:polished_insomnia_stone",
+    "B": "somnium:brass_block"
+  },
+  "pattern": [
+    "# #",
+    " B ",
+    "# #"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium:cathedral_tracery"
+  }
+}

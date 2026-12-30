@@ -5,12 +5,13 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /** Os últimos {@link WatchmakerRules#TURN_BACK} ticks de alguém: o que a Volta desfaz e o Eco repete. */
 public final class Memory {
     /** @param far veio de um projétil: vale de qualquer distância */
-    public record Blow(float damage, boolean far) {}
+    public record Blow(float damage, boolean far, LivingEntity victim) {}
 
     public record Moment(Vec3 at, float yaw, float pitch, float health, boolean sneaking, List<Blow> blows) {}
 
