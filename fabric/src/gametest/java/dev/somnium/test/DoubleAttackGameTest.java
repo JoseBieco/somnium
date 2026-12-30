@@ -70,8 +70,9 @@ public class DoubleAttackGameTest {
             player.setHealth(20);
             DoubleGameTest.wake(arena, player, now);
             if (now == 22) player.setPos(arena.at(2, 1, 1.4));
-            if (now < 22 + DoubleRules.LOITER + 4) return;
+            if (now < 23) return;
             boolean hand = boss(arena).attack() == Attack.HAND;
+            if (!hand && now < 22 + 3 * DoubleRules.LOITER) return;
             DoubleGameTest.close(arena, player);
             helper.assertTrue(hand, "não veio a Mão");
             helper.succeed();

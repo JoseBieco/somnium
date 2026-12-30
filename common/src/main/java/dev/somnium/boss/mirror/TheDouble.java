@@ -354,8 +354,9 @@ public class TheDouble extends ArenaBoss {
         sinceAttack++;
         boolean near = false;
         for (ServerPlayer player : targets()) near |= loiter.merge(player.getUUID(), 1, (before, one) -> Math.abs(layout().across(player.position())) < DoubleRules.NEAR ? before + one : 0) >= DoubleRules.LOITER;
-        if (phaseTick >= SETTLE_TICKS && DoubleRules.isSwapDue(getHealth(), getMaxHealth(), swaps)) begin(Attack.SWAP);
-        else if (near && last != Attack.HAND && sinceAttack >= DoubleRules.PAUSE) begin(Attack.HAND);
+        if (DoubleRules.isSwapDue(getHealth(), getMaxHealth(), swaps)) { // nenhum outro ataque passa na frente dela
+            if (phaseTick >= SETTLE_TICKS) begin(Attack.SWAP);
+        } else if (near && last != Attack.HAND && sinceAttack >= DoubleRules.PAUSE) begin(Attack.HAND);
         else if (sinceAttack >= DoubleRules.SHARDS_EVERY) begin(last == Attack.SHARDS ? Attack.HAND : Attack.SHARDS);
     }
 
