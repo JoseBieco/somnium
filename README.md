@@ -23,7 +23,7 @@
 
 <br />
 
-<img src="docs/readme/highlights.png" alt="Somnium 2.2 Highlights: 4 Biomes, 14 Mobs and 5 Bosses, 19 Structures, 100+ Blocks and 29 Advancements" width="100%" />
+<img src="docs/readme/highlights.png" alt="Somnium 2.3 Highlights: 4 Biomes, 14 Mobs and 6 Bosses, 20 Structures, 100+ Blocks and 30 Advancements" width="100%" />
 
 <p>
   <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
@@ -67,7 +67,7 @@
 <details>
 <summary><b>🧭 Step-by-step path to the end (spoiler-light guide)</b></summary>
 
-The Waker's tower, the Sandman's castle, the Bogeyman's manor and the Watchmaker's cathedral stand on their own: visit them whenever you feel ready.
+The Waker's tower, the Sandman's castle, the Bogeyman's manor, the Watchmaker's cathedral and the Double's lake house stand on their own: visit them whenever you feel ready.
 
 1. Gather **Dream Wool** and **Dream Logs**, then craft the **Nightmare Bed**.
 2. Mine **Lunarite** in the Dream and make your first set. It is strongest in the Nightmare, and **one piece** is enough to calm the hostile creatures of the Dream.
@@ -179,6 +179,7 @@ Neither of you takes fall damage. If you drop below the islands, both of you ret
 | :---: | :--- |
 | <img src="docs/readme/structure-sand-castle.jpg" alt="Sand Castle" width="480" /> | **Sand Castle** · *Cloudgrove*<br />A beach on a cloud, a popsicle-stick bridge and a castle turned out of buckets. Cross the Bucket Hall, the Umbrella Gallery and the store of bottled dreams, climb inside a giant shell, and **The Sandman** is asleep in the courtyard below. A slide takes you back to the beach. Maps appear in half the Cloud Nurseries. |
 | <img src="docs/readme/structure-still-cathedral.jpg" alt="Still Cathedral" width="480" /> | **Still Cathedral** · *Broken Clock Abyss*<br />Time stopped halfway through the explosion. Pigeons hang in mid-flight, the chandelier waits a block above the floor, and the rubble in the air is the staircase up to the rose window, where **The Blind Watchmaker** is still working. Fall, and Suspended Dust catches you unharmed. Maps appear in half the Watchmaker's Workshops. |
+| <img src="docs/readme/structure-mirror-house.jpg" alt="Lake House" width="480" /> | **Lake House** · *Where the Dream meets the Nightmare*<br />A house on stilts over a still lake, and its reflection hanging underneath, dark and upside down. Sink below the deck and you step out into the other one. Look closely: three things are not the same down there. **The Double** waits behind an empty frame. Maps appear in half the chests of a certain secret place. |
 
 > **A clearing you may recognize...**
 > Far out in the Nightmare there is an Awakening Clearing with a portal home. Something about it is not quite right.
@@ -209,7 +210,7 @@ Found far more often across both halves of the Plane:
 </div>
 
 <p align="center">
-  <strong>The Waker</strong>, <strong>The Sandman</strong>, <strong>The Bogeyman</strong> and <strong>The Blind Watchmaker</strong> can be fought in any order. Every boss keeps a <strong>separate reward for each participating player</strong>, and scales by <strong>+50% HP per extra player</strong> (up to 1,024 HP). None of them wakes on Peaceful difficulty.
+  <strong>The Waker</strong>, <strong>The Sandman</strong>, <strong>The Bogeyman</strong>, <strong>The Blind Watchmaker</strong> and <strong>The Double</strong> can be fought in any order. Every boss keeps a <strong>separate reward for each participating player</strong>, and scales by <strong>+50% HP per extra player</strong> (up to 1,024 HP). None of them wakes on Peaceful difficulty.
 </p>
 
 ### 1. The Waker — `600 HP` · *Dawn Tower*
@@ -236,7 +237,13 @@ Found far more often across both halves of the Plane:
 | :---: | :--- |
 | <img src="docs/readme/boss-watchmaker.jpg" alt="The Blind Watchmaker" width="440" /> | *He is still trying to repair the moment.* Wind the pocket watch on his bench twice to start.<br /><br />- **He Cannot See:** He strikes the last place he heard someone. Hit, sneak, and be elsewhere.<br />- **The Turn:** When the great pendulum rises, break any **two of the three gears** within 6 seconds. Otherwise the last 5 seconds are undone: you both get your health back, and an **Echo** of you stays behind, repeating your blows on him for half the damage.<br />- **Seven Attacks:** The loupe over his face shows which one is coming.<br />- **Below half health** the Turn brings an Echo of him too.<br /><br />**Guaranteed First-Win Rewards:** **Echo Watch** (records your next 5 seconds, then an Echo repeats your blows), **Watchmaker's Lens** (in your off hand, shows the health and armor of whoever you look at), loupes and plush. |
 
-### 5. The Nightmare Weaver — `350 HP` · *Broken Dial*
+### 5. The Double — `600 HP` · *Lake House*
+
+| | |
+| :---: | :--- |
+| <img src="docs/readme/boss-double.jpg" alt="The Double reaching through the frame" width="440" /> | *You, asleep, on the other side of an empty frame.* Touch the golden clasp twice to start.<br /><br />- **The Reflection:** He mirrors your steps and barely feels your blows. His side has furniture that yours does not: walk so that he **trips on two pieces**, and the glass breaks.<br />- **The Duel:** For 10 seconds he fights on your side and feels everything.<br />- **The Swap:** At 60% and 30% health you trade places, and it is you who gets pulled into the furniture. Knock a piece over with one hit to trip him.<br />- **Seven Attacks:** Shoot at him and he shoots back.<br /><br />**Guaranteed First-Win Rewards:** **Pocket Mirror** (leaves a reflection of you that draws the monsters chasing you), **Standing Mirror** (shows you, a moment late) and a plush with your own face. |
+
+### 6. The Nightmare Weaver — `350 HP` · *Broken Dial*
 
 | | |
 | :---: | :---: |
@@ -388,6 +395,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 | **Sandman's Parasol** | Touch it to change the dream painted inside |
 | **Suspended Dust** | Cancels all fall damage and hangs where you put it |
 | **Still Candle** | Its flame never moves and never burns out |
+| **Standing Mirror** | Reflects whoever stands before it, a moment late |
 
 ### Building Sets, Architecture & Furniture
 
@@ -400,6 +408,8 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
   <p><em>Castle sand in bricks, molded and wet, Shell Lamps and Popsicle Planks. All craftable.</em></p>
   <img src="docs/readme/blocks-cathedral.png" alt="Blocks of the Still Cathedral" width="94%" />
   <p><em>Still glass in three signs, Cathedral Tracery, Still Candles, Suspended Dust and the 27-slot Ticking Drawers. All craftable.</em></p>
+  <img src="docs/readme/blocks-lake-house.png" alt="Blocks of the Lake House" width="94%" />
+  <p><em>Silver Frames that join into larger ones, Pale and Dusk Panels. All craftable.</em></p>
   <img src="docs/readme/furniture.png" alt="Furniture and plushes" width="94%" />
   <p><em>Wardrobe (27 slots), Bedside Table (9 slots), Small Music Box (plays the Manor's theme or discs), and interactive plushes that make a sound when touched.</em></p>
 </div>
@@ -415,11 +425,11 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 </div>
 
 <p align="center">
-  <strong>29 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
+  <strong>30 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
 </p>
 
 <details>
-<summary><b>🏆 Click to view all 29 Advancements</b></summary>
+<summary><b>🏆 Click to view all 30 Advancements</b></summary>
 
 | Advancement | How to unlock |
 | :--- | :--- |
@@ -448,6 +458,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 | **Wash That Face** | Gain Clear Eyes with 4 grains of sand in your eyes |
 | **End of Shift** | Defeat the Blind Watchmaker and send him home |
 | **Déjà Vu** | Let your Echo land the final blow on a boss |
+| **Self-Control** | Defeat The Double |
 | **There Are No Monsters** | Defeat the Bogeyman in his own bedroom |
 | **Still Dreaming** | A secret. You will know when you get it |
 | **The End of Insomnia** | Defeat the Nightmare Weaver |
@@ -489,6 +500,7 @@ Somnium runs on **Fabric**, **NeoForge** or **Forge**, for **Minecraft 26.4.1**.
 
 **Existing Worlds & Upgrading**
 - Works seamlessly in existing worlds because the Insomnia Plane is a brand-new dimension.
+- **Upgrading from 2.2:** Lake Houses generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 2.1:** Still Cathedrals generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 2.0:** Sand Castles generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 1.1:** Dawn Tower, Wardrobe Manor and the new secret clearing generate in unexplored chunks. Pillow Owls also move into existing Cloudgroves, and the Dream Journal counts creatures you have already defeated.

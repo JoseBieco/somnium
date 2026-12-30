@@ -1,5 +1,16 @@
 # Histórico
 
+## 2.3.0
+
+**O Duplo e a Casa do Lago.** A casa nasce na divisa do Sonho com o Pesadelo, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Casa do Lago:** uma palafita no meio de um lago parado e, pendurada embaixo dela, a mesma casa, escura e de cabeça para baixo. Afunde por baixo do convés e você sai em pé na outra. Sala, quarto, estudo e saleta se repetem nas duas, menos três coisas. Dois baús, e um mapa em metade dos baús da Clareira falsa.
+- **O Duplo**, o sexto chefe: repete os seus passos do outro lado de uma moldura vazia e tem sete ataques. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, ao tocar o fecho da moldura: o Espelho de Bolso (deixa no lugar um reflexo seu, que atrai quem o perseguia), o Espelho de Pé (mostra quem está na frente, um instante atrasado) e uma pelúcia com o seu rosto. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Três blocos novos**, todos com receita: a Moldura de Prata, o Painel Claro e o Painel Escuro.
+- **Uma conquista**, 30 no total: Autocontrole.
+- **Duas páginas novas no Diário**, 41 no total, e um tema próprio para a casa.
+
 ## 2.3.0-alpha.1
 
 **O Duplo**, para testar a luta. A Casa do Lago, os prêmios, o Diário e a conquista dele chegam na próxima. Por enquanto, a sala do espelho se põe com `/place template somnium:mirror_room`.
