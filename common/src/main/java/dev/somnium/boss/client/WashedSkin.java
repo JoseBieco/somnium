@@ -1,9 +1,10 @@
 package dev.somnium.boss.client;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.somnium.Somnium;
@@ -24,7 +25,13 @@ public final class WashedSkin {
     /** Diferença de cor até a testa que ainda parece um olho. */
     private static final int CONTRAST = 60;
 
-    private static final Map<Identifier, int[]> PIXELS = new ConcurrentHashMap<>();
+    /** Quantas aparências guarda; as mais antigas de um servidor cheio saem, e a delas aparece sem lavar. */
+    private static final int KEPT = 128;
+
+    private static final Map<Identifier, int[]> PIXELS = Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Identifier, int[]> eldest) { return size() > KEPT; }
+    });
     private static final Map<Identifier, Identifier> MADE = new HashMap<>();
 
     private WashedSkin() {}

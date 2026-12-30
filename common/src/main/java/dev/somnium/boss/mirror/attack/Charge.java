@@ -21,6 +21,7 @@ public class Charge implements DoubleAttack {
     @Override
     public void warn(TheDouble boss, ServerLevel level, int tick) {
         if (tick == 0) {
+            end = boss.position(); // pode não haver mais ninguém para mirar
             boss.show(TheDouble.Act.READY);
             boss.playSound(SomniumSounds.of("entity.the_double.ready"), 1.5F, 1);
         }

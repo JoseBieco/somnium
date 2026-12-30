@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** O fecho da moldura: dono da luta com O Duplo. */
@@ -23,6 +24,7 @@ public class MirrorHubBlockEntity extends BossHost {
     public static final int FIRST_EXPERIENCE = 800, NEXT_EXPERIENCE = 250;
     /** Entre os dois toques: nem o mesmo clique, nem um de outro dia. */
     private static final int SOONEST = 10, LATEST = 200;
+    private static final double HEARING = 24;
 
     private long asked = -LATEST;
     private @Nullable TheDouble boss;
@@ -41,6 +43,11 @@ public class MirrorHubBlockEntity extends BossHost {
     }
 
     public List<ServerPlayer> fighters() { return players().stream().filter(player -> !player.isCreative()).toList(); }
+
+    /** Todos os desta luta que ainda estão por perto: quem sai pela porta no último instante não escapa do que já foi anunciado. */
+    public List<ServerPlayer> hearers() {
+        return level instanceof ServerLevel server ? server.getPlayers(player -> fighters.contains(player.getUUID()) && player.isAlive() && !player.isCreative() && !player.isSpectator() && player.position().closerThan(layout().center(), HEARING)) : List.of();
+    }
 
     /** Toca a moldura: da primeira vez, o reflexo demora a tirar a mão; da segunda, ele não tira. */
     public void touch(ServerLevel level, ServerPlayer player) {
@@ -61,7 +68,9 @@ public class MirrorHubBlockEntity extends BossHost {
 
     void onDefeated(ServerLevel level) {
         for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium.double.defeated"));
-        ExperienceOrb.award(level, boss.position().add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
+        // Do lado da porta, que é onde todos ficam no fim.
+        Vec3 spot = layout().side(boss.position()) < 0 ? layout().mirror(boss.position()) : boss.position();
+        ExperienceOrb.award(level, spot.add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);
         fighters.clear();
     }

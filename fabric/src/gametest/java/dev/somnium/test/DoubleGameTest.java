@@ -7,6 +7,7 @@ import dev.somnium.boss.BossHost;
 import dev.somnium.boss.mirror.DoubleRules;
 import dev.somnium.boss.mirror.DoubleRules.Attack;
 import dev.somnium.boss.mirror.Furniture;
+import dev.somnium.boss.mirror.GlassShard;
 import dev.somnium.boss.mirror.MirrorHubBlockEntity;
 import dev.somnium.boss.mirror.TheDouble;
 import dev.somnium.registry.SomniumBlocks;
@@ -256,27 +257,28 @@ public class DoubleGameTest {
         });
     }
 
-    /** Vencido, não morre: abre os olhos, some na luz e descansa. Nada mais fere, e um servidor que volta não o repete. */
+    /** Vencido, não morre: abre os olhos, some na luz e descansa. Nem os cacos que já voavam ferem. */
     @GameTest(maxTicks = 260)
     public void derrota(GameTestHelper helper) {
         var arena = room(helper, 858);
         var player = arena.player(helper, 0, 6);
         var log = new StringBuilder();
         WeaverGameTest.ticks(helper, now -> {
-            if (now < 26) player.setHealth(20);
+            if (now < 52) player.setHealth(20);
             wake(arena, player, now);
             if (now == 24) boss(arena).begin(Attack.SHARDS);
-            if (now == 26) {
+            if (now == 24 + DoubleRules.warning(Attack.SHARDS) + 3) {
+                log.append(all(arena, GlassShard.class).isEmpty()).append(' '); // os cacos já voam
                 boss(arena).setHealth(1);
                 hit(arena, player, 200);
                 player.setHealth(20);
             }
-            if (now == 28) log.append(hub(arena).state()).append(' ').append(boss(arena).act()).append(' ').append(boss(arena).furniture().size()).append(' ').append(boss(arena).isInvisible()).append(' ');
+            if (now == 54) log.append(hub(arena).state()).append(' ').append(boss(arena).act()).append(' ').append(boss(arena).furniture().size()).append(' ').append(boss(arena).isInvisible()).append(' ');
             if (now == 160) SandmanGameTest.use(arena, player, arena.floor().above());
             if (now != 200) return;
             log.append(hub(arena).state()).append(' ').append(boss(arena).isInvisible()).append(' ').append(player.getHealth()).append(' ').append(all(arena, TheDouble.class).size());
             close(arena, player);
-            helper.assertTrue(log.toString().equals("RESTING REST 0 false RESTING true 20.0 1"), log.toString());
+            helper.assertTrue(log.toString().equals("false RESTING REST 0 false RESTING true 20.0 1"), log.toString());
             helper.succeed();
         });
     }
@@ -330,6 +332,7 @@ public class DoubleGameTest {
         var arena = room(helper, 861);
         var player = arena.player(helper, 0, 6);
         var log = new StringBuilder();
+        boolean[] hole = {false};
         WeaverGameTest.ticks(helper, now -> {
             player.setHealth(20);
             wake(arena, player, now);
@@ -337,15 +340,114 @@ public class DoubleGameTest {
             if (now == 425) {
                 log.append(lit(arena).size()).append(' ');
                 Furniture piece = lit(arena).getFirst();
-                if (!piece.isHole()) player.setPos(boss(arena).layout().mirror(piece.position()));
+                hole[0] = piece.isHole(); // esse sozinho quebra o vidro
+                player.setPos(boss(arena).layout().mirror(piece.position()));
             }
             if (now != 428) return;
             log.append(lit(arena).size());
             close(arena, player);
-            helper.assertTrue(log.toString().equals("0 1 1"), log.toString());
+            helper.assertTrue(log.toString().equals(hole[0] ? "0 1 0" : "0 1 1"), log.toString());
             helper.succeed();
         });
     }
 
     private static List<Furniture> lit(NightmareArena arena) { return boss(arena).furniture().stream().filter(piece -> piece.isStanding() && piece.isLit()).toList(); }
+
+    /** Quem vence do lado sem porta volta para o lado dela, e a experiência também. */
+    @GameTest(maxTicks = 120)
+    public void venceuDoOutroLado(GameTestHelper helper) {
+        var arena = room(helper, 862);
+        var player = arena.player(helper, 0, 6);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 22) boss(arena).lead(arena.level());
+            if (now == 25) standing(arena).hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 1);
+            if (now != 50) return;
+            var layout = boss(arena).layout();
+            boolean there = boss(arena).isDueling() && layout.side(player.position()) == -1;
+            boss(arena).setHealth(1);
+            hit(arena, player, 200);
+            int side = layout.side(player.position());
+            var orbs = all(arena, net.minecraft.world.entity.ExperienceOrb.class);
+            boolean near = !orbs.isEmpty() && orbs.stream().allMatch(orb -> layout.side(orb.position()) == 1);
+            close(arena, player);
+            helper.assertTrue(there && side == 1 && near, "duelo do outro lado " + there + ", lado no fim " + side + ", experiência do lado da porta " + near);
+            helper.succeed();
+        });
+    }
+
+    /** Depois de um duelo do lado sem porta, o reflexo recomeça com o jogador do lado dela. */
+    @GameTest(maxTicks = 340)
+    public void voltaDepoisDoDuelo(GameTestHelper helper) {
+        var arena = room(helper, 863);
+        var player = arena.player(helper, 0, 6);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 22) boss(arena).lead(arena.level());
+            if (now == 25) standing(arena).hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 1);
+            if (now > 60 && now < 235) boss(arena).stun(5);
+            if (now != 300) return;
+            var layout = boss(arena).layout();
+            String sides = boss(arena).isDueling() + " " + layout.side(player.position()) + " " + layout.side(boss(arena).position());
+            close(arena, player);
+            helper.assertTrue(sides.equals("false 1 -1"), sides);
+            helper.succeed();
+        });
+    }
+
+    /** No duelo, do outro lado do vidro ele também quase não sente. */
+    @GameTest(maxTicks = 120)
+    public void dueloPeloVidro(GameTestHelper helper) {
+        var arena = room(helper, 864);
+        var player = arena.player(helper, 0, 6);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 24 || now == 27) trip(arena, player);
+            if (now == 30) player.setPos(arena.at(0, 1, 6));
+            if (now != 50) return;
+            float full = boss(arena).getHealth();
+            hit(arena, player, 10);
+            full -= boss(arena).getHealth();
+            player.setPos(arena.at(0, 1, -2));
+            float across = boss(arena).getHealth();
+            hit(arena, player, 10);
+            across -= boss(arena).getHealth();
+            boolean dueling = boss(arena).isDueling();
+            close(arena, player);
+            helper.assertTrue(dueling && across > 0 && full > across * 3.5, "do lado dele " + full + ", pelo vidro " + across);
+            helper.succeed();
+        });
+    }
+
+    /** Sair pela porta no último instante não desfaz o que já foi anunciado, nem gasta a Troca. */
+    @GameTest(maxTicks = 240)
+    public void sairNoFimNaoLivra(GameTestHelper helper) {
+        var arena = room(helper, 865);
+        var player = arena.player(helper, 0, 12);
+        var log = new StringBuilder();
+        boolean[] led = {false};
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 22) boss(arena).begin(Attack.SHARDS);
+            if (now == 40) player.setPos(arena.at(0, 1, 15));
+            if (now == 48) log.append(boss(arena).attack()).append(' ').append(all(arena, GlassShard.class).size()).append(' ');
+            if (now == 70) {
+                player.setPos(arena.at(0, 1, 6));
+                boss(arena).setHealth(boss(arena).getMaxHealth() * 0.59F);
+            }
+            if (now == 80) boss(arena).begin(Attack.SWAP);
+            if (now == 110) player.setPos(arena.at(0, 1, 15));
+            if (now == 125) player.setPos(arena.at(0, 1, 6));
+            if (now > 126 && now < 215) led[0] |= boss(arena).isLeading();
+            if (now != 215) return;
+            log.append(led[0]);
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("SHARDS 5 true"), log.toString());
+            helper.succeed();
+        });
+    }
 }

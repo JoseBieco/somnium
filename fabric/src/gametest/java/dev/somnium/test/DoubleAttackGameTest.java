@@ -186,4 +186,40 @@ public class DoubleAttackGameTest {
             return false;
         });
     }
+
+    /** Se o único jogador some no instante em que o ataque começa, ele fica onde está. */
+    @GameTest(maxTicks = 200)
+    public void semNinguemParaMirar(GameTestHelper helper) {
+        var arena = DoubleGameTest.room(helper, 883);
+        var player = arena.player(helper, 0, 6);
+        var spots = new java.util.ArrayList<Double>();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            DoubleGameTest.wake(arena, player, now);
+            if (now == 24 || now == 27) DoubleGameTest.trip(arena, player);
+            if (now == 30) player.setPos(arena.at(0, 1, 6));
+            if (now < 80 || now > 166) return;
+            var boss = DoubleGameTest.boss(arena);
+            if (now == 80 || now == 130) {
+                boss.begin(now == 80 ? Attack.CHARGE : Attack.SHADOW);
+                player.setPos(arena.at(0, 1, 40));
+            }
+            if (now == 115 || now == 165) spots.add(boss.position().distanceTo(arena.at(0, 1, 0)));
+            if (now != 166) return;
+            DoubleGameTest.close(arena, player);
+            helper.assertTrue(spots.stream().allMatch(far -> far < 20), "foi parar longe: " + spots);
+            helper.succeed();
+        });
+    }
+
+    /** De costas para a parede não há lugar atrás: ele sai ao lado, e não de cara para quem ia apará-lo sem fazer nada. */
+    @GameTest(maxTicks = 200)
+    public void sombraNaParede(GameTestHelper helper) {
+        play(helper, 884, Attack.SHADOW, true, new Vec3(0, 1, 13.2), (arena, player, now) -> {
+            player.setYRot(180); // olha para a moldura, de costas para a parede
+            if (now < 40) return true;
+            check(helper, player, 12);
+            return false;
+        });
+    }
 }

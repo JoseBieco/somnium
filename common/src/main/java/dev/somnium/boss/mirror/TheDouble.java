@@ -145,7 +145,13 @@ public class TheDouble extends ArenaBoss {
     public double floor() { return layout().center().y; }
 
     @Override
-    public List<ServerPlayer> targets() { return hub == null ? List.of() : hub.fighters(); }
+    public List<ServerPlayer> targets() { return hub == null ? List.of() : hub.hearers(); }
+
+    private List<ServerPlayer> inside() { return hub == null ? List.of() : hub.fighters(); }
+
+    /** Só persegue quem está na sala. */
+    @Override
+    public @Nullable ServerPlayer target() { return inside().stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null); }
 
     /** O ponto do piso mais próximo deste, do lado em que ele está. */
     public Vec3 onSide(Vec3 spot) { return layout().clamp(spot, layout().side(position())); }
@@ -185,6 +191,7 @@ public class TheDouble extends ArenaBoss {
         stunTicks = restTicks = 0;
         clearBar();
         phase = Phase.REFLECT;
+        if (level() instanceof ServerLevel level) bringHome(level, hub.players());
         if (hub.state() == BossHost.State.RESTING) {
             show(Act.REST);
             ServerPlayer winner = nearest(hub.players());
@@ -254,7 +261,7 @@ public class TheDouble extends ArenaBoss {
             }
             case DUEL -> dueling(level);
             case BACK -> {
-                if (lostSight()) reflect(nearest(targets()));
+                if (lostSight()) reflect(nearest(inside()));
                 if (reflected != null) glide(layout().mirror(reflected.position()), CROSS_TICKS + 1 - phaseTick);
                 if (phaseTick >= CROSS_TICKS) startCycle(level);
             }
@@ -285,7 +292,7 @@ public class TheDouble extends ArenaBoss {
         setInvisible(restTicks >= FAREWELL_TICKS);
     }
 
-    private boolean lostSight() { return reflected == null || !targets().contains(reflected); }
+    private boolean lostSight() { return reflected == null || !inside().contains(reflected); }
 
     /** Um reflexo novo, com móveis novos do lado dele. */
     private void startCycle(ServerLevel level) {
@@ -294,7 +301,8 @@ public class TheDouble extends ArenaBoss {
         enter(Phase.REFLECT);
         stumbles = bumps = stumbleTicks = 0;
         sinceAttack = DoubleRules.SHARDS_EVERY - DoubleRules.FIRST_SHARDS;
-        reflect(nearest(targets()));
+        bringHome(level, inside());
+        reflect(nearest(inside()));
         if (reflected == null) return; // a arena ficou vazia: o fecho decide quando acaba
         mirror(this, reflected);
         show(Act.REFLECT);
@@ -324,6 +332,10 @@ public class TheDouble extends ArenaBoss {
     private @Nullable Furniture touching(Entity who) { return furniture.stream().filter(piece -> piece.touches(who)).findFirst().orElse(null); }
 
     private void reflecting(ServerLevel level) {
+        if (attack != null && lostSight() && targets().contains(reflected)) { // saiu pela porta: o que já foi anunciado segue
+            continueAttack(level);
+            return;
+        }
         if (lostSight() || layout().side(reflected.position()) == furnished) { // ele sumiu, ou passou para o lado dos móveis
             startCycle(level);
             return;
@@ -353,7 +365,7 @@ public class TheDouble extends ArenaBoss {
         }
         sinceAttack++;
         boolean near = false;
-        for (ServerPlayer player : targets()) near |= loiter.merge(player.getUUID(), 1, (before, one) -> Math.abs(layout().across(player.position())) < DoubleRules.NEAR ? before + one : 0) >= DoubleRules.LOITER;
+        for (ServerPlayer player : inside()) near |= loiter.merge(player.getUUID(), 1, (before, one) -> Math.abs(layout().across(player.position())) < DoubleRules.NEAR ? before + one : 0) >= DoubleRules.LOITER;
         if (DoubleRules.isSwapDue(getHealth(), getMaxHealth(), swaps)) { // nenhum outro ataque passa na frente dela
             if (phaseTick >= SETTLE_TICKS) begin(Attack.SWAP);
         } else if (near && last != Attack.HAND && sinceAttack >= DoubleRules.PAUSE) begin(Attack.HAND);
@@ -389,6 +401,7 @@ public class TheDouble extends ArenaBoss {
         }
         if (phaseTick >= DoubleRules.DUEL_TICKS) {
             enter(Phase.BACK);
+            bringHome(level, inside());
             show(Act.CROSS);
             playSound(SomniumSounds.of("entity.the_double.return"), 2, 1);
             return;
@@ -404,8 +417,9 @@ public class TheDouble extends ArenaBoss {
 
     /** O golpe da Troca: os dois mudam de lado, e agora quem leva é ele. */
     public void lead(ServerLevel level) {
+        if (lostSight()) return; // saiu a tempo, mas ela volta
+        cross(level, reflected);
         swaps++;
-        if (lostSight() || !cross(level, reflected)) return;
         enter(Phase.LEAD);
         bumps = 0;
         show(Act.LEAD);
@@ -413,15 +427,17 @@ public class TheDouble extends ArenaBoss {
         reflected.sendOverlayMessage(Component.translatable("somnium.double.lead"));
     }
 
-    /** Leva alguém ao mesmo ponto do outro lado, olhando para o mesmo lugar. */
-    private boolean cross(ServerLevel level, ServerPlayer player) {
-        Vec3 to = layout().mirror(player.position());
-        if (!level.noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(to))) return false;
+    /** O outro lado não tem porta: ninguém fica lá quando a luta acaba ou recomeça. */
+    private void bringHome(ServerLevel level, List<ServerPlayer> players) { for (ServerPlayer player : players) if (layout().side(player.position()) < 0) cross(level, player); }
+
+    /** Leva alguém ao mesmo ponto do outro lado, olhando para o mesmo lugar; se algo o tapa, ao meio da sala. */
+    private void cross(ServerLevel level, ServerPlayer player) {
+        Vec3 there = layout().mirror(player.position());
+        Vec3 to = level.noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(there)) ? there : layout().at(0, layout().side(there) * BESIDE);
         player.stopRiding();
         player.teleportTo(level, to.x, to.y, to.z, Set.of(), layout().mirrorYaw(player.getYRot()), player.getXRot(), true);
         player.resetFallDistance();
         playSound(SomniumSounds.of("entity.the_double.swap"), 2, 1);
-        return true;
     }
 
     private void leading(ServerLevel level) {
@@ -438,9 +454,7 @@ public class TheDouble extends ArenaBoss {
             reflected.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, TRIPPED_TICKS, 2, false, false, true));
         }
         if (bumps >= DoubleRules.STUMBLES || phaseTick >= DoubleRules.SWAP_TICKS) {
-            cross(level, reflected);
-            startCycle(level);
-            return;
+            startCycle(level); // e volta para o lado da porta
         }
     }
 
@@ -506,7 +520,8 @@ public class TheDouble extends ArenaBoss {
             if (near) strike(level, attacker, Attack.GUARD);
             return false;
         }
-        boolean behind = phase == Phase.REFLECT || phase == Phase.LEAD;
+        // No duelo os golpes dele não atravessam o vidro, e por isso os de quem ficou do outro lado mal o ferem.
+        boolean behind = phase == Phase.REFLECT || phase == Phase.LEAD || layout().side(attacker.position()) != layout().side(position());
         boolean hurt = super.hurtServer(level, source, behind ? Echo.once(source, damage, damage * DoubleRules.REFLECTED) : damage);
         // Tudo o que se faz diante do vidro, ele faz também.
         if (hurt && behind && near && attacker == reflected && isFighting()) attacker.hurtServer(level, damageSources().mobAttack(this), DoubleRules.RETURNED);

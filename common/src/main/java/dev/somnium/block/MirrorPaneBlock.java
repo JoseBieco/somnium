@@ -13,7 +13,7 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** O vidro que não existe: gente e coisas não passam; olhares, golpes e projéteis, sim. */
+/** O vidro que não existe: gente e coisas não passam; olhares, golpes e projéteis, sim. A lança não: o jogo a detém onde detém quem a segura. */
 public class MirrorPaneBlock extends Block {
     public MirrorPaneBlock(Properties properties) { super(properties); }
 
