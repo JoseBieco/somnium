@@ -114,6 +114,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     private void somnium$leave(CallbackInfo ci) {
         DreamTransitions.onDisconnect((ServerPlayer) (Object) this);
         Journal.quit((ServerPlayer) (Object) this);
+        EchoWatch.forget((ServerPlayer) (Object) this);
     }
 
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.

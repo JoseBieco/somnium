@@ -325,8 +325,7 @@ public class NightmareWeaver extends NightmareMonster {
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (transitionTicks > 0 || source.getEntity() != null && !WeaverArena.isWithin(center(), source.getEntity(), WeaverArena.REACH)) return false;
-            if (!isOpen()) damage *= FLYING_DAMAGE;
-            damage *= weaponBonus(source.getWeaponItem());
+            damage = dev.somnium.boss.watchmaker.Echo.once(source, damage, damage * (isOpen() ? 1 : FLYING_DAMAGE) * weaponBonus(source.getWeaponItem()));
         }
         boolean hurt = super.hurtServer(level, source, damage);
         if (hurt && source.getEntity() instanceof ServerPlayer player) attackers.add(player.getUUID());

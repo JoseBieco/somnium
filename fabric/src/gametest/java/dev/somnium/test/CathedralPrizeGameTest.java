@@ -247,6 +247,131 @@ public class CathedralPrizeGameTest {
         });
     }
 
+    private static void record(NightmareArena arena, ServerPlayer player) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.ECHO_WATCH));
+        player.getMainHandItem().use(arena.level(), player, InteractionHand.MAIN_HAND);
+    }
+
+    /** A própria dinamite, gravada, não volta pelas mãos do Eco. */
+    @GameTest(maxTicks = 300)
+    public void ecoNaoFereODono(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 816);
+        var player = arena.player(helper, 0, 0);
+        float[] least = {20};
+        WeaverGameTest.ticks(helper, now -> {
+            if (now > 250) return;
+            player.doTick();
+            if (now == 5) record(arena, player);
+            if (now == 40) player.hurtServer(arena.level(), arena.level().damageSources().explosion(null, player), 6);
+            if (now == 100) player.setHealth(20);
+            if (now > 105) least[0] = Math.min(least[0], player.getHealth());
+            if (now != 250) return;
+            TestPlayers.leave(player);
+            helper.assertTrue(least[0] == 20, "o Eco feriu o dono: " + least[0]);
+            helper.succeed();
+        });
+    }
+
+    /** O redutor do Tecelão no ar já está no golpe gravado: não vale outra vez. E a pausa do dono continua a dele. */
+    @GameTest(maxTicks = 300)
+    public void ecoNoTecelaoVoando(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 817);
+        var boss = WeaverGameTest.boss(arena, 350, 350);
+        var player = arena.player(helper, 0, 6);
+        float[] life = new float[3];
+        WeaverGameTest.ticks(helper, now -> {
+            if (now > 250) return;
+            player.setHealth(20);
+            player.doTick();
+            if (now == 5) record(arena, player);
+            if (now == 40) {
+                life[0] = boss.getHealth();
+                boss.damageCooldownTime = 0;
+                boss.hurtServer(arena.level(), arena.level().damageSources().explosion(null, player), 40);
+                life[0] -= boss.getHealth();
+            }
+            if (now == 100) life[1] = boss.getHealth();
+            if (now != 250) return;
+            life[2] = life[1] - boss.getHealth();
+            boss.discard();
+            TestPlayers.leave(player);
+            helper.assertTrue(life[0] > 0 && life[2] > life[0] * 0.15 && life[2] < life[0] * 0.3, "o golpe tirou " + life[0] + ", o Eco " + life[2]);
+            helper.succeed();
+        });
+    }
+
+    /** Quem morre enquanto o Eco repete leva o Eco junto. */
+    @GameTest(maxTicks = 300)
+    public void ecoAcabaComODono(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 818);
+        var player = arena.player(helper, 0, 0);
+        int[] seen = {0, 0};
+        WeaverGameTest.ticks(helper, now -> {
+            if (now > 150) return;
+            if (now < 120) player.doTick();
+            if (now == 5) record(arena, player);
+            if (now == 118) seen[0] = echoes(arena).size();
+            if (now == 120) player.setHealth(0);
+            if (now != 125) return;
+            seen[1] = echoes(arena).size();
+            echoes(arena).forEach(net.minecraft.world.entity.Entity::discard);
+            TestPlayers.leave(player);
+            helper.assertTrue(seen[0] == 1 && seen[1] == 0, "Ecos antes " + seen[0] + ", depois " + seen[1]);
+            helper.succeed();
+        });
+    }
+
+    /** Uma catedral cortada na borda do que já existia pode não ter a gaveta: o relógio entrega a parte. */
+    @GameTest(maxTicks = 100)
+    public void premioSemGaveta(GameTestHelper helper) {
+        var arena = WatchmakerGameTest.rose(helper, 819);
+        var player = arena.player(helper, 0, 3);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now > 35) return;
+            player.setHealth(20);
+            WatchmakerGameTest.wake(arena, player, now);
+            if (now == 25) {
+                WatchmakerGameTest.boss(arena).setHealth(1);
+                WatchmakerGameTest.hit(arena, player, 30);
+            }
+            if (now != 35) return;
+            SandmanGameTest.use(arena, player, arena.floor().above());
+            String share = share(player);
+            WatchmakerGameTest.close(arena, player);
+            helper.assertTrue(share.equals("1111true "), share);
+            helper.succeed();
+        });
+    }
+
+    /** A Lente não estraga disfarce nenhum. */
+    @GameTest(maxTicks = 60)
+    public void lenteNaoEntrega(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 820);
+        var player = arena.player(helper, 0, 0);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(SomniumItems.WATCHMAKER_LENS));
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            if (now != 5) return;
+            for (var type : List.of(dev.somnium.registry.SomniumEntities.PARALYSIS_SENTINEL, dev.somnium.registry.SomniumEntities.BARK_EYE, dev.somnium.registry.SomniumEntities.SLEEPLESS_RAM)) {
+                var mob = type.create(arena.level(), EntitySpawnReason.COMMAND);
+                if (mob instanceof dev.somnium.entity.ParalysisSentinel sentinel) sentinel.setGuise(dev.somnium.entity.ParalysisSentinel.Guise.WAITING);
+                mob.setNoAi(true);
+                mob.setPos(arena.at(0, 1, 5));
+                arena.level().addFreshEntity(mob);
+                player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, mob.getBoundingBox().getCenter());
+                log.append(WatchmakerLens.target(player) == null).append(' ');
+                if (mob instanceof dev.somnium.entity.ParalysisSentinel sentinel) {
+                    sentinel.setGuise(dev.somnium.entity.ParalysisSentinel.Guise.NONE);
+                    log.append(WatchmakerLens.target(player) == mob).append(' ');
+                }
+                mob.discard();
+            }
+            TestPlayers.leave(player);
+            helper.assertTrue(log.toString().equals("true true true true "), log.toString());
+            helper.succeed();
+        });
+    }
+
     /** Na outra mão e com alguém na mira, até 24 blocos e sem parede no meio. */
     @GameTest(maxTicks = 60)
     public void lente(GameTestHelper helper) {

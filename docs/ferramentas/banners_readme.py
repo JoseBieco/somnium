@@ -183,9 +183,9 @@ def make_highlights_strip():
 
     cards = [
         ("4 BIOMES", "Dream & Nightmare realms\nwith original music", "astral_clock.png", (150, 190, 240)),
-        ("14 MOBS · 4 BOSSES", "Unique rules & dedicated\nper-player loot chests", "weaver_spindle.png", (166, 108, 224)),
-        ("18 STRUCTURES", "Towers, haunted manors,\ncrypts & secret clearings", "winding_key.png", (240, 196, 110)),
-        ("90+ BLOCKS · 27 GOALS", "Mounts, Dream Journal &\ntime-bending artifacts", "twilight_wings.png", (232, 138, 120)),
+        ("14 MOBS · 5 BOSSES", "Unique rules & dedicated\nper-player loot chests", "weaver_spindle.png", (166, 108, 224)),
+        ("19 STRUCTURES", "Towers, haunted manors,\ncrypts & secret clearings", "winding_key.png", (240, 196, 110)),
+        ("100+ BLOCKS · 29 GOALS", "Mounts, Dream Journal &\ntime-bending artifacts", "twilight_wings.png", (232, 138, 120)),
     ]
 
     gap = 18
@@ -294,7 +294,7 @@ def main():
         ("header-items.png", "Items, Gear & Recipes", "Lunarite · Umbrite · Wakefulness · Time-bending artifacts", "gear.png", (150, 190, 240), "wakefulness_sword.png", "twilight_wings.png"),
         ("header-enchantments.png", "Enchantments", "4 treasure enchantments found only in the Insomnia Plane", "structure-inverted-pendulum-tower.jpg", (175, 115, 235), "wakefulness_helmet.png", "wakefulness_boots.png"),
         ("header-blocks.png", "Blocks & Furniture", "Over 90 building blocks · Functional decor · Interactive plushes", "blocks-manor-tower.png", (240, 196, 110), "dream_door.png", "spectral_gear.png"),
-        ("header-advancements.png", "Advancements", "27 milestones guiding your journey across the Plane", "structure-broken-dial.jpg", (240, 196, 110), "return_pendulum.png", "dream_hourglass.png"),
+        ("header-advancements.png", "Advancements", "29 milestones guiding your journey across the Plane", "structure-broken-dial.jpg", (240, 196, 110), "return_pendulum.png", "dream_hourglass.png"),
         ("header-installing.png", "Installing & FAQ", "Fabric 26.4.1 · Client & Server · Compatibility", "biome-cloudgrove.jpg", (150, 190, 240), "lunarite_pickaxe.png", "umbrite_pickaxe.png"),
     ]
     for args in headers:

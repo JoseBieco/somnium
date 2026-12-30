@@ -1,5 +1,6 @@
 package dev.somnium.item;
 
+import dev.somnium.journal.JournalWatch;
 import dev.somnium.registry.SomniumItems;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +16,6 @@ public final class WatchmakerLens {
 
     public static @Nullable LivingEntity target(Player player) {
         if (!player.getOffhandItem().is(SomniumItems.WATCHMAKER_LENS)) return null;
-        return ProjectileUtil.getHitResultOnViewVector(player, seen -> seen instanceof LivingEntity && seen.isAlive() && seen.isPickable() && !seen.isInvisibleTo(player), REACH) instanceof EntityHitResult hit ? (LivingEntity) hit.getEntity() : null;
+        return ProjectileUtil.getHitResultOnViewVector(player, seen -> seen instanceof LivingEntity && seen.isAlive() && seen.isPickable() && !seen.isInvisibleTo(player) && !JournalWatch.isDisguised((LivingEntity) seen), REACH) instanceof EntityHitResult hit ? (LivingEntity) hit.getEntity() : null;
     }
 }

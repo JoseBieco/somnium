@@ -1,5 +1,17 @@
 # Histórico
 
+## 2.2.0
+
+**O Relojoeiro Cego e a Catedral Parada.** A catedral nasce no Abismo do Relógio Quebrado, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Catedral Parada:** o tempo parou no meio da explosão. A nave aberta, a Cripta das Horas forrada de gavetas saqueadas (seis ainda fechadas), a Oficina com a encomenda inacabada, e os destroços no ar, que são a escada até o campanário e a rosácea. Quem cai pousa em Poeira Suspensa e não se fere. A primeira chegada abre um atalho. Dois baús, e um mapa em metade das Oficinas de Relojoeiro.
+- **Relojoeiro Cego**, o quinto chefe: ele só ouve, desfaz os últimos 5 segundos e tem sete ataques. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, na gaveta da mureta atrás da bancada: o Relógio de Eco (grava 5 segundos seus, e um Eco repete os seus golpes com metade do dano, ou um quarto em chefes), a Lente do Relojoeiro (na outra mão, mostra a vida e a armadura de quem você olha), as Lupas e a pelúcia. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Sete blocos novos**, todos com receita: a Poeira Suspensa, três Vitrais Parados, o Rendilhado da Catedral, a Vela Parada, que não queima, e o Gaveteiro que Tiquetaqueia, com 27 espaços.
+- **Duas conquistas**, 29 no total: Fim do Expediente e Déjà Vu.
+- **Duas páginas novas no Diário**, 39 no total. A do Relojoeiro ganha uma carta depois da vitória.
+- **Na catedral não há música:** só um tique-taque que nunca completa.
+
 ## 2.2.0-alpha.1
 
 **O Relojoeiro Cego**, para testar a luta. A Catedral da Hora Parada, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, a rosácea se põe com `/place template somnium:fallen_rose`.

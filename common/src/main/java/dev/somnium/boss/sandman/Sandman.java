@@ -290,7 +290,7 @@ public class Sandman extends ArenaBoss {
             return false;
         }
         boolean clear = attacker instanceof ServerPlayer player && hub.eyes(player).isClear();
-        boolean hurt = super.hurtServer(level, source, SandmanRules.dealt(damage, clear));
+        boolean hurt = super.hurtServer(level, source, dev.somnium.boss.watchmaker.Echo.once(source, damage, SandmanRules.dealt(damage, clear)));
         if (!hurt || !isFighting()) return hurt;
         if (clear) level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2, getZ(), 12, 0.5, 0.6, 0.5, 0.2);
         if (isSpinning()) {

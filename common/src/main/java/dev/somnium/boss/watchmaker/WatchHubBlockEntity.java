@@ -85,6 +85,8 @@ public class WatchHubBlockEntity extends BossHost {
 
     /** Dá corda: a primeira vez pergunta, a segunda o interrompe. */
     public void wind(ServerLevel level, ServerPlayer player) {
+        // Na borda do que já existia, a catedral pode ter nascido sem a gaveta.
+        if (!level.getBlockState(drawer()).is(SomniumBlocks.WATCH_DRAWER) && claim(player)) return;
         if (isFighting() || boss == null || !RoseLayout.isInside(worldPosition, player.position()) || refuses(level, player)) return;
         long since = level.getGameTime() - asked;
         if (since < SOONEST) return;

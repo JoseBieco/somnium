@@ -11,7 +11,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
+import dev.somnium.mixin.LivingEntityAccessor;
 import dev.somnium.item.DreamHourglass;
 import dev.somnium.registry.SomniumTriggers;
 import net.minecraft.world.entity.Entity;
@@ -71,7 +73,7 @@ public class Echo extends Mannequin {
     @Override
     public void tick() {
         if (!(level() instanceof ServerLevel level)) return;
-        if (at >= moments.size() || owner.isRemoved() || boss != null && (boss.isRemoved() || !boss.isFighting())) {
+        if (at >= moments.size() || (boss == null ? owner.isRemoved() || !owner.isAlive() || owner.level() != level : boss.isRemoved() || !boss.isFighting())) {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1, getZ(), 30, 0.3, 0.6, 0.3, 0.05);
             discard();
             return;
@@ -89,18 +91,23 @@ public class Echo extends Mannequin {
 
     private boolean reaches(LivingEntity target) { return getBoundingBox().inflate(REACH).intersects(target.getBoundingBox()); }
 
-    /** Em quem o jogador acertou; se já caiu ou saiu do alcance, no monstro mais próximo. */
+    /** Em quem o jogador acertou; se já caiu ou saiu do alcance, no monstro mais próximo que persegue o dono: os outros podem estar em trégua. */
     private void repeat(ServerLevel level, Memory.Blow blow) {
         LivingEntity target = blow.victim();
         if (!target.isAlive() || target.level() != level || !blow.far() && !reaches(target))
-            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(REACH), other -> other instanceof Enemy && other.isAlive()).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(REACH), other -> other instanceof Enemy && other.isAlive() && other instanceof Mob mob && mob.getTarget() == owner).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
         if (target == null) return;
         // O golpe do Eco não gasta a pausa entre os golpes do dono.
         int rest = target.damageCooldownTime;
+        float hit = ((LivingEntityAccessor) target).somnium$lastHurt();
         target.damageCooldownTime = 0;
         target.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.PLAYER_ATTACK), this, owner), blow.damage() * (target.is(DreamHourglass.BOSSES) ? WatchmakerRules.ECHO / 2 : WatchmakerRules.ECHO));
         target.damageCooldownTime = rest;
+        ((LivingEntityAccessor) target).somnium$setLastHurt(hit);
     }
+
+    /** O golpe gravado já passou pelas contas de quem o levou, como o redutor do Tecelão no ar: não passa duas vezes. */
+    public static float once(DamageSource source, float raw, float scaled) { return source.getDirectEntity() instanceof Echo ? raw : scaled; }
 
     public void onKill(LivingEntity victim) { if (victim.is(DreamHourglass.BOSSES)) SomniumTriggers.DEJA_VU.trigger(owner); }
 

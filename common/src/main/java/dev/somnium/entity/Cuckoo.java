@@ -120,7 +120,7 @@ public class Cuckoo extends TruceMob {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return super.hurtServer(level, source, isOut() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? damage : damage * CLOSED_DAMAGE);
+        return super.hurtServer(level, source, isOut() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? damage : dev.somnium.boss.watchmaker.Echo.once(source, damage, damage * CLOSED_DAMAGE));
     }
 
     @Override

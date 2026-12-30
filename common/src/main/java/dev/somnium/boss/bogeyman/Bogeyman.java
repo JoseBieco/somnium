@@ -485,9 +485,10 @@ public class Bogeyman extends NightmareMonster {
             // Da porta para fora, ou do alto de uma torre, ele não pode revidar. Atordoado, vale tudo o que vier de dentro.
             Entity attacker = source.getEntity();
             if (box != null && attacker != null && (!RoomLayout.isInside(box.center(), attacker.position()) || !isStunned() && isTooHigh(attacker))) return false;
-            damage *= BogeymanRules.damageFactor(level.getBrightness(LightLayer.BLOCK, blockPosition()), isHidden(), isStunned(), source.is(DamageTypeTags.IS_PROJECTILE));
-            damage = BogeymanRules.dealt(damage, attacker instanceof LivingEntity brave && brave.hasEffect(SomniumEffects.COURAGE));
-            if (damage <= 0) return false;
+            float dealt = damage * BogeymanRules.damageFactor(level.getBrightness(LightLayer.BLOCK, blockPosition()), isHidden(), isStunned(), source.is(DamageTypeTags.IS_PROJECTILE));
+            dealt = BogeymanRules.dealt(dealt, attacker instanceof LivingEntity brave && brave.hasEffect(SomniumEffects.COURAGE));
+            if (dealt <= 0) return false;
+            damage = dev.somnium.boss.watchmaker.Echo.once(source, damage, dealt);
         }
         return super.hurtServer(level, source, damage);
     }

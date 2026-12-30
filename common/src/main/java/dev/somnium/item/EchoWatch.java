@@ -44,6 +44,9 @@ public class EchoWatch extends Item {
         return InteractionResult.SUCCESS_SERVER;
     }
 
+    /** Quem sai do jogo gravando. */
+    public static void forget(ServerPlayer player) { TAKES.remove(player); }
+
     public static void tick(ServerPlayer player) {
         Take take = TAKES.get(player);
         if (take == null) return;
@@ -61,7 +64,8 @@ public class EchoWatch extends Item {
 
     /** Todo golpe de quem está gravando, menos os do próprio Eco. */
     public static void onHurt(LivingEntity victim, DamageSource source, float damage) {
-        if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() instanceof Echo) return;
+        // A própria explosão fere, mas não é golpe: o Eco não a devolve ao dono.
+        if (!(source.getEntity() instanceof ServerPlayer player) || victim == player || source.getDirectEntity() instanceof Echo) return;
         Take take = TAKES.get(player);
         if (take != null) take.memory.blow(new Memory.Blow(damage, source.getDirectEntity() != player, victim));
     }

@@ -337,7 +337,7 @@ public class Waker extends ArenaBoss {
         boolean key = part == WakerPart.Kind.KEY, beat = isOnBeat();
         if (key && kind == Attack.WIND) stun(WakerRules.STUN_TICKS * 3 / 4);
         float health = getHealth();
-        boolean hurt = super.hurtServer(level, source, WakerRules.dealt(damage, beat, key));
+        boolean hurt = super.hurtServer(level, source, dev.somnium.boss.watchmaker.Echo.once(source, damage, WakerRules.dealt(damage, beat, key)));
         if (hurt && (beat || key) && getHealth() < health) {
             playSound(SomniumSounds.of("entity.waker.beat"), 2, 1);
             level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2, getZ(), 12, 0.6, 0.6, 0.6, 0.2);
