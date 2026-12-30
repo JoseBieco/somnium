@@ -602,5 +602,17 @@
   "journal.somnium.sandman.tip": [
     "Lave com 3 ou 4 grãos e bata mais forte. Do guarda-chuva, dê a volta.",
     "Wash at 3 or 4 grains to hit harder. Go around the umbrella."
+  ],
+  "journal.somnium.still_cathedral.name": [
+    "Catedral Parada",
+    "Still Cathedral"
+  ],
+  "journal.somnium.still_cathedral.quote": [
+    "\"Contei as pedras no ar. Reconheci a janela.\"",
+    "\"I counted the stones in the air. I recognized the window.\""
+  ],
+  "journal.somnium.still_cathedral.tip": [
+    "Suba pelos destroços, a partir do altar. A poeira apara quem cai. Chegar à rosácea abre um atalho na nave.",
+    "Climb the debris, starting at the altar. Dust breaks any fall. Reaching the rose window opens a shortcut in the nave."
   ]
 }

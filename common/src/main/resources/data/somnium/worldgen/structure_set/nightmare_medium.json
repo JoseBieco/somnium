@@ -45,6 +45,10 @@
       {
         "other_set": "somnium:sand_castle",
         "chunk_count": 6
+      },
+      {
+        "other_set": "somnium:still_cathedral",
+        "chunk_count": 6
       }
     ],
     "locate_offset": [

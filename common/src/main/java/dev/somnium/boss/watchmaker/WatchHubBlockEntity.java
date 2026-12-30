@@ -11,6 +11,7 @@ import java.util.UUID;
 import dev.somnium.block.RoseGlassBlock;
 import dev.somnium.block.WatchHubBlock;
 import dev.somnium.boss.BossHost;
+import dev.somnium.entity.Updraft;
 import dev.somnium.registry.SomniumBlocks;
 import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
@@ -30,6 +31,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -37,6 +40,8 @@ import org.jspecify.annotations.Nullable;
 public class WatchHubBlockEntity extends BossHost {
     public static final int FIRST_EXPERIENCE = 1000, NEXT_EXPERIENCE = 300;
     /** Entre a pergunta e a segunda corda: nem o mesmo clique, nem um de outro dia. */
+    /** Duas colunas de ar, uma sobre a outra: juntas passam um pouco do patamar. */
+    private static final int[] DRAFTS = {1, 12};
     /** Quem volta no ar desce devagar por tanto tempo. */
     private static final int SOFT_LANDING = 100;
     private static final int SOONEST = 10, LATEST = 200;
@@ -47,6 +52,8 @@ public class WatchHubBlockEntity extends BossHost {
     private final List<MasterGear> gears = new ArrayList<>();
     private long asked = -LATEST;
     private int turnTick;
+    /** Alguém já chegou à rosácea: o atalho está aberto. */
+    private boolean reached;
     private @Nullable Watchmaker boss;
 
     public WatchHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.WATCH_HUB_ENTITY, pos, blockState, "blind_watchmaker", "somnium.watchmaker"); }
@@ -182,6 +189,26 @@ public class WatchHubBlockEntity extends BossHost {
         setChanged();
     }
 
+    private void openShortcut(ServerLevel level) {
+        reached = true;
+        setChanged();
+        BlockPos shaft = RoseLayout.shaft(worldPosition, front());
+        // Uma rosácea sem catedral não tem atalho.
+        if (level.getBlockState(shaft).is(SomniumBlocks.SUSPENDED_DUST)) for (int up : DRAFTS) Updraft.spawn(level, Vec3.atBottomCenterOf(shaft).add(0, up, 0), Updraft.PERMANENT);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putBoolean("reached", reached);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        reached = input.getBooleanOr("reached", false);
+    }
+
     public void tick(ServerLevel level) {
         int near = RoseLayout.HALF + 2;
         if (!level.hasChunksAt(worldPosition.getX() - near, worldPosition.getZ() - near, worldPosition.getX() + near, worldPosition.getZ() + near)) return;
@@ -193,6 +220,7 @@ public class WatchHubBlockEntity extends BossHost {
             boss = Watchmaker.atWork(level, this);
             for (Vec3 spot : RoseLayout.gears(worldPosition, front())) gears.add(MasterGear.raise(level, boss, spot));
         }
+        if (!reached && !players().isEmpty()) openShortcut(level);
         tickRest(level);
         if (!isFighting()) return;
         enlist();

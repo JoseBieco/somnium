@@ -22,6 +22,9 @@ public final class RoseLayout {
     /** Onde ele trabalha: atrás do relógio, para quem chega pela frente. */
     public static Vec3 bench(BlockPos hub, Direction front) { return center(hub).relative(front.getOpposite(), BEHIND); }
 
+    /** O pé do atalho da Catedral, na nave: ao lado do patamar do portão, 35 abaixo do relógio. */
+    public static BlockPos shaft(BlockPos hub, Direction front) { return hub.relative(front, 18).relative(front.getCounterClockWise(), 7).below(35); }
+
     /** As três engrenagens-mestras: uma no fundo e duas mais à frente, a uns 8 blocos do meio. */
     public static List<Vec3> gears(BlockPos hub, Direction front) {
         Vec3 near = center(hub).relative(front, GEAR_FRONT);

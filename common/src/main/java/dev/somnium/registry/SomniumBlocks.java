@@ -38,6 +38,10 @@ import dev.somnium.boss.WeaverAltarBlockEntity;
 import dev.somnium.boss.bogeyman.MusicBoxBlockEntity;
 import dev.somnium.entity.LavenderWard;
 import dev.somnium.platform.Registrar;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -131,7 +135,7 @@ public final class SomniumBlocks {
     public static Block RAW_UMBRITE_BLOCK;
     public static Block UMBRITE_BLOCK;
     public static Block SOLID_MIST;
-    public static Block TIME_SAND;
+    public static Block TIME_SAND, SUSPENDED_DUST;
 
     public static Block DIAL_STONE;
     public static Block WEAVER_ALTAR;
@@ -278,6 +282,11 @@ public final class SomniumBlocks {
         UMBRITE_BLOCK = withItem(registrar, "umbrite_block", Block::new, mineral(MapColor.COLOR_PURPLE, 5, true));
         SOLID_MIST = withItem(registrar, "solid_mist", p -> new HalfTransparentBlock(p) {}, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
             .strength(0.3F).sound(BlockSoundSets.WOOL).noCollision().noOcclusion());
+        SUSPENDED_DUST = withItem(registrar, "suspended_dust", properties -> new Block(properties) {
+            /** Quem cai nela não se fere. */
+            @Override
+            public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) { entity.causeFallDamage(fallDistance, 0, level.damageSources().fall()); }
+        }, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.4F).sound(BlockSoundSets.WOOL));
         TIME_SAND = withItem(registrar, "time_sand", RisingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(BlockSoundSets.SAND));
         // Crescem onde a Lavanda cresce. Sem luz de verdade: qualquer luz impediria os mobs de nascer.
         PALE_FINGERS = withItem(registrar, "pale_fingers", SpectralLavenderBlock::new, flower().lightLevel(state -> 0), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));

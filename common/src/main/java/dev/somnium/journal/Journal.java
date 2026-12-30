@@ -52,7 +52,8 @@ public final class Journal {
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver"),
         // No fim: o registro guarda a posição da última página, e as antigas não podem mudar de lugar.
         pages(Kind.PLACE, false, "false_clearing", "sand_castle"),
-        pages(Kind.BOSS, false, "sandman")).flatMap(Function.identity()).toList();
+        pages(Kind.BOSS, false, "sandman"),
+        pages(Kind.PLACE, false, "still_cathedral")).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;
