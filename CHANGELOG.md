@@ -1,5 +1,17 @@
 # Histórico
 
+## 2.3.0-alpha.1
+
+**O Duplo**, para testar a luta. A Casa do Lago, os prêmios, o Diário e a conquista dele chegam na próxima. Por enquanto, a sala do espelho se põe com `/place template somnium:mirror_room`.
+
+- Você, do outro lado de uma moldura vazia: a sua aparência, as suas roupas e o que você segura, com as cores lavadas e os olhos fechados. As rachaduras crescem conforme ele perde vida.
+- **O reflexo:** ele repete os seus passos e quase não sente os golpes. Do lado dele há móveis que não existem no seu: ande de um jeito que o faça tropeçar em dois, e o vidro se quebra. Um buraco no piso vale por dois. Se demorar, um móvel brilha.
+- **O duelo:** por 10 segundos ele luta solto, do seu lado, e sente tudo.
+- **A Troca**, aos 60% e aos 30% da vida: vocês mudam de lado, e quem é puxado para os móveis é você. Derrube um com um golpe para fazê-lo tropeçar.
+- **Sete ataques**, cada um com a sua resposta. Se você atirar nele, ele atira de volta.
+- Não morre: vencido, abre os olhos. A primeira vitória dá 800 de experiência; as seguintes, 250.
+- Música e sons próprios, com legenda em cada ataque.
+
 ## 2.2.0
 
 **O Relojoeiro Cego e a Catedral Parada.** A catedral nasce no Abismo do Relógio Quebrado, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
