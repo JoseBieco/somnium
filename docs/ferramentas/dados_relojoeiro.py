@@ -107,7 +107,7 @@ def tags():
     def add(path, *names):
         def change(data): data['values'] += [n for n in names if n not in data['values']]
         edit(path, change)
-    for kind in ('dragon_immune', 'wither_immune'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium:watch_hub', 'somnium:rose_glass')
+    for kind in ('dragon_immune', 'wither_immune', 'blocks_motion_no_leaves'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium:watch_hub', 'somnium:rose_glass')
     add(f'common/src/main/resources/data/c/tags/entity_type/bosses.json', 'somnium:blind_watchmaker')
     for kind in ('no_flat_bonus', 'oneiric'): add(f'common/src/main/resources/data/somnium/tags/entity_type/{kind}.json', 'somnium:blind_watchmaker')
 
