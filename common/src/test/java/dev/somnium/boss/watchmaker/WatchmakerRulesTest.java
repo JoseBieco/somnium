@@ -95,7 +95,7 @@ class WatchmakerRulesTest {
         for (int i = 0; i < 40; i++) memory.record(new Vec3(i, 0, 0), 0, 0, 20, false);
         assertEquals(0, memory.oldest().at().x, "quem chegou agora volta ao primeiro ponto dele");
         for (int i = 40; i < 250; i++) {
-            if (i == 200) memory.blow(new Memory.Blow(7, false));
+            if (i == 200) memory.blow(new Memory.Blow(7, false, null));
             memory.record(new Vec3(i, 0, 0), i, 0, 20, i % 2 == 0);
         }
         List<Memory.Moment> all = memory.all();
