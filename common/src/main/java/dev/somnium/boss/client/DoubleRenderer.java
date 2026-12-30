@@ -75,6 +75,7 @@ public class DoubleRenderer extends EntityRenderer<TheDouble, DoubleRenderer.Sta
         if (player != null) flip(player, body);
         if (player != null && boss.act().mirrors()) reflect(boss, player, state, partialTick);
         else own(boss, body, partialTick);
+        state.y -= boss.depth(partialTick);
         body.act = boss.act();
         body.time = boss.tickCount + partialTick;
         body.cracks = body.act == Act.REST ? 4 : body.act == Act.MIRROR ? 0 : DoubleRules.cracks(boss.getHealth(), boss.getMaxHealth());

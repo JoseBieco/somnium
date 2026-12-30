@@ -73,4 +73,11 @@ class DoubleRulesTest {
             assertFalse(layout.isInside(layout.at(0, 15)));
         }
     }
+
+    @Test
+    void aDicaVemMaisCedoDepoisDaPrimeiraQuebra() {
+        assertEquals(400, DoubleRules.hint(0));
+        assertEquals(200, DoubleRules.hint(1));
+        assertEquals(200, DoubleRules.hint(5));
+    }
 }

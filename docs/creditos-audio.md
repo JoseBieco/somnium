@@ -76,6 +76,12 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **block/watch_hub:** `block/watch_hub/wind`
 
+**entity/the_double:** `entity/the_double/break`, `entity/the_double/charge`, `entity/the_double/crack`, `entity/the_double/draw`, `entity/the_double/emerge`, `entity/the_double/furnish`, `entity/the_double/grab`, `entity/the_double/guard`, `entity/the_double/hint`, `entity/the_double/hurt1`, `entity/the_double/hurt2`, `entity/the_double/open`, `entity/the_double/parry1`, `entity/the_double/parry2`, `entity/the_double/reach`, `entity/the_double/ready`, `entity/the_double/return`, `entity/the_double/shards`, `entity/the_double/shoot1`, `entity/the_double/shoot2`, `entity/the_double/sink`, `entity/the_double/stumble`, `entity/the_double/swap`, `entity/the_double/swap_warning`, `entity/the_double/wake`
+
+**entity/mirror_furniture:** `entity/mirror_furniture/crack`, `entity/mirror_furniture/fall1`, `entity/mirror_furniture/fall2`
+
+**block/mirror_hub:** `block/mirror_hub/touch`
+
 **entity/waker:** `entity/waker/alarm`, `entity/waker/beat`, `entity/waker/clank1`, `entity/waker/clank2`, `entity/waker/coil`, `entity/waker/crank`, `entity/waker/cuckoo`, `entity/waker/gears`, `entity/waker/hammer`, `entity/waker/hands`, `entity/waker/hour`, `entity/waker/hurt1`, `entity/waker/hurt2`, `entity/waker/hurt3`, `entity/waker/jump`, `entity/waker/land`, `entity/waker/mute`, `entity/waker/pulse1`, `entity/waker/pulse2`, `entity/waker/raise`, `entity/waker/ring`, `entity/waker/snore1`, `entity/waker/snore2`, `entity/waker/strike`, `entity/waker/stun`, `entity/waker/wake`, `entity/waker/yawn`
 
 **entity/pillow_owl:** `entity/pillow_owl/ambient1`, `entity/pillow_owl/ambient2`, `entity/pillow_owl/ambient3`, `entity/pillow_owl/death`, `entity/pillow_owl/flap1`, `entity/pillow_owl/flap2`, `entity/pillow_owl/hurt1`, `entity/pillow_owl/hurt2`, `entity/pillow_owl/snore1`, `entity/pillow_owl/snore2`, `entity/pillow_owl/warn`
@@ -98,7 +104,7 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **item/winding_key:** `item/winding_key/use`
 
-**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sand_castle`, `music/sandman`, `music/watchmaker`, `music/still_cathedral`, `music/waker`
+**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sand_castle`, `music/sandman`, `music/watchmaker`, `music/still_cathedral`, `music/the_double`, `music/waker`
 
 **block/false_awakening:** `block/false_awakening/fix`, `block/false_awakening/locked`, `block/false_awakening/miss`, `block/false_awakening/open`, `block/false_awakening/tick1`, `block/false_awakening/tick2`, `block/false_awakening/wake`
 

@@ -26,7 +26,7 @@ public class Guard implements DoubleAttack {
     private static void glint(TheDouble boss, ServerLevel level) {
         for (int i = -2; i <= 2; i++) {
             Vec3 at = boss.position().add(Vec3.directionFromRotation(0, boss.getYRot() + i * 35));
-            TheDouble.signal(level, ParticleTypes.END_ROD, at.x, at.y + 1.1, at.z, 1, 0, 0.35, 0, 0);
+            TheDouble.signal(level, ParticleTypes.WAX_OFF, at.x, at.y + 1.1, at.z, 1, 0, 0.35, 0, 0);
         }
     }
 

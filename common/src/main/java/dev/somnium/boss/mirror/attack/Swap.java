@@ -18,7 +18,7 @@ public class Swap implements DoubleAttack {
         MirrorLayout layout = boss.layout();
         double reach = (double) MirrorLayout.HALF * tick / DoubleRules.warning(Attack.SWAP);
         boss.line(level, ParticleTypes.WITCH, layout.at(-reach, 0), layout.at(reach, 0));
-        if (boss.reflected() != null) for (Vec3 at : new Vec3[] {boss.position(), boss.reflected().position()}) TheDouble.signal(level, ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1, at.z, 4, 0.4, 0.8, 0.4, 0.02);
+        if (boss.reflected() != null) for (Vec3 at : new Vec3[] {boss.position(), boss.reflected().position()}) TheDouble.signal(level, ParticleTypes.REVERSE_PORTAL, at.x, at.y + 0.1, at.z, 4, 0.4, 0.05, 0.4, 0.02);
     }
 
     @Override

@@ -1,5 +1,8 @@
 package dev.somnium.boss.mirror;
 
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
 import dev.somnium.boss.BossProp;
 import dev.somnium.boss.mirror.DoubleRules.Attack;
 import dev.somnium.registry.SomniumEntities;
@@ -15,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 public class GlassShard extends BossProp<TheDouble> {
     private static final int LIFE_TICKS = 60;
     private static final double GRACE = 0.25;
+    private static final RawAnimation FLY = RawAnimation.begin().thenLoop("fly");
 
     private Vec3 step = Vec3.ZERO;
     private Attack by = Attack.SHARDS;
@@ -51,4 +55,7 @@ public class GlassShard extends BossProp<TheDouble> {
         level.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 4, 0.1, 0.1, 0.1, 0.05);
         discard();
     }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AnimationController<GlassShard>("fly", 0, test -> test.setAndContinue(FLY))); }
 }

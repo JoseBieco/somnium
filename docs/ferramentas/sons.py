@@ -2214,6 +2214,250 @@ def gear_break(rng, i):
     return room(out[:int(1.5 * RATE)], .9, .2, 5500)
 
 
+# ---- O Duplo: vidro. O que ele faz soa como o do jogador, ouvido do outro lado de uma vidraça.
+
+GLASS = ((1, 1, 5), (2.76, .6, 8), (5.4, .4, 12), (8.93, .2, 18))
+
+
+def shards(rng, seconds, count, low=2200, high=7000, spread=.18):
+    """Vidro que se parte: um estalo e cacos que caem."""
+    out = silence(seconds)
+    put(out, 0, noise(rng, .1, 1800, 11000) * np.exp(-times(.1) * 40), .8)
+    for _ in range(count): put(out, rng.exponential(spread), struck(rng.uniform(low, high), GLASS, .35, rng), rng.uniform(.1, .4))
+    return out[:int(seconds * RATE)]
+
+
+def rubbed(points, seconds, speed=6):
+    """Dedo molhado na borda de um copo."""
+    t = times(seconds)
+    return osc(glide(points, seconds)[:len(t)], ((1, 1), (2, .12), (3, .05))) * (1 + .25 * np.sin(2 * np.pi * speed * t)) * np.minimum(1, t / .15) * np.minimum(1, (seconds - t) / .2)
+
+
+def backwards(wave): return wave[::-1].copy()
+
+
+@sound('block/mirror_hub/touch')
+def mirror_touch(rng, i):
+    out = silence(1.8)
+    put(out, 0, struck(880, GLASS, 1.4, rng), .5)
+    put(out, .35, rubbed([(0, 880), (1, 830)], 1.3), .4)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('entity/mirror_furniture/fall1', 'entity/mirror_furniture/fall2')
+def furniture_fall(rng, i):
+    out = silence(1.2)
+    for at, gain in ((.1, .6), (.3, 1), (.42, .5)): put(out, at, struck(150 + 30 * i + rng.uniform(-15, 15), WOOD, .35, rng), gain)
+    put(out, .3, struck(74, ((1, 1, 10), (1.6, .5, 15)), .4), 1)
+    put(out, .32, shards(rng, .8, 8), .4)
+    return room(out, .8, .18, 5000)
+
+
+@sound('entity/mirror_furniture/crack')
+def furniture_crack(rng, i):
+    out = silence(1.6)
+    for k in range(5): put(out, .05 * k + rng.uniform(0, .04), crack(rng, rng.uniform(260, 480)), .7)
+    put(out, .2, whoosh(rng, 1.2, 500, 60, .3), .8)
+    return room(out, 1.2, .25, 3500)
+
+
+D = 'entity/the_double/'
+
+
+@sound(D + 'wake')
+def double_wake(rng, i):
+    """O reflexo respira sozinho pela primeira vez."""
+    out = silence(3)
+    put(out, 0, rubbed([(0, 220), (.6, 233), (1, 311)], 2.4, 3), .5)
+    put(out, .2, swell(noise(rng, 1.6, 400, 2200)), .35)
+    put(out, 1.7, struck(65, ((1, 1, 5), (1.6, .5, 9)), .9), 1)
+    put(out, 1.7, struck(622, GLASS, 1.2, rng), .5)
+    return room(out, 1.8, .3, 5000)
+
+
+@sound(D + 'furnish')
+def double_furnish(rng, i):
+    """Móveis arrastados onde não há nada."""
+    out = silence(1.6)
+    put(out, 0, grind(rng, .7, 26, 40, 210), .6)
+    put(out, .5, grind(rng, .6, 30, 22, 160), .5)
+    put(out, .9, backwards(struck(740, GLASS, .6, rng)), .35)
+    return room(out, 1.2, .3, 3500)
+
+
+@sound(D + 'stumble')
+def double_stumble(rng, i):
+    out = silence(1.2)
+    put(out, 0, struck(110, WOOD, .3, rng), 1)
+    put(out, .05, shards(rng, 1, 14), .8)
+    put(out, .02, struck(932, GLASS, .9, rng), .5)
+    return room(out, .9, .2, 7000)
+
+
+@sound(D + 'hint')
+def double_hint(rng, i):
+    out = silence(1.6)
+    for k, note in enumerate((76, 79, 83)): put(out, .16 * k, struck(freq(note + 12), GLASS, 1, rng), .5)
+    return room(out, 1.4, .35, 8000)
+
+
+@sound(D + 'break')
+def double_break(rng, i):
+    """A moldura inteira cede."""
+    out = silence(2.8)
+    put(out, 0, shards(rng, 2.6, 60, 1500, 7500, .35), 1)
+    put(out, 0, struck(58, ((1, 1, 6), (1.6, .5, 10)), .8), 1.2)
+    put(out, .02, struck(415, GLASS, 1.8, rng), .6)
+    return room(out, 1.6, .25, 8000)
+
+
+@sound(D + 'return')
+def double_return(rng, i):
+    """A Quebra ao contrário: os cacos voltam para o lugar."""
+    out = silence(1.7)
+    put(out, 0, backwards(shards(rng, 1.4, 34, 1500, 6500, .3)), .9)
+    put(out, 1.35, struck(830, GLASS, .3, rng), .6)
+    return room(out, 1, .2, 7000)
+
+
+@sound(D + 'swap_warning')
+def double_swap_warning(rng, i):
+    """Dois tons que se aproximam, até quase virarem um."""
+    out = silence(2.3)
+    put(out, 0, rubbed([(0, 330), (1, 458)], 2.1, 5), .4)
+    put(out, 0, rubbed([(0, 660), (1, 470)], 2.1, 7), .4)
+    for k in range(4): put(out, .5 * k, struck(66, ((1, 1, 9), (1.6, .4, 14)), .4), .5 + .15 * k)
+    return room(out, 1.2, .25, 5000)
+
+
+@sound(D + 'swap')
+def double_swap(rng, i):
+    out = silence(1.6)
+    put(out, 0, whoosh(rng, .6, 200, 2400, .5), 1)
+    put(out, .3, struck(466, GLASS, 1.2, rng), .7)
+    put(out, .3, struck(62, ((1, 1, 8), (1.6, .5, 12)), .5), 1)
+    return room(out, 1.2, .25, 6000)
+
+
+@sound(D + 'reach')
+def double_reach(rng, i):
+    """Vidro que se estica como pele."""
+    out = silence(1.2)
+    put(out, 0, rubbed([(0, 260), (1, 620)], 1, 11), .5)
+    put(out, 0, swell(noise(rng, 1, 1500, 5000)), .25)
+    return out
+
+
+@sound(D + 'grab')
+def double_grab(rng, i):
+    out = silence(.8)
+    put(out, 0, whoosh(rng, .25, 300, 2000, .4), .9)
+    put(out, .06, struck(95, ((1, 1, 12), (1.7, .5, 17)), .4), 1.1)
+    put(out, .07, struck(1240, GLASS, .5, rng), .5)
+    return room(out, .7, .18, 6000)
+
+
+@sound(D + 'crack')
+def double_crack(rng, i):
+    """A moldura racha devagar: o aviso dos Estilhaços."""
+    out, at = silence(1.4), 0
+    while at < 1.15:
+        put(out, at, struck(rng.uniform(1600, 4200), GLASS, .12, rng), .3 + .5 * at)
+        at += .16 * (1 - .7 * at / 1.15)
+    return room(out, .7, .15, 8000)
+
+
+@sound(D + 'shards')
+def double_shards(rng, i):
+    out = silence(1.2)
+    put(out, 0, whoosh(rng, .5, 700, 5000, .3), 1)
+    put(out, 0, shards(rng, 1.1, 18, 2600, 7500, .12), .7)
+    return out
+
+
+@sound(D + 'ready')
+def double_ready(rng, i):
+    """Uma lâmina que sai de uma bainha que não existe."""
+    out = silence(1.1)
+    put(out, 0, rubbed([(0, 1100), (1, 2300)], .8, 0), .3)
+    put(out, 0, whoosh(rng, .7, 1200, 5200, .8), .7)
+    put(out, .7, struck(1900, GLASS, .4, rng), .4)
+    return out
+
+
+@sound(D + 'charge')
+def double_charge(rng, i): return whoosh(rng, .7, 160, 1900, .35) + np.pad(struck(82, ((1, 1, 11), (1.7, .5, 16)), .4), (0, int(.7 * RATE)))[:int(.7 * RATE)] * .8
+
+
+@sound(D + 'guard')
+def double_guard(rng, i):
+    out = silence(1.2)
+    for k in range(3): put(out, .1 * k, struck((622, 740, 932)[k], GLASS, .9, rng), .5)
+    return room(out, .8, .2, 6000)
+
+
+@sound(D + 'parry1', D + 'parry2')
+def double_parry(rng, i):
+    out = silence(1)
+    put(out, 0, struck(1320 + 160 * i, GLASS, .9, rng), 1)
+    put(out, 0, struck(2100 + 210 * i, METAL, .5, rng), .5)
+    return room(out, .8, .2, 8000)
+
+
+@sound(D + 'draw')
+def double_draw(rng, i):
+    out = silence(1.1)
+    put(out, 0, grind(rng, .8, 18, 34, 420), .4)
+    put(out, 0, rubbed([(0, 300), (1, 700)], 1, 0), .3)
+    return out
+
+
+@sound(D + 'shoot1', D + 'shoot2')
+def double_shoot(rng, i):
+    out = silence(.7)
+    put(out, 0, struck(190 + 20 * i, ((1, 1, 14), (2.1, .5, 20)), .3), 1)
+    put(out, 0, whoosh(rng, .5, 900, 4200, .2), .8)
+    put(out, .02, struck(2600, GLASS, .3, rng), .3)
+    return out
+
+
+@sound(D + 'sink')
+def double_sink(rng, i):
+    """Alguém que afunda num espelho d'água."""
+    out = silence(1.5)
+    put(out, 0, whoosh(rng, 1.1, 1100, 90, .3), .9)
+    put(out, 0, rubbed([(0, 420), (1, 92)], 1.2, 4), .5)
+    return room(out, 1.1, .25, 2600)
+
+
+@sound(D + 'emerge')
+def double_emerge(rng, i):
+    out = silence(1.1)
+    put(out, 0, whoosh(rng, .35, 120, 2600, .7), 1)
+    put(out, .12, struck(78, ((1, 1, 10), (1.6, .5, 15)), .5), 1.1)
+    put(out, .13, shards(rng, .8, 9), .4)
+    return room(out, .8, .18, 6000)
+
+
+@sound(D + 'hurt1', D + 'hurt2')
+def double_hurt(rng, i):
+    out = silence(.7)
+    put(out, 0, struck(520 + 80 * i, GLASS, .5, rng), .8)
+    put(out, 0, struck(130 + 15 * i, WOOD, .25, rng), .8)
+    put(out, .02, shards(rng, .5, 5), .4)
+    return out
+
+
+@sound(D + 'open')
+def double_open(rng, i):
+    """Ele abre os olhos. Uma respiração funda e um acorde que se resolve."""
+    out = silence(4)
+    put(out, 0, swell(noise(rng, 1.8, 300, 1800)), .4)
+    for k, note in enumerate((52, 59, 64, 68, 71, 76)): put(out, .9 + .13 * k, struck(freq(note + 12), BOX, 2.6), .5)
+    put(out, .9, rubbed([(0, 330), (1, 330)], 2.6, 3), .3)
+    return room(out, 2, .35, 7000)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

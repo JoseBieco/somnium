@@ -29,7 +29,7 @@ public class Charge implements DoubleAttack {
             end = boss.onSide(boss.position().add(way.scale(LENGTH)));
         }
         boss.face(end);
-        boss.line(level, ParticleTypes.WITCH, boss.position(), end);
+        boss.line(level, ParticleTypes.WAX_ON, boss.position(), end);
     }
 
     @Override

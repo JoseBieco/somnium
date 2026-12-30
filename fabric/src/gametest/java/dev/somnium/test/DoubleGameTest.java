@@ -323,4 +323,29 @@ public class DoubleGameTest {
             helper.succeed();
         });
     }
+
+    /** Sem ninguém tropeçar, um móvel brilha; e se ele cai, outro brilha no lugar. */
+    @GameTest(maxTicks = 520)
+    public void aDica(GameTestHelper helper) {
+        var arena = room(helper, 861);
+        var player = arena.player(helper, 0, 6);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            wake(arena, player, now);
+            if (now == 400) log.append(lit(arena).size()).append(' ');
+            if (now == 425) {
+                log.append(lit(arena).size()).append(' ');
+                Furniture piece = lit(arena).getFirst();
+                if (!piece.isHole()) player.setPos(boss(arena).layout().mirror(piece.position()));
+            }
+            if (now != 428) return;
+            log.append(lit(arena).size());
+            close(arena, player);
+            helper.assertTrue(log.toString().equals("0 1 1"), log.toString());
+            helper.succeed();
+        });
+    }
+
+    private static List<Furniture> lit(NightmareArena arena) { return boss(arena).furniture().stream().filter(piece -> piece.isStanding() && piece.isLit()).toList(); }
 }

@@ -51,10 +51,10 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.THROWN_HANGER, dev.somnium.boss.client.ThrownHangerRenderer::new);
         registrar.renderer(SomniumEntities.WAKER, dev.somnium.boss.client.WakerRenderer::new);
         registrar.renderer(SomniumEntities.THE_DOUBLE, dev.somnium.boss.client.DoubleRenderer::new);
-        registrar.renderer(SomniumEntities.MIRROR_CHAIR, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "mirror_chair", 1));
-        registrar.renderer(SomniumEntities.MIRROR_TABLE, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "mirror_table", 1));
-        registrar.renderer(SomniumEntities.MIRROR_LAMP, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "mirror_lamp", 1));
-        registrar.renderer(SomniumEntities.MIRROR_HOLE, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "mirror_hole", 1));
+        registrar.renderer(SomniumEntities.MIRROR_CHAIR, context -> new dev.somnium.boss.client.FurnitureRenderer(context, "mirror_chair"));
+        registrar.renderer(SomniumEntities.MIRROR_TABLE, context -> new dev.somnium.boss.client.FurnitureRenderer(context, "mirror_table"));
+        registrar.renderer(SomniumEntities.MIRROR_LAMP, context -> new dev.somnium.boss.client.FurnitureRenderer(context, "mirror_lamp"));
+        registrar.renderer(SomniumEntities.MIRROR_HOLE, context -> new dev.somnium.boss.client.FurnitureRenderer(context, "mirror_hole"));
         registrar.renderer(SomniumEntities.GLASS_SHARD, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "glass_shard", 1));
         registrar.renderer(SomniumEntities.GLASS_HAND, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "glass_hand", 2));
         registrar.renderer(SomniumEntities.BLIND_WATCHMAKER, dev.somnium.boss.client.WatchmakerRenderer::new);

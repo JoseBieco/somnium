@@ -24,7 +24,7 @@ public class Shards implements DoubleAttack {
             from = boss.position();
             if (boss.reflected() != null) way = boss.reflected().position().subtract(from).multiply(1, 0, 1).normalize();
         }
-        for (int i = -EACH_SIDE; i <= EACH_SIDE; i++) boss.line(level, ParticleTypes.END_ROD, from, from.add(turned(i).scale(LENGTH * tick / DoubleRules.warning(Attack.SHARDS))));
+        for (int i = -EACH_SIDE; i <= EACH_SIDE; i++) boss.line(level, ParticleTypes.WAX_OFF, from, from.add(turned(i).scale(LENGTH * tick / DoubleRules.warning(Attack.SHARDS))));
     }
 
     private Vec3 turned(int step) { return way.yRot((float) (step * SPREAD)); }

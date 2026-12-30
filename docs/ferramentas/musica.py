@@ -530,7 +530,54 @@ def still_cathedral():
     return master(mix.finish(3, 3000), -27)
 
 
-TRACKS = {'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+def the_double():
+    """Um cânone de espelho em mi menor: à esquerda a frase, à direita a mesma frase de trás para diante, até as duas se encontrarem. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(53), 60 / 126, 72
+    mix = Mix(bars * 4 * beat, circular=True)
+    # Cada par de compassos: (tempo, nota, duração). Lida ao contrário, combina com ela mesma.
+    lines = [[(0, 76, 1.5), (1.5, 79, .5), (2, 78, 1), (3, 76, 1), (4, 71, 2), (6, 74, 1), (7, 71, 1)],
+             [(0, 72, 1.5), (1.5, 76, .5), (2, 74, 1), (3, 72, 1), (4, 69, 2), (6, 72, 1), (7, 69, 1)],
+             [(0, 71, 1), (1, 74, 1), (2, 79, 1.5), (3.5, 78, .5), (4, 76, 1.5), (5.5, 74, .5), (6, 71, 2)],
+             [(0, 71, 1), (1, 75, 1), (2, 78, 2), (4, 81, 1), (5, 78, 1), (6, 75, 2)]]
+    chords = [(40, 55, 59, 64), (40, 55, 59, 64), (45, 57, 60, 64), (45, 57, 60, 64), (43, 55, 59, 62), (43, 55, 59, 62), (47, 54, 57, 63), (47, 54, 59, 63)]
+    glass, kick, brush = ((1, 1, 3), (2.76, .4, 6), (5.4, .2, 10)), struck(48, ((1, 1, 8), (1.6, .4, 13)), .6), noise(rng, .07, 3000, 9000) * np.exp(-times(.07) * 60)
+
+    def ring(note, length=1.6): return struck(freq(note), glass, length)
+
+    def bowl(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)) * (1 + .004 * np.sin(2 * np.pi * 5 * t)), ((1, 1), (2, .3), (3, .15))), 60, 2400) * np.minimum(1, t / .06) * np.minimum(1, (n - t) / .1)
+
+    def pluck(note, length=.26):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1500) * np.minimum(1, t / .003) * np.exp(-t * 13)
+
+    for bar in range(bars):
+        at, chord, quiet, full = bar * 4 * beat, chords[bar % 8], 32 <= bar < 40, bar >= 40
+        if quiet or bar < 4: mix.add(at, pad(chord, 4.6 * beat, rng, 1000), .3, 0, .6)
+        if not quiet:
+            for k in range(8): mix.add(at + k * beat / 2, pluck(chord[(0, 2, 1, 3, 0, 3, 1, 2)[k]] + (0 if k % 4 else 0)), .15, (-.45, .45)[k % 2], .25)
+            for k in (0, 2.5): mix.add(at + k * beat, kick, .5, 0, .12)
+            if bar >= 8:
+                for k in (1, 3): mix.add(at + k * beat, brush, .3, .15, .25)
+        if full:
+            mix.add(at, pluck(chord[0] - 12, .6), .4, 0, .1)
+            for k in range(8): mix.add(at + (k + .5) * beat / 2, brush, .1, (-.5, .5)[k % 2], .2)
+    for pair in range(bars // 2):
+        at, line, bar = pair * 8 * beat, lines[pair % 4], pair * 2
+        if bar >= 4 and not 32 <= bar < 36:
+            for start, note, length in line: mix.add(at + start * beat, ring(note), .26, -.55, .45)
+        if bar >= 16:
+            for start, note, length in line: mix.add(at + (8 - start - length) * beat, ring(note - 12 if bar < 40 else note), .22, .55, .5)
+        if bar >= 40:
+            for start, note, length in line: mix.add(at + start * beat, bowl(note - 12, length), .13, -.2, .4)
+        if bar >= 56:
+            for start, note, length in line: mix.add(at + (8 - start - length) * beat, bowl(note, length), .09, .2, .45)
+    return master(mix.finish(2, 4200), -22.5)
+
+
+TRACKS = {'the_double': ('music/the_double', the_double), 'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

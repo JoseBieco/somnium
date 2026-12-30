@@ -33,7 +33,7 @@ public class Hand implements DoubleAttack {
             hand = GlassHand.reach(level, boss, spot.add(0, 1.1, 0), layout.at(0, side).subtract(layout.center()));
             boss.playSound(SomniumSounds.of("entity.the_double.reach"), 1.5F, 1);
         }
-        for (int side : new int[] {-1, 1}) boss.line(level, ParticleTypes.WITCH, layout.at(layout.along(spot) - WIDE, side * DoubleRules.NEAR), layout.at(layout.along(spot) + WIDE, side * DoubleRules.NEAR));
+        for (int side : new int[] {-1, 1}) boss.line(level, ParticleTypes.WAX_ON, layout.at(layout.along(spot) - WIDE, side * DoubleRules.NEAR), layout.at(layout.along(spot) + WIDE, side * DoubleRules.NEAR));
     }
 
     @Override

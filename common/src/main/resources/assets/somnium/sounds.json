@@ -1583,5 +1583,167 @@
         "stream": true
       }
     ]
+  },
+  "block.mirror_hub.touch": {
+    "subtitle": "subtitles.somnium.mirror_hub.touch",
+    "sounds": [
+      "somnium:block/mirror_hub/touch"
+    ]
+  },
+  "entity.mirror_furniture.fall": {
+    "subtitle": "subtitles.somnium.mirror_furniture.fall",
+    "sounds": [
+      "somnium:entity/mirror_furniture/fall1",
+      "somnium:entity/mirror_furniture/fall2"
+    ]
+  },
+  "entity.mirror_furniture.crack": {
+    "subtitle": "subtitles.somnium.mirror_furniture.crack",
+    "sounds": [
+      "somnium:entity/mirror_furniture/crack"
+    ]
+  },
+  "entity.the_double.wake": {
+    "subtitle": "subtitles.somnium.the_double.wake",
+    "sounds": [
+      "somnium:entity/the_double/wake"
+    ]
+  },
+  "entity.the_double.furnish": {
+    "subtitle": "subtitles.somnium.the_double.furnish",
+    "sounds": [
+      "somnium:entity/the_double/furnish"
+    ]
+  },
+  "entity.the_double.stumble": {
+    "subtitle": "subtitles.somnium.the_double.stumble",
+    "sounds": [
+      "somnium:entity/the_double/stumble"
+    ]
+  },
+  "entity.the_double.hint": {
+    "subtitle": "subtitles.somnium.the_double.hint",
+    "sounds": [
+      "somnium:entity/the_double/hint"
+    ]
+  },
+  "entity.the_double.break": {
+    "subtitle": "subtitles.somnium.the_double.break",
+    "sounds": [
+      "somnium:entity/the_double/break"
+    ]
+  },
+  "entity.the_double.return": {
+    "subtitle": "subtitles.somnium.the_double.return",
+    "sounds": [
+      "somnium:entity/the_double/return"
+    ]
+  },
+  "entity.the_double.swap_warning": {
+    "subtitle": "subtitles.somnium.the_double.swap_warning",
+    "sounds": [
+      "somnium:entity/the_double/swap_warning"
+    ]
+  },
+  "entity.the_double.swap": {
+    "subtitle": "subtitles.somnium.the_double.swap",
+    "sounds": [
+      "somnium:entity/the_double/swap"
+    ]
+  },
+  "entity.the_double.reach": {
+    "subtitle": "subtitles.somnium.the_double.reach",
+    "sounds": [
+      "somnium:entity/the_double/reach"
+    ]
+  },
+  "entity.the_double.grab": {
+    "subtitle": "subtitles.somnium.the_double.grab",
+    "sounds": [
+      "somnium:entity/the_double/grab"
+    ]
+  },
+  "entity.the_double.crack": {
+    "subtitle": "subtitles.somnium.the_double.crack",
+    "sounds": [
+      "somnium:entity/the_double/crack"
+    ]
+  },
+  "entity.the_double.shards": {
+    "subtitle": "subtitles.somnium.the_double.shards",
+    "sounds": [
+      "somnium:entity/the_double/shards"
+    ]
+  },
+  "entity.the_double.ready": {
+    "subtitle": "subtitles.somnium.the_double.ready",
+    "sounds": [
+      "somnium:entity/the_double/ready"
+    ]
+  },
+  "entity.the_double.charge": {
+    "subtitle": "subtitles.somnium.the_double.charge",
+    "sounds": [
+      "somnium:entity/the_double/charge"
+    ]
+  },
+  "entity.the_double.guard": {
+    "subtitle": "subtitles.somnium.the_double.guard",
+    "sounds": [
+      "somnium:entity/the_double/guard"
+    ]
+  },
+  "entity.the_double.parry": {
+    "subtitle": "subtitles.somnium.the_double.parry",
+    "sounds": [
+      "somnium:entity/the_double/parry1",
+      "somnium:entity/the_double/parry2"
+    ]
+  },
+  "entity.the_double.draw": {
+    "subtitle": "subtitles.somnium.the_double.draw",
+    "sounds": [
+      "somnium:entity/the_double/draw"
+    ]
+  },
+  "entity.the_double.shoot": {
+    "subtitle": "subtitles.somnium.the_double.shoot",
+    "sounds": [
+      "somnium:entity/the_double/shoot1",
+      "somnium:entity/the_double/shoot2"
+    ]
+  },
+  "entity.the_double.sink": {
+    "subtitle": "subtitles.somnium.the_double.sink",
+    "sounds": [
+      "somnium:entity/the_double/sink"
+    ]
+  },
+  "entity.the_double.emerge": {
+    "subtitle": "subtitles.somnium.the_double.emerge",
+    "sounds": [
+      "somnium:entity/the_double/emerge"
+    ]
+  },
+  "entity.the_double.hurt": {
+    "subtitle": "subtitles.somnium.the_double.hurt",
+    "sounds": [
+      "somnium:entity/the_double/hurt1",
+      "somnium:entity/the_double/hurt2"
+    ]
+  },
+  "entity.the_double.open": {
+    "subtitle": "subtitles.somnium.the_double.open",
+    "sounds": [
+      "somnium:entity/the_double/open"
+    ]
+  },
+  "music.the_double": {
+    "sounds": [
+      {
+        "name": "somnium:music/the_double",
+        "stream": true
+      }
+    ]
   }
 }

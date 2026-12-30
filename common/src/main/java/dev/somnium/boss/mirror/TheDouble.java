@@ -67,7 +67,7 @@ public class TheDouble extends ArenaBoss {
 
     private enum Phase { REFLECT, LEAD, CROSS, DUEL, BACK }
 
-    private static final double CLOSE = 2.2, STRIDE = 0.2, BESIDE = 2.5, APART = 3;
+    private static final double CLOSE = 2.2, STRIDE = 0.2, SINKING = 0.35, SUNK = 2.1, BESIDE = 2.5, APART = 3, FROM_HIM = 5;
     private static final int CROSS_TICKS = 14, STUMBLE_TICKS = 12, LINGER_TICKS = 14, FAREWELL_TICKS = 110, SETTLE_TICKS = 40, TRIPPED_TICKS = 30, LAST_CALL = 40;
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(TheDouble.class, EntityDataSerializers.INT), REFLECTED = SynchedEntityData.defineId(TheDouble.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockPos> FRAME = SynchedEntityData.defineId(TheDouble.class, EntityDataSerializers.BLOCK_POS);
@@ -82,9 +82,10 @@ public class TheDouble extends ArenaBoss {
     private Phase phase = Phase.REFLECT;
     private @Nullable Attack kind, last;
     private @Nullable DoubleAttack attack;
-    private int phaseTick, attackTick, sinceAttack, stumbles, bumps, swaps, stunTicks, stumbleTicks, lingerTicks, restTicks, furnished;
+    private int phaseTick, attackTick, sinceAttack, stumbles, bumps, swaps, breaks, stunTicks, stumbleTicks, lingerTicks, restTicks, furnished;
     private boolean shoots, explained;
     private Vec3 crossTo = Vec3.ZERO;
+    private double depth, depthO;
 
     public TheDouble(EntityType<? extends TheDouble> type, Level level) { super(type, level, BossEvent.BossBarColor.PURPLE); }
 
@@ -168,7 +169,7 @@ public class TheDouble extends ArenaBoss {
     void wake(ServerLevel level, float health) {
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
         setHealth(health);
-        swaps = stunTicks = lingerTicks = 0;
+        swaps = breaks = stunTicks = lingerTicks = 0;
         shoots = explained = false;
         last = null;
         setInvisible(false);
@@ -186,6 +187,8 @@ public class TheDouble extends ArenaBoss {
         phase = Phase.REFLECT;
         if (hub.state() == BossHost.State.RESTING) {
             show(Act.REST);
+            ServerPlayer winner = nearest(hub.players());
+            if (winner != null) face(winner.position(), 180);
             return;
         }
         setHealth(getMaxHealth());
@@ -206,6 +209,9 @@ public class TheDouble extends ArenaBoss {
         boss.yBodyRot = boss.yHeadRot = boss.getYRot();
     }
 
+    /** Quanto do corpo está sob o piso, na Sombra. Só para quem desenha. */
+    public double depth(float partialTick) { return net.minecraft.util.Mth.lerp(partialTick, depthO, depth); }
+
     /** O cliente não espera o servidor: o reflexo de quem está à vista é o que se vê dele. */
     @Override
     public void tick() {
@@ -213,6 +219,8 @@ public class TheDouble extends ArenaBoss {
         // O jogador se move no próprio cliente, e é lá que o puxão da Troca age.
         if (act() == Act.LEAD && reflected() instanceof Player player && player.isLocalInstanceAuthoritative() && !player.getAbilities().flying) player.setDeltaMovement(player.getDeltaMovement().add(drag(player.position())));
         if (!level().isClientSide()) return;
+        depthO = depth;
+        depth = Math.clamp(depth + (act() == Act.SINK ? SINKING : -2 * SINKING), 0, SUNK);
         if (act().mirrors() && reflected() != null) mirror(this, reflected());
         else calculateEntityAnimation(false);
     }
@@ -285,6 +293,7 @@ public class TheDouble extends ArenaBoss {
         clearFurniture();
         enter(Phase.REFLECT);
         stumbles = bumps = stumbleTicks = 0;
+        sinceAttack = DoubleRules.SHARDS_EVERY - DoubleRules.FIRST_SHARDS;
         reflect(nearest(targets()));
         if (reflected == null) return; // a arena ficou vazia: o fecho decide quando acaba
         mirror(this, reflected);
@@ -295,13 +304,13 @@ public class TheDouble extends ArenaBoss {
         explained = true;
     }
 
-    /** Três ou quatro peças espalhadas, longe de onde ele está. No máximo um buraco. */
+    /** Três ou quatro peças espalhadas, longe de onde ele está para dar tempo de um ataque. No máximo um buraco. */
     private void furnish(ServerLevel level) {
         int count = 3 + random.nextInt(2);
         boolean hole = random.nextBoolean();
         for (int tries = 0; furniture.size() < count && tries < 200; tries++) {
             Vec3 spot = layout().at(random.nextDouble() * 20 - 10, furnished * (2.5 + random.nextDouble() * 8.5));
-            if (spot.distanceTo(position().with(Direction.Axis.Y, spot.y)) < APART || furniture.stream().anyMatch(piece -> piece.position().distanceTo(spot) < APART)) continue;
+            if (spot.distanceTo(position().with(Direction.Axis.Y, spot.y)) < FROM_HIM || furniture.stream().anyMatch(piece -> piece.position().distanceTo(spot) < APART)) continue;
             furniture.add(Furniture.place(level, this, hole && furniture.isEmpty() ? SomniumEntities.MIRROR_HOLE : List.of(SomniumEntities.MIRROR_CHAIR, SomniumEntities.MIRROR_TABLE, SomniumEntities.MIRROR_LAMP).get(random.nextInt(3)), spot, random.nextFloat() * 360));
         }
         playSound(SomniumSounds.of("entity.the_double.furnish"), 1.5F, 1);
@@ -333,7 +342,7 @@ public class TheDouble extends ArenaBoss {
             }
             for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium.double.once"));
         }
-        if (phaseTick == DoubleRules.HINT_TICKS) furniture.stream().filter(Furniture::isStanding).min(Comparator.comparingDouble(this::distanceToSqr)).ifPresent(piece -> {
+        if (phaseTick >= DoubleRules.hint(breaks) && furniture.stream().noneMatch(piece -> piece.isStanding() && piece.isLit())) furniture.stream().filter(Furniture::isStanding).min(Comparator.comparingDouble(this::distanceToSqr)).ifPresent(piece -> {
             piece.light();
             playSound(SomniumSounds.of("entity.the_double.hint"), 1.5F, 1);
             for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium.double.hint"));
@@ -355,6 +364,7 @@ public class TheDouble extends ArenaBoss {
         endAttack();
         clearFurniture();
         loiter.clear();
+        breaks++;
         int side = -layout().side(position());
         crossTo = layout().clamp(layout().at(layout().along(position()), side * BESIDE), side);
         enter(Phase.CROSS);
@@ -369,6 +379,7 @@ public class TheDouble extends ArenaBoss {
         if (stunTicks > 0) {
             stunTicks--;
             show(Act.DAZED);
+            faceTarget();
             return;
         }
         if (attack != null) {
