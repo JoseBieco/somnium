@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -46,6 +47,9 @@ public class StandingMirrorBlockEntity extends BlockEntity {
         seen.addLast(new Glimpse(player, (float) at.x, (float) at.z, player.yBodyRot - yaw(), player.getYHeadRot() - player.yBodyRot, player.getXRot(), player.walkAnimation.position(), player.walkAnimation.speed(), player.getPose() == Pose.CROUCHING));
         while (seen.size() > DELAY) seen.removeFirst();
     }
+
+    /** O Forge pergunta isto antes de desenhar: o vidro ocupa também o bloco de cima. */
+    public AABB getRenderBoundingBox() { return new AABB(worldPosition).expandTowards(0, 1, 0); }
 
     private Vec3 local(Player player) { return player.position().subtract(Vec3.atBottomCenterOf(worldPosition)).yRot((float) Math.toRadians(yaw())); }
 

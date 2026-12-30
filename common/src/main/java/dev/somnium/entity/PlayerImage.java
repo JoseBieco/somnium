@@ -14,25 +14,33 @@ import net.minecraft.world.item.component.ResolvableProfile;
  * servidor: para o cliente é um Manequim do jogo, que já sabe mostrar a aparência de qualquer jogador.
  */
 public abstract class PlayerImage extends Mannequin {
+    /** Um número de flechas espetadas que nenhum outro ser tem: diz ao cliente que este Manequim não se toca. */
+    private static final int INTANGIBLE = -1;
+
     protected final ServerPlayer owner;
 
     protected PlayerImage(ServerPlayer owner) {
         super(EntityTypes.MANNEQUIN, owner.level());
         this.owner = owner;
         setSilent(true);
+        setArrowCount(INTANGIBLE);
         entityData.set(DATA_PROFILE, ResolvableProfile.createResolved(owner.getGameProfile()));
         entityData.set(DATA_PLAYER_MODE_CUSTOMISATION, owner.getEntityData().get(DATA_PLAYER_MODE_CUSTOMISATION));
         setMainArm(owner.getMainArm());
         for (EquipmentSlot slot : EquipmentSlot.values()) if (slot != EquipmentSlot.BODY && slot != EquipmentSlot.SADDLE) setItemSlot(slot, owner.getItemBySlot(slot).copy());
     }
 
+    /** Vale também no cliente, onde ele é um Manequim comum. */
+    public static boolean isIntangible(Entity entity) { return entity instanceof Mannequin image && image.getArrowCount() == INTANGIBLE; }
+
     protected boolean isOwnerHere() { return !owner.isRemoved() && owner.isAlive() && owner.level() == level(); }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) { return false; }
 
+    /** O que ele veste some com ele. */
     @Override
-    public boolean isPushable() { return false; }
+    protected boolean canDispenserEquipIntoSlot(EquipmentSlot slot) { return false; }
 
     @Override
     protected void doPush(Entity entity) {}

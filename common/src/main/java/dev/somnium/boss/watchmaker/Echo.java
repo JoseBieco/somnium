@@ -28,7 +28,6 @@ import org.jspecify.annotations.Nullable;
 public class Echo extends PlayerImage {
     private static final double REACH = 4, BESIDE = 1.5;
 
-    private final ServerPlayer owner;
     private final List<Memory.Moment> moments;
     /** Na Volta. */
     private final @Nullable Watchmaker boss;
@@ -38,7 +37,6 @@ public class Echo extends PlayerImage {
 
     private Echo(ServerPlayer owner, List<Memory.Moment> moments, @Nullable Watchmaker boss) {
         super(owner);
-        this.owner = owner;
         this.moments = moments;
         this.boss = boss;
         aside = Vec3.directionFromRotation(0, moments.getFirst().yaw() + 90).scale(BESIDE);
@@ -103,7 +101,4 @@ public class Echo extends PlayerImage {
 
     @Override
     public void aiStep() {}
-
-    @Override
-    public boolean isPickable() { return false; }
 }

@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -35,6 +36,9 @@ public class StandingMirrorRenderer implements BlockEntityRenderer<StandingMirro
     private final EntityRenderDispatcher entities;
 
     public StandingMirrorRenderer(BlockEntityRendererProvider.Context context) { entities = context.entityRenderer(); }
+
+    /** O NeoForge pergunta aqui. */
+    public AABB getRenderBoundingBox(StandingMirrorBlockEntity mirror) { return mirror.getRenderBoundingBox(); }
 
     @Override
     public State createRenderState() { return new State(); }

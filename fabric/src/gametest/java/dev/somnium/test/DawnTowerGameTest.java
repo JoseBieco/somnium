@@ -135,8 +135,9 @@ public class DawnTowerGameTest {
             if (now < 100) return;
             Vec3 moved = ram.position().subtract(from);
             boolean whole = ram.getHealth() == ram.getMaxHealth();
+            var near = arena.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, ram.getBoundingBox().inflate(32)).stream().map(mob -> mob.getType().toShortString()).toList();
             arena.close();
-            helper.assertTrue(Math.abs(moved.x) > 2 && Math.abs(moved.z) < 1 && whole, "foi para " + moved + ", inteiro " + whole);
+            helper.assertTrue(Math.abs(moved.x) > 2 && Math.abs(moved.z) < 1 && whole, "foi para " + moved + ", vida " + ram.getHealth() + ", dano " + ram.getLastDamageSource() + ", por perto " + near);
             helper.succeed();
         });
     }

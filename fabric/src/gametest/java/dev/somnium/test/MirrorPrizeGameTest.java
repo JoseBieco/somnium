@@ -194,4 +194,18 @@ public class MirrorPrizeGameTest {
             helper.succeed();
         });
     }
+
+    /** O reflexo nasce em cima do dono: a mira passa por ele, no servidor e no cliente, que só o conhece como Manequim. Dispensador não o veste. */
+    @GameTest
+    public void reflexoNaoTapaAMira(GameTestHelper helper) {
+        var player = TestPlayers.join(helper, helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));
+        var image = new Reflection(player);
+        var seen = EntityTypes.MANNEQUIN.create(helper.getLevel(), EntitySpawnReason.COMMAND);
+        boolean plain = seen.isPickable();
+        seen.getEntityData().assignValues(image.getEntityData().getNonDefaultValues());
+        String log = plain + " " + image.isPickable() + seen.isPickable() + image.canEquipWithDispenser(new ItemStack(Items.IRON_HELMET));
+        TestPlayers.leave(player);
+        helper.assertTrue(log.equals("true falsefalsefalse"), log);
+        helper.succeed();
+    }
 }

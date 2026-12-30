@@ -241,7 +241,7 @@ Found far more often across both halves of the Plane:
 
 | | |
 | :---: | :--- |
-| <img src="docs/readme/boss-double.jpg" alt="The Double reaching through the frame" width="440" /> | *You, asleep, on the other side of an empty frame.* Touch the golden clasp twice to start.<br /><br />- **The Reflection:** He mirrors your steps and barely feels your blows. His side has furniture that yours does not: walk so that he **trips on two pieces**, and the glass breaks.<br />- **The Duel:** For 10 seconds he fights on your side and feels everything.<br />- **The Swap:** At 60% and 30% health you trade places, and it is you who gets pulled into the furniture. Knock a piece over with one hit to trip him.<br />- **Seven Attacks:** Shoot at him and he shoots back.<br /><br />**Guaranteed First-Win Rewards:** **Pocket Mirror** (leaves a reflection of you that draws the monsters chasing you), **Standing Mirror** (shows you, a moment late) and a plush with your own face. |
+| <img src="docs/readme/boss-double.jpg" alt="The Double reaching through the frame" width="440" /> | *You, asleep, on the other side of an empty frame.* Touch the golden clasp twice to start.<br /><br />- **The Reflection:** He mirrors your steps and barely feels your blows. His side has furniture that yours does not: walk so that he **trips on two pieces**, and the glass breaks.<br />- **The Duel:** For 10 seconds he fights on your side and feels everything.<br />- **The Swap:** At 60% and 30% health you trade places, and it is you who gets pulled into the furniture. Knock a piece over with one hit to trip him.<br />- **Seven Attacks:** Shoot at him and he shoots back.<br /><br />**Guaranteed First-Win Rewards:** **Pocket Mirror** (leaves a reflection of you that draws most of the monsters chasing you), **Standing Mirror** (shows you, a moment late) and a plush with your own face. |
 
 ### 6. The Nightmare Weaver — `350 HP` · *Broken Dial*
 
@@ -409,7 +409,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
   <img src="docs/readme/blocks-cathedral.png" alt="Blocks of the Still Cathedral" width="94%" />
   <p><em>Still glass in three signs, Cathedral Tracery, Still Candles, Suspended Dust and the 27-slot Ticking Drawers. All craftable.</em></p>
   <img src="docs/readme/blocks-lake-house.png" alt="Blocks of the Lake House" width="94%" />
-  <p><em>Silver Frames that join into larger ones, Pale and Dusk Panels. All craftable.</em></p>
+  <p><em>See-through Silver Frames, Pale and Dusk Panels. All craftable.</em></p>
   <img src="docs/readme/furniture.png" alt="Furniture and plushes" width="94%" />
   <p><em>Wardrobe (27 slots), Bedside Table (9 slots), Small Music Box (plays the Manor's theme or discs), and interactive plushes that make a sound when touched.</em></p>
 </div>

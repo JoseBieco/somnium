@@ -17,7 +17,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.decoration.Mannequin;
+import dev.somnium.entity.PlayerImage;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -66,9 +66,9 @@ public abstract class LivingEntityMixin {
     @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;die(Lnet/minecraft/world/damagesource/DamageSource;)V"))
     private void somnium$dejaVu(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> hurt) { if (source.getDirectEntity() instanceof Echo echo) echo.onKill((LivingEntity) (Object) this); }
 
-    /** Para o cliente, o Eco é um Manequim comum, e engoliria os golpes de quem luta ao lado dele. Estas três marcas juntas só ele tem. */
+    /** O Eco e o reflexo do Espelho de Bolso engoliriam os golpes de quem luta ao lado deles. */
     @ModifyReturnValue(method = {"isPickable", "isPushable"}, at = @At("RETURN"))
-    private boolean somnium$echo(boolean solid) { return solid && !((Object) this instanceof Mannequin echo && echo.isNoGravity() && echo.isSilent() && echo.isCurrentlyGlowing()); }
+    private boolean somnium$intangible(boolean solid) { return solid && !PlayerImage.isIntangible((LivingEntity) (Object) this); }
 
     /** Adormecido pelo Saco de Areia. O cochilo dos jogadores tem regra própria. */
     @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
