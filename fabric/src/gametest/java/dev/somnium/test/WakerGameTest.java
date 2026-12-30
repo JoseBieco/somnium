@@ -301,7 +301,7 @@ public class WakerGameTest {
     /** Quem chega depois do primeiro Toque também aprende o que fazer, e ninguém ouve duas vezes. */
     @GameTest(maxTicks = 400)
     public void avisoParaQuemChegaDepois(GameTestHelper helper) {
-        var arena = mirante(helper, 642);
+        var arena = mirante(helper, 890);
         var first = arena.player(helper, 0, 5);
         ServerPlayer[] late = {null};
         WeaverGameTest.ticks(helper, now -> {

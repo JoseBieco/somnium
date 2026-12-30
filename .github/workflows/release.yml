@@ -8,9 +8,50 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  # The whole suite, split so that each machine needs less memory and time.
+  test:
+    name: ${{ matrix.loader }} ${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        loader: [fabric, neoforge, forge]
+        part: ['1/2', '2/2']
+        include:
+          - { loader: fabric, task: runGameTest }
+          - { loader: neoforge, task: runGameTestServer }
+          - { loader: forge, task: runTestGameTestServer }
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # The game would only take a quarter of the machine's memory. The last line catches a server that died without an error code.
+      - name: Run the game tests
+        shell: bash
+        env:
+          JAVA_TOOL_OPTIONS: -Xmx4g
+        run: |
+          chmod +x ./gradlew
+          classes=$(python3 docs/ferramentas/testes_afetados.py --parte ${{ matrix.part }})
+          ./gradlew :${{ matrix.loader }}:${{ matrix.task }} "-Paffected=$classes" --console=plain 2>&1 | tee tests.log
+          grep -E "All [0-9]+ required tests passed" tests.log
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -28,9 +69,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      # "build" also runs the GameTests: a failed test stops the release here.
-      - name: Build and test
-        run: ./gradlew :fabric:build :neoforge:build :forge:build
+      # The game tests already passed above; the unit tests run here.
+      - name: Build the mod jars
+        run: ./gradlew :common:test :fabric:assemble :neoforge:assemble :forge:assemble
 
       # Only the mod jars, not the sources or javadoc ones. Fails if the tag (v2.0.0) and the version in gradle.properties (2.0.0) differ.
       - name: Upload the mod jars

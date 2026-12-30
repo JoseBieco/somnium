@@ -86,7 +86,7 @@ public class CathedralPrizeGameTest {
     /** Cada um tira da gaveta a sua parte, uma vez só, mesmo com o mundo recarregado no meio. */
     @GameTest(maxTicks = 200)
     public void premioDeCadaUm(GameTestHelper helper) {
-        var arena = WatchmakerGameTest.rose(helper, 811);
+        var arena = WatchmakerGameTest.rose(helper, 891);
         var first = arena.player(helper, 0, 5);
         var second = arena.player(helper, 4, 5);
         var log = new StringBuilder();
@@ -149,7 +149,7 @@ public class CathedralPrizeGameTest {
     /** Grava 100 ticks, e o Eco repete os três golpes nos mesmos instantes com metade do dano. Gravando, não se usa de novo. */
     @GameTest(maxTicks = 300)
     public void relogioDeEco(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 812);
+        var arena = NightmareArena.open(helper, 892);
         var player = arena.player(helper, 0, 0);
         var husk = husk(arena, 0, 2);
         var watch = new ItemStack(SomniumItems.ECHO_WATCH);
@@ -195,7 +195,7 @@ public class CathedralPrizeGameTest {
     /** Quem morre ou muda de mundo gravando não deixa Eco. */
     @GameTest(maxTicks = 200)
     public void gravacaoInterrompida(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 813);
+        var arena = NightmareArena.open(helper, 893);
         var player = arena.player(helper, 0, 0);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.ECHO_WATCH));
         int[] most = {0};
@@ -214,7 +214,7 @@ public class CathedralPrizeGameTest {
     /** Em chefe, um quarto do dano. O golpe final do Eco dá Déjà Vu, e o barulho fica onde ele está, não no dono. */
     @GameTest(maxTicks = 300)
     public void ecoNoChefe(GameTestHelper helper) {
-        var arena = WatchmakerGameTest.rose(helper, 814);
+        var arena = WatchmakerGameTest.rose(helper, 894);
         var player = arena.player(helper, 0, 3);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.ECHO_WATCH));
         var log = new StringBuilder();
@@ -375,7 +375,7 @@ public class CathedralPrizeGameTest {
     /** Na outra mão e com alguém na mira, até 24 blocos e sem parede no meio. */
     @GameTest(maxTicks = 60)
     public void lente(GameTestHelper helper) {
-        var arena = NightmareArena.open(helper, 815);
+        var arena = NightmareArena.open(helper, 895);
         var player = arena.player(helper, 0, -12);
         var husk = husk(arena, 0, 8);
         var log = new StringBuilder();
