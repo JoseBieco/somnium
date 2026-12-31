@@ -15,6 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -78,10 +79,10 @@ public final class JournalWatch {
         return best;
     }
 
-    /** O Diário não pode avisar que a estátua é uma Sentinela. */
-    private static boolean isDisguised(Mob mob) {
+    /** Nem o Diário nem a Lente podem avisar que a estátua é uma Sentinela. Vale nos dois lados. */
+    public static boolean isDisguised(LivingEntity mob) {
         return switch (mob) {
-            case ParalysisSentinel sentinel -> sentinel.guise() != ParalysisSentinel.Guise.NONE;
+            case ParalysisSentinel sentinel -> sentinel.isDisguised();
             case BarkEye eye -> !eye.isOpen();
             case CrawlingPhantom phantom -> phantom.isCamouflaged();
             case SleeplessRam ram -> !ram.isRevealed();

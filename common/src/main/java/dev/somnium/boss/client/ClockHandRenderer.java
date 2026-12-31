@@ -10,7 +10,7 @@ import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
 /** Os dois ponteiros são um modelo só: cada entidade mostra o seu. */
-public class ClockHandRenderer extends WakerPropRenderer<ClockHand> {
+public class ClockHandRenderer extends BossPropRenderer<ClockHand> {
     private static final DataTicket<Boolean> LONG = DataTicket.create("somnium_long_hand", Boolean.class);
 
     public ClockHandRenderer(EntityRendererProvider.Context context) { super(context, "clock_hand"); }

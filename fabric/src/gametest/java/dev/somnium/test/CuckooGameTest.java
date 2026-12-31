@@ -210,7 +210,7 @@ public class CuckooGameTest {
 
     private static void prize(Scene scene, int[] into) {
         var around = new AABB(scene.arena.floor()).inflate(16);
-        into[0] = scene.arena.level().getEntitiesOfClass(ExperienceOrb.class, around).stream().mapToInt(ExperienceOrb::getValue).sum();
+        into[0] = TestOrbs.sum(scene.arena.level().getEntitiesOfClass(ExperienceOrb.class, around));
         into[1] = scene.arena.level().getEntitiesOfClass(ItemEntity.class, around).stream().mapToInt(item -> item.getItem().getCount()).sum();
     }
 

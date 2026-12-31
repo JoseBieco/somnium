@@ -33,7 +33,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * O que se guarda no Guarda-roupa e no Criado-mudo. Os do corredor do Casarão nascem inquietos: no escuro abrem devagar,
+ * O que se guarda no Guarda-roupa, no Criado-mudo e no Gaveteiro. Os do corredor do Casarão nascem inquietos: no escuro abrem devagar,
  * com luz por perto param como estão. É a regra que a luta cobra depois.
  */
 public class FurnitureBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
@@ -110,7 +110,7 @@ public class FurnitureBlockEntity extends RandomizableContainerBlockEntity imple
     }
 
     @Override
-    public int getContainerSize() { return isWardrobe() ? 27 : 9; }
+    public int getContainerSize() { return getBlockState().is(SomniumBlocks.BEDSIDE_TABLE) ? 9 : 27; }
 
     @Override
     public int[] getSlotsForFace(Direction side) { return IntStream.range(0, getContainerSize()).toArray(); }
@@ -132,7 +132,7 @@ public class FurnitureBlockEntity extends RandomizableContainerBlockEntity imple
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return isWardrobe() ? ChestMenu.threeRows(id, inventory, this) : new ChestMenu(MenuType.GENERIC_9x1, id, inventory, this, 1);
+        return getContainerSize() == 27 ? ChestMenu.threeRows(id, inventory, this) : new ChestMenu(MenuType.GENERIC_9x1, id, inventory, this, 1);
     }
 
     @Override

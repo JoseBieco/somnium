@@ -34,13 +34,18 @@ import org.jspecify.annotations.Nullable;
 
 /** O que cada jogador já descobriu. Fica nas estatísticas do jogo, que são dele e não do livro, e o cliente as pede ao abrir. */
 public final class Journal {
+    public static final String AWAKENED = "awakened_weaver";
+
     public enum Kind { CREATURE, PLACE, BOSS }
 
     public enum State { UNKNOWN, SEEN, STUDIED }
 
     /** @param friendly criatura que se estuda tocando, e não derrotando */
     public record Page(String name, Kind kind, boolean friendly) {
-        public @Nullable EntityType<?> type() { return kind == Kind.PLACE ? null : BuiltInRegistries.ENTITY_TYPE.getValue(Somnium.id(name)); }
+        public @Nullable EntityType<?> type() { return kind == Kind.PLACE ? null : BuiltInRegistries.ENTITY_TYPE.getValue(Somnium.id(isAwakened() ? "nightmare_weaver" : name)); }
+
+        /** É o mesmo Tecelão, de olhos abertos: a criatura não basta para saber de qual página se fala. */
+        public boolean isAwakened() { return name.equals(AWAKENED); }
     }
 
     /** Na ordem em que o livro as mostra. */
@@ -51,7 +56,12 @@ public final class Journal {
             "paralysis_crypt", "locked_room", "wardrobe_manor", "fallen_hand", "inverted_pendulum_tower", "broken_dial"),
         pages(Kind.BOSS, false, "waker", "bogeyman", "nightmare_weaver"),
         // No fim: o registro guarda a posição da última página, e as antigas não podem mudar de lugar.
-        pages(Kind.PLACE, false, "false_clearing")).flatMap(Function.identity()).toList();
+        pages(Kind.PLACE, false, "false_clearing", "sand_castle"),
+        pages(Kind.BOSS, false, "sandman"),
+        pages(Kind.PLACE, false, "still_cathedral"),
+        pages(Kind.BOSS, false, "blind_watchmaker"),
+        pages(Kind.PLACE, false, "mirror_house"),
+        pages(Kind.BOSS, false, "the_double", Journal.AWAKENED)).flatMap(Function.identity()).toList();
 
     /** As páginas soltas, de 1 a este número. */
     public static final int LOOSE = 9;
@@ -122,7 +132,7 @@ public final class Journal {
 
     public static State state(StatsCounter stats, Page page) {
         // As mortes que o jogo já contava valem: é o que um mundo de antes do Diário tem.
-        if (has(stats, page, STUDIED) || page.type() != null && stats.getValue(Stats.ENTITY_KILLED.get(page.type())) > 0) return State.STUDIED;
+        if (has(stats, page, STUDIED) || page.type() != null && !page.isAwakened() && stats.getValue(Stats.ENTITY_KILLED.get(page.type())) > 0) return State.STUDIED;
         return has(stats, page, SEEN) || fought(stats, page) || lost(stats, page) ? State.SEEN : State.UNKNOWN;
     }
 
@@ -209,11 +219,32 @@ public final class Journal {
             recall(player, SomniumEntities.WAKER);
             SomniumTriggers.WAKER_DEFEATED.trigger(player);
         }
+        if (data.hasBeatenSandman(player.getUUID())) {
+            recall(player, SomniumEntities.SANDMAN);
+            SomniumTriggers.SANDMAN_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenWatchmaker(player.getUUID())) {
+            recall(player, SomniumEntities.BLIND_WATCHMAKER);
+            SomniumTriggers.WATCHMAKER_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenDouble(player.getUUID())) {
+            recall(player, SomniumEntities.THE_DOUBLE);
+            SomniumTriggers.DOUBLE_DEFEATED.trigger(player);
+        }
+        if (data.hasBeatenAwakened(player.getUUID())) recall(player, page(AWAKENED));
+        beatAll(player);
         checkComplete(player);
     }
 
-    private static void recall(ServerPlayer player, EntityType<?> boss) {
-        Page page = page(boss);
+    /** A do Desperto é só de quem também venceu todos os outros, em qualquer ordem. */
+    public static void beatAll(ServerPlayer player) {
+        var data = SomniumSavedData.get(player.level().getServer());
+        if (data.hasBeatenAwakened(player.getUUID()) && data.missingBosses(player.getUUID()) == 0) SomniumTriggers.AWAKENED_DEFEATED.trigger(player);
+    }
+
+    private static void recall(ServerPlayer player, EntityType<?> boss) { recall(player, page(boss)); }
+
+    private static void recall(ServerPlayer player, Page page) {
         if (!has(player.getStats(), page, STUDIED)) player.awardStat(type.get(id(page, STUDIED)));
     }
 }

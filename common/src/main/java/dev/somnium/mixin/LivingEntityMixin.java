@@ -2,16 +2,22 @@ package dev.somnium.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.somnium.enchantment.SomniumEnchantments;
+import dev.somnium.boss.watchmaker.Echo;
+import dev.somnium.item.EchoWatch;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.WakefulnessItems;
 import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.travel.Rewind;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import dev.somnium.entity.PlayerImage;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,8 +54,25 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "getDamageAfterArmorAbsorb", at = @At("HEAD"), argsOnly = true)
     private float somnium$armor(float damage, DamageSource source) {
         LivingEntity self = (LivingEntity) (Object) this;
+        // Qualquer golpe acorda quem o Saco de Areia adormeceu; o de alguém dói o dobro.
+        if (self instanceof Mob && self.removeEffect(SomniumEffects.NAP) && source.getEntity() != null) damage *= 2;
         return OreGear.protect(self, source, WakefulnessItems.protect(self, source, damage));
     }
+
+    @Inject(method = "hurtServer", at = @At("RETURN"))
+    private void somnium$recordBlow(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> hurt) { if (hurt.getReturnValue()) EchoWatch.onHurt((LivingEntity) (Object) this, source, damage); }
+
+    /** O golpe final. Aqui, e não em {@code die}, que os chefes trocam por inteiro. */
+    @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;die(Lnet/minecraft/world/damagesource/DamageSource;)V"))
+    private void somnium$dejaVu(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> hurt) { if (source.getDirectEntity() instanceof Echo echo) echo.onKill((LivingEntity) (Object) this); }
+
+    /** O Eco e o reflexo do Espelho de Bolso engoliriam os golpes de quem luta ao lado deles. */
+    @ModifyReturnValue(method = {"isPickable", "isPushable"}, at = @At("RETURN"))
+    private boolean somnium$intangible(boolean solid) { return solid && !PlayerImage.isIntangible((LivingEntity) (Object) this); }
+
+    /** Adormecido pelo Saco de Areia. O cochilo dos jogadores tem regra própria. */
+    @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
+    private boolean somnium$asleep(boolean immobile) { return immobile || (Object) this instanceof Mob mob && mob.hasEffect(SomniumEffects.NAP); }
 
     /** Antes do Totem, que assim continua na mão. */
     @Inject(method = "checkTotemDeathProtection", at = @At("HEAD"), cancellable = true)

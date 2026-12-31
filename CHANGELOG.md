@@ -1,5 +1,97 @@
 # Histórico
 
+## 2.4.0
+
+**O Tecelão Desperto: o fim da história.** Ele acorda nos Mostradores Partidos que já existem. Nada do que já está no seu mundo muda, e a luta comum com o Tecelão continua igual.
+
+- **Tecelão Desperto**, o sétimo chefe, com cinco pesadelos emprestados dos outros. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, no altar: na primeira vitória, o Molde Fio de Hora (enfeite de armadura), a Cabeça do Tecelão Desperto e o disco "Vigília". Nas seguintes, 25% de chance do molde e 10% da cabeça. O que o Tecelão comum deixa vem em dobro, sempre. São enfeites: não há luta depois desta. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Experiência:** 2.500 na primeira vitória, 700 nas seguintes.
+- **O fim:** quem o vence pela primeira vez ouve, linha a linha, o que ele tinha a dizer. A página dele no Diário guarda a última frase.
+- **A Clareira** ganha cinco estátuas adormecidas, que só quem o venceu enxerga.
+- **Uma conquista**, 31 no total: Bem Acordado, para quem também venceu todos os outros.
+- **Uma página nova no Diário**, 42 no total, uma pista nova e um tema próprio para a luta.
+- **Diário:** a página do João Pestana, antes de conhecê-lo, mostrava um quadriculado rosa. Agora mostra o vulto dele.
+
+## 2.4.0-alpha.1
+
+**O Tecelão Desperto.** A luta, para jogar; os prêmios dela vêm na 2.4.0. A luta comum com o Tecelão continua igual.
+
+- **Como chegar:** quem já venceu o Tecelão e os cinco mini-chefes toca o altar do Mostrador agachado, com uma Ampulheta Onírica na mão. Em grupo, basta uma pessoa ter vencido todos; no Criativo, não é preciso ter vencido ninguém. O altar avisa quando isso é possível e, antes disso, diz quantos faltam.
+- **Pesadelos emprestados:** conforme perde vida, ele usa as regras dos outros chefes. O Mostrador se apaga, e ele só se fere na luz de quatro horas; dois sinos descem, e é preciso calar os dois; a maré atravessa a arena, e o altar vira a fonte que lava os olhos; o tempo volta, se ninguém quebrar duas engrenagens.
+- **No fim,** o seu Duplo atravessa e luta do seu lado.
+
+## 2.3.0
+
+**O Duplo e a Casa do Lago.** A casa nasce na divisa do Sonho com o Pesadelo, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Casa do Lago:** uma palafita no meio de um lago parado e, pendurada embaixo dela, a mesma casa, escura e de cabeça para baixo. Afunde por baixo do convés e você sai em pé na outra. Sala, quarto, estudo e saleta se repetem nas duas, menos três coisas. Dois baús, e um mapa em metade dos baús da Clareira falsa.
+- **O Duplo**, o sexto chefe: repete os seus passos do outro lado de uma moldura vazia e tem sete ataques. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, ao tocar o fecho da moldura: o Espelho de Bolso (deixa no lugar um reflexo seu, que atrai a maioria dos monstros que o perseguiam), o Espelho de Pé (mostra quem está na frente, um instante atrasado) e uma pelúcia com o seu rosto. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Três blocos novos**, todos com receita: a Moldura de Prata, o Painel Claro e o Painel Escuro.
+- **Uma conquista**, 30 no total: Autocontrole.
+- **Torre da Alvorada:** o pêndulo às vezes erguia quem empurrava, e a queda tirava meio coração. Agora só empurra.
+- **Duas páginas novas no Diário**, 41 no total, e um tema próprio para a casa.
+
+## 2.3.0-alpha.1
+
+**O Duplo**, para testar a luta. A Casa do Lago, os prêmios, o Diário e a conquista dele chegam na próxima. Por enquanto, a sala do espelho se põe com `/place template somnium:mirror_room`.
+
+- Você, do outro lado de uma moldura vazia: a sua aparência, as suas roupas e o que você segura, com as cores lavadas e os olhos fechados. As rachaduras crescem conforme ele perde vida.
+- **O reflexo:** ele repete os seus passos e quase não sente os golpes. Do lado dele há móveis que não existem no seu: ande de um jeito que o faça tropeçar em dois, e o vidro se quebra. Um buraco no piso vale por dois. Se demorar, um móvel brilha.
+- **O duelo:** por 10 segundos ele luta solto, do seu lado, e sente tudo.
+- **A Troca**, aos 60% e aos 30% da vida: vocês mudam de lado, e quem é puxado para os móveis é você. Derrube um com um golpe para fazê-lo tropeçar.
+- **Sete ataques**, cada um com a sua resposta. Se você atirar nele, ele atira de volta.
+- Não morre: vencido, abre os olhos. A primeira vitória dá 800 de experiência; as seguintes, 250.
+- Música e sons próprios, com legenda em cada ataque.
+
+## 2.2.0
+
+**O Relojoeiro Cego e a Catedral Parada.** A catedral nasce no Abismo do Relógio Quebrado, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Catedral Parada:** o tempo parou no meio da explosão. A nave aberta, a Cripta das Horas forrada de gavetas saqueadas (seis ainda fechadas), a Oficina com a encomenda inacabada, e os destroços no ar, que são a escada até o campanário e a rosácea. Quem cai pousa em Poeira Suspensa e não se fere. A primeira chegada abre um atalho. Dois baús, e um mapa em metade das Oficinas de Relojoeiro.
+- **Relojoeiro Cego**, o quinto chefe: ele só ouve, desfaz os últimos 5 segundos e tem sete ataques. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, na gaveta da mureta atrás da bancada: o Relógio de Eco (grava 5 segundos seus, e um Eco repete os seus golpes com metade do dano, ou um quarto em chefes), a Lente do Relojoeiro (na outra mão, mostra a vida e a armadura de quem você olha), as Lupas e a pelúcia. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Sete blocos novos**, todos com receita: a Poeira Suspensa, três Vitrais Parados, o Rendilhado da Catedral, a Vela Parada, que não queima, e o Gaveteiro que Tiquetaqueia, com 27 espaços.
+- **Duas conquistas**, 29 no total: Fim do Expediente e Déjà Vu.
+- **Duas páginas novas no Diário**, 39 no total. A do Relojoeiro ganha uma carta depois da vitória.
+- **Na catedral não há música:** só um tique-taque que nunca completa.
+
+## 2.2.0-alpha.1
+
+**O Relojoeiro Cego**, para testar a luta. A Catedral da Hora Parada, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, a rosácea se põe com `/place template somnium:fallen_rose`.
+
+- Um velho curvado que carrega a oficina nas costas. **Ele não vê:** ataca o último lugar em que ouviu alguém. Correr, bater e tocar sinos o chama; agachado, você não faz barulho.
+- **A Volta:** de tempos em tempos ele desfaz os últimos 5 segundos. A vida dele volta, e a sua e o seu lugar também. Fica um **Eco** seu, que repete os seus golpes com metade do dano. Quebrar duas das três engrenagens nos 6 segundos de aviso trava tudo e o deixa tonto.
+- **Abaixo da metade da vida**, a Volta traz também um Eco dele, que repete o último ataque.
+- **Sete ataques**, cada um com a sua resposta. A lupa da frente mostra qual vem.
+- Não morre: vencido, levanta as lupas e pergunta as horas. A primeira vitória dá 1.000 de experiência; as seguintes, 300.
+- Música e sons próprios, com legenda em cada ataque.
+
+## 2.1.0
+
+**O João Pestana e o Castelo de Areia.** O castelo nasce no Bosque de Nuvens, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.
+
+- **Castelo de Areia:** praia numa nuvem, ponte de palitos, Salão dos Baldes, Galeria dos Guarda-chuvas, Depósito de Sonhos e uma torre-concha que se sobe por dentro. Da sacada se vê o pátio, onde ele dorme. A primeira chegada abre um atalho, e um escorregador leva de volta à praia. Dois baús, e um mapa em metade dos Berçários de Nuvem.
+- **João Pestana**, o quarto chefe: areia nos olhos, quatro fontes e nove ataques, cada um com a sua resposta. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, no baldinho do pátio: o Saco de Areia (adormece um monstro, e o golpe que o acorda dói o dobro), o Guarda-sol do Pestana, o Gorro de Dormir e a pelúcia.
+- **Oito blocos novos**, todos com receita: a Areia de Castelo em tijolos, escada, laje, muro, moldada e molhada, a Luminária de Concha e as Tábuas de Palito.
+- **Duas conquistas**, 27 no total: Bons Sonhos e Lave Esse Rosto.
+- **Duas páginas novas no Diário**, 37 no total. Quem já o tinha completo não perde a conquista.
+- **Tema próprio** para o castelo, que dá lugar à música do chefe na luta.
+- **Mudou desde a alpha:** as duas levas de carneirinhos vêm do mesmo lado, uma atrás da outra.
+- **Conserto:** nuvens soltas não atravessam mais as construções das ilhas grandes, em áreas novas.
+
+## 2.1.0-alpha.1
+
+**João Pestana**, o primeiro dos chefes novos, para testar a luta. O castelo, os prêmios, o Diário e as conquistas dele chegam na próxima. Por enquanto, o pátio se põe com `/place template somnium:sand_court`.
+
+- Um velho de 3,5 blocos com um guarda-chuva e uma ampulheta no peito, que mostra a vida dele.
+- **Areia nos olhos:** cada grão fecha um pouco as pálpebras; o quinto faz você cochilar por 3 segundos. As quatro fontes do pátio lavam o rosto, e quem lava com 3 ou 4 grãos bate 50% mais forte por 10 segundos.
+- **Nove ataques**, cada um com a sua resposta: virar o rosto, dar a volta, subir, passar entre os carneiros, fazer barulho.
+- Não morre: vencido, senta e dorme. A primeira vitória dá 800 de experiência; as seguintes, 250.
+- Música e sons próprios, com legenda em cada ataque.
+
 ## 2.0.0
 
 **Também para NeoForge e Forge:** além do Fabric, o mod tem agora um jar para NeoForge (26.4.1.7-beta ou mais novo) e um para Forge (68.0.2 ou mais novo).

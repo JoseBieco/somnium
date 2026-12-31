@@ -1,5 +1,9 @@
 package dev.somnium.item;
 
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.server.level.ServerPlayer;
+import dev.somnium.registry.SomniumBlocks;
+import dev.somnium.boss.WeaverAltarBlockEntity;
 import dev.somnium.registry.SomniumItems;
 import dev.somnium.registry.SomniumSounds;
 import dev.somnium.time.TimeZone;
@@ -25,12 +29,20 @@ public class DreamHourglass extends Item {
     public static final int USES = 8, BUBBLE_TICKS = 80;
     public static final float COOLDOWN_SECONDS = 45;
     private static final int BAR_WIDTH = 13;
-    private static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
+    public static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
     private static final TimeZone BUBBLE = new TimeZone(5, 0.2, 0, entity -> !(entity instanceof Player) && !entity.is(BOSSES));
 
     public DreamHourglass(Properties properties) { super(properties); }
 
     private static int uses(ItemStack stack) { return stack.getOrDefault(SomniumItems.HOURGLASS_USES, USES); }
+
+    /** Agachado, o jogo pula o bloco e vem direto ao item. */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (!context.getLevel().getBlockState(context.getClickedPos()).is(SomniumBlocks.WEAVER_ALTAR)) return super.useOn(context);
+        if (context.getLevel() instanceof ServerLevel level && context.getPlayer() instanceof ServerPlayer player && level.getBlockEntity(context.getClickedPos()) instanceof WeaverAltarBlockEntity altar) altar.touchCrouching(level, player, context.getItemInHand());
+        return InteractionResult.SUCCESS.withoutItem(); // senão o jogo a poria em recarga
+    }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {

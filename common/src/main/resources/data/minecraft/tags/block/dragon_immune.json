@@ -31,6 +31,16 @@
     "somnium:false_candle",
     "somnium:false_plush",
     "somnium:false_coffee",
-    "somnium:false_chest"
+    "somnium:false_chest",
+    "somnium:sand_hub",
+    "somnium:sand_fountain",
+    "somnium:sand_pail",
+    "somnium:gallery_parasol",
+    "somnium:watch_hub",
+    "somnium:rose_glass",
+    "somnium:watch_drawer",
+    "somnium:mirror_hub",
+    "somnium:mirror_pane",
+    "somnium:lake_mirror"
   ]
 }

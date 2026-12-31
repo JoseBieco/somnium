@@ -62,6 +62,7 @@ public class ParalysisSentinel extends NightmareMonster {
     private static final int STRIDE = 3, GRACE = 3, RECOVERY_TICKS = 30, STEP_INTERVAL = 10;
     private static final float FROZEN_DAMAGE = 0.25F, STEP_VOLUME = 1.5F; // 24 blocos
     private static final EntityDataAccessor<Boolean> FROZEN = SynchedEntityData.defineId(ParalysisSentinel.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DISGUISED = SynchedEntityData.defineId(ParalysisSentinel.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), STILL = RawAnimation.begin().thenLoop("still"), RUN = RawAnimation.begin().thenLoop("run");
     /** Correndo, o rosto aparece. Vista ou parada, ela é uma estátua com as mãos nos olhos. */
     private RawAnimation pose = IDLE;
@@ -108,13 +109,18 @@ public class ParalysisSentinel extends NightmareMonster {
     protected void defineSynchedData(SynchedEntityData.Builder data) {
         super.defineSynchedData(data);
         data.define(FROZEN, false);
+        data.define(DISGUISED, false);
     }
 
     public Guise guise() { return guise; }
 
+    /** Como {@link #guise}, mas também no cliente, para a Lente. */
+    public boolean isDisguised() { return entityData.get(DISGUISED); }
+
     public void setGuise(Guise guise) {
         this.guise = guise;
         entityData.set(FROZEN, guise != Guise.NONE);
+        entityData.set(DISGUISED, guise != Guise.NONE);
     }
 
     @Override
@@ -194,7 +200,7 @@ public class ParalysisSentinel extends NightmareMonster {
         if (guise == Guise.WAITING) setGuise(Guise.NONE);
         var weapon = source.getWeaponItem();
         boolean reduced = isFrozen() && !isRecovering() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && (weapon == null || !weapon.is(WAKEFULNESS_WEAPONS));
-        return super.hurtServer(level, source, reduced ? damage * FROZEN_DAMAGE : damage);
+        return super.hurtServer(level, source, reduced ? dev.somnium.boss.watchmaker.Echo.once(source, damage, damage * FROZEN_DAMAGE) : damage);
     }
 
     // Estátua: nada a fere, move ou apaga.

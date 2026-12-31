@@ -578,5 +578,101 @@
   "somnium.journal.no_book": [
     "Falta um Diário de Sonhos para guardar esta página",
     "You need a Dream Journal to keep this page"
+  ],
+  "journal.somnium.sand_castle.name": [
+    "Castelo de Areia",
+    "Sand Castle"
+  ],
+  "journal.somnium.sand_castle.quote": [
+    "\"Alguém o refaz toda manhã. A maré também.\"",
+    "\"Someone rebuilds it every morning. So does the tide.\""
+  ],
+  "journal.somnium.sand_castle.tip": [
+    "O pátio só se alcança pela sacada da concha. Quem chega lá abre um atalho, à direita do portão.",
+    "The courtyard is only reached from the shell's balcony. Getting there opens a shortcut, right of the gate."
+  ],
+  "journal.somnium.sandman.quote": [
+    "\"Todos dormem quando ele passa. Menos ele.\"",
+    "\"Everyone sleeps when he passes. Everyone but him.\""
+  ],
+  "journal.somnium.sandman.rule": [
+    "Lave o rosto nas fontes. Com 5 grãos nos olhos, você cochila.",
+    "Wash your face in the fountains. At 5 grains, you doze off."
+  ],
+  "journal.somnium.sandman.tip": [
+    "Lave com 3 ou 4 grãos e bata mais forte. Do guarda-chuva, dê a volta.",
+    "Wash at 3 or 4 grains to hit harder. Go around the umbrella."
+  ],
+  "journal.somnium.still_cathedral.name": [
+    "Catedral Parada",
+    "Still Cathedral"
+  ],
+  "journal.somnium.still_cathedral.quote": [
+    "\"Contei as pedras no ar. Reconheci a janela.\"",
+    "\"I counted the stones in the air. I recognized the window.\""
+  ],
+  "journal.somnium.still_cathedral.tip": [
+    "Suba pelos destroços, a partir do altar. A poeira apara quem cai. Chegar à rosácea abre um atalho na nave.",
+    "Climb the debris, starting at the altar. Dust breaks any fall. Reaching the rose window opens a shortcut in the nave."
+  ],
+  "journal.somnium.blind_watchmaker.quote": [
+    "\"Esta página está na minha letra. Eu não a escrevi.\"",
+    "\"This page is in my handwriting. I did not write it.\""
+  ],
+  "journal.somnium.blind_watchmaker.rule": [
+    "Só ouve: bata, agache e saia.",
+    "He only hears: hit, then sneak."
+  ],
+  "journal.somnium.blind_watchmaker.tip": [
+    "Duas engrenagens travam a Volta.",
+    "Two gears jam the Turn."
+  ],
+  "journal.somnium.blind_watchmaker.letter": [
+    "\"A encomenda está pronta. Se perguntarem por mim, diga que fui dormir.\"",
+    "\"The order is ready. If anyone asks for me, say I went to sleep.\""
+  ],
+  "journal.somnium.mirror_house.name": [
+    "Casa do Lago",
+    "House on the Lake"
+  ],
+  "journal.somnium.mirror_house.quote": [
+    "\"A mesa estava posta para dois. Eu vim sozinho.\"",
+    "\"The table was set for two. I came alone.\""
+  ],
+  "journal.somnium.mirror_house.tip": [
+    "Mergulhe por baixo do convés: o fundo do lago é a mesma casa, de cabeça para baixo. A escada da varanda atravessa as duas.",
+    "Dive under the deck: the bottom of the lake is the same house, upside down. The porch ladder runs through both."
+  ],
+  "journal.somnium.the_double.quote": [
+    "\"Dormia tão bem que não tive coragem de me acordar.\"",
+    "\"I slept so well that I had not the heart to wake me.\""
+  ],
+  "journal.somnium.the_double.rule": [
+    "Faça-o tropeçar em dois móveis.",
+    "Trip him on two pieces of furniture."
+  ],
+  "journal.somnium.the_double.tip": [
+    "Solto, ele sente tudo: bata.",
+    "Once out, he feels it all: strike."
+  ],
+  "journal.somnium.awakened_weaver.quote": [
+    "\"Ele abriu os olhos. Eram os nossos.\"",
+    "\"He opened his eyes. They were ours.\""
+  ],
+  "journal.somnium.awakened_weaver.rule": [
+    "Ele usa os pesadelos dos outros. Responda como respondeu a eles.",
+    "He borrows the others' nightmares. Answer as you answered them."
+  ],
+  "journal.somnium.awakened_weaver.tip": [
+    "Não tema a Volta: o Eco que ela deixa luta por você.",
+    "Do not fear the Turn: the Echo it leaves fights for you."
+  ],
+  "journal.somnium.awakened_weaver.letter": [
+    "\"Devolvi as horas. Pode dormir.\"",
+    "\"I gave the hours back. You may sleep.\""
+  ],
+  "journal.somnium.clue.6": [
+    "O Tecelão só dormia. Vença os outros cinco e toque o altar agachado, com uma Ampulheta na mão.",
+    "The Weaver was only asleep. Defeat the other five, then touch the altar while sneaking, Hourglass in hand."
   ]
 }

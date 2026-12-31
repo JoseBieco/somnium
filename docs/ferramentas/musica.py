@@ -413,7 +413,250 @@ def dawn_tower():
     return master(mix.finish(2.4, 3600), -24)
 
 
-TRACKS = {'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
+# A valsa do Pestana, em lá menor: (baixo, três vozes) por compasso e a melodia em (tempo, nota, duração).
+DUNE = [(45, 60, 64, 69), (41, 60, 65, 69), (48, 60, 64, 67), (43, 59, 62, 67), (45, 60, 64, 69), (38, 57, 62, 65), (40, 56, 59, 64), (45, 57, 60, 64)]
+CRADLE = [[(0, 76, 1.5), (1.5, 74, .5), (2, 72, 1)], [(0, 72, 1), (1, 77, 2)], [(0, 76, 2), (2, 79, 1)], [(0, 74, 3)], [(0, 76, 1), (1, 81, 1.5), (2.5, 79, .5)], [(0, 77, 2), (2, 74, 1)], [(0, 71, 1.5), (1.5, 72, .5), (2, 74, 1)], [(0, 69, 3)]]
+
+
+def sandman():
+    """Uma cantiga em três tempos que não deixa dormir: caixinha, pratos de areia e um baixo que caminha. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(41), 60 / 138, 72
+    mix = Mix(bars * 3 * beat, circular=True)
+    thump, rim = struck(58, ((1, 1, 8), (1.6, .4, 13)), .6), struck(420, WOOD, .12, rng)
+    grain = [band(rng.normal(size=int(.12 * RATE)), 3500, 9000) * np.exp(-times(.12) * k) for k in (60, 34)]
+
+    def pluck(note, length):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1900) * np.minimum(1, t / .004) * np.exp(-t * 7)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, DUNE[bar % 8], CRADLE[bar % 8]
+        quiet, hot = 32 <= bar < 40, bar >= 40
+        for k in range(6): mix.add(at + k * beat / 2, grain[k % 2 == 0], .1 if k % 2 == 0 else .05, .4 if k % 2 else -.4, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b), 4 * beat, rng, 950), .32, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2), .26, .1, .6)
+            continue
+        mix.add(at, pluck(root, .6), .5, 0, .12); mix.add(at, thump, .5, 0, .15)
+        for k in (1, 2):
+            mix.add(at + k * beat, rim, .12, .25, .25)
+            for note in (a, b, c): mix.add(at + k * beat, pluck(note, .25), .1, -.3, .3)
+        if hot: mix.add(at + 1.5 * beat, thump, .28, 0, .15); mix.add(at + 2.5 * beat, pluck(root + 12, .3), .3, 0, .15)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, box(note + 12 * (bar >= 56), 1.5), .24, .3, .45)
+                if bar >= 16: mix.add(at + start * beat, breath(note - 12, max(.5, length * beat), rng), .1, -.2, .45)
+        if bar >= 24 and bar % 2 == 0: mix.add(at, pad((a, b, c), 6 * beat, rng, 800), .12, 0, .5)
+    return master(mix.finish(1.8, 4000), -22.5)
+
+
+def sand_castle():
+    """O Castelo antes da luta: a mesma cantiga, devagar, com o mar de nuvens indo e vindo."""
+    rng, beat, bars = np.random.default_rng(43), 60 / 84, 40
+    length = bars * 3 * beat + 6
+    mix = Mix(length)
+    for k in range(int(length / 7)):  # cada onda chega e se desfaz
+        t = times(6)
+        mix.add(k * 7 + rng.uniform(0, .8), band(rng.normal(size=len(t)), 300, 2400) * np.sin(np.pi * np.minimum(1, t / 6)) ** 2, .05, -.4 if k % 2 else .4, .5)
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, DUNE[bar % 8], CRADLE[bar % 8]
+        if bar % 2 == 0: mix.add(at, pad((root + 12, a, b), 7 * beat, rng, 800), .26, -.1, .6)
+        mix.add(at, felt(root + 12), .16, -.2, .5)
+        for k, note in ((1, b), (2, c)): mix.add(at + k * beat, felt(note), .08, .2, .5)
+        if bar >= 4 and bar % 16 < 14:
+            for start, note, _ in phrase: mix.add(at + start * beat + rng.uniform(0, .02), box(note, 3) if bar >= 20 else felt(note - 12), .22, .15, .6)
+        if bar >= 20 and bar % 4 == 1: mix.add(at, breath(phrase[0][1] - 12, 3 * beat, rng), .07, .3, .6)
+    return master(mix.finish(2.4, 3600), -24)
+
+
+# Dó menor que nunca resolve: a hora que não passa. (baixo, três vozes)
+LATE = [(36, 60, 63, 67), (36, 60, 63, 68), (41, 60, 65, 68), (43, 59, 62, 67), (39, 58, 63, 67), (44, 60, 63, 68), (38, 60, 65, 68), (43, 59, 65, 67)]
+GRIEF = [[(0, 72, 1.5), (1.5, 75, .5), (2, 74, 1)], [(0, 72, 1), (1, 68, 2)], [(0, 77, 1.5), (1.5, 75, .5), (2, 72, 1)], [(0, 71, 3)],
+         [(0, 79, 1.5), (1.5, 77, .5), (2, 75, 1)], [(0, 72, 1), (1, 75, 2)], [(0, 74, 1), (1, 77, 1), (2, 72, 1)], [(0, 71, 1.5), (1.5, 74, 1.5)]]
+
+
+def watchmaker():
+    """Uma valsa de oficina que tropeça: a cada oito compassos, o tique falha. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(41), 60 / 138, 88
+    mix = Mix(bars * 3 * beat, circular=True)
+    tick_high, tock, thump = struck(2300, METAL, .05, rng), struck(560, WOOD, .12, rng), struck(50, ((1, 1, 8), (1.6, .4, 13)), .6)
+
+    def reed(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)) * (1 + .005 * np.sin(2 * np.pi * 5 * t)), HOLLOW), 60, 2100) * np.minimum(1, t / .05) * np.minimum(1, (n - t) / .08)
+
+    def pluck(note, length=.3):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1900) * np.minimum(1, t / .003) * np.exp(-t * 11)
+
+    for bar in range(bars):
+        at, (root, a, b, c), phrase = bar * 3 * beat, LATE[bar % 8], GRIEF[bar % 8]
+        quiet, hot, stumble = 40 <= bar < 48, bar >= 48, bar % 8 == 7
+        for k in range(3):
+            if not (stumble and k == 2): mix.add(at + k * beat, tock if k else tick_high, .17, -.3 + .3 * k, .2)
+        if quiet:
+            mix.add(at, pad((root + 12, a, b, c), 4 * beat, rng, 900), .3, 0, .6)
+            for start, note, _ in phrase: mix.add(at + start * beat, box(note, 2.4), .24, .1, .6)
+            continue
+        mix.add(at, pluck(root, .5), .45, 0, .12); mix.add(at, thump, .5, 0, .15)
+        for k in (1, 2):
+            for note in (a, b, c): mix.add(at + k * beat, pluck(note, .22), .1, -.35 + .2 * k, .25)
+        if hot:
+            for k in range(6): mix.add(at + k * beat / 2, pluck((a, c, b)[k % 3] + 12, .16), .08, .5 - .15 * k, .3)
+            mix.add(at + 1.5 * beat, thump, .3, 0, .15)
+        if bar >= 8:
+            for start, note, length in phrase:
+                mix.add(at + start * beat, reed(note - 12, length), .13, .2, .4)
+                if bar >= 24: mix.add(at + start * beat, box(note + 12, 1.4), .13, -.35, .5)
+                if bar >= 64: mix.add(at + start * beat, reed(note, length), .07, -.2, .4)
+    return master(mix.finish(1.9, 3800), -22.5)
+
+
+def still_cathedral():
+    """A Catedral não tem música: um relógio enorme que faz tique, começa o taque e para. E o ar parado."""
+    rng, length = np.random.default_rng(47), 66
+    mix = Mix(length)
+    t = times(length)
+    mix.add(0, band(rng.normal(size=len(t)), 90, 420) * (.6 + .4 * np.sin(2 * np.pi * t / 22) ** 2) * np.minimum(1, np.minimum(t, length - t) / 3), .05, 0, .5)
+    clank = lambda hz, seconds: struck(hz, ((1, 1, 9), (2.3, .5, 14), (4.1, .2, 26)), seconds)
+    for k in range(20):
+        at = 1.5 + k * 3
+        mix.add(at, clank(620, .7), .2, -.3, .7)
+        if k % 4 == 3: continue  # às vezes nem começa
+        half = clank(410, .7)[:int((.05 + .03 * (k % 3)) * RATE)]  # o taque é cortado no meio
+        mix.add(at + 1.1, half * np.linspace(1, 0, len(half)), .17, .3, .45)
+    for at, note in ((13, 48), (34, 51), (52, 47)): mix.add(at, pad((note, note + 7), 9, rng, 500), .1, 0, .7)
+    return master(mix.finish(3, 3000), -27)
+
+
+def the_double():
+    """Um cânone de espelho em mi menor: à esquerda a frase, à direita a mesma frase de trás para diante, até as duas se encontrarem. Emenda no próprio começo."""
+    rng, beat, bars = np.random.default_rng(53), 60 / 126, 72
+    mix = Mix(bars * 4 * beat, circular=True)
+    # Cada par de compassos: (tempo, nota, duração). Lida ao contrário, combina com ela mesma.
+    lines = [[(0, 76, 1.5), (1.5, 79, .5), (2, 78, 1), (3, 76, 1), (4, 71, 2), (6, 74, 1), (7, 71, 1)],
+             [(0, 72, 1.5), (1.5, 76, .5), (2, 74, 1), (3, 72, 1), (4, 69, 2), (6, 72, 1), (7, 69, 1)],
+             [(0, 71, 1), (1, 74, 1), (2, 79, 1.5), (3.5, 78, .5), (4, 76, 1.5), (5.5, 74, .5), (6, 71, 2)],
+             [(0, 71, 1), (1, 75, 1), (2, 78, 2), (4, 81, 1), (5, 78, 1), (6, 75, 2)]]
+    chords = [(40, 55, 59, 64), (40, 55, 59, 64), (45, 57, 60, 64), (45, 57, 60, 64), (43, 55, 59, 62), (43, 55, 59, 62), (47, 54, 57, 63), (47, 54, 59, 63)]
+    glass, kick, brush = ((1, 1, 3), (2.76, .4, 6), (5.4, .2, 10)), struck(48, ((1, 1, 8), (1.6, .4, 13)), .6), noise(rng, .07, 3000, 9000) * np.exp(-times(.07) * 60)
+
+    def ring(note, length=1.6): return struck(freq(note), glass, length)
+
+    def bowl(note, beats):
+        n = beats * beat
+        t = times(n)
+        return band(osc(np.full(len(t), freq(note)) * (1 + .004 * np.sin(2 * np.pi * 5 * t)), ((1, 1), (2, .3), (3, .15))), 60, 2400) * np.minimum(1, t / .06) * np.minimum(1, (n - t) / .1)
+
+    def pluck(note, length=.26):
+        t = times(length)
+        return band(osc(np.full(len(t), freq(note)), SAW), 60, 1500) * np.minimum(1, t / .003) * np.exp(-t * 13)
+
+    for bar in range(bars):
+        at, chord, quiet, full = bar * 4 * beat, chords[bar % 8], 32 <= bar < 40, bar >= 40
+        if quiet or bar < 4: mix.add(at, pad(chord, 4.6 * beat, rng, 1000), .3, 0, .6)
+        if not quiet:
+            for k in range(8): mix.add(at + k * beat / 2, pluck(chord[(0, 2, 1, 3, 0, 3, 1, 2)[k]] + (0 if k % 4 else 0)), .15, (-.45, .45)[k % 2], .25)
+            for k in (0, 2.5): mix.add(at + k * beat, kick, .5, 0, .12)
+            if bar >= 8:
+                for k in (1, 3): mix.add(at + k * beat, brush, .3, .15, .25)
+        if full:
+            mix.add(at, pluck(chord[0] - 12, .6), .4, 0, .1)
+            for k in range(8): mix.add(at + (k + .5) * beat / 2, brush, .1, (-.5, .5)[k % 2], .2)
+    for pair in range(bars // 2):
+        at, line, bar = pair * 8 * beat, lines[pair % 4], pair * 2
+        if bar >= 4 and not 32 <= bar < 36:
+            for start, note, length in line: mix.add(at + start * beat, ring(note), .26, -.55, .45)
+        if bar >= 16:
+            for start, note, length in line: mix.add(at + (8 - start - length) * beat, ring(note - 12 if bar < 40 else note), .22, .55, .5)
+        if bar >= 40:
+            for start, note, length in line: mix.add(at + start * beat, bowl(note - 12, length), .13, -.2, .4)
+        if bar >= 56:
+            for start, note, length in line: mix.add(at + (8 - start - length) * beat, bowl(note, length), .09, .2, .45)
+    return master(mix.finish(2, 4200), -22.5)
+
+
+def mirror_house():
+    """A Casa do Lago: a frase do Duplo, ainda calma. À esquerda uma caixinha a toca; à direita, um compasso depois, a água a devolve de trás para diante."""
+    rng, beat, bars = np.random.default_rng(59), 60 / 66, 22
+    mix = Mix((bars * 4 + 6) * beat)
+    lines = [[(0, 76, 1.5), (1.5, 79, .5), (2, 78, 1), (3, 76, 1), (4, 71, 3)], [(0, 72, 1.5), (1.5, 76, .5), (2, 74, 1), (3, 72, 1), (4, 67, 3)], [(0, 71, 2), (2, 74, 1), (3, 79, 1), (4, 76, 3)], [(0, 74, 1.5), (1.5, 72, .5), (2, 71, 2), (4, 64, 4)]]
+    chords = [(40, 55, 59), (43, 55, 62), (45, 57, 60), (48, 55, 64), (43, 55, 59), (45, 57, 64), (47, 54, 59), (40, 55, 64)]
+    box, water = ((1, 1, 2.4), (3, .3, 5), (6.2, .1, 9)), ((1, 1, 1.6), (2, .15, 3), (2.76, .1, 5))
+    for bar in range(bars): mix.add(bar * 4 * beat, pad(chords[bar % 8], 5 * beat, rng, 700), .3, 0, .7)
+    for pair in range(1, bars // 2 - 1):
+        at, line = pair * 8 * beat, lines[(pair - 1) % 4]
+        for start, note, length in line:
+            mix.add(at + start * beat + rng.uniform(0, .02), struck(freq(note), box, 2.6), .24, -.45, .5)
+            mix.add(at + (8 - start - length) * beat + 4 * beat, struck(freq(note - 12), water, 3), .15, .5, .8)
+    for bar in range(3, bars - 2, 2): mix.add((bar * 4 + 2.5) * beat, struck(freq(88 + (0, 3, -2)[bar % 3]), water, 2), .05, .2, .9)
+    return master(mix.finish(3, 3600), -25)
+
+
+def vigil(circular=True):
+    """O Tecelão Desperto, a três tempos: o tema dele, e entre as voltas a frase de cada um dos que ele imita, no mesmo tom. No fim, todos juntos, e o menor vira maior."""
+    rng, beat, bars = np.random.default_rng(61), 60 / 156, 96
+    mix = Mix((bars * 3 + (0 if circular else 9)) * beat, circular=circular)
+    chords = [(38, 62, 65, 69), (34, 58, 65, 70), (31, 58, 62, 67), (33, 57, 61, 64), (38, 62, 65, 69), (34, 58, 62, 65), (39, 58, 63, 67), (33, 57, 61, 64)]
+    dawn = [(38, 62, 66, 69), (43, 59, 62, 67), (45, 57, 61, 64), (38, 62, 66, 69), (35, 59, 62, 66), (43, 59, 62, 67), (45, 57, 61, 64), (38, 62, 66, 69)]
+    notes = {}
+
+    def pluck(note, length=.3):
+        if (note, length) not in notes:
+            t = times(length)
+            notes[note, length] = band(osc(np.full(len(t), freq(note)), SAW) + osc(np.full(len(t), freq(note) * 1.005), SAW, 1), 70, 3000) * np.minimum(1, t / .005) * np.exp(-t * 12)
+        return notes[note, length]
+
+    def string(note, beats):
+        n, hz = beats * beat, freq(note)
+        wave = bowed(rng, [(0, hz * .97), (.07, hz), (1, hz)], n, 6, .006, 3800)
+        t = times(n)[:len(wave)]
+        return wave * np.minimum(1, t / .05) * np.minimum(1, (n - t) / .08)
+
+    def lines(phrases, shift=0): return [[(at, note + shift, (bar[k + 1][0] if k + 1 < len(bar) else 3) - at) for k, (at, note, *_) in enumerate(bar)] for bar in phrases]
+
+    own = lines(THEME)
+    # De quem é cada volta: a cantiga do armário, a manhã do Despertador, o berço da areia e o luto do Relojoeiro.
+    borrowed = {16: (lines(LULLABY, 5), lambda n, b: worn_bell(n + 12, 1.4), .17), 32: (lines(MORNING, -12), lambda n, b: struck(freq(n + 12), METAL, 1.2, rng), .09),
+                48: (lines(CRADLE, -7), lambda n, b: box(n + 12, 2), .2), 64: (lines(GRIEF, 2), lambda n, b: felt(n, 3), .24)}
+    big, small, wood = struck(54, ((1, 1, 7), (1.6, .4, 12)), .7), struck(104, ((1, 1, 13), (1.6, .5, 20)), .4), struck(560, WOOD, .15, rng)
+    for bar in range(bars):
+        at, part, end = bar * 3 * beat, bar // 8 * 8, bar >= 88
+        root, a, b, c = (dawn if end else chords)[bar % 8]
+        guest = borrowed.get(bar // 16 * 16) if bar % 16 < 8 else None
+        mix.add(at, pluck(root, .5), .5, 0, .12)
+        mix.add(at, big, .5, 0, .15)
+        for k in range(6): mix.add(at + k * beat / 2, pluck((a, c, b, c, a + 12, c)[k]), .13 if k % 2 == 0 else .09, -.35, .25)
+        if bar >= 8 and not guest:
+            for k in (1, 2): mix.add(at + k * beat, small, .3, .15, .25)
+            if bar % 4 == 3:
+                for k in range(4): mix.add(at + (2 + k / 4) * beat, small, .16 + .05 * k, -.3 + .2 * k, .25)
+        for k in range(3): mix.add(at + k * beat, wood, .05 if guest else .09, .5, .3)
+        if guest or end: mix.add(at, pad((a, b, c), 3.9 * beat, rng, 1500), .2, .2, .6)
+        if guest:
+            phrases, voice, gain = guest
+            for start, note, length in phrases[bar % 8]: mix.add(at + start * beat, voice(note, length), gain, .3, .45)
+        elif bar >= 8:
+            lift = lambda n: n + (1 if end and n % 12 in (5, 10) else 0)
+            for start, note, length in own[bar % 8]:
+                mix.add(at + start * beat, string(lift(note), length), .1, .15, .4)
+                if bar >= 40: mix.add(at + start * beat, string(lift(note) - 12, length), .08, -.2, .4)
+                if bar >= 72: mix.add(at + start * beat, worn_bell(lift(note) + 12, 1.6), .12, .4, .45)
+        if 80 <= bar < 88:  # todos de uma vez
+            for phrases, voice, gain in borrowed.values():
+                for start, note, length in phrases[bar % 8][:1]: mix.add(at + start * beat, voice(note, length), gain * .5, rng.uniform(-.6, .6), .5)
+    if not circular: mix.add(bars * 3 * beat, felt(50, 5), .4, 0, .5); mix.add(bars * 3 * beat, felt(66, 5), .25, .1, .5)
+    return master(mix.finish(1.8, 4200), -22.5)
+
+
+def vigil_disc():
+    """A mesma, num canto só: o disco toca de um lugar. Começa e acaba."""
+    mix = vigil(circular=False).mean(axis=1)
+    return mix * .66 / np.abs(mix).max()
+
+
+TRACKS = {'vigil': ('music/awakened_weaver', vigil), 'vigil_disc': ('records/vigil', vigil_disc), 'mirror_house': ('music/mirror_house', mirror_house), 'the_double': ('music/the_double', the_double), 'still_cathedral': ('music/still_cathedral', still_cathedral), 'watchmaker': ('music/watchmaker', watchmaker), 'sand_castle': ('music/sand_castle', sand_castle), 'sandman': ('music/sandman', sandman), 'waker': ('music/waker', waker), 'dawn_tower': ('music/dawn_tower', dawn_tower), 'manor': ('records/manor', manor), 'insomnia_box': ('records/insomnia_box', insomnia_box), 'dream': ('music/dream', dream), 'nightmare': ('music/nightmare', nightmare), 'boss': ('music/boss', boss), 'bogeyman': ('music/bogeyman', bogeyman), 'insomnia': ('records/insomnia', insomnia)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or TRACKS:

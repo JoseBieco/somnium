@@ -54,7 +54,7 @@ public class TowerPendulum extends Entity implements GeoEntity {
         double way = angle(time + 1) >= angle(time) ? PUSH : -PUSH;
         // Cada um se move no próprio cliente; o servidor só empurra o que é dele.
         for (Entity entity : level().getEntities(this, new AABB(bob.x - x, bob.y - BOB, bob.z - z, bob.x + x, bob.y + BOB, bob.z + z), entity -> !entity.isSpectator() && !entity.noPhysics))
-            if (entity.isLocalInstanceAuthoritative()) entity.setDeltaMovement(side.x * way, HOP, side.z * way);
+            if (entity.isLocalInstanceAuthoritative()) entity.setDeltaMovement(side.x * way, entity.onGround() ? HOP : Math.min(HOP, entity.getDeltaMovement().y), side.z * way); // no ar, só empurra: erguido a cada tick, ele se feria na queda
     }
 
     @Override

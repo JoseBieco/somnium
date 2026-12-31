@@ -43,3 +43,18 @@ tasks.named('sourcesJar', Jar) {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources)
 }
+
+
+// -Paffected=DoubleGameTest,SoundGameTest roda só estas classes de teste, nos três carregadores. A lista sai de docs/ferramentas/testes_afetados.py.
+def affected = providers.gradleProperty('affected').getOrElse('')
+tasks.withType(ProcessResources).matching { it.name in ['processGametestResources', 'processTestResources'] }.configureEach {
+    inputs.property('affected', affected)
+    doLast {
+        if (!affected) return
+        ['fabric.mod.json', 'somnium_test_list.json'].collect { new File(destinationDir, it) }.findAll { it.exists() }.each { list ->
+            def json = new groovy.json.JsonSlurper().parse(list)
+            json.entrypoints.'fabric-gametest'.retainAll { it.tokenize('.').last() in affected.tokenize(',') }
+            list.text = groovy.json.JsonOutput.toJson(json)
+        }
+    }
+}

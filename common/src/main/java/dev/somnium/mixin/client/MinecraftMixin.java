@@ -3,6 +3,7 @@ package dev.somnium.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.somnium.client.BossMusic;
 import dev.somnium.client.CrossingOverlay;
+import dev.somnium.client.SandOverlay;
 import dev.somnium.client.LucidityOutline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.Music;
@@ -25,6 +26,8 @@ public abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void somnium$crossing(CallbackInfo ci) {
         var mc = (Minecraft) (Object) this;
-        if (!mc.isPaused()) CrossingOverlay.tick(mc);
+        if (mc.isPaused()) return;
+        CrossingOverlay.tick(mc);
+        SandOverlay.tick(mc);
     }
 }

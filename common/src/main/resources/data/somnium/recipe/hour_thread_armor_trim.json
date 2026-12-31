@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
+  "pattern": "somnium:hour_thread",
+  "template": "somnium:hour_thread_armor_trim_smithing_template"
+}

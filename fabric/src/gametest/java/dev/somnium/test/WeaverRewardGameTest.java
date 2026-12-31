@@ -66,7 +66,7 @@ public class WeaverRewardGameTest {
             if (now != 8) return;
             String got = prizes(players[0]) + " " + prizes(players[1]) + " " + prizes(players[2]) + " " + prizes(players[3]);
             int membranes = dropped(arena, SomniumItems.STELLAR_MEMBRANE), crystals = dropped(arena, SomniumItems.WAKEFULNESS_CRYSTAL), loose = dropped(arena, SomniumItems.WEAVER_SPINDLE);
-            int experience = WeaverPhaseTwoGameTest.all(arena, ExperienceOrb.class).stream().mapToInt(ExperienceOrb::getValue).sum();
+            int experience = TestOrbs.sum(WeaverPhaseTwoGameTest.all(arena, ExperienceOrb.class));
             close(arena, players);
             helper.assertTrue(got.equals("1/1/1 1/1/1 1/1/1 0/0/0"), got);
             helper.assertTrue(membranes >= 4 && membranes <= 8 && crystals >= 2 && crystals <= 4 && loose == 0, membranes + " membranas, " + crystals + " cristais, " + loose + " fusos no chão");

@@ -1,5 +1,6 @@
 package dev.somnium.registry;
 
+import dev.somnium.boss.awake.BorrowedPiece;
 import dev.somnium.Somnium;
 import dev.somnium.boss.InsomniaNeedle;
 import dev.somnium.boss.NightmareWeaver;
@@ -62,6 +63,7 @@ public final class SomniumEntities {
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
     public static EntityType<WindmillSails> WINDMILL_SAILS;
+    public static EntityType<dev.somnium.entity.SleepingStatue> SLEEPING_STATUE;
     public static EntityType<RisingBlockEntity> RISING_BLOCK;
     public static EntityType<AbyssalPhantom> ABYSSAL_PHANTOM;
     public static EntityType<CrawlingPhantom> CRAWLING_PHANTOM;
@@ -85,6 +87,22 @@ public final class SomniumEntities {
     public static EntityType<Hideout> HIDEOUT;
     public static EntityType<ShadowHand> SHADOW_HAND;
     public static EntityType<Waker> WAKER;
+    public static EntityType<dev.somnium.boss.mirror.TheDouble> THE_DOUBLE;
+    public static EntityType<dev.somnium.boss.mirror.Furniture> MIRROR_CHAIR, MIRROR_TABLE, MIRROR_LAMP, MIRROR_HOLE;
+    public static EntityType<dev.somnium.boss.mirror.GlassShard> GLASS_SHARD;
+    public static EntityType<dev.somnium.boss.mirror.GlassHand> GLASS_HAND;
+    public static EntityType<dev.somnium.boss.watchmaker.Watchmaker> BLIND_WATCHMAKER;
+    public static EntityType<dev.somnium.boss.watchmaker.MasterGear> MASTER_GEAR;
+    public static EntityType<BorrowedPiece> WEAVER_BELL, WEAVER_GEAR, WEAVER_TIDE;
+    public static EntityType<dev.somnium.boss.watchmaker.GreatPendulum> GREAT_PENDULUM;
+    public static EntityType<dev.somnium.boss.watchmaker.FloorSpring> FLOOR_SPRING;
+    public static EntityType<dev.somnium.boss.watchmaker.DrawerWatch> DRAWER_WATCH;
+    public static EntityType<dev.somnium.boss.watchmaker.BigPincer> BIG_PINCER;
+    public static EntityType<dev.somnium.boss.watchmaker.LateHour> LATE_HOUR;
+    public static EntityType<dev.somnium.boss.sandman.Sandman> SANDMAN;
+    public static EntityType<dev.somnium.boss.sandman.SandSheep> SAND_SHEEP;
+    public static EntityType<dev.somnium.boss.sandman.Whirlpool> WHIRLPOOL;
+    public static EntityType<dev.somnium.boss.sandman.SandWave> SAND_WAVE;
     public static EntityType<WakerPart> WAKER_PART;
     public static EntityType<ClockHand> CLOCK_HAND;
     public static EntityType<WakerBird> WAKER_BIRD;
@@ -128,6 +146,30 @@ public final class SomniumEntities {
         THROWN_HANGER = entity(registrar, "thrown_hanger", EntityType.Builder.<ThrownHanger>of(ThrownHanger::new, MobCategory.MISC).sized(0.8F, 0.4F).noSummon().noLootTable().clientTrackingRange(6).updateInterval(1));
         WAKER = entity(registrar, "waker", EntityType.Builder.of(Waker::new, MobCategory.MONSTER).sized(1.9F, 3.2F).eyeHeight(2.2F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(WAKER, Waker.createAttributes());
+        THE_DOUBLE = entity(registrar, "the_double", EntityType.Builder.of(dev.somnium.boss.mirror.TheDouble::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(THE_DOUBLE, dev.somnium.boss.mirror.TheDouble.createAttributes());
+        MIRROR_CHAIR = prop(registrar, "mirror_chair", dev.somnium.boss.mirror.Furniture::new, 0.9F, 1.4F);
+        MIRROR_TABLE = prop(registrar, "mirror_table", dev.somnium.boss.mirror.Furniture::new, 1.2F, 1);
+        MIRROR_LAMP = prop(registrar, "mirror_lamp", dev.somnium.boss.mirror.Furniture::new, 0.8F, 2);
+        MIRROR_HOLE = prop(registrar, "mirror_hole", dev.somnium.boss.mirror.Furniture::new, 1.6F, 0.1F);
+        GLASS_SHARD = prop(registrar, "glass_shard", dev.somnium.boss.mirror.GlassShard::new, 0.3F, 0.3F);
+        GLASS_HAND = prop(registrar, "glass_hand", dev.somnium.boss.mirror.GlassHand::new, 1, 1);
+        BLIND_WATCHMAKER = entity(registrar, "blind_watchmaker", EntityType.Builder.of(dev.somnium.boss.watchmaker.Watchmaker::new, MobCategory.MONSTER).sized(1.6F, 3.8F).eyeHeight(2.9F).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(BLIND_WATCHMAKER, dev.somnium.boss.watchmaker.Watchmaker.createAttributes());
+        MASTER_GEAR = prop(registrar, "master_gear", dev.somnium.boss.watchmaker.MasterGear::new, 1.8F, 2.8F);
+        GREAT_PENDULUM = prop(registrar, "great_pendulum", dev.somnium.boss.watchmaker.GreatPendulum::new, 1, 1);
+        FLOOR_SPRING = prop(registrar, "floor_spring", dev.somnium.boss.watchmaker.FloorSpring::new, 1.2F, 0.4F);
+        DRAWER_WATCH = prop(registrar, "drawer_watch", dev.somnium.boss.watchmaker.DrawerWatch::new, 0.9F, 1.1F);
+        BIG_PINCER = prop(registrar, "big_pincer", dev.somnium.boss.watchmaker.BigPincer::new, 2, 4);
+        LATE_HOUR = prop(registrar, "late_hour", dev.somnium.boss.watchmaker.LateHour::new, 1.6F, 3.8F);
+        SANDMAN = entity(registrar, "sandman", EntityType.Builder.of(dev.somnium.boss.sandman.Sandman::new, MobCategory.MONSTER).sized(1.1F, 3.5F).eyeHeight(3).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
+        registrar.attributes(SANDMAN, dev.somnium.boss.sandman.Sandman.createAttributes());
+        SAND_SHEEP = prop(registrar, "sand_sheep", dev.somnium.boss.sandman.SandSheep::new, 1.4F, 1.3F);
+        WEAVER_BELL = prop(registrar, "weaver_bell", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.BELL), 1.8F, 2.6F);
+        WEAVER_GEAR = prop(registrar, "weaver_gear", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.GEAR), 1.8F, 2.8F);
+        WEAVER_TIDE = prop(registrar, "weaver_tide", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.TIDE), 3, 0.5F);
+        SAND_WAVE = prop(registrar, "sand_wave", dev.somnium.boss.sandman.SandWave::new, 3, 0.5F);
+        WHIRLPOOL = prop(registrar, "whirlpool", dev.somnium.boss.sandman.Whirlpool::new, 3, 0.5F);
         WAKER_PART = prop(registrar, "waker_part", WakerPart::new, 1, 1);
         CLOCK_HAND = prop(registrar, "clock_hand", ClockHand::new, 1, 1);
         WAKER_BIRD = prop(registrar, "waker_bird", WakerBird::new, 0.7F, 0.7F);
@@ -161,6 +203,7 @@ public final class SomniumEntities {
         spawnEgg(registrar, "memory_firefly", MEMORY_FIREFLY);
 
         UPDRAFT = entity(registrar, "updraft", EntityType.Builder.<Updraft>of(Updraft::new, MobCategory.MISC).sized((float) Updraft.RADIUS * 2, (float) Updraft.HEIGHT).fireImmune().clientTrackingRange(10).updateInterval(20));
+        SLEEPING_STATUE = entity(registrar, "sleeping_statue", EntityType.Builder.<dev.somnium.entity.SleepingStatue>of(dev.somnium.entity.SleepingStatue::new, MobCategory.MISC).noLootTable().noSummon().sized(1, 1.2F).fireImmune().clientTrackingRange(6).updateInterval(20));
         WINDMILL_SAILS = entity(registrar, "windmill_sails", EntityType.Builder.<WindmillSails>of(WindmillSails::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
     }
 

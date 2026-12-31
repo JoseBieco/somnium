@@ -21,9 +21,11 @@ import com.mojang.datafixers.util.Either;
 import dev.somnium.Somnium;
 import dev.somnium.block.InsomniaStillness;
 import dev.somnium.item.CloudMantle;
+import dev.somnium.item.EchoWatch;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.TwilightWings;
 import dev.somnium.item.WakefulnessItems;
+import dev.somnium.travel.Clearing;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.InsomniaHint;
 import dev.somnium.travel.Rewind;
@@ -113,6 +115,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
     private void somnium$leave(CallbackInfo ci) {
         DreamTransitions.onDisconnect((ServerPlayer) (Object) this);
         Journal.quit((ServerPlayer) (Object) this);
+        EchoWatch.forget((ServerPlayer) (Object) this);
     }
 
     // Em doTick, e não em tick: o contador de sono sobe aqui, e o mundo checa se a noite passa antes do tick seguinte.
@@ -122,12 +125,14 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         WakefulnessItems.tick(self);
         OreGear.tick(self);
         Rewind.tick(self);
+        EchoWatch.tick(self);
         somnium$glided = CloudMantle.tick(self, somnium$glided);
         InsomniaStillness.tick(self);
         DreamTransitions.tick(self);
         InsomniaHint.tick(self);
         OwlWatch.tick(self);
         JournalWatch.tick(self);
+        Clearing.tickStatues(self);
         Journal.tick(self);
         if (somnium$recalled) return;
         somnium$recalled = true;

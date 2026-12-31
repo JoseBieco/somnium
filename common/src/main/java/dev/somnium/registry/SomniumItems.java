@@ -51,10 +51,10 @@ public final class SomniumItems {
     public static Item SPECTRAL_GEAR;
     public static Item WAKEFULNESS_ESSENCE;
     public static Item WEAVER_SPINDLE;
-    public static Item MUSIC_DISC_INSOMNIA;
+    public static Item MUSIC_DISC_INSOMNIA, MUSIC_DISC_VIGIL, HOUR_THREAD_TEMPLATE;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
-    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE;
+    public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE, SAND_POUCH, ECHO_WATCH, WATCHMAKER_LENS, POCKET_MIRROR;
     public static DataComponentType<Integer> LOOSE_PAGE_NUMBER;
     public static SoundEvent HAND_BELL_RING;
 
@@ -85,9 +85,15 @@ public final class SomniumItems {
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
+        MUSIC_DISC_VIGIL = item(registrar, "music_disc_vigil", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("vigil"))));
+        HOUR_THREAD_TEMPLATE = item(registrar, "hour_thread_armor_trim_smithing_template", net.minecraft.world.item.SmithingTemplateItem::createArmorTrimTemplate, new Item.Properties().rarity(Rarity.EPIC));
         BOGEYMAN_HANGER = item(registrar, "bogeyman_hanger", BogeymanHanger::new, described("item.somnium.bogeyman_hanger", 2).durability(BogeymanHanger.USES).rarity(Rarity.EPIC));
         WINDING_KEY = item(registrar, "winding_key", dev.somnium.item.WindingKey::new, described("item.somnium.winding_key", 2).durability(dev.somnium.item.WindingKey.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
         SLUMBER_FEATHER = item(registrar, "slumber_feather", Item::new, new Item.Properties());
+        SAND_POUCH = item(registrar, "sand_pouch", dev.somnium.item.SandPouch::new, described("item.somnium.sand_pouch", 2).durability(dev.somnium.item.SandPouch.USES).rarity(Rarity.EPIC));
+        ECHO_WATCH = item(registrar, "echo_watch", dev.somnium.item.EchoWatch::new, described("item.somnium.echo_watch", 2).durability(dev.somnium.item.EchoWatch.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
+        POCKET_MIRROR = item(registrar, "pocket_mirror", dev.somnium.item.PocketMirror::new, described("item.somnium.pocket_mirror", 2).durability(dev.somnium.item.PocketMirror.USES).rarity(Rarity.EPIC).repairable(dev.somnium.item.OreGear.LUNARITE.ingot));
+        WATCHMAKER_LENS = item(registrar, "watchmaker_lens", Item::new, described("item.somnium.watchmaker_lens", 2).stacksTo(1).rarity(Rarity.EPIC));
         DREAM_JOURNAL = item(registrar, "dream_journal", dev.somnium.journal.JournalItem::new, described("item.somnium.dream_journal", 1).stacksTo(1));
         LOOSE_PAGE_NUMBER = registrar.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Somnium.id("loose_page"), () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.intRange(1, dev.somnium.journal.Journal.LOOSE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         LOOSE_PAGE = item(registrar, "loose_page", dev.somnium.journal.LoosePageItem::new, described("item.somnium.loose_page", 1));

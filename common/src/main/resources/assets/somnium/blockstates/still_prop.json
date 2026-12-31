@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,prop=pigeon": {
+      "model": "somnium:block/still_pigeon"
+    },
+    "facing=north,prop=coffee": {
+      "model": "somnium:block/false_coffee"
+    },
+    "facing=north,prop=steam": {
+      "model": "somnium:block/still_steam"
+    },
+    "facing=east,prop=pigeon": {
+      "model": "somnium:block/still_pigeon",
+      "y": 90
+    },
+    "facing=east,prop=coffee": {
+      "model": "somnium:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,prop=steam": {
+      "model": "somnium:block/still_steam",
+      "y": 90
+    },
+    "facing=south,prop=pigeon": {
+      "model": "somnium:block/still_pigeon",
+      "y": 180
+    },
+    "facing=south,prop=coffee": {
+      "model": "somnium:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,prop=steam": {
+      "model": "somnium:block/still_steam",
+      "y": 180
+    },
+    "facing=west,prop=pigeon": {
+      "model": "somnium:block/still_pigeon",
+      "y": 270
+    },
+    "facing=west,prop=coffee": {
+      "model": "somnium:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,prop=steam": {
+      "model": "somnium:block/still_steam",
+      "y": 270
+    }
+  }
+}

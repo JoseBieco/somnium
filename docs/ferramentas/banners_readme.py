@@ -183,9 +183,9 @@ def make_highlights_strip():
 
     cards = [
         ("4 BIOMES", "Dream & Nightmare realms\nwith original music", "astral_clock.png", (150, 190, 240)),
-        ("14 MOBS · 3 BOSSES", "Unique rules & dedicated\nper-player loot chests", "weaver_spindle.png", (166, 108, 224)),
-        ("17 STRUCTURES", "Towers, haunted manors,\ncrypts & secret clearings", "winding_key.png", (240, 196, 110)),
-        ("80+ BLOCKS · 25 GOALS", "Mounts, Dream Journal &\ntime-bending artifacts", "twilight_wings.png", (232, 138, 120)),
+        ("14 MOBS · 7 BOSSES", "Unique rules & dedicated\nper-player loot chests", "weaver_spindle.png", (166, 108, 224)),
+        ("20 STRUCTURES", "Towers, haunted manors,\ncrypts & secret clearings", "winding_key.png", (240, 196, 110)),
+        ("100+ BLOCKS · 31 GOALS", "Mounts, Dream Journal &\ntime-bending artifacts", "twilight_wings.png", (232, 138, 120)),
     ]
 
     gap = 18
@@ -243,7 +243,7 @@ def make_progression_path():
         ("2", "DREAM & LUNARITE", "Mine ore &\nbuild Bed", "lunarite_ingot.png", (160, 200, 245)),
         ("3", "NIGHTMARE", "Cross 600 blocks\nfor Umbrite", "umbrite_ingot.png", (195, 95, 130)),
         ("4", "WAKEFULNESS", "Smith endgame\nPlane gear", "wakefulness_crystal.png", (140, 125, 225)),
-        ("5", "3 BOSSES", "Waker, Bogeyman\n& Weaver", "dream_hourglass.png", (240, 196, 110)),
+        ("5", "4 BOSSES", "Waker, Sandman,\nBogeyman, Weaver", "dream_hourglass.png", (240, 196, 110)),
         ("6", "MASTER SKY", "Twilight Wings\n& Astral Clock", "twilight_wings.png", (235, 145, 115)),
     ]
 
@@ -288,13 +288,13 @@ def main():
         ("header-getting-started.png", "Getting Started", "Three nights awake · One clock · A new dimension", "awakening-portal.jpg", (150, 190, 240), "spectral_hand_bell.png", "astral_clock.png"),
         ("header-biomes.png", "Biomes", "From serene cloud islands to the Broken Clock Abyss", ("biome-spectral-lavender-fields.jpg", "biome-paralysis-forest.jpg"), (166, 118, 224), "slumber_feather.png", "spectral_gear.png"),
         ("header-creatures.png", "Creatures & Companions", "14 new mobs · Ridable Mist Ram · Shoulder Owl · Patched Bear", "companions.jpg", (150, 190, 240), "cloud_saddle.png", "patched_bear.png"),
-        ("header-structures.png", "Structures", "17 explorable landmarks · Towers, manors, crypts & mazes", ("structure-dawn-tower.jpg", "structure-wardrobe-manor.jpg"), (240, 196, 110), "winding_key.png", "bogeyman_hanger.png"),
-        ("header-bosses.png", "Bosses", "Three original encounters · Unique rules · Per-player loot", "nightmare-weaver-arena.jpg", (170, 96, 226), "weaver_spindle.png", "music_disc_insomnia.png"),
-        ("header-dream-journal.png", "The Dream Journal", "35 discoverable pages · 9 loose story pages · Zero spoilers", "dream-journal.jpg", (230, 192, 128), "dream_journal.png", "loose_page.png"),
+        ("header-structures.png", "Structures", "18 explorable landmarks · Towers, castles, manors & mazes", ("structure-dawn-tower.jpg", "structure-wardrobe-manor.jpg"), (240, 196, 110), "winding_key.png", "bogeyman_hanger.png"),
+        ("header-bosses.png", "Bosses", "Four original encounters · Unique rules · Per-player loot", "nightmare-weaver-arena.jpg", (170, 96, 226), "weaver_spindle.png", "music_disc_insomnia.png"),
+        ("header-dream-journal.png", "The Dream Journal", "37 discoverable pages · 9 loose story pages · Zero spoilers", "dream-journal.jpg", (230, 192, 128), "dream_journal.png", "loose_page.png"),
         ("header-items.png", "Items, Gear & Recipes", "Lunarite · Umbrite · Wakefulness · Time-bending artifacts", "gear.png", (150, 190, 240), "wakefulness_sword.png", "twilight_wings.png"),
         ("header-enchantments.png", "Enchantments", "4 treasure enchantments found only in the Insomnia Plane", "structure-inverted-pendulum-tower.jpg", (175, 115, 235), "wakefulness_helmet.png", "wakefulness_boots.png"),
-        ("header-blocks.png", "Blocks & Furniture", "Over 80 building blocks · Functional decor · Interactive plushes", "blocks-manor-tower.png", (240, 196, 110), "dream_door.png", "spectral_gear.png"),
-        ("header-advancements.png", "Advancements", "25 milestones guiding your journey across the Plane", "structure-broken-dial.jpg", (240, 196, 110), "return_pendulum.png", "dream_hourglass.png"),
+        ("header-blocks.png", "Blocks & Furniture", "Over 90 building blocks · Functional decor · Interactive plushes", "blocks-manor-tower.png", (240, 196, 110), "dream_door.png", "spectral_gear.png"),
+        ("header-advancements.png", "Advancements", "31 milestones guiding your journey across the Plane", "structure-broken-dial.jpg", (240, 196, 110), "return_pendulum.png", "dream_hourglass.png"),
         ("header-installing.png", "Installing & FAQ", "Fabric 26.4.1 · Client & Server · Compatibility", "biome-cloudgrove.jpg", (150, 190, 240), "lunarite_pickaxe.png", "umbrite_pickaxe.png"),
     ]
     for args in headers:

@@ -1700,6 +1700,782 @@ def travel_arrive(rng, i):
     return room(out, 2.2, .4, 5000)
 
 
+# ---- João Pestana: areia, latão e uma voz de boca fechada que nunca grita.
+
+def pour(rng, seconds, low=2200, high=8000):
+    """Areia que escorre: um chiado feito de grãos."""
+    out = noise(rng, seconds, low, high) * .5
+    for at in rng.uniform(0, seconds * .95, int(seconds * 70)): put(out, at, noise(rng, .012, low, high) * np.exp(-times(.012) * 300), rng.uniform(.3, 1.4))
+    return out[:int(seconds * RATE)]
+
+
+def hum(notes, rng, low=0):
+    """A voz dele: (nota, segundos), de boca fechada, escorregando de uma para a outra."""
+    seconds = sum(n[1] for n in notes)
+    points, at = [], 0
+    for note, long in notes:
+        points += [(at + long * .12, freq(note + low)), (at + long * .9, freq(note + low))]
+        at += long
+    hz = glide([(0, points[0][1])] + points + [(seconds, points[-1][1])], seconds)
+    t = times(seconds)[:len(hz)]
+    hz = hz[:len(t)] * (1 + .008 * np.sin(2 * np.pi * 4.8 * t))
+    return band(osc(hz, ((1, 1), (2, .45), (3, .2), (4, .1), (5, .05))), 70, 900) + noise(rng, seconds, 300, 1400)[:len(t)] * .05
+
+
+@sound('entity/sandman/snore1', 'entity/sandman/snore2')
+def sandman_snore(rng, i):
+    out = silence(3.2)
+    t = times(1.3)
+    put(out, 0, shaped(noise(rng, 1.3, 90, 700) * (.55 + .45 * np.sin(2 * np.pi * (21 - 2 * i) * t)), .5), .8)
+    put(out, 1.6, swell(hum(((57 - i, .6), (50 - i, .7)), rng)), .35)
+    put(out, 1.7, shaped(pour(rng, 1.2), .3), .12)
+    return room(out, 1.2, .2, 3200)
+
+
+@sound('entity/sandman/wake')
+def sandman_wake(rng, i):
+    """Um bocejo ao contrário: resmungo que sobe, e a areia cai do chapéu."""
+    out = silence(3)
+    put(out, 0, swell(hum(((45, .5), (52, .5), (57, .7)), rng)), .8)
+    put(out, .5, shaped(pour(rng, 1.8), .15), .35)
+    for k, n in enumerate((57, 64, 69)): put(out, 1.2 + .16 * k, struck(freq(n), BOX, 1.4, soft=.004), .4)
+    return room(out, 1.6, .3, 4200)
+
+
+@sound('entity/sandman/yawn')
+def sandman_yawn(rng, i):
+    out = silence(4)
+    put(out, 0, swell(hum(((52, .5), (64, .8), (45, 1.5)), rng), .7), .9)
+    put(out, .3, swell(noise(rng, 2, 300, 1800)), .2)
+    put(out, 2.6, shaped(pour(rng, 1.2), .1), .3)
+    return room(out, 1.8, .3, 3600)
+
+
+@sound('entity/sandman/nap')
+def sandman_nap(rng, i):
+    """Quem cai é você: três sininhos que descem e um fôlego."""
+    out = silence(2.6)
+    for k, n in enumerate((81, 76, 69)): put(out, .2 * k, struck(freq(n), BOX, 1.5, soft=.006), .6)
+    put(out, .4, swell(noise(rng, 1.6, 200, 1200)), .3)
+    return room(out, 2, .4, 3600)
+
+
+@sound('block/plush/sandman')
+def plush_sandman(rng, i):
+    out = silence(1.5)
+    put(out, 0, swell(hum(((69, .2), (76, .3), (62, .7)), rng), .6), .7)
+    put(out, .9, shaped(pour(rng, .5), .1), .3)
+    return toy(rng, out, high=700, low=420)
+
+
+@sound('block/plush/watchmaker')
+def plush_watchmaker(rng, i):
+    """Corda que gira, e a pergunta das horas em duas notas."""
+    out = silence(1.6)
+    for k in range(5): put(out, .06 * k, struck(900 + 60 * k, WOOD, .06, rng), .3)
+    for k, note in enumerate((74, 81)): put(out, .42 + .34 * k, struck(freq(note), BOX, .9), .7)
+    return toy(rng, out, high=700, low=420)
+
+
+@sound('block/plush/double')
+def plush_double(rng, i):
+    """Duas notas, e as mesmas de trás para diante."""
+    out = silence(1.6)
+    for k, note in enumerate((79, 84, 84, 79)): put(out, .2 * k + (.12 if k > 1 else 0), struck(freq(note), BOX, .8), .7 if k < 2 else .45)
+    return toy(rng, out, high=700, low=420)
+
+
+@sound('item/pocket_mirror/use')
+def pocket_mirror_use(rng, i):
+    """A tampa se abre, um brilho ao contrário e o vidro que responde."""
+    out = silence(1.8)
+    put(out, 0, struck(1500, WOOD, .06, rng), .3)
+    put(out, .05, backwards(struck(freq(88), GLASS, .5, rng)), .5)
+    for k, note in enumerate((88, 83, 91)): put(out, .55 + .09 * k, struck(freq(note), GLASS, 1, rng), .55 - .1 * k)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('block/sand_pail/open')
+def sand_pail_open(rng, i):
+    """Plástico oco que tomba e a areia que escorre."""
+    out = silence(2)
+    for k, gain in ((0, 1), (.22, .5), (.36, .25)): put(out, k, struck(240, ((1, 1, 16), (2.3, .5, 22)), .3, rng), .7 * gain)
+    put(out, .1, shaped(pour(rng, 1.4), .15), .5)
+    for k, n in enumerate((76, 81, 84)): put(out, .5 + .1 * k, struck(freq(n), BOX, 1.1, soft=.002), .4)
+    return room(out, 1.2, .25, 5200)
+
+
+@sound('entity/sandman/scoop')
+def sandman_scoop(rng, i): return shaped(pour(rng, .7, 1400, 6000), .4)
+
+
+@sound('entity/sandman/throw')
+def sandman_throw(rng, i):
+    out = silence(1.2)
+    put(out, 0, whoosh(rng, .4, 300, 2600, .35), .8)
+    put(out, .1, shaped(pour(rng, .9), .06, 2), .8)
+    return out
+
+
+@sound('entity/sandman/draw')
+def sandman_draw(rng, i):
+    """O guarda-chuva fecha num estalo e recua."""
+    out = silence(1)
+    put(out, 0, shaped(noise(rng, .25, 200, 2600), .1), .6)
+    put(out, .2, struck(740, METAL, .3, rng), .5)
+    put(out, .3, whoosh(rng, .6, 700, 250, .6), .5)
+    return out
+
+
+@sound('entity/sandman/thrust')
+def sandman_thrust(rng, i):
+    out = silence(.9)
+    put(out, 0, whoosh(rng, .28, 500, 3800, .3), 1)
+    put(out, .06, struck(190, WOOD, .3, rng), .6)
+    return out
+
+
+@sound('entity/sandman/open')
+def sandman_open(rng, i):
+    """Fecha, espera e se abre de uma vez: o pano enche."""
+    out = silence(1.7)
+    put(out, 0, struck(620, METAL, .2, rng), .3)
+    put(out, .75, shaped(noise(rng, .5, 90, 1500), .03, 3), 1)
+    put(out, .75, struck(95, ((1, 1, 9), (1.7, .4, 14)), .5), .8)
+    put(out, .8, ratchet(rng, 5, .03, .05, 1500), .3)
+    return out
+
+
+@sound('entity/sandman/spin1', 'entity/sandman/spin2')
+def sandman_spin(rng, i): return whoosh(rng, .5, 260 + 60 * i, 900 + 120 * i, .5)
+
+
+@sound('entity/sandman/block1', 'entity/sandman/block2')
+def sandman_block(rng, i):
+    """Golpe no pano esticado: não entra."""
+    out = silence(.6)
+    put(out, 0, struck(150 + 25 * i, ((1, 1, 14), (1.5, .6, 20), (2.3, .3, 26)), .4), 1)
+    put(out, 0, struck(1300, METAL, .15, rng), .25)
+    return out
+
+
+@sound('entity/sandman/tear')
+def sandman_tear(rng, i):
+    out = silence(1.3)
+    for k in range(26): put(out, .018 * k + rng.uniform(0, .008), noise(rng, .02, 700, 6000) * np.exp(-times(.02) * 160), .5 + .02 * k)
+    put(out, .5, swell(hum(((62, .15), (55, .5)), rng)), .7)
+    return room(out, .9, .15, 4000)
+
+
+@sound('entity/sandman/pat')
+def sandman_pat(rng, i):
+    """Três tapinhas no balde de cabeça para baixo."""
+    out = silence(1.5)
+    for k in range(3): put(out, .3 * k, struck(170 + 15 * k, ((1, 1, 16), (2.1, .5, 22)), .3), .8); put(out, .3 * k, shaped(pour(rng, .2), .05), .3)
+    return out
+
+
+@sound('entity/sandman/sprout1', 'entity/sandman/sprout2')
+def sandman_sprout(rng, i):
+    out = silence(1)
+    put(out, 0, shaped(noise(rng, .6, 60, 500), .05, 2), .9)
+    put(out, 0, shaped(pour(rng, .8), .1), .6)
+    put(out, .05, struck(82 - 8 * i, ((1, 1, 8), (1.5, .4, 12)), .5), .8)
+    return out
+
+
+@sound('entity/sandman/tide')
+def sandman_tide(rng, i):
+    """A duna se junta de longe: cresce até a hora de vir."""
+    t = times(2.6)
+    out = noise(rng, 2.6, 50, 420) * (t / 2.6) ** 1.6 + pour(rng, 2.6) * .35 * (t / 2.6) ** 2
+    return room(fade(out, .1, .12), 1, .2, 3000)
+
+
+@sound('entity/sandman/wave1', 'entity/sandman/wave2')
+def sandman_wave(rng, i): return swell(noise(rng, 1.1, 60 + 15 * i, 700)) + swell(pour(rng, 1.1)) * .5
+
+
+@sound('entity/sandman/stir')
+def sandman_stir(rng, i): return shaped(pour(rng, 1.4, 900, 5000) * (.6 + .4 * np.sin(2 * np.pi * 2.5 * times(1.4))), .5)
+
+
+@sound('entity/sandman/whirl')
+def sandman_whirl(rng, i):
+    t = times(3)
+    out = pour(rng, 3, 500, 4500) * (.6 + .4 * np.sin(2 * np.pi * 1.8 * t)) + noise(rng, 3, 50, 260) * .9
+    return fade(out * np.minimum(1, t / .2), .05, .6)
+
+
+@sound('entity/sandman/count')
+def sandman_count(rng, i):
+    """Conta carneirinhos: cinco notas iguais, de boca fechada, e a última cai."""
+    out = silence(1.9)
+    for k, n in enumerate((57, 57, 57, 57, 52)): put(out, .26 * k, swell(hum(((n, .22),), rng)), .9)
+    return room(out, 1, .2, 3400)
+
+
+@sound('entity/sand_sheep/bleat1', 'entity/sand_sheep/bleat2')
+def sheep_bleat(rng, i):
+    """Balido de areia: tremido, com chiado de grãos no lugar da garganta."""
+    out = silence(1.3)
+    for k in range(2):
+        t = times(.55)
+        hz = np.full(len(t), freq(62 - 3 * i - 4 * k)) * (1 - .12 * t)
+        put(out, .22 * k, shaped((band(osc(hz, SAW), 300, 2400) * .6 + pour(rng, .55) * .5) * (.6 + .4 * np.sin(2 * np.pi * 13 * t)), .12), .8 - .2 * k)
+    return room(out, .8, .15, 3800)
+
+
+CRADLE = ((69, .5), (72, .25), (71, .25), (69, .5), (64, .5))
+
+
+@sound('entity/sandman/hum')
+def sandman_hum(rng, i):
+    """Senta, limpa a garganta e dá o tom."""
+    out = silence(2)
+    put(out, 0, shaped(noise(rng, .2, 120, 700), .2), .5)
+    put(out, .5, swell(hum(((52, 1.2),), rng)), .8)
+    return room(out, 1.4, .3, 3200)
+
+
+@sound('entity/sandman/sing1', 'entity/sandman/sing2')
+def sandman_sing(rng, i):
+    line = CRADLE if i == 0 else tuple((n - 2, s) for n, s in CRADLE)
+    out = silence(3.2)
+    put(out, 0, hum(line, rng, -12), .9)
+    at = 0
+    for n, s in line: put(out, at, struck(freq(n + 12), BOX, 1.2, soft=.01), .22); at += s
+    return room(fade(out, .06, .3), 1.8, .35, 3400)
+
+
+@sound('entity/sandman/hush')
+def sandman_hush(rng, i):
+    """A cantiga engasga."""
+    out = silence(1)
+    put(out, 0, hum(((57, .12), (66, .1), (50, .4)), rng), .9)
+    put(out, .1, struck(420, WOOD, .2, rng), .5)
+    return out
+
+
+@sound('entity/sandman/stun')
+def sandman_stun(rng, i):
+    out = silence(1.8)
+    for k in range(6): put(out, .16 * k, struck(freq(76 + (k % 3) * 3), BOX, .5, soft=.003), .5 - .05 * k)
+    put(out, .1, swell(hum(((55, .5), (48, .7)), rng)), .6)
+    return room(out, 1, .2, 4000)
+
+
+@sound('entity/sandman/shovel')
+def sandman_shovel(rng, i):
+    out = silence(2.1)
+    for k in range(3): put(out, .62 * k, shaped(pour(rng, .5, 700, 5000), .15), .9); put(out, .62 * k, struck(480, METAL, .2, rng), .3)
+    return out
+
+
+@sound('entity/sandman/bury')
+def sandman_bury(rng, i):
+    out = silence(1.8)
+    put(out, 0, shaped(noise(rng, 1.2, 45, 380), .04, 1.6), 1)
+    put(out, 0, shaped(pour(rng, 1.5), .08), .6)
+    return room(out, 1.1, .2, 2800)
+
+
+@sound('entity/sandman/hurt1', 'entity/sandman/hurt2')
+def sandman_hurt(rng, i):
+    out = silence(.7)
+    put(out, 0, swell(hum(((60 - 3 * i, .1), (53 - 3 * i, .3)), rng)), .9)
+    put(out, 0, shaped(pour(rng, .4), .04, 2), .5)
+    return out
+
+
+@sound('block/sand_hub/turn')
+def hub_turn(rng, i):
+    """A Ampulheta vira no eixo, e a areia começa a correr."""
+    out = silence(1.9)
+    put(out, 0, ratchet(rng, 5, .05, .07, 1000), .5)
+    put(out, .35, brass(freq(62), .9), .5)
+    put(out, .4, shaped(pour(rng, 1.4), .1), .4)
+    return room(out, 1, .2, 4200)
+
+
+@sound('block/sand_fountain/wash')
+def fountain_wash(rng, i):
+    out = silence(1.3)
+    for at in np.sort(rng.uniform(0, .8, 16)): put(out, at, shaped(osc(glide(((0, rng.uniform(500, 900)), (.09, rng.uniform(1200, 2200))), .09), ((1, 1),)), .1), rng.uniform(.3, .8))
+    put(out, 0, shaped(noise(rng, .8, 500, 4000), .1), .5)
+    return out
+
+
+@sound('block/sand_fountain/dig1', 'block/sand_fountain/dig2')
+def fountain_dig(rng, i): return shaped(pour(rng, .32, 700 + 200 * i, 5000), .15)
+
+
+# ---- Relojoeiro Cego: oficina. Latão, corda e o silêncio entre dois tiques.
+
+@sound('block/watch_hub/wind')
+def watch_wind(rng, i): return room(ratchet(rng, 9, .09, .06, 1900), .5, .15, 5000)
+
+
+@sound('entity/watchmaker/tinker1', 'entity/watchmaker/tinker2', 'entity/watchmaker/tinker3')
+def watchmaker_tinker(rng, i):
+    out = silence(.9)
+    for k in range(3): put(out, .16 * k + rng.uniform(0, .03), struck((2300, 1900, 2600)[(k + i) % 3], METAL, .2, rng), .3 + .1 * k)
+    return room(out, .6, .15, 6000)
+
+
+@sound('entity/watchmaker/wake')
+def watchmaker_wake(rng, i):
+    """A bancada se ergue: madeira, ferramentas que caem e a lâmpada que range."""
+    out = silence(2.4)
+    put(out, 0, hinge(rng, [(0, 180), (1, 300)], .8), .6)
+    for k in range(9): put(out, .3 + rng.uniform(0, .9), struck(rng.uniform(900, 2800), METAL, .4, rng), rng.uniform(.2, .5))
+    put(out, 1.1, struck(72, ((1, 1, 7), (1.6, .5, 11)), .8), 1)
+    return room(out, 1.4, .25, 4500)
+
+
+@sound('entity/watchmaker/lens')
+def watchmaker_lens(rng, i):
+    out = silence(.6)
+    put(out, 0, ratchet(rng, 5, .035, .05, 2400), .7)
+    put(out, .22, struck(2900, METAL, .3, rng), .6)
+    return out
+
+
+@sound('entity/watchmaker/reach')
+def watchmaker_reach(rng, i):
+    """A corrente desce correndo."""
+    out = silence(1.5)
+    for k in range(22): put(out, .05 * k, struck(rng.uniform(700, 1100) * (1 + k * .02), METAL, .12, rng), .3 + .015 * k)
+    put(out, 0, whoosh(rng, 1.2, 200, 900, .9), .5)
+    return room(out, 1, .2, 5000)
+
+
+@sound('entity/watchmaker/snap')
+def watchmaker_snap(rng, i):
+    out = silence(1)
+    put(out, 0, struck(430, METAL, .7, rng), 1)
+    put(out, 0, struck(88, ((1, 1, 9), (1.7, .5, 15)), .5), 1)
+    put(out, .03, struck(1500, METAL, .4, rng), .5)
+    return room(out, .8, .18, 5500)
+
+
+@sound('entity/watchmaker/lift')
+def watchmaker_lift(rng, i):
+    out = silence(.9)
+    put(out, 0, ratchet(rng, 6, .07, .04, 1200), .6)
+    put(out, .1, whoosh(rng, .6, 180, 800, .8), .8)
+    return out
+
+
+@sound('entity/watchmaker/strike1', 'entity/watchmaker/strike2')
+def watchmaker_strike(rng, i):
+    out = silence(1.1)
+    put(out, 0, struck(66 + 6 * i, ((1, 1, 9), (1.6, .5, 14)), .6), 1.2)
+    put(out, 0, struck(820 + 90 * i, METAL, .7, rng), .7)
+    return room(out, 1, .22, 5000)
+
+
+@sound('entity/watchmaker/coil')
+def watchmaker_coil(rng, i):
+    """Dá corda numa mola que não queria mais."""
+    out = silence(1.7)
+    put(out, 0, ratchet(rng, 14, .12, .04, 1500), .7)
+    put(out, .3, spring(1.1, 200, 620, 9), .5)
+    return out
+
+
+@sound('entity/watchmaker/boing1', 'entity/watchmaker/boing2')
+def watchmaker_boing(rng, i): return spring(1.0, 320 + 60 * i, 130 + 20 * i, 17)
+
+
+@sound('entity/watchmaker/crank')
+def watchmaker_crank(rng, i):
+    """A manivela e um peso enorme que desce."""
+    out = silence(2.3)
+    put(out, 0, ratchet(rng, 16, .13, .1, 700), .7)
+    put(out, .2, grind(rng, 1.6, 10, 26, 130), .5)
+    put(out, 1.9, struck(58, ((1, 1, 6), (1.6, .5, 10)), .4), 1)
+    return room(out, 1.2, .25, 3500)
+
+
+@sound('entity/watchmaker/swoosh1', 'entity/watchmaker/swoosh2')
+def watchmaker_swoosh(rng, i): return whoosh(rng, 1.2, 70 + 15 * i, 520 + 60 * i, .5) + swell(noise(rng, 1.2, 40, 160)) * .6
+
+
+@sound('entity/watchmaker/light')
+def watchmaker_light(rng, i):
+    """O vitral acende fatia por fatia."""
+    out = silence(2.4)
+    for k, note in enumerate((62, 65, 69, 74, 77, 81)): put(out, .11 * k, struck(freq(note + 12), BOX, 1.6), .5)
+    put(out, 0, swell(noise(rng, 2, 3000, 9000)), .08)
+    return room(out, 1.6, .3, 7000)
+
+
+@sound('entity/watchmaker/shatter')
+def watchmaker_shatter(rng, i):
+    out = silence(1.9)
+    put(out, 0, noise(rng, .12, 1500, 11000) * np.exp(-times(.12) * 30), .9)
+    for k in range(34): put(out, rng.exponential(.22), struck(rng.uniform(2200, 6500), METAL, .3, rng), rng.uniform(.1, .4))
+    return room(out[:int(1.9 * RATE)], 1.1, .2, 9000)
+
+
+@sound('entity/watchmaker/tick')
+def watchmaker_tick(rng, i): return room(brass(1450, .6, .002) + np.pad(struck(3100, METAL, .1, rng), (0, int(.6 * RATE)))[:int(.6 * RATE)], .9, .25, 6000)
+
+
+@sound('entity/watchmaker/tock')
+def watchmaker_tock(rng, i): return room(brass(980, .6, .002) + np.pad(struck(520, WOOD, .15, rng), (0, int(.6 * RATE)))[:int(.6 * RATE)], .9, .25, 5000)
+
+
+@sound('entity/watchmaker/freeze')
+def watchmaker_freeze(rng, i):
+    """Tudo para: um golpe seco e um agudo que fica no ar."""
+    out = silence(1.5)
+    put(out, 0, struck(120, ((1, 1, 16), (2.2, .5, 22)), .3), 1.2)
+    t = times(1.3)
+    put(out, .02, (np.sin(2 * np.pi * 2093 * t) + .6 * np.sin(2 * np.pi * 2217 * t)) * np.exp(-t * 2.2) * np.minimum(1, t / .01), .35)
+    return out
+
+
+@sound('entity/watchmaker/drawer')
+def watchmaker_drawer(rng, i):
+    out = silence(1.4)
+    put(out, 0, grind(rng, .5, 30, 50, 380), .5)
+    put(out, .5, struck(240, WOOD, .3, rng), .9)
+    for k in range(8): put(out, .55 + rng.uniform(0, .5), brass(rng.uniform(1200, 2600), .3), .25)
+    return out
+
+
+@sound('entity/watchmaker/kick1', 'entity/watchmaker/kick2')
+def watchmaker_kick(rng, i): return brass(900 + 150 * i, .5, .002) + np.pad(struck(190, WOOD, .2, rng), (0, int(.5 * RATE)))[:int(.5 * RATE)]
+
+
+@sound('entity/watchmaker/burst1', 'entity/watchmaker/burst2')
+def watchmaker_burst(rng, i):
+    out = silence(1.1)
+    put(out, 0, struck(90 + 12 * i, ((1, 1, 10), (1.7, .5, 16)), .4), 1)
+    put(out, 0, spring(.8, 700, 200, 21), .5)
+    for k in range(7): put(out, .03 + rng.exponential(.12), struck(rng.uniform(1300, 3600), METAL, .3, rng), .3)
+    return out[:int(1.1 * RATE)]
+
+
+@sound('entity/watchmaker/rise')
+def watchmaker_rise(rng, i):
+    """Seis segundos de aviso: o mecanismo se apressa para trás, cada vez mais agudo."""
+    out, at = silence(6.2), 0
+    while at < 5.9:
+        x = at / 5.9
+        put(out, at, struck(700 * 2 ** (1.3 * x), METAL, .12, rng), .25 + .5 * x)
+        put(out, at, struck(300 * 2 ** (1.3 * x), WOOD, .1, rng), .3)
+        at += .24 * (1 - .75 * x)
+    t = times(6)
+    put(out, 0, osc(glide([(0, 70), (1, 220)], 6), ((1, 1), (2, .5), (3, .3))) * (t[:int(6 * RATE)] / 6) ** 2, .4)
+    return room(out, 1, .2, 5000)
+
+
+@sound('entity/watchmaker/turn')
+def watchmaker_turn(rng, i):
+    """O tempo volta: um sino tocado ao contrário."""
+    bell = sum(brass(hz, 1.9) for hz in (294, 440, 587))[::-1]
+    out = silence(3)
+    put(out, 0, bell, .8)
+    put(out, 0, whoosh(rng, 1.8, 200, 4500, .95), .6)
+    put(out, 1.9, struck(52, ((1, 1, 5), (1.7, .5, 9)), .9), 1.2)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('entity/watchmaker/jam')
+def watchmaker_jam(rng, i):
+    """Dentes que mordem no lugar errado, e tudo cai."""
+    out = silence(2)
+    put(out, 0, grind(rng, .7, 60, 12, 260), .9)
+    put(out, .7, struck(330, METAL, .8, rng), 1)
+    put(out, .72, struck(70, ((1, 1, 7), (1.6, .5, 12)), .7), 1)
+    put(out, .9, ratchet(rng, 8, .04, .13, 1300), .4)
+    return room(out, 1, .2, 4500)
+
+
+@sound('entity/watchmaker/stun')
+def watchmaker_stun(rng, i):
+    out = silence(1.6)
+    put(out, 0, spring(1.3, 420, 160, 7), .6)
+    for k in range(4): put(out, .28 * k, brass(1300 - 110 * k, .4), .35)
+    return out
+
+
+@sound('entity/watchmaker/hurt1', 'entity/watchmaker/hurt2')
+def watchmaker_hurt(rng, i):
+    out = silence(.6)
+    put(out, 0, struck(210 + 30 * i, WOOD, .3, rng), 1)
+    put(out, .01, struck(1100 + 260 * i, METAL, .35, rng), .4)
+    return out
+
+
+@sound('entity/watchmaker/ask')
+def watchmaker_ask(rng, i):
+    """Pergunta as horas: duas badaladas que sobem, e uma que fica sem resposta."""
+    out = silence(3.6)
+    for k, note in enumerate((62, 69, 73)): put(out, .7 * k, struck(freq(note), BOX, 2.4), .7)
+    return room(out, 2, .35, 5000)
+
+
+@sound('entity/master_gear/hit1', 'entity/master_gear/hit2')
+def gear_hit(rng, i): return room(brass(620 + 90 * i, .7, .002), .6, .15, 6000)
+
+
+@sound('entity/master_gear/break')
+def gear_break(rng, i):
+    out = silence(1.5)
+    put(out, 0, struck(260, METAL, 1, rng), 1)
+    put(out, 0, struck(80, ((1, 1, 8), (1.6, .5, 13)), .6), 1)
+    for k in range(9): put(out, .05 + rng.exponential(.2), struck(rng.uniform(900, 2600), METAL, .3, rng), .35)
+    return room(out[:int(1.5 * RATE)], .9, .2, 5500)
+
+
+# ---- O Duplo: vidro. O que ele faz soa como o do jogador, ouvido do outro lado de uma vidraça.
+
+GLASS = ((1, 1, 5), (2.76, .6, 8), (5.4, .4, 12), (8.93, .2, 18))
+
+
+def shards(rng, seconds, count, low=2200, high=7000, spread=.18):
+    """Vidro que se parte: um estalo e cacos que caem."""
+    out = silence(seconds)
+    put(out, 0, noise(rng, .1, 1800, 11000) * np.exp(-times(.1) * 40), .8)
+    for _ in range(count): put(out, rng.exponential(spread), struck(rng.uniform(low, high), GLASS, .35, rng), rng.uniform(.1, .4))
+    return out[:int(seconds * RATE)]
+
+
+def rubbed(points, seconds, speed=6):
+    """Dedo molhado na borda de um copo."""
+    t = times(seconds)
+    return osc(glide(points, seconds)[:len(t)], ((1, 1), (2, .12), (3, .05))) * (1 + .25 * np.sin(2 * np.pi * speed * t)) * np.minimum(1, t / .15) * np.minimum(1, (seconds - t) / .2)
+
+
+def backwards(wave): return wave[::-1].copy()
+
+
+@sound('block/mirror_hub/touch')
+def mirror_touch(rng, i):
+    out = silence(1.8)
+    put(out, 0, struck(880, GLASS, 1.4, rng), .5)
+    put(out, .35, rubbed([(0, 880), (1, 830)], 1.3), .4)
+    return room(out, 1.4, .3, 6000)
+
+
+@sound('entity/mirror_furniture/fall1', 'entity/mirror_furniture/fall2')
+def furniture_fall(rng, i):
+    out = silence(1.2)
+    for at, gain in ((.1, .6), (.3, 1), (.42, .5)): put(out, at, struck(150 + 30 * i + rng.uniform(-15, 15), WOOD, .35, rng), gain)
+    put(out, .3, struck(74, ((1, 1, 10), (1.6, .5, 15)), .4), 1)
+    put(out, .32, shards(rng, .8, 8), .4)
+    return room(out, .8, .18, 5000)
+
+
+@sound('entity/mirror_furniture/crack')
+def furniture_crack(rng, i):
+    out = silence(1.6)
+    for k in range(5): put(out, .05 * k + rng.uniform(0, .04), crack(rng, rng.uniform(260, 480)), .7)
+    put(out, .2, whoosh(rng, 1.2, 500, 60, .3), .8)
+    return room(out, 1.2, .25, 3500)
+
+
+D = 'entity/the_double/'
+
+
+@sound(D + 'wake')
+def double_wake(rng, i):
+    """O reflexo respira sozinho pela primeira vez."""
+    out = silence(3)
+    put(out, 0, rubbed([(0, 220), (.6, 233), (1, 311)], 2.4, 3), .5)
+    put(out, .2, swell(noise(rng, 1.6, 400, 2200)), .35)
+    put(out, 1.7, struck(65, ((1, 1, 5), (1.6, .5, 9)), .9), 1)
+    put(out, 1.7, struck(622, GLASS, 1.2, rng), .5)
+    return room(out, 1.8, .3, 5000)
+
+
+@sound(D + 'furnish')
+def double_furnish(rng, i):
+    """Móveis arrastados onde não há nada."""
+    out = silence(1.6)
+    put(out, 0, grind(rng, .7, 26, 40, 210), .6)
+    put(out, .5, grind(rng, .6, 30, 22, 160), .5)
+    put(out, .9, backwards(struck(740, GLASS, .6, rng)), .35)
+    return room(out, 1.2, .3, 3500)
+
+
+@sound(D + 'stumble')
+def double_stumble(rng, i):
+    out = silence(1.2)
+    put(out, 0, struck(110, WOOD, .3, rng), 1)
+    put(out, .05, shards(rng, 1, 14), .8)
+    put(out, .02, struck(932, GLASS, .9, rng), .5)
+    return room(out, .9, .2, 7000)
+
+
+@sound(D + 'hint')
+def double_hint(rng, i):
+    out = silence(1.6)
+    for k, note in enumerate((76, 79, 83)): put(out, .16 * k, struck(freq(note + 12), GLASS, 1, rng), .5)
+    return room(out, 1.4, .35, 8000)
+
+
+@sound(D + 'break')
+def double_break(rng, i):
+    """A moldura inteira cede."""
+    out = silence(2.8)
+    put(out, 0, shards(rng, 2.6, 60, 1500, 7500, .35), 1)
+    put(out, 0, struck(58, ((1, 1, 6), (1.6, .5, 10)), .8), 1.2)
+    put(out, .02, struck(415, GLASS, 1.8, rng), .6)
+    return room(out, 1.6, .25, 8000)
+
+
+@sound(D + 'return')
+def double_return(rng, i):
+    """A Quebra ao contrário: os cacos voltam para o lugar."""
+    out = silence(1.7)
+    put(out, 0, backwards(shards(rng, 1.4, 34, 1500, 6500, .3)), .9)
+    put(out, 1.35, struck(830, GLASS, .3, rng), .6)
+    return room(out, 1, .2, 7000)
+
+
+@sound(D + 'swap_warning')
+def double_swap_warning(rng, i):
+    """Dois tons que se aproximam, até quase virarem um."""
+    out = silence(2.3)
+    put(out, 0, rubbed([(0, 330), (1, 458)], 2.1, 5), .4)
+    put(out, 0, rubbed([(0, 660), (1, 470)], 2.1, 7), .4)
+    for k in range(4): put(out, .5 * k, struck(66, ((1, 1, 9), (1.6, .4, 14)), .4), .5 + .15 * k)
+    return room(out, 1.2, .25, 5000)
+
+
+@sound(D + 'swap')
+def double_swap(rng, i):
+    out = silence(1.6)
+    put(out, 0, whoosh(rng, .6, 200, 2400, .5), 1)
+    put(out, .3, struck(466, GLASS, 1.2, rng), .7)
+    put(out, .3, struck(62, ((1, 1, 8), (1.6, .5, 12)), .5), 1)
+    return room(out, 1.2, .25, 6000)
+
+
+@sound(D + 'reach')
+def double_reach(rng, i):
+    """Vidro que se estica como pele."""
+    out = silence(1.2)
+    put(out, 0, rubbed([(0, 260), (1, 620)], 1, 11), .5)
+    put(out, 0, swell(noise(rng, 1, 1500, 5000)), .25)
+    return out
+
+
+@sound(D + 'grab')
+def double_grab(rng, i):
+    out = silence(.8)
+    put(out, 0, whoosh(rng, .25, 300, 2000, .4), .9)
+    put(out, .06, struck(95, ((1, 1, 12), (1.7, .5, 17)), .4), 1.1)
+    put(out, .07, struck(1240, GLASS, .5, rng), .5)
+    return room(out, .7, .18, 6000)
+
+
+@sound(D + 'crack')
+def double_crack(rng, i):
+    """A moldura racha devagar: o aviso dos Estilhaços."""
+    out, at = silence(1.4), 0
+    while at < 1.15:
+        put(out, at, struck(rng.uniform(1600, 4200), GLASS, .12, rng), .3 + .5 * at)
+        at += .16 * (1 - .7 * at / 1.15)
+    return room(out, .7, .15, 8000)
+
+
+@sound(D + 'shards')
+def double_shards(rng, i):
+    out = silence(1.2)
+    put(out, 0, whoosh(rng, .5, 700, 5000, .3), 1)
+    put(out, 0, shards(rng, 1.1, 18, 2600, 7500, .12), .7)
+    return out
+
+
+@sound(D + 'ready')
+def double_ready(rng, i):
+    """Uma lâmina que sai de uma bainha que não existe."""
+    out = silence(1.1)
+    put(out, 0, rubbed([(0, 1100), (1, 2300)], .8, 0), .3)
+    put(out, 0, whoosh(rng, .7, 1200, 5200, .8), .7)
+    put(out, .7, struck(1900, GLASS, .4, rng), .4)
+    return out
+
+
+@sound(D + 'charge')
+def double_charge(rng, i): return whoosh(rng, .7, 160, 1900, .35) + np.pad(struck(82, ((1, 1, 11), (1.7, .5, 16)), .4), (0, int(.7 * RATE)))[:int(.7 * RATE)] * .8
+
+
+@sound(D + 'guard')
+def double_guard(rng, i):
+    out = silence(1.2)
+    for k in range(3): put(out, .1 * k, struck((622, 740, 932)[k], GLASS, .9, rng), .5)
+    return room(out, .8, .2, 6000)
+
+
+@sound(D + 'parry1', D + 'parry2')
+def double_parry(rng, i):
+    out = silence(1)
+    put(out, 0, struck(1320 + 160 * i, GLASS, .9, rng), 1)
+    put(out, 0, struck(2100 + 210 * i, METAL, .5, rng), .5)
+    return room(out, .8, .2, 8000)
+
+
+@sound(D + 'draw')
+def double_draw(rng, i):
+    out = silence(1.1)
+    put(out, 0, grind(rng, .8, 18, 34, 420), .4)
+    put(out, 0, rubbed([(0, 300), (1, 700)], 1, 0), .3)
+    return out
+
+
+@sound(D + 'shoot1', D + 'shoot2')
+def double_shoot(rng, i):
+    out = silence(.7)
+    put(out, 0, struck(190 + 20 * i, ((1, 1, 14), (2.1, .5, 20)), .3), 1)
+    put(out, 0, whoosh(rng, .5, 900, 4200, .2), .8)
+    put(out, .02, struck(2600, GLASS, .3, rng), .3)
+    return out
+
+
+@sound(D + 'sink')
+def double_sink(rng, i):
+    """Alguém que afunda num espelho d'água."""
+    out = silence(1.5)
+    put(out, 0, whoosh(rng, 1.1, 1100, 90, .3), .9)
+    put(out, 0, rubbed([(0, 420), (1, 92)], 1.2, 4), .5)
+    return room(out, 1.1, .25, 2600)
+
+
+@sound(D + 'emerge')
+def double_emerge(rng, i):
+    out = silence(1.1)
+    put(out, 0, whoosh(rng, .35, 120, 2600, .7), 1)
+    put(out, .12, struck(78, ((1, 1, 10), (1.6, .5, 15)), .5), 1.1)
+    put(out, .13, shards(rng, .8, 9), .4)
+    return room(out, .8, .18, 6000)
+
+
+@sound(D + 'hurt1', D + 'hurt2')
+def double_hurt(rng, i):
+    out = silence(.7)
+    put(out, 0, struck(520 + 80 * i, GLASS, .5, rng), .8)
+    put(out, 0, struck(130 + 15 * i, WOOD, .25, rng), .8)
+    put(out, .02, shards(rng, .5, 5), .4)
+    return out
+
+
+@sound(D + 'open')
+def double_open(rng, i):
+    """Ele abre os olhos. Uma respiração funda e um acorde que se resolve."""
+    out = silence(4)
+    put(out, 0, swell(noise(rng, 1.8, 300, 1800)), .4)
+    for k, note in enumerate((52, 59, 64, 68, 71, 76)): put(out, .9 + .13 * k, struck(freq(note + 12), BOX, 2.6), .5)
+    put(out, .9, rubbed([(0, 330), (1, 330)], 2.6, 3), .3)
+    return room(out, 2, .35, 7000)
+
+
 def make(name):
     function, i, loop = MADE[name]
     # O sorteio depende só do nome: gerar um arquivo não muda os outros.

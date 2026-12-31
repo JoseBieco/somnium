@@ -55,7 +55,7 @@ final class StructureSite {
     /** As primeiras {@code count} que servem, a partir de {@code from} blocos do centro, em grade de {@code step} chunks. */
     static List<StructureStart> starts(ServerLevel plane, String id, RandomState state, long seed, int count, int from, int step) {
         var found = new ArrayList<StructureStart>();
-        for (int r = from / 16 / step; r < 800 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+        for (int r = from / 16 / step; r < 1000 / step; r++) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
             if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
             var start = start(plane, id, state, seed, new ChunkPos(x * step, z * step));
             if (start != null) found.add(start);
@@ -96,6 +96,9 @@ final class StructureSite {
             case "wardrobe_manor" -> 8600;
             case "dawn_tower" -> 9400;
             case "false_clearing" -> 10200;
+            case "sand_castle" -> 11200;
+            case "still_cathedral" -> 12400;
+            case "mirror_house" -> 13600;
             default -> 0;
         };
     }
@@ -132,7 +135,10 @@ final class StructureSite {
     static List<BlockPos> find(ServerLevel plane, StructureStart start, Block block) { return find(plane, start, state -> state.is(block)); }
 
     /** Todo lugar onde um jogador fica em pé, andando desde {@code from} sem quebrar nada: um passo, um degrau, uma escada de mão ou uma queda de até 3. */
-    static Set<BlockPos> walk(ServerLevel plane, BlockPos from, BoundingBox limits) {
+    static Set<BlockPos> walk(ServerLevel plane, BlockPos from, BoundingBox limits) { return walk(plane, from, limits, 0); }
+
+    /** @param leap o maior vão que se salta correndo, em blocos, subindo até um */
+    static Set<BlockPos> walk(ServerLevel plane, BlockPos from, BoundingBox limits, int leap) {
         var seen = new HashSet<BlockPos>();
         var queue = new ArrayDeque<BlockPos>();
         seen.add(from);
@@ -149,9 +155,23 @@ final class StructureSite {
                 if (free(plane, at.above(2))) next.add(to.above());
                 for (int drop = 1; drop <= 3 && free(plane, to) && free(plane, to.above()) && free(plane, to.below(drop)); drop++) next.add(to.below(drop));
             }
+            if (leap > 0 && free(plane, at.above(2))) for (int dx = -leap - 1; dx <= leap + 1; dx++) for (int dz = -leap - 1; dz <= leap + 1; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) < 2) continue;
+                for (int up = -1; up <= 1; up++) if (clear(plane, at, dx, dz)) next.add(at.offset(dx, up, dz));
+            }
+            next.removeIf(to -> to.getY() > at.getY() && plane.getBlockState(to.below()).is(dev.somnium.registry.SomniumBlocks.CASTLE_SLIDE)); // o escorregador empurra para baixo
             for (BlockPos to : next) if (limits.isInside(to) && free(plane, to) && free(plane, to.above()) && (stands(plane, to) || climbs(plane, to)) && seen.add(to)) queue.add(to);
         }
         return seen;
+    }
+
+    /** O corpo de quem salta passa um bloco acima do ponto de partida, por todo o vão. */
+    private static boolean clear(ServerLevel plane, BlockPos at, int dx, int dz) {
+        for (int i = 1; i <= 8; i++) {
+            BlockPos way = at.offset(Math.round(dx * i / 8F), 1, Math.round(dz * i / 8F));
+            if (!free(plane, way) || !free(plane, way.above())) return false;
+        }
+        return true;
     }
 
     private static boolean climbs(ServerLevel plane, BlockPos pos) { return plane.getBlockState(pos).is(BlockTags.CLIMBABLE); }

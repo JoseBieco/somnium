@@ -143,6 +143,14 @@ public class JournalGameTest {
     }
 
     /** O que o Diário deste jogador sabe do chefe, para os testes das lutas. */
+    /** O vulto de quem ainda não se conhece e o desenho de cada lugar: sem o arquivo, a página mostra o quadriculado rosa. */
+    @GameTest
+    public void todaPaginaTemDesenho(GameTestHelper helper) {
+        var missing = Journal.PAGES.stream().map(page -> (page.kind() == Journal.Kind.PLACE ? "" : "shadow/") + page.name()).filter(name -> Journal.class.getResource("/assets/somnium/textures/gui/journal/" + name + ".png") == null).toList();
+        helper.assertTrue(missing.isEmpty(), "sem desenho: " + missing);
+        helper.succeed();
+    }
+
     static String boss(ServerPlayer player, String name) {
         var stats = player.getStats();
         var page = Journal.page(name);
@@ -221,7 +229,7 @@ public class JournalGameTest {
         structures.keySet().stream().filter(id -> id.getNamespace().equals("somnium")).forEach(id -> helper.assertTrue(Journal.page(id.getPath()) != null, "sem página: " + id));
         for (var page : Journal.PAGES) if (page.kind() == Journal.Kind.PLACE)
             helper.assertTrue(net.minecraft.locale.Language.getInstance().has("journal.somnium." + page.name() + ".name"), "sem nome: " + page.name());
-        helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.PLACE).count() == 18, "não são 18 lugares");
+        helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.PLACE).count() == 21, "não são 21 lugares");
         helper.assertTrue(Journal.PAGES.stream().filter(page -> page.kind() == Journal.Kind.CREATURE).count() == 14, "não são 14 criaturas");
         helper.succeed();
     }

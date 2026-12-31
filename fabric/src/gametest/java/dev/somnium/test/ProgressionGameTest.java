@@ -69,6 +69,10 @@ public class ProgressionGameTest {
         have.addAll(List.of(SomniumItems.WEAVER_SPINDLE, SomniumItems.MUSIC_DISC_INSOMNIA, SomniumBlocks.WEAVER_HEAD.asItem(), SomniumBlocks.WEAVER_PLUSH.asItem())); // o altar entrega na primeira vitória: WeaverRewardGameTest
         gather("Bicho-Papão", table -> table.startsWith("gameplay/bogeyman"));
         gather("Despertador", table -> table.startsWith("gameplay/waker"));
+        gather("João Pestana", table -> table.startsWith("gameplay/sandman"));
+        gather("Relojoeiro Cego", table -> table.startsWith("gameplay/blind_watchmaker"));
+        gather("O Duplo", table -> table.startsWith("gameplay/the_double"));
+        gather("Tecelão Desperto", table -> table.startsWith("gameplay/awakened_weaver"));
         have.add(SomniumItems.PATCHED_BEAR); // mora no Hall do Casarão: ManorGameTest e PatchedBearGameTest
         craft(helper);
         need(helper, "gastar o Fuso", SomniumItems.ASTRAL_CLOCK, SomniumItems.TWILIGHT_WINGS);
@@ -125,6 +129,7 @@ public class ProgressionGameTest {
                 if (!file.getKey().startsWith("recipe/")) continue;
                 var recipe = recipes.byKey(ResourceKey.create(Registries.RECIPE, Somnium.id(file.getKey().substring("recipe/".length())))).orElseThrow().value();
                 var result = JsonParser.parseString(file.getValue()).getAsJsonObject().get("result");
+                if (result == null) continue; // enfeite de armadura: não faz item novo
                 Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(result.isJsonObject() ? result.getAsJsonObject().get("id").getAsString() : result.getAsString()));
                 if (have.contains(item) || recipe.placementInfo().ingredients().isEmpty() || !recipe.placementInfo().ingredients().stream().allMatch(part -> have.stream().anyMatch(owned -> part.test(new ItemStack(owned))))) continue;
                 have.add(item);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "somnium:paralysis_planks",
+    "L": "somnium:lunarite_ingot"
+  },
+  "pattern": [
+    "PPP",
+    "PLP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "somnium:dusk_panel"
+  }
+}

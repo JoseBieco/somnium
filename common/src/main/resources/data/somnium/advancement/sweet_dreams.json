@@ -1,0 +1,25 @@
+{
+  "parent": "somnium:root",
+  "display": {
+    "icon": {
+      "id": "somnium:sandman_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium.sweet_dreams.title"
+    },
+    "description": {
+      "translate": "advancements.somnium.sweet_dreams.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium:sandman_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

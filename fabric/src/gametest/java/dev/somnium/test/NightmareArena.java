@@ -26,6 +26,9 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
         return "; por perto " + level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(floor).inflate(32)).stream().map(mob -> mob.getType().toShortString() + " " + mob.blockPosition().subtract(floor).toShortString()).toList() + ", dano " + player.getLastDamageSource() + ", vida " + player.getHealth();
     }
 
+    /** As vagas em uso: dois testes na mesma se desmontavam, e um falhava de vez em quando. */
+    private static final java.util.Set<BlockPos> OPEN = new java.util.HashSet<>();
+
     static NightmareArena open(GameTestHelper helper, int slot) {
         ServerLevel plane = helper.getLevel().getServer().getLevel(Somnium.INSOMNIA_PLANE);
         return build(plane, new BlockPos(slot * 320, 200, -3000));
@@ -42,6 +45,7 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
     }
 
     private static NightmareArena build(ServerLevel plane, BlockPos floor) {
+        if (!OPEN.add(floor)) throw new IllegalStateException("Dois testes ao mesmo tempo na vaga em " + floor.toShortString() + ": dê outro número a um deles");
         var arena = new NightmareArena(plane, floor);
         arena.force(true);
         // Um hostil que nascesse por acaso feria quem está na arena, e o teste falhava uma vez em cinco.
@@ -64,6 +68,7 @@ record NightmareArena(ServerLevel level, BlockPos floor) {
     }
 
     void close() {
+        OPEN.remove(floor);
         level.getEntities((net.minecraft.world.entity.Entity) null, new AABB(floor).inflate(60), e -> !(e instanceof ServerPlayer)).forEach(e -> e.discard());
         force(false);
     }

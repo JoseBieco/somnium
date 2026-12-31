@@ -2,15 +2,14 @@ package dev.somnium.boss.waker;
 
 import dev.somnium.registry.SomniumSounds;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.UUID;
 
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.RawAnimation;
+import dev.somnium.boss.ArenaBoss;
 import dev.somnium.boss.waker.WakerRules.Attack;
 import dev.somnium.boss.waker.attack.CuckooShot;
 import dev.somnium.boss.waker.attack.Gears;
@@ -20,19 +19,15 @@ import dev.somnium.boss.waker.attack.Hours;
 import dev.somnium.boss.waker.attack.Snooze;
 import dev.somnium.boss.waker.attack.Spring;
 import dev.somnium.boss.waker.attack.Wind;
-import dev.somnium.entity.NightmareMonster;
 import dev.somnium.registry.SomniumEntities;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -48,7 +43,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** O Despertador. Nunca vai para o disco: o miolo do mostrador guarda a luta e o cria, dormindo. Não morre: quando a corda acaba, volta a dormir. */
-public class Waker extends NightmareMonster {
+public class Waker extends ArenaBoss {
     /** O que o corpo mostra agora. A ordem vai pela rede. */
     public enum Act {
         SLEEP, IDLE, WALK, HAMMER, SPRING, CUCKOO, HANDS, GEARS, HOURS, WIND, SNOOZE, RING, STUN;
@@ -74,7 +69,6 @@ public class Waker extends NightmareMonster {
     private static final int STEP_TICKS = 9;
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Waker.class, EntityDataSerializers.INT);
 
-    private final ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), BossEvent.BossBarColor.PINK, BossEvent.BossBarOverlay.PROGRESS);
     private final WakerRules.Sequence sequence = new WakerRules.Sequence();
     private final Set<WakerPart.Kind> silenced = EnumSet.noneOf(WakerPart.Kind.class);
     private List<WakerPart> parts = List.of();
@@ -85,10 +79,7 @@ public class Waker extends NightmareMonster {
     private boolean delayed;
 
     public Waker(EntityType<? extends Waker> type, Level level) {
-        super(type, level);
-        noPhysics = true;
-        setNoGravity(true);
-        bar.setPlayBossMusic(true);
+        super(type, level, BossEvent.BossBarColor.PINK);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -153,28 +144,10 @@ public class Waker extends NightmareMonster {
     /** O ponto do piso mais próximo deste em que ele cabe. */
     public Vec3 clamp(Vec3 spot) { return TowerLayout.clamp(hub.getBlockPos(), new Vec3(spot.x, floor(), spot.z), TowerLayout.BOSS_RADIUS); }
 
-    /** Quem ele pode ferir. */
+    @Override
     public List<ServerPlayer> targets() { return hub == null ? List.of() : hub.fighters(); }
 
-    public @Nullable ServerPlayer target() { return targets().stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null); }
-
     public void strike(ServerLevel level, LivingEntity victim, Attack by) { victim.hurtServer(level, damageSources().mobAttack(this), WakerRules.damage(by)); }
-
-    public void faceTarget() {
-        if (target() != null) face(target().position());
-    }
-
-    public void face(Vec3 spot) {
-        double dx = spot.x - getX(), dz = spot.z - getZ();
-        if (dx * dx + dz * dz < 0.01) return;
-        setYRot(Mth.approachDegrees(getYRot(), (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90, 20));
-        yBodyRot = yHeadRot = getYRot();
-    }
-
-    /** Desliza até lá, para chegar em {@code ticks}. */
-    public void glide(Vec3 to, int ticks) {
-        if (ticks > 0) setPos(position().add(to.subtract(position()).scale(1.0 / ticks)));
-    }
 
     public void land() { setPos(getX(), floor(), getZ()); }
 
@@ -197,7 +170,7 @@ public class Waker extends NightmareMonster {
         setPos(center());
         setYRot(hub.facing().toYRot());
         yBodyRot = yHeadRot = getYRot();
-        bar.removeAllPlayers();
+        clearBar();
         show(Act.SLEEP);
     }
 
@@ -210,9 +183,6 @@ public class Waker extends NightmareMonster {
     }
 
     public void haste(int ticks) { hasteTicks = ticks; }
-
-    @Override
-    protected void registerGoals() {}
 
     @Override
     protected void customServerAiStep(ServerLevel level) {
@@ -230,7 +200,7 @@ public class Waker extends NightmareMonster {
             if (level.getGameTime() % SNORE_EVERY == 0) playSound(SomniumSounds.of("entity.waker.snore"), 1, 1);
             return;
         }
-        updateBar();
+        updateBar(hub.players());
         if (++sincePulse >= period()) {
             sincePulse = 0;
             level.broadcastEntityEvent(this, PULSE_EVENT);
@@ -341,13 +311,6 @@ public class Waker extends NightmareMonster {
         return true;
     }
 
-    private void updateBar() {
-        bar.setProgress(getHealth() / getMaxHealth());
-        List<ServerPlayer> here = hub.players();
-        for (ServerPlayer player : List.copyOf(bar.getPlayers())) if (!here.contains(player)) bar.removePlayer(player);
-        here.forEach(bar::addPlayer);
-    }
-
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) { return hurt(level, source, damage, null); }
 
@@ -374,7 +337,7 @@ public class Waker extends NightmareMonster {
         boolean key = part == WakerPart.Kind.KEY, beat = isOnBeat();
         if (key && kind == Attack.WIND) stun(WakerRules.STUN_TICKS * 3 / 4);
         float health = getHealth();
-        boolean hurt = super.hurtServer(level, source, WakerRules.dealt(damage, beat, key));
+        boolean hurt = super.hurtServer(level, source, dev.somnium.boss.watchmaker.Echo.once(source, damage, WakerRules.dealt(damage, beat, key)));
         if (hurt && (beat || key) && getHealth() < health) {
             playSound(SomniumSounds.of("entity.waker.beat"), 2, 1);
             level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2, getZ(), 12, 0.6, 0.6, 0.6, 0.2);
@@ -393,11 +356,6 @@ public class Waker extends NightmareMonster {
         if (level() instanceof ServerLevel level) hub.onDefeated(level);
     }
 
-    /** Partícula que é aviso, não enfeite: aparece mesmo com as partículas do jogo no mínimo. */
-    public static void signal(ServerLevel level, ParticleOptions particle, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
-        level.sendParticles(particle, true, true, x, y, z, count, dx, dy, dz, speed);
-    }
-
     /** Há quantos ticks o corpo mostra o que mostra agora, no cliente. */
     public float actAge(float partialTick) { return tickCount - actSince + partialTick; }
 
@@ -413,33 +371,8 @@ public class Waker extends NightmareMonster {
     @Override
     protected SoundEvent getHurtSound(DamageSource source) { return SomniumSounds.of("entity.waker.hurt"); }
 
-    /** Só se move por conta própria: vara de pescar, explosão e Levitação não o tiram do lugar. */
-    @Override
-    public void travel(Vec3 input) {}
-
     /** Acordado e em luta: só então as peças dele ferem. */
     boolean isFighting() { return hub != null && hub.isFighting(); }
-
-    @Override
-    public boolean isPushable() { return false; }
-
-    @Override
-    protected void doPush(Entity entity) {}
-
-    @Override
-    protected boolean canRide(Entity vehicle) { return false; }
-
-    @Override
-    public boolean canUsePortal(boolean ignorePassenger) { return false; }
-
-    @Override
-    public boolean removeWhenFarAway(double distance) { return false; }
-
-    @Override
-    public void onRemoval(RemovalReason reason) {
-        super.onRemoval(reason);
-        bar.removeAllPlayers();
-    }
 
     /** Curta: a pancada na tela tem de cair junto com a do servidor. */
     @Override

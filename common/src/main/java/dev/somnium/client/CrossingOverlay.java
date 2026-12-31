@@ -157,7 +157,7 @@ public final class CrossingOverlay {
     private static float wrap(float value) { return value - (float) Math.floor(value); }
 
     /** A pálpebra de baixo é a de cima de cabeça para baixo. */
-    private static void extractLids(GuiGraphicsExtractor graphics, int width, int height, float open) {
+    static void extractLids(GuiGraphicsExtractor graphics, int width, int height, float open) {
         if (open >= 1) return;
         int tall = Math.round(height * 0.9F), shut = Math.round(height * 0.52F - tall * 0.75F), top = Math.round(shut + (-tall - shut) * open);
         for (int side = 0; side < 2; side++) {
