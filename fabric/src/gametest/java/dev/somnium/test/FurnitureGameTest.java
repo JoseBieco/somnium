@@ -139,6 +139,7 @@ public class FurnitureGameTest {
         helper.setBlock(AT.above(), SomniumBlocks.WARDROBE.defaultBlockState().setValue(WardrobeBlock.FACING, Direction.SOUTH).setValue(WardrobeBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
         var wardrobe = (FurnitureBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(AT));
         wardrobe.disturb(guest);
+        helper.onEachTick(() -> NightmareArena.settleLight(helper.getLevel(), helper.absolutePos(AT)));
         return wardrobe;
     }
 

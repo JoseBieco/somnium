@@ -16,6 +16,7 @@ jobs:
     permissions:
       contents: read
     strategy:
+      fail-fast: false # one failure must not hide the others
       matrix:
         loader: [fabric, neoforge, forge]
         part: ['1/2', '2/2']
