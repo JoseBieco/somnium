@@ -231,11 +231,15 @@ public final class Journal {
             recall(player, SomniumEntities.THE_DOUBLE);
             SomniumTriggers.DOUBLE_DEFEATED.trigger(player);
         }
-        if (data.hasBeatenAwakened(player.getUUID())) {
-            recall(player, page(AWAKENED));
-            if (data.missingBosses(player.getUUID()) == 0) SomniumTriggers.AWAKENED_DEFEATED.trigger(player);
-        }
+        if (data.hasBeatenAwakened(player.getUUID())) recall(player, page(AWAKENED));
+        beatAll(player);
         checkComplete(player);
+    }
+
+    /** A do Desperto é só de quem também venceu todos os outros, em qualquer ordem. */
+    public static void beatAll(ServerPlayer player) {
+        var data = SomniumSavedData.get(player.level().getServer());
+        if (data.hasBeatenAwakened(player.getUUID()) && data.missingBosses(player.getUUID()) == 0) SomniumTriggers.AWAKENED_DEFEATED.trigger(player);
     }
 
     private static void recall(ServerPlayer player, EntityType<?> boss) { recall(player, page(boss)); }

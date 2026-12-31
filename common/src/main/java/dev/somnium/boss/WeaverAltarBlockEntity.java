@@ -79,9 +79,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private int borrows;
     private float health, maxHealth;
     private int away, reformTicks;
-    /** Quem ainda ouve o texto do fim. Não é salvo: o Diário guarda o que ele diz. */
+    /** Quem ainda ouve o texto do fim. */
     private final Set<UUID> listeners = new HashSet<>();
-    private int line;
+    private int told;
     /** Último tick do mundo em que rodou; 0 se nunca. Com a área descarregada só este altar para, o mundo não. */
     private long lastTick;
     /** Muda a cada vez que o programa abre. A espera até alguém voltar a um servidor religado não é abandono. */
@@ -141,7 +141,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (waiting != null) {
             for (ItemStack stack : waiting) player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
             level.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1, 0.7F);
-            triggers(level, player); // quem estava fora na vitória ganha aqui
+            triggers(player); // quem estava fora na vitória ganha aqui
             setChanged();
             return;
         }
@@ -215,7 +215,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         state = State.REFORMING;
         charged = awake = false;
         health = maxHealth = 0;
-        reformTicks = line = 0;
+        reformTicks = told = 0;
         boss = null;
         setChanged();
     }
@@ -251,26 +251,27 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
         player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
-        triggers(level, player);
+        triggers(player);
     }
 
     private static List<ItemStack> roll(ServerLevel level, ResourceKey<LootTable> table) { return level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)); }
 
-    /** A do Desperto é só de quem também venceu todos os outros. */
-    private static void triggers(ServerLevel level, ServerPlayer player) {
-        var data = SomniumSavedData.get(level.getServer());
+    private static void triggers(ServerPlayer player) {
         SomniumTriggers.WEAVER_DEFEATED.trigger(player);
-        if (data.hasBeatenAwakened(player.getUUID()) && data.missingBosses(player.getUUID()) == 0) SomniumTriggers.AWAKENED_DEFEATED.trigger(player);
+        Journal.beatAll(player);
     }
 
     private String page() { return awake ? Journal.AWAKENED : "nightmare_weaver"; }
 
-    /** O texto do fim, uma linha de cada vez, para quem o venceu de olhos abertos pela primeira vez. */
+    /** O texto do fim, uma linha de cada vez, para quem o venceu de olhos abertos pela primeira vez. Sem ninguém deles por perto, espera. */
     private void epilogue(ServerLevel level) {
-        if (listeners.isEmpty() || reformTicks / LINE_TICKS <= line) return;
-        line++;
-        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.PRESENCE)) if (listeners.contains(player.getUUID())) player.sendSystemMessage(Component.translatable("somnium.weaver.end." + line).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD));
-        if (line >= LINES) listeners.clear();
+        if (listeners.isEmpty()) return;
+        var near = WeaverArena.players(level, center(), WeaverArena.PRESENCE).stream().filter(player -> listeners.contains(player.getUUID())).toList();
+        if (near.isEmpty()) return;
+        setChanged();
+        if (++told % LINE_TICKS != 0) return;
+        for (ServerPlayer player : near) player.sendSystemMessage(Component.translatable("somnium.weaver.end." + told / LINE_TICKS).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD));
+        if (told >= LINES * LINE_TICKS) listeners.clear();
     }
 
     /** Se alguém que lutou ainda não tinha vencido. */
@@ -286,12 +287,12 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (!rewards.isEmpty() && level.getGameTime() % GLITTER_TICKS == 0) level.sendParticles(ParticleTypes.WAX_ON, worldPosition.getX() + 0.5, worldPosition.getY() + 1.3, worldPosition.getZ() + 0.5, 4, 0.4, 0.3, 0.4, 0);
         int wanted = state == State.FIGHTING && boss != null ? boss.hours() : 0;
         if ((lit == null || lit != wanted) && light(level, center(), wanted)) lit = wanted;
+        epilogue(level);
         switch (state) {
             case FIGHTING -> fight(level, missed);
             case REFORMING -> {
                 setChanged();
                 reformTicks += 1 + missed;
-                epilogue(level);
                 if (reformTicks >= REFORM_TICKS && placeCocoon(level)) state = State.SLEEPING;
             }
             case SLEEPING -> {
@@ -363,6 +364,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         output.putFloat("max_health", maxHealth);
         output.putInt("reform_ticks", reformTicks);
         output.putInt("away", away);
+        output.putInt("told", told);
+        output.store("listeners", UUIDUtil.CODEC_SET, listeners);
         output.putLong("last_tick", lastTick);
         output.putLong("session", SESSION);
         output.store("participants", UUIDUtil.CODEC_SET, participants);
@@ -380,6 +383,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         maxHealth = input.getFloatOr("max_health", 0);
         reformTicks = input.getIntOr("reform_ticks", 0);
         away = input.getIntOr("away", 0);
+        told = input.getIntOr("told", 0);
+        listeners.clear();
+        listeners.addAll(input.read("listeners", UUIDUtil.CODEC_SET).orElse(Set.of()));
         lastTick = input.getLongOr("session", 0) == SESSION ? input.getLongOr("last_tick", 0) : 0;
         rewards.clear();
         input.read("rewards", REWARDS).orElse(Map.of()).forEach((id, items) -> rewards.put(id, new ArrayList<>(items)));

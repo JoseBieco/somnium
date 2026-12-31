@@ -207,11 +207,17 @@ public class AwakenedPrizeGameTest {
             var all = statues(level);
             got.append(" ").append(all.size()).append(" ").append(all.stream().map(SleepingStatue::who).distinct().count());
             got.append(" ").append(all.stream().allMatch(one -> one.broadcastToPlayer(winner))).append(" ").append(all.stream().anyMatch(one -> one.broadcastToPlayer(other)));
+            level.setBlockAndUpdate(built, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            tick(winner);
+            got.append(" ").append(statues(level).size());
+            level.removeBlock(built, false);
+            tick(winner);
+            got.append(" ").append(statues(level).size());
             boolean solid = Stream.of(Who.values()).allMatch(who -> !level.getBlockState(Clearing.statue(who).below()).isAir());
-            all.forEach(SleepingStatue::discard);
+            statues(level).forEach(SleepingStatue::discard);
             TestPlayers.leave(winner);
             TestPlayers.leave(other);
-            helper.assertTrue(solid && got.toString().equals("0 4 5 5 true false"), got + " chão " + solid);
+            helper.assertTrue(solid && got.toString().equals("0 4 5 5 true false 4 5"), got + " chão " + solid);
             helper.succeed();
         });
     }
@@ -219,5 +225,54 @@ public class AwakenedPrizeGameTest {
     private static void tick(ServerPlayer player) {
         player.tickCount = 40;
         Clearing.tickStatues(player);
+    }
+
+    /** Quem venceu o Desperto com amigos e só depois o último dos outros recebe a conquista ali mesmo. */
+    @GameTest
+    public void oUltimoQueFaltava(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 979);
+        var player = arena.player(helper, 3, 0);
+        AwakenedWeaverGameTest.beat(player, 0);
+        var data = SomniumSavedData.get(arena.level().getServer());
+        data.markAwakenedVictory(player.getUUID());
+        arena.level().setBlockAndUpdate(arena.floor().above(), SomniumBlocks.DAWN_HUB.defaultBlockState());
+        boolean before = AdvancementGameTest.has(player, "wide_awake");
+        ((dev.somnium.boss.BossHost) arena.level().getBlockEntity(arena.floor().above())).reward(arena.level(), player.getUUID());
+        boolean after = AdvancementGameTest.has(player, "wide_awake");
+        clear(arena, player);
+        helper.assertTrue(!before && after, before + " " + after);
+        helper.succeed();
+    }
+
+    /** Fechar o mundo no meio do que ele diz, ou sair de perto, não perde o resto. */
+    @GameTest(maxTicks = 700)
+    public void oFimEspera(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 980);
+        var player = arena.player(helper, 3, 0);
+        var altar = WeaverAltarGameTest.altar(arena);
+        var got = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            if (now == 5) {
+                AwakenedWeaverGameTest.beat(player, 0);
+                player.setShiftKeyDown(true);
+                WeaverAltarGameTest.touch(arena, player, WeaverAltarGameTest.hourglass());
+                player.setShiftKeyDown(false);
+            }
+            if (now == 7) win(arena, altar, player);
+            if (now == 100) {
+                WeaverAltarGameTest.reload(arena);
+                player.teleportTo(arena.level(), arena.floor().getX() + 90, 200, arena.floor().getZ(), Set.of(), 0, 0, false);
+                player.setNoGravity(true);
+            }
+            if (now == 300) {
+                got.append(ending(player));
+                player.teleportTo(arena.level(), arena.floor().getX() + 3.5, arena.floor().getY() + 1, arena.floor().getZ() + 0.5, Set.of(), 0, 0, false);
+            }
+            if (now < 680) return;
+            got.append(" ").append(ending(player));
+            clear(arena, player);
+            helper.assertTrue(got.toString().equals("1 5"), got.toString());
+            helper.succeed();
+        });
     }
 }

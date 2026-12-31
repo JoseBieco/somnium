@@ -94,13 +94,14 @@ public abstract class BossHost extends BlockEntity {
         return first;
     }
 
-    private boolean reward(ServerLevel level, UUID id) {
+    public boolean reward(ServerLevel level, UUID id) {
         boolean first = markVictory(SomniumSavedData.get(level.getServer()), id);
         rewards.add(level, worldPosition, id, table(boss + (first ? "_first" : "_again")));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return first;
         player.sendSystemMessage(Component.translatable(messages + ".reward"));
         celebrate(player);
+        Journal.beatAll(player);
         return first;
     }
 

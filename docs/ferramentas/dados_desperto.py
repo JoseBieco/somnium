@@ -16,7 +16,7 @@ TEMPLATE, PAGE = 'hour_thread_armor_trim_smithing_template', 'journal.somnium.aw
 JOURNAL = {
     PAGE + 'quote': ['"Ele abriu os olhos. Eram os nossos."', '"He opened his eyes. They were ours."'],
     PAGE + 'rule': ['Ele usa os pesadelos dos outros. Responda como respondeu a eles.', "He borrows the others' nightmares. Answer as you answered them."],
-    PAGE + 'tip': ['Não lute contra a Volta: o Eco que ela deixa luta por você.', 'Do not fear the Turn: the Echo it leaves fights for you.'],
+    PAGE + 'tip': ['Não tema a Volta: o Eco que ela deixa luta por você.', 'Do not fear the Turn: the Echo it leaves fights for you.'],
     PAGE + 'letter': ['"Devolvi as horas. Pode dormir."', '"I gave the hours back. You may sleep."'],
     'journal.somnium.clue.6': ['O Tecelão só dormia. Vença os outros cinco e toque o altar agachado, com uma Ampulheta na mão.', 'The Weaver was only asleep. Defeat the other five, then touch the altar while sneaking, Hourglass in hand.']}
 TEXTS = {'block.somnium.awakened_weaver_head': ['Cabeça do Tecelão Desperto', "Awakened Weaver's Head"], 'item.somnium.music_disc_vigil': ['Disco Musical', 'Music Disc'], 'jukebox_song.somnium.vigil': ['Somnium - Vigília', 'Somnium - Vigil'],
@@ -102,6 +102,9 @@ def trim():
     out(DATA + 'trim_pattern/hour_thread.json', {'asset_id': s + 'hour_thread', 'decal': False, 'description': {'translate': 'trim_pattern.somnium.hour_thread'}})
     out(DATA + 'recipe/hour_thread_armor_trim.json', {'type': 'minecraft:smithing_trim', 'addition': '#minecraft:trim_materials', 'base': '#minecraft:trimmable_armor', 'pattern': s + 'hour_thread', 'template': s + TEMPLATE})
     out(DATA + f'recipe/{TEMPLATE}.json', {'type': 'minecraft:crafting_shaped', 'key': {'#': 'minecraft:diamond', 'C': s + 'insomnia_stone', 'S': s + TEMPLATE}, 'pattern': ['#S#', '#C#', '###'], 'result': {'count': 2, 'id': s + TEMPLATE}})
+    for name in (TEMPLATE, 'hour_thread_armor_trim'):
+        out(DATA + f'advancement/recipes/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {'has_item': {'conditions': {'items': [{'items': s + TEMPLATE}]}, 'trigger': 'minecraft:inventory_changed'},
+            'has_the_recipe': {'conditions': {'recipes': s + name}, 'trigger': 'minecraft:recipe_unlocked'}}, 'requirements': [['has_the_recipe', 'has_item']], 'rewards': {'recipes': [s + name]}})
     # O ícone: uma placa escura com o fio enrolado e o olho.
     rows = ['..kkkkkkkkkkkk..', '.kddddddddddddk.', '.kdggddddddggdk.', '.kddgggddgggddk.', '.kddddggggddddk.', '.kdddkkkkkkdddk.', '.kddkwwbbwwkddk.', '.kddkwwbbwwkddk.', '.kdddkkkkkkdddk.', '.kddddggggddddk.', '.kddgggddgggddk.', '.kdggddddddggdk.', '.kddddddddddddk.', '..kddddddddddk..', '...kkkkkkkkkk...', '................']
     tones = {'k': (22, 16, 38), 'd': (58, 48, 86), 'g': (240, 184, 84), 'w': (246, 242, 234), 'b': (138, 90, 44)}

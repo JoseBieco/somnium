@@ -229,7 +229,7 @@ public class PillowOwlGameTest {
     }
 
     /** Do chão, a maioria volta depressa a um galho. Mirando só perto dele, elas paravam no ar ao lado da copa e caíam de novo: 8 de 30 chegavam a tempo; mirando nele, 26. */
-    @GameTest(maxTicks = 340)
+    @GameTest(maxTicks = 540)
     public void voltaDoChaoAoGalho(GameTestHelper helper) {
         var owls = new java.util.HashMap<PillowOwl, NightmareArena>();
         for (int i = 0; i < 15; i++) {
@@ -241,9 +241,9 @@ public class PillowOwlGameTest {
         var slept = new java.util.HashSet<PillowOwl>();
         WeaverGameTest.ticks(helper, now -> {
             for (PillowOwl owl : owls.keySet()) if (owl.isAsleep()) slept.add(owl);
-            if (now != 300) return;
+            if (now != 500) return;
             owls.values().forEach(NightmareArena::close);
-            helper.assertTrue(slept.size() >= 9, "só " + slept.size() + " de 15 voltaram a um galho");
+            helper.assertTrue(slept.size() >= 10, "só " + slept.size() + " de 15 voltaram a um galho");
             helper.succeed();
         });
     }

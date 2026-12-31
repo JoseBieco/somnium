@@ -61,7 +61,11 @@ public final class Clearing {
         var here = plane.getEntitiesOfClass(SleepingStatue.class, new AABB(BlockPos.containing(ARRIVAL)).inflate(RADIUS));
         for (Who who : Who.values()) {
             BlockPos spot = statue(who);
-            if (!plane.areEntitiesLoaded(ChunkPos.pack(spot)) || here.stream().anyMatch(one -> one.who() == who) || !plane.getBlockState(spot).canBeReplaced()) continue;
+            if (!plane.areEntitiesLoaded(ChunkPos.pack(spot))) continue;
+            boolean free = plane.getBlockState(spot).canBeReplaced() && plane.getBlockState(spot.above()).canBeReplaced();
+            var there = here.stream().filter(one -> one.who() == who).toList();
+            if (!free) there.forEach(SleepingStatue::discard);
+            if (!free || !there.isEmpty()) continue;
             SleepingStatue.place(plane, who, Vec3.atBottomCenterOf(spot), (float) Math.toDegrees(Math.atan2(spot.getX(), -spot.getZ())));
         }
     }
