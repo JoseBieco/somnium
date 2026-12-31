@@ -1,5 +1,18 @@
 # Histórico
 
+## 2.4.0
+
+**O Tecelão Desperto: o fim da história.** Ele acorda nos Mostradores Partidos que já existem. Nada do que já está no seu mundo muda, e a luta comum com o Tecelão continua igual.
+
+- **Tecelão Desperto**, o sétimo chefe, com cinco pesadelos emprestados dos outros. A luta é a da alpha, abaixo.
+- **Prêmio de cada um**, no altar: na primeira vitória, o Molde Fio de Hora (enfeite de armadura), a Cabeça do Tecelão Desperto e o disco "Vigília". Nas seguintes, 25% de chance do molde e 10% da cabeça. O que o Tecelão comum deixa vem em dobro, sempre. São enfeites: não há luta depois desta. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
+- **Experiência:** 2.500 na primeira vitória, 700 nas seguintes.
+- **O fim:** quem o vence pela primeira vez ouve, linha a linha, o que ele tinha a dizer. A página dele no Diário guarda a última frase.
+- **A Clareira** ganha cinco estátuas adormecidas, que só quem o venceu enxerga.
+- **Uma conquista**, 31 no total: Bem Acordado, para quem também venceu todos os outros.
+- **Uma página nova no Diário**, 42 no total, uma pista nova e um tema próprio para a luta.
+- **Diário:** a página do João Pestana, antes de conhecê-lo, mostrava um quadriculado rosa. Agora mostra o vulto dele.
+
 ## 2.4.0-alpha.1
 
 **O Tecelão Desperto.** A luta, para jogar; os prêmios dela vêm na 2.4.0. A luta comum com o Tecelão continua igual.

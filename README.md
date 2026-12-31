@@ -23,7 +23,7 @@
 
 <br />
 
-<img src="docs/readme/highlights.png" alt="Somnium 2.3 Highlights: 4 Biomes, 14 Mobs and 6 Bosses, 20 Structures, 100+ Blocks and 30 Advancements" width="100%" />
+<img src="docs/readme/highlights.png" alt="Somnium 2.4 Highlights: 4 Biomes, 14 Mobs and 7 Bosses, 20 Structures, 100+ Blocks and 31 Advancements" width="100%" />
 
 <p>
   <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
@@ -259,6 +259,12 @@ Break a **Dream Hourglass** on the altar of the Broken Dial to wake it. If you l
 
 > **Rewards:** Every participant can claim their own **Weaver's Spindle** from the altar with no time limit. Your first win also guarantees the **Weaver's Head** trophy and the **"Insomnia" music disc**. Drops Stellar Membranes, Wakefulness Crystals, and (50% chance) a Lucidity II or Cloud Step II book.
 
+### 7. The Awakened Weaver — `430 HP` · *Broken Dial*
+
+| | |
+| :---: | :--- |
+| <img src="docs/readme/boss-awakened-weaver.jpg" alt="The Awakened Weaver, eyes open" width="440" /> | *He opened his eyes. They were ours.* Beat the other six, then touch the altar **while sneaking**, Dream Hourglass in hand. In a group, one veteran is enough. Losing costs nothing.<br /><br />- **85%, the Dark:** The Dial goes out, and he can only be hurt near its four lit hours.<br />- **65%, the Bells:** Two come down. Silence both before they ring.<br />- **45%, the Tide:** Climb the altar, and touch it to wash your eyes.<br />- **30%, the Turn:** Break two of three gears or time runs back for both of you.<br />- **12%, Your Double:** It crosses over and fights on your side.<br /><br />**Guaranteed First-Win Rewards:** the **Hour Thread** armor trim, the **Awakened Weaver's Head** and the **"Vigil" music disc**. The Weaver's usual loot is doubled, every time. And in the Clearing, something only you can see. |
+
 <div align="center">
   <br />
   <img src="docs/readme/divider.png" alt="" width="100%" />
@@ -425,11 +431,11 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 </div>
 
 <p align="center">
-  <strong>30 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
+  <strong>31 advancements</strong> form a natural progression trail from your first sleepless night to the final endgame craft.
 </p>
 
 <details>
-<summary><b>🏆 Click to view all 30 Advancements</b></summary>
+<summary><b>🏆 Click to view all 31 Advancements</b></summary>
 
 | Advancement | How to unlock |
 | :--- | :--- |
@@ -462,6 +468,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 | **There Are No Monsters** | Defeat the Bogeyman in his own bedroom |
 | **Still Dreaming** | A secret. You will know when you get it |
 | **The End of Insomnia** | Defeat the Nightmare Weaver |
+| **Wide Awake** | Defeat the Awakened Weaver, having beaten all the others |
 | **Lord of Time and Skies** | Craft the Astral Clock and the Twilight Wings |
 
 </details>
@@ -501,6 +508,7 @@ Somnium runs on **Fabric**, **NeoForge** or **Forge**, for **Minecraft 26.4.1**.
 **Existing Worlds & Upgrading**
 - Works seamlessly in existing worlds because the Insomnia Plane is a brand-new dimension.
 - **Upgrading from 2.2:** Lake Houses generate in unexplored chunks. Nothing already built changes.
+- **Upgrading from 2.3:** The Awakened Weaver uses the Broken Dials you already have. Nothing already built changes.
 - **Upgrading from 2.1:** Still Cathedrals generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 2.0:** Sand Castles generate in unexplored chunks. Nothing already built changes.
 - **Upgrading from 1.1:** Dawn Tower, Wardrobe Manor and the new secret clearing generate in unexplored chunks. Pillow Owls also move into existing Cloudgroves, and the Dream Journal counts creatures you have already defeated.

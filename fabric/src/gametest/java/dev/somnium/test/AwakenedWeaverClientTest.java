@@ -53,6 +53,10 @@ public class AwakenedWeaverClientTest implements FabricClientGameTest {
                 altar(p.level()).touchCrouching(p.level(), p, WeaverAltarGameTest.hourglass());
                 p.teleportTo(p.level(), center.getX() + 0.5, 106, center.getZ() + 9.5, Set.of(), 180, 0, true);
             });
+            client.waitTicks(160); // os avisos de conquista saem da frente
+            client.getInput().pressKey(options -> options.keyToggleGui);
+            face(430, "vitrine", NightmareWeaver.Act.SPREAD);
+            client.getInput().pressKey(options -> options.keyToggleGui);
             face(430, "rosto", NightmareWeaver.Act.FLY);
             face(430, "grito", NightmareWeaver.Act.SCREAM);
             face(90, "colapso", NightmareWeaver.Act.HOVER);
@@ -86,7 +90,7 @@ public class AwakenedWeaverClientTest implements FabricClientGameTest {
             p.teleportTo(p.level(), center.getX() + 0.5, 106, center.getZ() + 9.5, Set.of(), 180, 0, true);
         });
         client.waitTicks(25);
-        client.takeScreenshot("desperto_" + name);
+        client.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("desperto_" + name).withSize(1280, 720));
     }
 
     /** O altar relido do disco com esta vida e tantos pesadelos já terminados. */
