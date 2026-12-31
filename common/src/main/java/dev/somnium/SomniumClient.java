@@ -67,6 +67,9 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.SANDMAN, dev.somnium.boss.client.SandmanRenderer::new);
         registrar.renderer(SomniumEntities.SAND_SHEEP, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "sand_sheep"));
         registrar.renderer(SomniumEntities.WHIRLPOOL, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "whirlpool", 6));
+        registrar.renderer(SomniumEntities.WEAVER_BELL, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "weaver_bell", 1));
+        registrar.renderer(SomniumEntities.WEAVER_GEAR, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "master_gear", 1));
+        registrar.renderer(SomniumEntities.WEAVER_TIDE, context -> new dev.somnium.boss.client.BossPropRenderer<dev.somnium.boss.awake.BorrowedPiece>(context, "sand_wave", 20).withScale(1.2F)); // o Mostrador é mais largo que o pátio
         registrar.renderer(SomniumEntities.SAND_WAVE, context -> new dev.somnium.boss.client.BossPropRenderer<>(context, "sand_wave", 16));
         registrar.renderer(SomniumEntities.WAKER_PART, dev.somnium.boss.client.WakerPartRenderer::new);
         registrar.renderer(SomniumEntities.CLOCK_HAND, dev.somnium.boss.client.ClockHandRenderer::new);

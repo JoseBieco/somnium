@@ -16,6 +16,7 @@
             "dev.somnium.test.OreStrengthGameTest",
             "dev.somnium.test.WeaverGameTest",
             "dev.somnium.test.WeaverAltarGameTest",
+            "dev.somnium.test.AwakenedWeaverGameTest",
             "dev.somnium.test.WeaverPhaseOneGameTest",
             "dev.somnium.test.WeaverWakefulnessGameTest",
             "dev.somnium.test.WeaverPhaseTwoGameTest",

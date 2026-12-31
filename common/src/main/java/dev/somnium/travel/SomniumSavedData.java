@@ -104,6 +104,9 @@ public class SomniumSavedData extends SavedData {
         return Optional.ofNullable(bed);
     }
 
+    /** Quantos dos seis esta pessoa ainda não venceu. */
+    public int missingBosses(UUID player) { return (int) java.util.stream.Stream.of(weaverVictors, bogeymanVictors, wakerVictors, sandmanVictors, watchmakerVictors, doubleVictors).filter(victors -> !victors.contains(player)).count(); }
+
     public boolean hasBeatenWeaver(UUID player) { return weaverVictors.contains(player); }
 
     /** @return se é a primeira vitória dele */

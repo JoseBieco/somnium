@@ -1,5 +1,6 @@
 package dev.somnium.registry;
 
+import dev.somnium.boss.awake.BorrowedPiece;
 import dev.somnium.Somnium;
 import dev.somnium.boss.InsomniaNeedle;
 import dev.somnium.boss.NightmareWeaver;
@@ -91,6 +92,7 @@ public final class SomniumEntities {
     public static EntityType<dev.somnium.boss.mirror.GlassHand> GLASS_HAND;
     public static EntityType<dev.somnium.boss.watchmaker.Watchmaker> BLIND_WATCHMAKER;
     public static EntityType<dev.somnium.boss.watchmaker.MasterGear> MASTER_GEAR;
+    public static EntityType<BorrowedPiece> WEAVER_BELL, WEAVER_GEAR, WEAVER_TIDE;
     public static EntityType<dev.somnium.boss.watchmaker.GreatPendulum> GREAT_PENDULUM;
     public static EntityType<dev.somnium.boss.watchmaker.FloorSpring> FLOOR_SPRING;
     public static EntityType<dev.somnium.boss.watchmaker.DrawerWatch> DRAWER_WATCH;
@@ -162,6 +164,9 @@ public final class SomniumEntities {
         SANDMAN = entity(registrar, "sandman", EntityType.Builder.of(dev.somnium.boss.sandman.Sandman::new, MobCategory.MONSTER).sized(1.1F, 3.5F).eyeHeight(3).fireImmune().noSave().noSummon().noLootTable().clientTrackingRange(10).updateInterval(1));
         registrar.attributes(SANDMAN, dev.somnium.boss.sandman.Sandman.createAttributes());
         SAND_SHEEP = prop(registrar, "sand_sheep", dev.somnium.boss.sandman.SandSheep::new, 1.4F, 1.3F);
+        WEAVER_BELL = prop(registrar, "weaver_bell", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.BELL), 1.8F, 2.6F);
+        WEAVER_GEAR = prop(registrar, "weaver_gear", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.GEAR), 1.8F, 2.8F);
+        WEAVER_TIDE = prop(registrar, "weaver_tide", (type, level) -> new BorrowedPiece(type, level, BorrowedPiece.Kind.TIDE), 3, 0.5F);
         SAND_WAVE = prop(registrar, "sand_wave", dev.somnium.boss.sandman.SandWave::new, 3, 0.5F);
         WHIRLPOOL = prop(registrar, "whirlpool", dev.somnium.boss.sandman.Whirlpool::new, 3, 0.5F);
         WAKER_PART = prop(registrar, "waker_part", WakerPart::new, 1, 1);

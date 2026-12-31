@@ -1,5 +1,8 @@
 package dev.somnium.entity.client;
 
+import com.geckolib.model.DefaultedEntityGeoModel;
+import com.geckolib.model.GeoModel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.renderer.GeoEntityRenderer;
 import com.geckolib.renderer.base.GeoRenderState;
@@ -16,8 +19,10 @@ import org.jspecify.annotations.Nullable;
 
 /** Renderizador comum aos monstros do Pesadelo. */
 public class NightmareRenderer<T extends LivingEntity & GeoAnimatable> extends GeoEntityRenderer<T, LivingEntityRenderState> {
-    public NightmareRenderer(EntityRendererProvider.Context context, EntityType<T> type, float shadow) {
-        super(context, type);
+    public NightmareRenderer(EntityRendererProvider.Context context, EntityType<T> type, float shadow) { this(context, new DefaultedEntityGeoModel<>(BuiltInRegistries.ENTITY_TYPE.getKey(type)), shadow); }
+
+    protected NightmareRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
+        super(context, model);
         shadowRadius = shadow;
         withRenderLayer(new GlowLayer<>(this) {
             @Override

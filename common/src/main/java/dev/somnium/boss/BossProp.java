@@ -9,13 +9,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /** Uma peça da luta: segue o que o chefe manda e some com ele. */
-public abstract class BossProp<B extends ArenaBoss> extends Entity implements GeoEntity {
+public abstract class BossProp<B extends LivingEntity> extends Entity implements GeoEntity {
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     protected @Nullable B boss;
 

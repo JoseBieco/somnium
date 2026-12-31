@@ -141,19 +141,24 @@ public class WatchHubBlockEntity extends BossHost {
         for (ServerPlayer player : fighters()) {
             Memory memory = memories.get(player.getUUID());
             if (memory == null || memory.isEmpty()) continue;
-            Memory.Moment then = memory.oldest();
-            Echo.of(level, player, memory.all(), boss);
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.1);
-            player.setHealth(Math.max(player.getHealth(), then.health()));
-            if (level.noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(then.at()))) {
-                player.stopRiding();
-                player.teleportTo(level, then.at().x, then.at().y, then.at().z, Set.of(), then.yaw(), then.pitch(), true);
-                player.resetFallDistance();
-                if (level.noCollision(player, player.getBoundingBox().move(0, -1, 0))) player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SOFT_LANDING, 0, false, false, true));
-            }
+            turnBack(level, player, memory, boss);
         }
         memories.clear();
         boss.turnBack(level);
+    }
+
+    /** Devolve {@code player} ao começo do que está em {@code memory}, e deixa o Eco dele repetindo o resto. @param boss nulo se o Eco é contra quem ele feriu */
+    public static void turnBack(ServerLevel level, ServerPlayer player, Memory memory, @Nullable Watchmaker boss) {
+        Memory.Moment then = memory.oldest();
+        Echo.of(level, player, memory.all(), boss);
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.1);
+        player.setHealth(Math.max(player.getHealth(), then.health()));
+        if (level.noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(then.at()))) {
+            player.stopRiding();
+            player.teleportTo(level, then.at().x, then.at().y, then.at().z, Set.of(), then.yaw(), then.pitch(), true);
+            player.resetFallDistance();
+            if (level.noCollision(player, player.getBoundingBox().move(0, -1, 0))) player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SOFT_LANDING, 0, false, false, true));
+        }
     }
 
     /** Acende ou apaga os três sinais do piso. */

@@ -1,14 +1,17 @@
 package dev.somnium.boss;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
+import dev.somnium.boss.AwakenedRules.Borrow;
 import dev.somnium.boss.FightRules.Attack;
 import dev.somnium.boss.attack.Call;
 import dev.somnium.boss.attack.Clones;
@@ -18,14 +21,25 @@ import dev.somnium.boss.attack.Needles;
 import dev.somnium.boss.attack.Pockets;
 import dev.somnium.boss.attack.Spiral;
 import dev.somnium.boss.attack.Web;
+import dev.somnium.boss.awake.AllyDouble;
+import dev.somnium.boss.awake.BackTurn;
+import dev.somnium.boss.awake.Borrowed;
+import dev.somnium.boss.awake.DarkDial;
+import dev.somnium.boss.awake.SandTide;
+import dev.somnium.boss.awake.TwoBells;
+import dev.somnium.boss.sandman.SandmanRules;
+import dev.somnium.boss.watchmaker.Memory;
 import dev.somnium.enchantment.SomniumEnchantments;
 import dev.somnium.entity.NightmareMonster;
 import dev.somnium.entity.ParalysisSentinel;
+import dev.somnium.entity.PlayerImage;
+import dev.somnium.registry.SomniumEffects;
 import dev.somnium.registry.SomniumEntities;
 import dev.somnium.registry.SomniumSounds;
 import dev.somnium.time.TimeZone;
 import dev.somnium.time.TimeZones;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -74,6 +88,8 @@ public class NightmareWeaver extends NightmareMonster {
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(NightmareWeaver.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(NightmareWeaver.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> AWAKE = SynchedEntityData.defineId(NightmareWeaver.class, EntityDataSerializers.BOOLEAN);
+
     private final ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
     private final FightRules.Sequence sequence = new FightRules.Sequence();
     private final Set<UUID> attackers = new HashSet<>();
@@ -89,6 +105,10 @@ public class NightmareWeaver extends NightmareMonster {
     private List<Vec3> pockets = List.of();
     private @Nullable Attack kind;
     private @Nullable WeaverAttack attack;
+    /** Quantos pesadelos emprestados já começaram. */
+    private int begun, borrowTick;
+    private @Nullable Borrowed borrowed;
+    private final Map<UUID, AllyDouble> allies = new HashMap<>();
 
     public NightmareWeaver(EntityType<? extends NightmareWeaver> type, Level level) {
         super(type, level);
@@ -102,12 +122,16 @@ public class NightmareWeaver extends NightmareMonster {
     }
 
     /** @param center o bloco do meio do piso, embaixo do altar */
-    public static NightmareWeaver wake(ServerLevel level, BlockPos center, float health, float maxHealth) {
+    public static NightmareWeaver wake(ServerLevel level, BlockPos center, float health, float maxHealth) { return wake(level, center, health, maxHealth, false); }
+
+    /** @param awake de olhos abertos */
+    public static NightmareWeaver wake(ServerLevel level, BlockPos center, float health, float maxHealth, boolean awake) {
         var boss = new NightmareWeaver(SomniumEntities.NIGHTMARE_WEAVER, level);
         boss.center = center.immutable();
         boss.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
         boss.setHealth(health);
         boss.setPhase(FightRules.phase(health, maxHealth));
+        if (awake) boss.openEyes();
         boss.angle = level.getRandom().nextDouble() * Mth.TWO_PI;
         Vec3 start = WeaverArena.above(center, ORBIT_HEIGHT);
         boss.snapTo(start.x, start.y, start.z, 0, 0);
@@ -120,11 +144,63 @@ public class NightmareWeaver extends NightmareMonster {
         super.defineSynchedData(data);
         data.define(ACT, 0);
         data.define(PHASE, 1);
+        data.define(AWAKE, false);
     }
 
     public BlockPos center() {
         if (center == null) center = blockPosition().below((int) ORBIT_HEIGHT + 1); // veio de /summon
         return center;
+    }
+
+    public boolean isAwake() { return entityData.get(AWAKE); }
+
+    void openEyes() {
+        entityData.set(AWAKE, true);
+        begun = AwakenedRules.done(getHealth(), getMaxHealth());
+        bar.setName(getDisplayName());
+        bar.setColor(BossEvent.BossBarColor.YELLOW);
+    }
+
+    @Override
+    protected Component getTypeName() { return isAwake() ? Component.translatable("entity.somnium.nightmare_weaver.awake") : super.getTypeName(); }
+
+    public @Nullable Borrowed borrowed() { return borrowed; }
+
+    /** Os que lutam dentro da arena. */
+    public List<ServerPlayer> inside() { return level() instanceof ServerLevel level ? WeaverArena.players(level, center(), WeaverArena.REACH).stream().filter(player -> !player.isCreative()).toList() : List.of(); }
+
+    /** As horas acesas do Mostrador, um bit para cada. */
+    int hours() { return borrowed instanceof DarkDial dark ? dark.mask() : isAwake() || phase() == 3 ? WeaverAltarBlockEntity.ALL_HOURS : 0; }
+
+    /** Toma um pesadelo quando a vida chega à dele, e o leva até o fim. */
+    private void borrow(ServerLevel level) {
+        if (borrowed == null && AwakenedRules.isDue(begun, getHealth(), getMaxHealth())) {
+            Borrow next = Borrow.values()[begun++];
+            for (ServerPlayer player : inside()) player.sendOverlayMessage(Component.translatable("somnium.weaver.borrow." + next.name().toLowerCase(java.util.Locale.ROOT)));
+            if (next == Borrow.ALLY) return;
+            endAttack();
+            cloneTicks = pocketTicks = openTicks = borrowTick = 0;
+            borrowed = switch (next) {
+                case DARK -> new DarkDial(random.nextInt(DarkDial.HOURS / 4));
+                case BELLS -> new TwoBells();
+                case TIDE -> new SandTide();
+                default -> new BackTurn();
+            };
+            playSound(SomniumSounds.of("entity.nightmare_weaver.wake"), WeaverSounds.ARENA, 1.3F);
+        }
+        if (borrowed != null) {
+            borrowed.tick(this, level, borrowTick);
+            if (++borrowTick >= AwakenedRules.BORROW_TICKS) giveBack(level);
+        }
+        if (begun == Borrow.values().length) for (ServerPlayer player : inside()) {
+            AllyDouble ally = allies.get(player.getUUID());
+            if (ally == null || ally.isRemoved()) allies.put(player.getUUID(), AllyDouble.cross(level, player, this));
+        }
+    }
+
+    private void giveBack(ServerLevel level) {
+        if (borrowed != null) borrowed.stop(this, level);
+        borrowed = null;
     }
 
     public int phase() { return entityData.get(PHASE); }
@@ -199,6 +275,7 @@ public class NightmareWeaver extends NightmareMonster {
             setDeltaMovement(Vec3.ZERO);
             return;
         }
+        if (isReal() && isAwake()) borrow(level);
         if (openTicks > 0) {
             openTicks--;
             rest();
@@ -208,11 +285,16 @@ public class NightmareWeaver extends NightmareMonster {
         }
         if (attack == null) {
             show(Act.FLY);
-            if (sinceAttack >= FightRules.interval(phase()) && !targets().isEmpty()) begin(sequence.next(phase(), hasClones()));
+            if (sinceAttack >= FightRules.interval(phase()) && !targets().isEmpty()) begin(next());
         }
         if (attack == null || !attack.steers()) orbit();
         else setDeltaMovement(Vec3.ZERO);
         if (attack != null) continueAttack();
+    }
+
+    private Attack next() {
+        if (borrowed == null) return sequence.next(phase(), hasClones());
+        return borrowed.only() != null ? borrowed.only() : sequence.next(1, false); // os especiais esperam
     }
 
     /** Começa este ataque agora, no lugar do que estiver em curso. */
@@ -316,6 +398,8 @@ public class NightmareWeaver extends NightmareMonster {
 
     private void updateBar(ServerLevel level) {
         bar.setProgress(getHealth() / getMaxHealth());
+        bar.setDarkenScreen(phase() >= 2 || borrowed instanceof DarkDial);
+        bar.setCreateWorldFog(borrowed instanceof DarkDial);
         var near = WeaverArena.players(level, center(), WeaverArena.PRESENCE);
         for (ServerPlayer player : List.copyOf(bar.getPlayers())) if (!near.contains(player)) bar.removePlayer(player);
         near.forEach(bar::addPlayer);
@@ -325,10 +409,17 @@ public class NightmareWeaver extends NightmareMonster {
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (transitionTicks > 0 || source.getEntity() != null && !WeaverArena.isWithin(center(), source.getEntity(), WeaverArena.REACH)) return false;
-            damage = dev.somnium.boss.watchmaker.Echo.once(source, damage, damage * (isOpen() ? 1 : FLYING_DAMAGE) * weaponBonus(source.getWeaponItem()));
+            if (borrowed != null && !borrowed.isOpen(this)) {
+                playSound(SomniumSounds.of("entity.bogeyman.dull"), 2, 1);
+                return false;
+            }
+            damage = dev.somnium.boss.watchmaker.Echo.once(source, damage, damage * (isOpen() ? 1 : FLYING_DAMAGE) * weaponBonus(source.getWeaponItem()) * (isAwake() && source.getEntity() instanceof ServerPlayer player && player.hasEffect(SomniumEffects.CLEAR_EYES) ? SandmanRules.dealt(1, true) : 1));
         }
         boolean hurt = super.hurtServer(level, source, damage);
-        if (hurt && source.getEntity() instanceof ServerPlayer player) attackers.add(player.getUUID());
+        if (hurt && source.getEntity() instanceof ServerPlayer player) {
+            attackers.add(player.getUUID());
+            if (borrowed != null && !(source.getDirectEntity() instanceof PlayerImage)) borrowed.hurt(player, new Memory.Blow(damage, source.getDirectEntity() != player, this));
+        }
         return hurt;
     }
 
@@ -344,6 +435,7 @@ public class NightmareWeaver extends NightmareMonster {
         super.actuallyHurt(level, source, damage);
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         float floor = FightRules.floorOf(phase(), getMaxHealth());
+        if (isReal() && isAwake()) floor = Math.max(floor, AwakenedRules.floorOf(begun, getMaxHealth()));
         if (getHealth() < floor) setHealth(floor);
         int now = FightRules.phase(getHealth(), getMaxHealth());
         if (now <= phase()) return;
@@ -391,6 +483,7 @@ public class NightmareWeaver extends NightmareMonster {
     @Override
     public void onRemoval(RemovalReason reason) {
         super.onRemoval(reason);
+        if (level() instanceof ServerLevel level) giveBack(level);
         bar.removeAllPlayers();
     }
 
@@ -398,6 +491,7 @@ public class NightmareWeaver extends NightmareMonster {
     public void die(DamageSource source) {
         super.die(source);
         endAttack();
+        if (level() instanceof ServerLevel level) giveBack(level);
         bar.setProgress(0);
         if (altar != null && level() instanceof ServerLevel level) altar.onDefeated(level, this);
     }
@@ -407,7 +501,7 @@ public class NightmareWeaver extends NightmareMonster {
     protected boolean isAlwaysExperienceDropper() { return true; }
 
     @Override
-    protected int getBaseExperienceReward(ServerLevel level) { return altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
+    protected int getBaseExperienceReward(ServerLevel level) { return isAwake() ? 2500 : altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
 
     @Override
     protected void tickDeath() {

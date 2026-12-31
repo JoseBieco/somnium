@@ -32,6 +32,7 @@ public class WeaverClone extends NightmareWeaver {
             var clone = new WeaverClone(SomniumEntities.WEAVER_CLONE, level);
             clone.real = real;
             clone.offset = i * Mth.TWO_PI / 3;
+            if (real.isAwake()) clone.openEyes();
             clone.setHealth(1);
             clone.setPos(real.orbitSpot(clone.offset));
             level.addFreshEntity(clone);

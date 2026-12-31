@@ -923,5 +923,16 @@
   "advancements.somnium.self_control.description": "Defeat The Double",
   "journal.somnium.the_double.quote": "\"I slept so well that I had not the heart to wake me.\"",
   "journal.somnium.the_double.rule": "Trip him on two pieces of furniture.",
-  "journal.somnium.the_double.tip": "Once out, he feels it all: strike."
+  "journal.somnium.the_double.tip": "Once out, he feels it all: strike.",
+  "entity.somnium.nightmare_weaver.awake": "Awakened Weaver",
+  "entity.somnium.weaver_bell": "Borrowed Bell",
+  "entity.somnium.weaver_gear": "Borrowed Gear",
+  "entity.somnium.weaver_tide": "Borrowed Tide",
+  "somnium.weaver_altar.missing": "He would not open his eyes for you. Bosses still to beat: %s",
+  "somnium.weaver_altar.can_wake": "He is still asleep. Touch the altar while sneaking, Hourglass in hand, to open his eyes",
+  "somnium.weaver.borrow.dark": "The Dial goes dark. He can only be hurt in the light: wait for him there",
+  "somnium.weaver.borrow.bells": "Two bells descend. Silence them both!",
+  "somnium.weaver.borrow.tide": "The tide is coming. Climb the altar, and wash your eyes in it",
+  "somnium.weaver.borrow.turn": "Time is about to turn back. Break two gears, or let it",
+  "somnium.weaver.borrow.ally": "Your Double crosses over. Eyes open, this time"
 }

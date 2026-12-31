@@ -923,5 +923,16 @@
   "advancements.somnium.self_control.description": "Vença O Duplo",
   "journal.somnium.the_double.quote": "\"Dormia tão bem que não tive coragem de me acordar.\"",
   "journal.somnium.the_double.rule": "Faça-o tropeçar em dois móveis.",
-  "journal.somnium.the_double.tip": "Solto, ele sente tudo: bata."
+  "journal.somnium.the_double.tip": "Solto, ele sente tudo: bata.",
+  "entity.somnium.nightmare_weaver.awake": "Tecelão Desperto",
+  "entity.somnium.weaver_bell": "Sino Emprestado",
+  "entity.somnium.weaver_gear": "Engrenagem Emprestada",
+  "entity.somnium.weaver_tide": "Maré Emprestada",
+  "somnium.weaver_altar.missing": "Ele não abriria os olhos para você. Chefes que ainda faltam: %s",
+  "somnium.weaver_altar.can_wake": "Ele ainda dorme. Toque o altar agachado, com uma Ampulheta na mão, para abrir os olhos dele",
+  "somnium.weaver.borrow.dark": "O Mostrador se apaga. Ele só se fere na luz: espere-o nela",
+  "somnium.weaver.borrow.bells": "Dois sinos descem. Cale os dois!",
+  "somnium.weaver.borrow.tide": "A maré vem aí. Suba no altar, e lave os olhos nele",
+  "somnium.weaver.borrow.turn": "O tempo vai voltar. Quebre duas engrenagens, ou deixe",
+  "somnium.weaver.borrow.ally": "O seu Duplo atravessa. Desta vez, de olhos abertos"
 }

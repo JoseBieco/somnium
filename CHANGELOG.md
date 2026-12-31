@@ -1,5 +1,13 @@
 # Histórico
 
+## 2.4.0-alpha.1
+
+**O Tecelão Desperto.** A luta, para jogar; os prêmios dela vêm na 2.4.0. A luta comum com o Tecelão continua igual.
+
+- **Como chegar:** quem já venceu o Tecelão e os cinco mini-chefes toca o altar do Mostrador agachado, com uma Ampulheta Onírica na mão. Em grupo, basta uma pessoa ter vencido todos. O altar avisa quando isso é possível e, antes disso, diz quantos faltam.
+- **Pesadelos emprestados:** conforme perde vida, ele usa as regras dos outros chefes. O Mostrador se apaga, e ele só se fere na luz de quatro horas; dois sinos descem, e é preciso calar os dois; a maré atravessa a arena, e o altar vira a fonte que lava os olhos; o tempo volta, se ninguém quebrar duas engrenagens.
+- **No fim,** o seu Duplo atravessa e luta do seu lado.
+
 ## 2.3.0
 
 **O Duplo e a Casa do Lago.** A casa nasce na divisa do Sonho com o Pesadelo, em áreas ainda não exploradas. Nada do que já está no seu mundo muda.

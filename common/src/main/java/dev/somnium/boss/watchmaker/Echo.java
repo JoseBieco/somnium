@@ -7,14 +7,11 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import dev.somnium.entity.PlayerImage;
-import dev.somnium.mixin.LivingEntityAccessor;
 import dev.somnium.item.DreamHourglass;
 import dev.somnium.registry.SomniumTriggers;
 import net.minecraft.world.entity.Pose;
@@ -85,17 +82,11 @@ public class Echo extends PlayerImage {
         if (!target.isAlive() || target.level() != level || !blow.far() && !reaches(target))
             target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(REACH), other -> other instanceof Enemy && other.isAlive() && other instanceof Mob mob && mob.getTarget() == owner).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
         if (target == null) return;
-        // O golpe do Eco não gasta a pausa entre os golpes do dono.
-        int rest = target.damageCooldownTime;
-        float hit = ((LivingEntityAccessor) target).somnium$lastHurt();
-        target.damageCooldownTime = 0;
-        target.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.PLAYER_ATTACK), this, owner), blow.damage() * (target.is(DreamHourglass.BOSSES) ? WatchmakerRules.ECHO / 2 : WatchmakerRules.ECHO));
-        target.damageCooldownTime = rest;
-        ((LivingEntityAccessor) target).somnium$setLastHurt(hit);
+        strike(level, target, blow.damage() * (target.is(DreamHourglass.BOSSES) ? WatchmakerRules.ECHO / 2 : WatchmakerRules.ECHO));
     }
 
     /** O golpe gravado já passou pelas contas de quem o levou, como o redutor do Tecelão no ar: não passa duas vezes. */
-    public static float once(DamageSource source, float raw, float scaled) { return source.getDirectEntity() instanceof Echo ? raw : scaled; }
+    public static float once(DamageSource source, float raw, float scaled) { return source.getDirectEntity() instanceof PlayerImage ? raw : scaled; }
 
     public void onKill(LivingEntity victim) { if (victim.is(DreamHourglass.BOSSES)) SomniumTriggers.DEJA_VU.trigger(owner); }
 
