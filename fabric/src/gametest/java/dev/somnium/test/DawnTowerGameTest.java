@@ -142,6 +142,30 @@ public class DawnTowerGameTest {
         });
     }
 
+    /** Onde quer que ele apanhe alguém, não o ergue a ponto de a queda ferir. */
+    @GameTest(maxTicks = 200)
+    public void penduloNaoErgue(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 889);
+        var pendulum = new TowerPendulum(dev.somnium.registry.SomniumEntities.TOWER_PENDULUM, arena.level());
+        pendulum.setPos(arena.at(0, 1 + TowerPendulum.LENGTH + TowerPendulum.BOB + 0.1, 0));
+        arena.level().addFreshEntity(pendulum);
+        var rams = new java.util.ArrayList<dev.somnium.entity.MistRam>();
+        for (double x = -4; x <= 4; x++) {
+            var ram = arena.spawn(dev.somnium.registry.SomniumEntities.MIST_RAM, x, 1, 0);
+            ram.removeAllGoals(goal -> true);
+            rams.add(ram);
+        }
+        double[] top = {0};
+        WeaverGameTest.ticks(helper, now -> {
+            for (var ram : rams) top[0] = Math.max(top[0], ram.getY() - arena.at(0, 1, 0).y);
+            if (now < 100) return;
+            var life = rams.stream().map(ram -> ram.getHealth()).toList();
+            arena.close();
+            helper.assertTrue(top[0] < 1.5 && life.stream().allMatch(health -> health == 8), "subiu " + top[0] + ", vidas " + life);
+            helper.succeed();
+        });
+    }
+
     /** O elevador só existe depois que alguém chega lá em cima, e vai do térreo ao mirante. */
     @GameTest(maxTicks = 500)
     public void elevador(GameTestHelper helper) {

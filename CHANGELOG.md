@@ -9,6 +9,7 @@
 - **Prêmio de cada um**, ao tocar o fecho da moldura: o Espelho de Bolso (deixa no lugar um reflexo seu, que atrai a maioria dos monstros que o perseguiam), o Espelho de Pé (mostra quem está na frente, um instante atrasado) e uma pelúcia com o seu rosto. Quem venceu na alpha recebe o primeiro prêmio na próxima vitória.
 - **Três blocos novos**, todos com receita: a Moldura de Prata, o Painel Claro e o Painel Escuro.
 - **Uma conquista**, 30 no total: Autocontrole.
+- **Torre da Alvorada:** o pêndulo às vezes erguia quem empurrava, e a queda tirava meio coração. Agora só empurra.
 - **Duas páginas novas no Diário**, 41 no total, e um tema próprio para a casa.
 
 ## 2.3.0-alpha.1

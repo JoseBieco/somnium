@@ -16,7 +16,7 @@ TESTS = ROOT / 'fabric/src/gametest'
 LIST = TESTS / 'resources/fabric.mod.json'
 DEPTH = 1
 # Conferem listas inteiras (receitas, sons, páginas, conquistas, criaturas) e se os mixins entram: qualquer novidade os alcança.
-ALWAYS = {'AdvancementGameTest', 'BootGameTest', 'JournalGameTest', 'NightmareSpawnGameTest', 'ProgressionGameTest', 'SoundGameTest', 'ChestLootGameTest'}
+ALWAYS = {'AdvancementGameTest', 'BootGameTest', 'JournalGameTest', 'NightmareBlocksGameTest', 'NightmareSpawnGameTest', 'ProgressionGameTest', 'SoundGameTest', 'ChestLootGameTest'}
 HUBS = re.compile(r'/registry/|/client/|/Somnium\w*\.java$')
 
 

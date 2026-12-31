@@ -83,7 +83,7 @@ def crafted():
     shaped('silver_frame', 8, ['PLP', 'PGP', 'PPP'], ingot, P='somnium:dream_planks', L=ingot, G='minecraft:glass')
     shaped('pale_panel', 8, ['PPP', 'PLP', 'PPP'], ingot, P='somnium:dream_planks', L=ingot)
     shaped('dusk_panel', 8, ['PPP', 'PLP', 'PPP'], ingot, P='somnium:paralysis_planks', L=ingot)
-    add_tag('block/mineable/axe', *names, 'standing_mirror'); add_tag('block/blocks_motion_no_leaves', *names, 'standing_mirror', 'double_plush')
+    add_tag('block/mineable/axe', *names, 'standing_mirror'); add_tag('block/blocks_motion_no_leaves', *names, 'standing_mirror', 'double_plush', 'house_prop')
 
 
 def tables():
