@@ -5,6 +5,7 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import dev.somnium.boss.BossProp;
 import dev.somnium.boss.NightmareWeaver;
+import dev.somnium.boss.WeaverArena;
 import dev.somnium.boss.watchmaker.WatchmakerRules;
 import dev.somnium.registry.SomniumSounds;
 import net.minecraft.core.particles.ParticleTypes;
@@ -66,7 +67,7 @@ public class BorrowedPiece extends BossProp<NightmareWeaver> {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        if (!isPickable() || boss == null || !(source.getEntity() instanceof ServerPlayer player) || !boss.inside().contains(player)) return false;
+        if (!isPickable() || boss == null || !(source.getEntity() instanceof ServerPlayer player) || !WeaverArena.players(level, boss.center(), WeaverArena.REACH).contains(player)) return false;
         health -= damage;
         if (health > 0) {
             playSound(SomniumSounds.of("entity.master_gear.hit"), 1.5F, 1);

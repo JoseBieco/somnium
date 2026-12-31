@@ -62,10 +62,10 @@ public class EchoWatch extends Item {
         take.level.playSound(null, player.blockPosition(), SomniumSounds.of("entity.watchmaker.turn"), player.getSoundSource(), 0.6F, 1.4F);
     }
 
-    /** Todo golpe de quem está gravando, menos os do próprio Eco. */
+    /** Todo golpe de quem está gravando, menos os de um Eco ou de um Duplo. */
     public static void onHurt(LivingEntity victim, DamageSource source, float damage) {
         // A própria explosão fere, mas não é golpe: o Eco não a devolve ao dono.
-        if (!(source.getEntity() instanceof ServerPlayer player) || victim == player || source.getDirectEntity() instanceof Echo) return;
+        if (!(source.getEntity() instanceof ServerPlayer player) || victim == player || source.getDirectEntity() instanceof dev.somnium.entity.PlayerImage) return;
         Take take = TAKES.get(player);
         if (take != null) take.memory.blow(new Memory.Blow(damage, source.getDirectEntity() != player, victim));
     }

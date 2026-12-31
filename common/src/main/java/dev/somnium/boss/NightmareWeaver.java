@@ -166,6 +166,11 @@ public class NightmareWeaver extends NightmareMonster {
 
     public @Nullable Borrowed borrowed() { return borrowed; }
 
+    /** Quantos pesadelos já foram até o fim. */
+    int finished() { return borrowed == null ? begun : begun - 1; }
+
+    void resume(int finished) { begun = finished; }
+
     /** Os que lutam dentro da arena. */
     public List<ServerPlayer> inside() { return level() instanceof ServerLevel level ? WeaverArena.players(level, center(), WeaverArena.REACH).stream().filter(player -> !player.isCreative()).toList() : List.of(); }
 
@@ -174,6 +179,7 @@ public class NightmareWeaver extends NightmareMonster {
 
     /** Toma um pesadelo quando a vida chega à dele, e o leva até o fim. */
     private void borrow(ServerLevel level) {
+        if (WeaverArena.players(level, center(), WeaverArena.REACH).isEmpty()) return; // espera alguém voltar
         if (borrowed == null && AwakenedRules.isDue(begun, getHealth(), getMaxHealth())) {
             Borrow next = Borrow.values()[begun++];
             for (ServerPlayer player : inside()) player.sendOverlayMessage(Component.translatable("somnium.weaver.borrow." + next.name().toLowerCase(java.util.Locale.ROOT)));
@@ -501,7 +507,7 @@ public class NightmareWeaver extends NightmareMonster {
     protected boolean isAlwaysExperienceDropper() { return true; }
 
     @Override
-    protected int getBaseExperienceReward(ServerLevel level) { return isAwake() ? 2500 : altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
+    protected int getBaseExperienceReward(ServerLevel level) { return isAwake() ? 700 : altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
 
     @Override
     protected void tickDeath() {

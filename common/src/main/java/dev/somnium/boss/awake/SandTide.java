@@ -2,6 +2,7 @@ package dev.somnium.boss.awake;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 import dev.somnium.boss.AwakenedRules;
 import dev.somnium.boss.NightmareWeaver;
@@ -30,6 +31,7 @@ public final class SandTide implements Borrowed {
     private static final double SPEED = 0.6, BAND = 5, HIGH = 0.6, HALF = DialPiece.RADIUS, SUNK = 0.65, RISE = 3;
 
     private final Set<Entity> struck = new HashSet<>();
+    private final Set<UUID> sandy = new HashSet<>();
     private Direction way = Direction.NORTH;
     private @Nullable BorrowedPiece wave;
 
@@ -38,6 +40,7 @@ public final class SandTide implements Borrowed {
         if (tick == 0) for (ServerPlayer player : boss.inside()) for (int i = 0; i < AwakenedRules.FIRST_GRAINS; i++) grain(level, player);
         Vec3 altar = WeaverArena.above(boss.center(), 1);
         level.sendParticles(ParticleTypes.SPLASH, true, true, altar.x, altar.y + 0.1, altar.z, 3, 0.25, 0.1, 0.25, 0.1);
+        if (tick >= 2 * CYCLE) return; // só duas
         int now = tick % CYCLE;
         if (now == 0) {
             way = Direction.Plane.HORIZONTAL.getRandomDirection(boss.getRandom());
@@ -70,7 +73,11 @@ public final class SandTide implements Borrowed {
             double along = out.x * way.getStepX() + out.z * way.getStepZ();
             if (along > front || along < front - BAND || out.y < -1 || out.y > HIGH || out.horizontalDistance() > HALF) continue;
             player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 1, true, false));
-            if (struck.add(player) && player.hurtServer(level, boss.damageSources().mobAttack(boss), SandmanRules.damage(SandmanRules.Attack.TIDE))) grain(level, player);
+            // Quem acabou de levar outro golpe ainda não sente: tenta de novo no próximo tick.
+            if (!struck.contains(player) && player.hurtServer(level, boss.damageSources().mobAttack(boss), SandmanRules.damage(SandmanRules.Attack.TIDE))) {
+                struck.add(player);
+                grain(level, player);
+            }
         }
     }
 
@@ -87,7 +94,8 @@ public final class SandTide implements Borrowed {
         return sand == null ? 0 : sand.getAmplifier() + 1;
     }
 
-    private static void grain(ServerLevel level, ServerPlayer player) {
+    private void grain(ServerLevel level, ServerPlayer player) {
+        sandy.add(player.getUUID());
         int grains = Math.min(AwakenedRules.MOST_GRAINS, grains(player) + 1);
         player.addEffect(new MobEffectInstance(SomniumEffects.SAND, AwakenedRules.BORROW_TICKS, grains - 1, true, false, false));
         level.sendParticles(new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState()), player.getX(), player.getEyeY() + 1, player.getZ(), 12, 0.3, 0.2, 0.3, 0);
@@ -112,6 +120,9 @@ public final class SandTide implements Borrowed {
     @Override
     public void stop(NightmareWeaver boss, ServerLevel level) {
         drop();
-        for (ServerPlayer player : boss.inside()) player.removeEffect(SomniumEffects.SAND);
+        for (UUID id : sandy) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
+            if (player != null) player.removeEffect(SomniumEffects.SAND);
+        }
     }
 }

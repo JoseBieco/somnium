@@ -223,6 +223,10 @@ public class AwakenedWeaverGameTest {
                 var player = scene.player;
                 // Um hostil ou um mergulho não entra na conta: só o que a maré faz.
                 if (SandTide.grains(player) == 3 && struck[0] == 0) struck[0] = now;
+                if (now < 118) { // nem empurrado para fora do caminho, nem protegido por outro golpe
+                    player.setPos(scene.arena.at(12, 1, 0));
+                    player.damageCooldownTime = 0;
+                }
                 player.setHealth(20);
                 if (now == 4) got.add("grãos " + SandTide.grains(player));
                 if (now == 118) {
@@ -312,6 +316,126 @@ public class AwakenedWeaverGameTest {
             arena.level().removeBlock(arena.floor().above(), false);
             arena.close();
             helper.assertTrue(again, "não retomou");
+            helper.succeed();
+        });
+    }
+
+    private static void closeAltar(NightmareArena arena, ServerPlayer player) {
+        TestPlayers.leave(player);
+        for (var pos : dev.somnium.worldgen.structure.DialPiece.cocoon(arena.floor())) arena.level().removeBlock(pos, false);
+        arena.level().removeBlock(arena.floor().above(), false);
+        arena.close();
+    }
+
+    /** Perdeu para o Desperto, e ele descansou: tocar em pé traz de volta a luta comum. */
+    @GameTest(maxTicks = 400)
+    public void depoisDeleEmPeVoltaAComum(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 952);
+        var player = arena.player(helper, 12, 0);
+        var altar = WeaverAltarGameTest.altar(arena);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            if (now == 5) {
+                beat(player, 0);
+                crouchTouch(arena, player);
+            }
+            if (now >= 10 && now < 290) player.setPos(arena.at(100, 1, 0));
+            if (now != 290) return;
+            String got = altar.state() + " " + altar.isAwake();
+            player.setPos(arena.at(3, 1, 0));
+            WeaverAltarGameTest.touch(arena, player, ItemStack.EMPTY);
+            got += ", " + altar.state() + " " + altar.isAwake() + " " + altar.maxHealth();
+            closeAltar(arena, player);
+            helper.assertTrue(got.equals("SLEEPING true, FIGHTING false 350.0"), got);
+            helper.succeed();
+        });
+    }
+
+    /** Religado no meio de um pesadelo, ele recomeça: fechar o mundo não é um jeito de pular. */
+    @GameTest(maxTicks = 60)
+    public void religarNaoPula(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 953);
+        var player = arena.player(helper, 12, 0);
+        var altar = new java.util.concurrent.atomic.AtomicReference<>(WeaverAltarGameTest.altar(arena));
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            if (now == 5) {
+                beat(player, 0);
+                crouchTouch(arena, player);
+                altar.get().boss().setHealth(360);
+            }
+            if (now == 10) {
+                var saved = altar.get().saveWithFullMetadata(arena.level().registryAccess());
+                altar.get().boss().discard();
+                altar.set((dev.somnium.boss.WeaverAltarBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(altar.get().getBlockPos(), altar.get().getBlockState(), saved, arena.level().registryAccess()));
+                arena.level().setBlockEntity(altar.get());
+                altar.get().tick(arena.level());
+            }
+            if (now != 16) return;
+            var borrowed = altar.get().boss().borrowed();
+            closeAltar(arena, player);
+            helper.assertTrue(borrowed instanceof DarkDial, "pesadelo " + borrowed);
+            helper.succeed();
+        });
+    }
+
+    /** Com todos fora da arena, o pesadelo espera; e volta de onde parou. */
+    @GameTest(maxTicks = 500)
+    public void deForaOPesadeloEspera(GameTestHelper helper) {
+        fight(helper, 954, 312, scene -> now -> {
+            var player = scene.player;
+            player.setHealth(20);
+            if (now >= 40 && now < 300) player.setPos(scene.arena.at(35, 1, 0));
+            if (now == 299) helper.assertTrue(scene.boss.borrowed() instanceof TwoBells, "não esperou: " + scene.boss.borrowed());
+            if (now == 300) player.setPos(scene.arena.at(12, 1, 0));
+            var last = player.getLastDamageSource();
+            if (now > 300 && last != null && last.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) scene.end(true, "");
+            else if (now > 440) scene.end(false, "não tocou");
+        });
+    }
+
+    /** Quem ouviu os sinos descerem não escapa do toque dando um passo para fora. */
+    @GameTest(maxTicks = 300)
+    public void sairNoUltimoInstanteNaoLivra(GameTestHelper helper) {
+        fight(helper, 955, 312, scene -> {
+            var friend = scene.arena.player(helper, 0, 12);
+            return now -> {
+                scene.player.setHealth(20);
+                friend.setHealth(20);
+                if (now >= 130) scene.player.setPos(scene.arena.at(35, 1, 0));
+                if (now != 170) return;
+                var last = scene.player.getLastDamageSource();
+                TestPlayers.leave(friend);
+                scene.end(last != null && last.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC), "escapou: " + last);
+            };
+        });
+    }
+
+    /** A areia sai dos olhos também de quem está fora quando tudo acaba. */
+    @GameTest(maxTicks = 200)
+    public void semAreiaDepoisDoFim(GameTestHelper helper) {
+        fight(helper, 956, 216, scene -> now -> {
+            scene.player.setHealth(20);
+            if (now == 5) helper.assertTrue(SandTide.grains(scene.player) > 0, "sem areia");
+            if (now >= 6) scene.player.setPos(scene.arena.at(35, 1, 0));
+            if (now == 30) scene.boss.kill(scene.arena.level());
+            if (now == 35) scene.end(SandTide.grains(scene.player) == 0, "grãos " + SandTide.grains(scene.player));
+        });
+    }
+
+    /** No Criativo, para testar um mundo, não é preciso ter vencido ninguém. */
+    @GameTest(maxTicks = 60)
+    public void noCriativoQualquerUmOAcorda(GameTestHelper helper) {
+        var arena = NightmareArena.open(helper, 957);
+        var player = arena.player(helper, 3, 0);
+        var altar = WeaverAltarGameTest.altar(arena);
+        WeaverGameTest.ticks(helper, now -> {
+            if (now != 5) return;
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            crouchTouch(arena, player);
+            boolean awake = altar.isAwake() && altar.state() == State.FIGHTING;
+            closeAltar(arena, player);
+            helper.assertTrue(awake, "não acordou");
             helper.succeed();
         });
     }

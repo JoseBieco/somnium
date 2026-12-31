@@ -73,6 +73,8 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private boolean charged;
     /** Se a luta, a de agora ou a que espera, é a do Desperto. */
     private boolean awake;
+    /** Quantos pesadelos emprestados já terminaram: um deles pela metade recomeça. */
+    private int borrows;
     private float health, maxHealth;
     private int away, reformTicks;
     /** Último tick do mundo em que rodou; 0 se nunca. Com a área descarregada só este altar para, o mundo não. */
@@ -109,7 +111,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
 
     private boolean canAnyoneOpenHisEyes(ServerLevel level) {
         var data = SomniumSavedData.get(level.getServer());
-        return WeaverArena.players(level, center(), WeaverArena.PRESENCE).stream().anyMatch(player -> data.missingBosses(player.getUUID()) == 0);
+        return WeaverArena.players(level, center(), WeaverArena.PRESENCE).stream().anyMatch(player -> player.isCreative() || data.missingBosses(player.getUUID()) == 0);
     }
 
     /** Tocado agachado, com a Ampulheta na mão: para quem já venceu todos, ele abre os olhos. Basta uma pessoa do grupo. */
@@ -122,11 +124,13 @@ public class WeaverAltarBlockEntity extends BlockEntity {
             if (!awake) health = maxHealth = 0; // é outra luta
             awake = true;
         }
-        touch(level, player, held);
+        touch(level, player, held, true);
     }
 
     /** Um jogador tocou o altar com {@code held} na mão. */
-    public void touch(ServerLevel level, ServerPlayer player, ItemStack held) {
+    public void touch(ServerLevel level, ServerPlayer player, ItemStack held) { touch(level, player, held, false); }
+
+    private void touch(ServerLevel level, ServerPlayer player, ItemStack held, boolean crouching) {
         if (state == State.FIGHTING && boss != null && boss.borrowed() instanceof dev.somnium.boss.awake.SandTide && dev.somnium.boss.awake.SandTide.wash(level, player)) return;
         List<ItemStack> waiting = rewards.remove(player.getUUID());
         if (waiting != null) {
@@ -156,7 +160,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
             SomniumTriggers.ALTAR_WOKEN.trigger(player);
             level.playSound(null, worldPosition, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 2, 0.7F);
         }
-        if (awake && !canAnyoneOpenHisEyes(level)) { // quem o chamou não está mais aqui
+        if (awake && (!crouching && health >= maxHealth || !canAnyoneOpenHisEyes(level))) { // descansou e o tocaram em pé, ou quem o chamou não está mais aqui
             awake = false;
             health = maxHealth = 0;
         }
@@ -169,6 +173,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
             maxHealth = health = awake ? AwakenedRules.maxHealth(players) : FightRules.maxHealth(players);
             participants.clear();
         }
+        borrows = Math.min(borrows, AwakenedRules.done(health, maxHealth)); // o que ele curou volta
         state = State.FIGHTING;
         away = 0;
         for (BlockPos pos : DialPiece.cocoon(center())) {
@@ -184,6 +189,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private void create(ServerLevel level) {
         boss = NightmareWeaver.wake(level, center(), health, maxHealth, awake);
         boss.belongTo(this);
+        if (awake) boss.resume(borrows);
     }
 
     private void sleep() {
@@ -284,6 +290,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         }
         if (boss == null || boss.isRemoved()) create(level);
         health = boss.getHealth();
+        borrows = boss.finished();
         participants.addAll(boss.attackers());
         for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) {
             participants.add(player.getUUID());
@@ -321,6 +328,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         output.store("state", State.CODEC, state);
         output.putBoolean("charged", charged);
         output.putBoolean("awake", awake);
+        output.putInt("borrows", borrows);
         output.putFloat("health", health);
         output.putFloat("max_health", maxHealth);
         output.putInt("reform_ticks", reformTicks);
@@ -337,6 +345,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         state = input.read("state", State.CODEC).orElse(State.SLEEPING);
         charged = input.getBooleanOr("charged", false);
         awake = input.getBooleanOr("awake", false);
+        borrows = input.getIntOr("borrows", 0);
         health = input.getFloatOr("health", 0);
         maxHealth = input.getFloatOr("max_health", 0);
         reformTicks = input.getIntOr("reform_ticks", 0);
