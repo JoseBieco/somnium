@@ -654,5 +654,25 @@
   "journal.somnium.the_double.tip": [
     "Solto, ele sente tudo: bata.",
     "Once out, he feels it all: strike."
+  ],
+  "journal.somnium.awakened_weaver.quote": [
+    "\"Ele abriu os olhos. Eram os nossos.\"",
+    "\"He opened his eyes. They were ours.\""
+  ],
+  "journal.somnium.awakened_weaver.rule": [
+    "Ele usa os pesadelos dos outros. Responda como respondeu a eles.",
+    "He borrows the others' nightmares. Answer as you answered them."
+  ],
+  "journal.somnium.awakened_weaver.tip": [
+    "Não lute contra a Volta: o Eco que ela deixa luta por você.",
+    "Do not fear the Turn: the Echo it leaves fights for you."
+  ],
+  "journal.somnium.awakened_weaver.letter": [
+    "\"Devolvi as horas. Pode dormir.\"",
+    "\"I gave the hours back. You may sleep.\""
+  ],
+  "journal.somnium.clue.6": [
+    "O Tecelão só dormia. Vença os outros cinco e toque o altar agachado, com uma Ampulheta na mão.",
+    "The Weaver was only asleep. Defeat the other five, then touch the altar while sneaking, Hourglass in hand."
   ]
 }

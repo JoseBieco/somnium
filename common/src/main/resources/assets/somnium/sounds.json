@@ -1765,5 +1765,21 @@
         "stream": true
       }
     ]
+  },
+  "music_disc.vigil": {
+    "sounds": [
+      {
+        "name": "somnium:records/vigil",
+        "stream": true
+      }
+    ]
+  },
+  "music.awakened_weaver": {
+    "sounds": [
+      {
+        "name": "somnium:music/awakened_weaver",
+        "stream": true
+      }
+    ]
   }
 }

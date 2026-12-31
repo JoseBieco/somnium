@@ -143,6 +143,14 @@ public class JournalGameTest {
     }
 
     /** O que o Diário deste jogador sabe do chefe, para os testes das lutas. */
+    /** O vulto de quem ainda não se conhece e o desenho de cada lugar: sem o arquivo, a página mostra o quadriculado rosa. */
+    @GameTest
+    public void todaPaginaTemDesenho(GameTestHelper helper) {
+        var missing = Journal.PAGES.stream().map(page -> (page.kind() == Journal.Kind.PLACE ? "" : "shadow/") + page.name()).filter(name -> Journal.class.getResource("/assets/somnium/textures/gui/journal/" + name + ".png") == null).toList();
+        helper.assertTrue(missing.isEmpty(), "sem desenho: " + missing);
+        helper.succeed();
+    }
+
     static String boss(ServerPlayer player, String name) {
         var stats = player.getStats();
         var page = Journal.page(name);

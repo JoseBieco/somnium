@@ -19,6 +19,7 @@ import dev.somnium.registry.SomniumSounds;
 import dev.somnium.registry.SomniumTriggers;
 import dev.somnium.travel.SomniumSavedData;
 import dev.somnium.worldgen.structure.DialPiece;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -60,13 +61,14 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
 
-    public static final int LEAVE_TICKS = 200, REFORM_TICKS = 1200;
+    public static final int LEAVE_TICKS = 200, REFORM_TICKS = 1200, LINE_TICKS = 80, LINES = 5;
     private static final float HEAL_PER_TICK = 0.0025F; // 5% por segundo
     private static final int PULSE_TICKS = 50, GLITTER_TICKS = 10;
     private static final float PLUSH_AGAIN = 0.25F;
     static final int ALL_HOURS = 0xFFF;
     private static final double HINT_REACH = 6;
-    public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_again"));
+    public static final ResourceKey<LootTable> FIRST_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_first")), NEXT_VICTORY = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/weaver_again")),
+        FIRST_AWAKENED = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/awakened_weaver_first")), NEXT_AWAKENED = ResourceKey.create(Registries.LOOT_TABLE, Somnium.id("gameplay/awakened_weaver_again"));
     private static final Codec<Map<UUID, List<ItemStack>>> REWARDS = Codec.unboundedMap(UUIDUtil.STRING_CODEC, ItemStack.CODEC.listOf());
 
     private State state = State.SLEEPING;
@@ -77,6 +79,9 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     private int borrows;
     private float health, maxHealth;
     private int away, reformTicks;
+    /** Quem ainda ouve o texto do fim. Não é salvo: o Diário guarda o que ele diz. */
+    private final Set<UUID> listeners = new HashSet<>();
+    private int line;
     /** Último tick do mundo em que rodou; 0 se nunca. Com a área descarregada só este altar para, o mundo não. */
     private long lastTick;
     /** Muda a cada vez que o programa abre. A espera até alguém voltar a um servidor religado não é abandono. */
@@ -136,7 +141,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (waiting != null) {
             for (ItemStack stack : waiting) player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
             level.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1, 0.7F);
-            SomniumTriggers.WEAVER_DEFEATED.trigger(player); // quem estava fora na vitória ganha aqui
+            triggers(level, player); // quem estava fora na vitória ganha aqui
             setChanged();
             return;
         }
@@ -193,7 +198,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     }
 
     private void sleep() {
-        if (state == State.FIGHTING && level instanceof ServerLevel server) Journal.lost(server, participants, "nightmare_weaver");
+        if (state == State.FIGHTING && level instanceof ServerLevel server) Journal.lost(server, participants, page());
         if (boss != null) boss.discard();
         boss = null;
         state = State.SLEEPING;
@@ -206,10 +211,11 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         participants.addAll(dead.attackers());
         for (UUID id : participants) reward(level, id);
         Journal.won(level, participants, "nightmare_weaver");
+        if (awake) Journal.won(level, participants, Journal.AWAKENED);
         state = State.REFORMING;
         charged = awake = false;
         health = maxHealth = 0;
-        reformTicks = 0;
+        reformTicks = line = 0;
         boss = null;
         setChanged();
     }
@@ -232,22 +238,45 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     }
 
     private void reward(ServerLevel level, UUID id) {
-        var table = SomniumSavedData.get(level.getServer()).markVictory(id) ? FIRST_VICTORY : NEXT_VICTORY;
-        var loot = level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
+        var data = SomniumSavedData.get(level.getServer());
         var mine = rewards.computeIfAbsent(id, player -> new ArrayList<>());
-        mine.addAll(loot);
-        if (awake) mine.addAll(level.getServer().reloadableRegistries().getLootTable(NEXT_VICTORY).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)));
-        if (SomniumSavedData.get(level.getServer()).markWeaverPlush(id) || level.getRandom().nextFloat() < PLUSH_AGAIN) mine.add(new ItemStack(SomniumBlocks.WEAVER_PLUSH));
+        mine.addAll(roll(level, data.markVictory(id) ? FIRST_VICTORY : NEXT_VICTORY));
+        if (awake) {
+            boolean first = data.markAwakenedVictory(id);
+            mine.addAll(roll(level, NEXT_VICTORY));
+            mine.addAll(roll(level, first ? FIRST_AWAKENED : NEXT_AWAKENED));
+            if (first) listeners.add(id);
+        }
+        if (data.markWeaverPlush(id) || level.getRandom().nextFloat() < PLUSH_AGAIN) mine.add(new ItemStack(SomniumBlocks.WEAVER_PLUSH));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
         player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
+        triggers(level, player);
+    }
+
+    private static List<ItemStack> roll(ServerLevel level, ResourceKey<LootTable> table) { return level.getServer().reloadableRegistries().getLootTable(table).getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)); }
+
+    /** A do Desperto é só de quem também venceu todos os outros. */
+    private static void triggers(ServerLevel level, ServerPlayer player) {
+        var data = SomniumSavedData.get(level.getServer());
         SomniumTriggers.WEAVER_DEFEATED.trigger(player);
+        if (data.hasBeatenAwakened(player.getUUID()) && data.missingBosses(player.getUUID()) == 0) SomniumTriggers.AWAKENED_DEFEATED.trigger(player);
+    }
+
+    private String page() { return awake ? Journal.AWAKENED : "nightmare_weaver"; }
+
+    /** O texto do fim, uma linha de cada vez, para quem o venceu de olhos abertos pela primeira vez. */
+    private void epilogue(ServerLevel level) {
+        if (listeners.isEmpty() || reformTicks / LINE_TICKS <= line) return;
+        line++;
+        for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.PRESENCE)) if (listeners.contains(player.getUUID())) player.sendSystemMessage(Component.translatable("somnium.weaver.end." + line).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD));
+        if (line >= LINES) listeners.clear();
     }
 
     /** Se alguém que lutou ainda não tinha vencido. */
     boolean isFirstVictory(ServerLevel level, NightmareWeaver dead) {
         var data = SomniumSavedData.get(level.getServer());
-        return java.util.stream.Stream.concat(participants.stream(), dead.attackers().stream()).anyMatch(id -> !data.hasBeatenWeaver(id));
+        return java.util.stream.Stream.concat(participants.stream(), dead.attackers().stream()).anyMatch(id -> awake ? !data.hasBeatenAwakened(id) : !data.hasBeatenWeaver(id));
     }
 
     public void tick(ServerLevel level) {
@@ -262,6 +291,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
             case REFORMING -> {
                 setChanged();
                 reformTicks += 1 + missed;
+                epilogue(level);
                 if (reformTicks >= REFORM_TICKS && placeCocoon(level)) state = State.SLEEPING;
             }
             case SLEEPING -> {
@@ -294,7 +324,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         participants.addAll(boss.attackers());
         for (ServerPlayer player : WeaverArena.players(level, center(), WeaverArena.REACH)) {
             participants.add(player.getUUID());
-            Journal.fight(player, Journal.page("nightmare_weaver"));
+            Journal.fight(player, Journal.page(page()));
         }
         away = WeaverArena.players(level, center(), WeaverArena.PRESENCE).isEmpty() ? away + missed + 1 : 0;
         setChanged();

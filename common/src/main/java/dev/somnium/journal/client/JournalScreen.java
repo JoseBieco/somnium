@@ -6,6 +6,8 @@ import java.util.Map;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.somnium.Somnium;
+import dev.somnium.boss.AwakenedRules;
+import dev.somnium.boss.NightmareWeaver;
 import dev.somnium.journal.Journal;
 import dev.somnium.journal.Journal.Kind;
 import dev.somnium.journal.Journal.Page;
@@ -56,7 +58,7 @@ public class JournalScreen extends Screen {
     private static final int PARTS_SIZE = 64;
 
     /** Asas, galhos e anéis que passam da caixa de colisão. */
-    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F, "sandman", 0.72F, "blind_watchmaker", 0.8F);
+    private static final Map<String, Float> BIGGER_THAN_BOX = Map.of("nightmare_weaver", 0.68F, Journal.AWAKENED, 0.6F, "pillow_owl", 0.8F, "bark_eye", 0.85F, "abyssal_phantom", 0.85F, "sleepwalker", 0.82F, "cuckoo", 0.85F, "pendulum_specter", 0.92F, "sandman", 0.72F, "blind_watchmaker", 0.8F);
 
     /** Onde o livro foi fechado. */
     private static int chapter;
@@ -110,7 +112,7 @@ public class JournalScreen extends Screen {
 
     private static String key(Page page, String part) { return "journal.somnium." + page.name() + "." + part; }
 
-    static Component name(Page page) { return Component.translatable(page.kind() == Kind.PLACE ? key(page, "name") : page.type().getDescriptionId()); }
+    static Component name(Page page) { return Component.translatable(page.kind() == Kind.PLACE ? key(page, "name") : page.type().getDescriptionId() + (page.isAwakened() ? ".awake" : "")); }
 
     /** O texto que este estado já libera, e nada além. O Narrador lê o mesmo. */
     static List<Component> text(StatsCounter stats, Page page) { return lines(stats, page).stream().map(Line::text).toList(); }
@@ -139,7 +141,7 @@ public class JournalScreen extends Screen {
     @SuppressWarnings("unchecked")
     private static Component numbers(Page page) {
         var attributes = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) page.type());
-        int life = Mth.floor(attributes.getBaseValue(Attributes.MAX_HEALTH));
+        int life = Mth.floor(page.isAwakened() ? AwakenedRules.maxHealth(1) : attributes.getBaseValue(Attributes.MAX_HEALTH));
         if (page.kind() == Kind.BOSS || page.friendly()) return Component.translatable("journal.somnium.life", life);
         return Component.translatable("journal.somnium.life_and_damage", life, Mth.floor(attributes.getBaseValue(Attributes.ATTACK_DAMAGE)));
     }
@@ -153,7 +155,7 @@ public class JournalScreen extends Screen {
 
     /** A primeira pista cuja condição ainda não se cumpriu. */
     private Component clue() {
-        String[][] steps = {{"clearing"}, {"allay_gazebo", "hanging_windmill"}, {"forgotten_observatory"}, {"paralysis_sentinel"}, {"broken_dial"}, {"nightmare_weaver"}};
+        String[][] steps = {{"clearing"}, {"allay_gazebo", "hanging_windmill"}, {"forgotten_observatory"}, {"paralysis_sentinel"}, {"broken_dial"}, {"nightmare_weaver"}, {Journal.AWAKENED}};
         for (int i = 0; i < steps.length; i++) {
             boolean done = java.util.stream.Stream.of(steps[i]).map(Journal::page).anyMatch(page -> page.kind() == Kind.PLACE ? Journal.state(stats(), page) != State.UNKNOWN : Journal.state(stats(), page) == State.STUDIED);
             if (!done) return Component.translatable("journal.somnium.clue." + i);
@@ -371,6 +373,7 @@ public class JournalScreen extends Screen {
             modelOf = page;
             model = page.type().create(minecraft.level, EntitySpawnReason.LOAD);
             // Nunca entra no mundo, mas a animação guarda o estado pelo número: um negativo não colide com ninguém.
+            if (page.isAwakened() && model instanceof NightmareWeaver weaver) weaver.openEyes();
             if (model != null) model.setId(-1000 - Journal.PAGES.indexOf(page));
         }
         if (model == null) return;

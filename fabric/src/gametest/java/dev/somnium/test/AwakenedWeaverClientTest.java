@@ -59,6 +59,7 @@ public class AwakenedWeaverClientTest implements FabricClientGameTest {
             borrowed(0, 365, 40, "luz", 0, 13);
             borrowed(1, 279, 60, "sinos", 0, 13);
             borrowed(2, 193, 85, "mare", 0, 13);
+            check(client.computeOnClient(mc -> mc.getMusicManager().isPlayingMusic(dev.somnium.client.BossMusic.AWAKENED)), "a luta não tem a música dela");
             borrowed(3, 129, 70, "volta", 4, 13);
             borrowed(4, 51, 60, "duplo", 0, 13);
         } finally {

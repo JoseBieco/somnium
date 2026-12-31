@@ -154,7 +154,7 @@ public class NightmareWeaver extends NightmareMonster {
 
     public boolean isAwake() { return entityData.get(AWAKE); }
 
-    void openEyes() {
+    public void openEyes() {
         entityData.set(AWAKE, true);
         begun = AwakenedRules.done(getHealth(), getMaxHealth());
         bar.setName(getDisplayName());
@@ -506,8 +506,15 @@ public class NightmareWeaver extends NightmareMonster {
     @Override
     protected boolean isAlwaysExperienceDropper() { return true; }
 
+    /** De olhos abertos, deixa o dobro. */
     @Override
-    protected int getBaseExperienceReward(ServerLevel level) { return isAwake() ? 700 : altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKill) {
+        super.dropFromLootTable(level, source, playerKill);
+        if (isAwake()) super.dropFromLootTable(level, source, playerKill);
+    }
+
+    @Override
+    protected int getBaseExperienceReward(ServerLevel level) { return isAwake() ? altar != null && altar.isFirstVictory(level, this) ? 2500 : 700 : altar != null && altar.isFirstVictory(level, this) ? 1500 : 450; }
 
     @Override
     protected void tickDeath() {

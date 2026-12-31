@@ -25,6 +25,7 @@ import dev.somnium.item.EchoWatch;
 import dev.somnium.item.OreGear;
 import dev.somnium.item.TwilightWings;
 import dev.somnium.item.WakefulnessItems;
+import dev.somnium.travel.Clearing;
 import dev.somnium.travel.DreamTransitions;
 import dev.somnium.travel.InsomniaHint;
 import dev.somnium.travel.Rewind;
@@ -131,6 +132,7 @@ abstract class ServerPlayerMixin extends Player implements OwlPerch {
         InsomniaHint.tick(self);
         OwlWatch.tick(self);
         JournalWatch.tick(self);
+        Clearing.tickStatues(self);
         Journal.tick(self);
         if (somnium$recalled) return;
         somnium$recalled = true;

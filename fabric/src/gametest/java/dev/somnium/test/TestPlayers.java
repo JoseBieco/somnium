@@ -50,6 +50,8 @@ final class TestPlayers {
         return player;
     }
 
+    static List<Component> heard(ServerPlayer player) { return ((Listener) player).heard; }
+
     static void leave(ServerPlayer player) {
         player.level().getServer().getPlayerList().remove(player);
     }

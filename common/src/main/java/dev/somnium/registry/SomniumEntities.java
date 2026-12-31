@@ -63,6 +63,7 @@ public final class SomniumEntities {
     public static EntityType<MemoryFirefly> MEMORY_FIREFLY;
     public static EntityType<Updraft> UPDRAFT;
     public static EntityType<WindmillSails> WINDMILL_SAILS;
+    public static EntityType<dev.somnium.entity.SleepingStatue> SLEEPING_STATUE;
     public static EntityType<RisingBlockEntity> RISING_BLOCK;
     public static EntityType<AbyssalPhantom> ABYSSAL_PHANTOM;
     public static EntityType<CrawlingPhantom> CRAWLING_PHANTOM;
@@ -202,6 +203,7 @@ public final class SomniumEntities {
         spawnEgg(registrar, "memory_firefly", MEMORY_FIREFLY);
 
         UPDRAFT = entity(registrar, "updraft", EntityType.Builder.<Updraft>of(Updraft::new, MobCategory.MISC).sized((float) Updraft.RADIUS * 2, (float) Updraft.HEIGHT).fireImmune().clientTrackingRange(10).updateInterval(20));
+        SLEEPING_STATUE = entity(registrar, "sleeping_statue", EntityType.Builder.<dev.somnium.entity.SleepingStatue>of(dev.somnium.entity.SleepingStatue::new, MobCategory.MISC).noLootTable().noSummon().sized(1, 1.2F).fireImmune().clientTrackingRange(6).updateInterval(20));
         WINDMILL_SAILS = entity(registrar, "windmill_sails", EntityType.Builder.<WindmillSails>of(WindmillSails::new, MobCategory.MISC).noLootTable().sized(1, 1).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
     }
 

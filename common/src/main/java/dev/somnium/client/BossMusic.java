@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Cada chefe tem faixa própria. O jogo só faz isso para o Dragão, no End. */
 public final class BossMusic {
-    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker"), SANDMAN = track("music.sandman"), WATCHMAKER = track("music.watchmaker"), DOUBLE = track("music.the_double");
+    public static final Music WEAVER = track("music.boss"), BOGEYMAN = track("music.bogeyman"), WAKER = track("music.waker"), SANDMAN = track("music.sandman"), WATCHMAKER = track("music.watchmaker"), DOUBLE = track("music.the_double"), AWAKENED = track("music.awakened_weaver");
     /** Na Torre, com ele dormindo. */
     public static final Music TOWER = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SomniumSounds.of("music.dawn_tower")), 600, 1800, true);
     /** No Casarão, fora da luta. */
@@ -57,13 +57,14 @@ public final class BossMusic {
             mc.getMusicManager().stopPlaying(MANOR); // a caixinha toca este mesmo tema, e os dois juntos se atropelam
             return null;
         }
-        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, DOUBLE, TOWER, CASTLE, CATHEDRAL, LAKE).anyMatch(mc.getMusicManager()::isPlayingMusic));
+        return choose(normal, fight, Stream.of(WEAVER, BOGEYMAN, WAKER, SANDMAN, WATCHMAKER, DOUBLE, AWAKENED, TOWER, CASTLE, CATHEDRAL, LAKE).anyMatch(mc.getMusicManager()::isPlayingMusic));
     }
 
     /** A barra diz que há luta; quem está à vista diz com quem. */
     private static @Nullable Music fight(Minecraft mc) {
         if (mc.level == null || !mc.gui.hud.getBossOverlay().shouldPlayMusic()) return null;
         for (var entity : mc.level.entitiesForRendering()) {
+            if (entity instanceof dev.somnium.boss.NightmareWeaver boss && boss.isAwake()) return AWAKENED;
             if (entity instanceof Bogeyman) return BOGEYMAN;
             if (entity instanceof Waker boss && boss.act() != Waker.Act.SLEEP) return WAKER;
             if (entity instanceof Sandman boss && boss.act() != Sandman.Act.SLEEP && boss.act() != Sandman.Act.REST) return SANDMAN;

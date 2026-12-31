@@ -28,6 +28,7 @@ public final class SomniumClient {
         registrar.renderer(SomniumEntities.PATCHED_BEAR, dev.somnium.entity.client.PatchedBearRenderer::new);
         registrar.renderer(SomniumEntities.MEMORY_FIREFLY, MemoryFireflyRenderer::new);
         registrar.renderer(SomniumEntities.UPDRAFT, NoopRenderer::new);
+        registrar.renderer(SomniumEntities.SLEEPING_STATUE, dev.somnium.entity.client.SleepingStatueRenderer::new);
         registrar.renderer(SomniumEntities.WINDMILL_SAILS, WindmillSailsRenderer::new);
         registrar.renderer(SomniumEntities.RISING_BLOCK, FallingBlockRenderer::new);
         registrar.renderer(SomniumEntities.SAND_BOLT, ThrownItemRenderer::new);

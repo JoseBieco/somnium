@@ -51,7 +51,7 @@ public final class SomniumItems {
     public static Item SPECTRAL_GEAR;
     public static Item WAKEFULNESS_ESSENCE;
     public static Item WEAVER_SPINDLE;
-    public static Item MUSIC_DISC_INSOMNIA;
+    public static Item MUSIC_DISC_INSOMNIA, MUSIC_DISC_VIGIL, HOUR_THREAD_TEMPLATE;
     public static Item ASTRAL_CLOCK;
     public static Item TWILIGHT_WINGS;
     public static Item BOGEYMAN_HANGER, PATCHED_BEAR, WINDING_KEY, CLOUD_SADDLE, SLUMBER_FEATHER, DREAM_JOURNAL, LOOSE_PAGE, SAND_POUCH, ECHO_WATCH, WATCHMAKER_LENS, POCKET_MIRROR;
@@ -85,6 +85,8 @@ public final class SomniumItems {
         var disc = Somnium.id("music_disc.insomnia");
         registrar.register(BuiltInRegistries.SOUND_EVENT, disc, () -> SoundEvent.createVariableRangeEvent(disc));
         MUSIC_DISC_INSOMNIA = item(registrar, "music_disc_insomnia", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("insomnia"))));
+        MUSIC_DISC_VIGIL = item(registrar, "music_disc_vigil", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Somnium.id("vigil"))));
+        HOUR_THREAD_TEMPLATE = item(registrar, "hour_thread_armor_trim_smithing_template", net.minecraft.world.item.SmithingTemplateItem::createArmorTrimTemplate, new Item.Properties().rarity(Rarity.EPIC));
         BOGEYMAN_HANGER = item(registrar, "bogeyman_hanger", BogeymanHanger::new, described("item.somnium.bogeyman_hanger", 2).durability(BogeymanHanger.USES).rarity(Rarity.EPIC));
         WINDING_KEY = item(registrar, "winding_key", dev.somnium.item.WindingKey::new, described("item.somnium.winding_key", 2).durability(dev.somnium.item.WindingKey.USES).rarity(Rarity.EPIC).repairable(SPECTRAL_GEAR));
         SLUMBER_FEATHER = item(registrar, "slumber_feather", Item::new, new Item.Properties());

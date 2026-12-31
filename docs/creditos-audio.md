@@ -106,10 +106,10 @@ Continuam sendo os do próprio jogo, tocados por ele e não redistribuídos: vid
 
 **item/winding_key:** `item/winding_key/use`
 
-**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sand_castle`, `music/sandman`, `music/watchmaker`, `music/still_cathedral`, `music/the_double`, `music/mirror_house`, `music/waker`
+**music:** `music/bogeyman`, `music/boss`, `music/dawn_tower`, `music/dream`, `music/nightmare`, `music/sand_castle`, `music/sandman`, `music/watchmaker`, `music/still_cathedral`, `music/the_double`, `music/mirror_house`, `music/awakened_weaver`, `music/waker`
 
 **block/false_awakening:** `block/false_awakening/fix`, `block/false_awakening/locked`, `block/false_awakening/miss`, `block/false_awakening/open`, `block/false_awakening/tick1`, `block/false_awakening/tick2`, `block/false_awakening/wake`
 
 **travel:** `travel/arrive`, `travel/fall`, `travel/rise`
 
-**records:** `records/insomnia`, `records/insomnia_box`, `records/manor`
+**records:** `records/vigil`, `records/insomnia`, `records/insomnia_box`, `records/manor`

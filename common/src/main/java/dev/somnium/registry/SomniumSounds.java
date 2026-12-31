@@ -24,7 +24,7 @@ public final class SomniumSounds {
         "entity.abyssal_phantom.death",
         "entity.abyssal_phantom.hurt",
         "entity.abyssal_phantom.shoot",
-        "music_disc.insomnia_box", "music_disc.manor",
+        "music_disc.insomnia_box", "music_disc.manor", "music_disc.vigil", "music.awakened_weaver",
         "entity.patched_bear.hum",
         "entity.patched_bear.mend",
         "entity.patched_bear.squeak",
