@@ -31,7 +31,7 @@ public class MirrorHubBlockEntity extends BossHost {
     private long asked = -LATEST;
     private @Nullable TheDouble boss;
 
-    public MirrorHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.MIRROR_HUB_ENTITY, pos, blockState, "the_double", "somnium.double"); }
+    public MirrorHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.MIRROR_HUB_ENTITY, pos, blockState, "the_double", "somnium_insomnia_plane.double"); }
 
     public @Nullable TheDouble boss() { return boss; }
 
@@ -64,7 +64,7 @@ public class MirrorHubBlockEntity extends BossHost {
         if (since >= LATEST) {
             asked = level.getGameTime();
             boss.linger();
-            player.sendOverlayMessage(Component.translatable("somnium.double.sure"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.double.sure"));
             return;
         }
         asked = level.getGameTime() - LATEST;
@@ -73,7 +73,7 @@ public class MirrorHubBlockEntity extends BossHost {
     }
 
     void onDefeated(ServerLevel level) {
-        for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium.double.defeated"));
+        for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium_insomnia_plane.double.defeated"));
         // Do lado da porta, que é onde todos ficam no fim.
         Vec3 spot = layout().side(boss.position()) < 0 ? layout().mirror(boss.position()) : boss.position();
         ExperienceOrb.award(level, spot.add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);

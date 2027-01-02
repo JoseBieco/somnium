@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 
 from estruturas import Byte, Model
 
-ASSETS = 'common/src/main/resources/assets/somnium/'
+ASSETS = 'common/src/main/resources/assets/somnium_insomnia_plane/'
 TEX, MODELS, STATES = ASSETS + 'textures/block/', ASSETS + 'models/block/', ASSETS + 'blockstates/'
 TURN = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 FLOOR, STEP = -14, 10  # os mesmos do FalseHeartBlockEntity
@@ -35,7 +35,7 @@ def arch():
     for i in range(4):
         for kind in ('awakening_frame', 'awakening_rune'): ImageOps.mirror(Image.open(TEX + f'{kind}_{i}.png')).save(TEX + f'false_{kind}_{i}.png')
         with open(MODELS + f'awakening_frame_{i}.json', encoding='utf8') as f: model = json.load(f)
-        model['textures'].update(side=f'somnium:block/false_awakening_frame_{i}', rune=f'somnium:block/false_awakening_rune_{i}')
+        model['textures'].update(side=f'somnium_insomnia_plane:block/false_awakening_frame_{i}', rune=f'somnium_insomnia_plane:block/false_awakening_rune_{i}')
         dump(MODELS + f'false_awakening_frame_{i}.json', model)
     film = Image.open(TEX + 'awakening_portal.png').convert('RGBA')
     w = film.width
@@ -45,10 +45,10 @@ def arch():
     out.save(TEX + 'false_awakening_portal.png')
     with open(TEX + 'awakening_portal.png.mcmeta', encoding='utf8') as f: dump(TEX + 'false_awakening_portal.png.mcmeta', json.load(f))
     with open(MODELS + 'awakening_portal.json', encoding='utf8') as f: model = json.load(f)
-    model['textures'] = {k: 'somnium:block/false_awakening_portal' for k in model['textures']}
+    model['textures'] = {k: 'somnium_insomnia_plane:block/false_awakening_portal' for k in model['textures']}
     dump(MODELS + 'false_awakening_portal.json', model)
-    dump(STATES + 'false_awakening_frame.json', {'variants': {'': [{'model': f'somnium:block/false_awakening_frame_{i}'} for i in range(4)]}})
-    for name in ('awakening_portal', 'false_awakening_portal'): dump(STATES + name + '.json', {'variants': {'axis=x': {'model': 'somnium:block/' + name}, 'axis=z': {'model': 'somnium:block/' + name, 'y': 90}}})
+    dump(STATES + 'false_awakening_frame.json', {'variants': {'': [{'model': f'somnium_insomnia_plane:block/false_awakening_frame_{i}'} for i in range(4)]}})
+    for name in ('awakening_portal', 'false_awakening_portal'): dump(STATES + name + '.json', {'variants': {'axis=x': {'model': 'somnium_insomnia_plane:block/' + name}, 'axis=z': {'model': 'somnium_insomnia_plane:block/' + name, 'y': 90}}})
 
 
 GOLD, GOLD_D, WHITE, INK = (222, 178, 66, 255), (168, 122, 40, 255), (240, 236, 224, 255), (52, 44, 48, 255)
@@ -164,7 +164,7 @@ def flame_cup():
 def box(a, b, tex, faces='north south east west up down', **extra): return {'from': a, 'to': b, 'faces': {f: {'texture': tex} for f in faces.split()}, **extra}
 
 
-def model(name, textures, elements): dump(MODELS + name + '.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {k: v if ':' in v else 'somnium:block/' + v for k, v in textures.items()}, 'elements': elements})
+def model(name, textures, elements): dump(MODELS + name + '.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {k: v if ':' in v else 'somnium_insomnia_plane:block/' + v for k, v in textures.items()}, 'elements': elements})
 
 
 def brought(source, name=None, **drawn):
@@ -201,16 +201,16 @@ def models():
         brought('false_candle' + wrong, fire='false_flame')
         brought('false_coffee' + wrong, air='false_drops' if wrong else 'false_steam')
     for name in ('false_portrait', *(f'false_portrait_wrong_{i}' for i in range(3))): brought('false_portrait', name, face=name)
-    for name in ('clock', 'plant', 'candle', 'coffee'): variants('false_' + name, lambda w, f, p, name=name: f'somnium:block/false_{name}' + '_wrong' * w)
-    variants('false_portrait', lambda w, f, p: f'somnium:block/false_portrait_wrong_{min(f, 2)}' if w else 'somnium:block/false_portrait')
+    for name in ('clock', 'plant', 'candle', 'coffee'): variants('false_' + name, lambda w, f, p, name=name: f'somnium_insomnia_plane:block/false_{name}' + '_wrong' * w)
+    variants('false_portrait', lambda w, f, p: f'somnium_insomnia_plane:block/false_portrait_wrong_{min(f, 2)}' if w else 'somnium_insomnia_plane:block/false_portrait')
     dump(MODELS + 'false_nothing.json', {'textures': {'particle': 'minecraft:block/oak_planks'}})
     for i in range(2): model(f'false_shadow_{i}', {'particle': f'false_shadow_{i}', 'all': f'false_shadow_{i}'}, [{'from': [0, 0, 15.9], 'to': [16, 16, 15.9], 'shade': False, 'faces': {'north': {'uv': [0, 0, 16, 16], 'texture': '#all'}}}])
-    variants('false_shadow', lambda w, f, p: f'somnium:block/false_shadow_{p % 2}' if w else 'somnium:block/false_nothing')
+    variants('false_shadow', lambda w, f, p: f'somnium_insomnia_plane:block/false_shadow_{p % 2}' if w else 'somnium_insomnia_plane:block/false_nothing')
     for hour in range(3):
         for part in range(4):
             for tail in ('', '_wrong') if part % 2 else ('',): brought(f'false_window_frame_{part}', f'false_window_{hour}_{part}{tail}', view=f'false_window_{hour}_{part}{tail}')
-    variants('false_window', lambda w, f, p: f'somnium:block/false_window_{min(f, 2)}_{p}' + ('_wrong' if w and p % 2 else ''))
-    variants('false_plush', lambda w, f, p: 'somnium:block/mist_ram_plush')
+    variants('false_window', lambda w, f, p: f'somnium_insomnia_plane:block/false_window_{min(f, 2)}_{p}' + ('_wrong' if w and p % 2 else ''))
+    variants('false_plush', lambda w, f, p: 'somnium_insomnia_plane:block/mist_ram_plush')
     # A cama é a do jogo; o que respira é um volume por cima da coberta.
     for part in range(2):
         for phase in range(4): brought(f'false_bulge_{part}_{phase}')
@@ -219,38 +219,38 @@ def models():
         for part, half in enumerate(('foot', 'head')):
             y = {'y': turn} if turn else {}
             parts.append({'when': {'facing': side, 'part': str(part)}, 'apply': {'model': f'minecraft:block/red_bed_{half}', **y}})
-            for phase in range(4): parts.append({'when': {'facing': side, 'part': str(part), 'wrong': 'true', 'phase': str(phase)}, 'apply': {'model': f'somnium:block/false_bulge_{part}_{phase}', **y}})
+            for phase in range(4): parts.append({'when': {'facing': side, 'part': str(part), 'wrong': 'true', 'phase': str(phase)}, 'apply': {'model': f'somnium_insomnia_plane:block/false_bulge_{part}_{phase}', **y}})
     dump(STATES + 'false_bed.json', {'multipart': parts})
-    with open(STATES + 'dream_door.json', encoding='utf8') as f: dump(STATES + 'false_door.json', json.loads(f.read().replace('somnium:block/dream_door', 'minecraft:block/oak_door')))
-    dump(STATES + 'false_heart.json', {'variants': {'': {'model': 'somnium:block/dream_stone'}}})
+    with open(STATES + 'dream_door.json', encoding='utf8') as f: dump(STATES + 'false_door.json', json.loads(f.read().replace('somnium_insomnia_plane:block/dream_door', 'minecraft:block/oak_door')))
+    dump(STATES + 'false_heart.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/dream_stone'}}})
 
 
 # ---------- textos ----------
 WORDS = {
-    'block.somnium.false_awakening_frame': ('Arco do Despertar', 'Awakening Arch'),
-    'block.somnium.false_awakening_portal': ('Portal do Despertar', 'Awakening Portal'),
-    'block.somnium.false_heart': ('Pedra do Sonho', 'Dream Stone'),
-    'block.somnium.false_door': ('Porta de Carvalho', 'Oak Door'),
-    'block.somnium.false_clock': ('Relógio', 'Clock'),
-    'block.somnium.false_portrait': ('Retrato', 'Portrait'),
-    'block.somnium.false_shadow': ('Sombra', 'Shadow'),
-    'block.somnium.false_plant': ('Vaso de Flor', 'Flower Pot'),
-    'block.somnium.false_window': ('Janela', 'Window'),
-    'block.somnium.false_candle': ('Vela', 'Candle'),
-    'block.somnium.false_plush': ('Pelúcia', 'Plush'),
-    'block.somnium.false_coffee': ('Café', 'Coffee'),
-    'block.somnium.false_bed': ('Cama', 'Bed'),
-    'effect.somnium.hush': ('Silêncio', 'Hush'),
-    'block.somnium.false_chest': ('Baú da Alvorada', 'Dawn Chest'),
-    'somnium.false_awakening.empty': ('Não há mais nada aqui para você.', 'There is nothing more here for you.'),
-    'subtitles.somnium.false_awakening.wake': ('Alguém acorda', 'Someone wakes'),
-    'subtitles.somnium.false_awakening.fix': ('Algo volta ao lugar', 'Something falls into place'),
-    'subtitles.somnium.false_awakening.miss': ('Luzes piscam', 'Lights flicker'),
-    'subtitles.somnium.false_awakening.open': ('Porta range', 'Door creaks'),
-    'subtitles.somnium.false_awakening.locked': ('Porta trancada', 'Door rattles'),
-    'subtitles.somnium.false_awakening.tick': ('Relógio anda', 'Clock ticks'),
-    'somnium.false_awakening.locked': ('A porta não abre. Alguma coisa neste quarto está errada.', 'The door will not open. Something in this room is wrong.'),
-    'somnium.false_awakening.lie_down': ('Deitar de novo? Toque outra vez.', 'Lie back down? Touch again.'),
+    'block.somnium_insomnia_plane.false_awakening_frame': ('Arco do Despertar', 'Awakening Arch'),
+    'block.somnium_insomnia_plane.false_awakening_portal': ('Portal do Despertar', 'Awakening Portal'),
+    'block.somnium_insomnia_plane.false_heart': ('Pedra do Sonho', 'Dream Stone'),
+    'block.somnium_insomnia_plane.false_door': ('Porta de Carvalho', 'Oak Door'),
+    'block.somnium_insomnia_plane.false_clock': ('Relógio', 'Clock'),
+    'block.somnium_insomnia_plane.false_portrait': ('Retrato', 'Portrait'),
+    'block.somnium_insomnia_plane.false_shadow': ('Sombra', 'Shadow'),
+    'block.somnium_insomnia_plane.false_plant': ('Vaso de Flor', 'Flower Pot'),
+    'block.somnium_insomnia_plane.false_window': ('Janela', 'Window'),
+    'block.somnium_insomnia_plane.false_candle': ('Vela', 'Candle'),
+    'block.somnium_insomnia_plane.false_plush': ('Pelúcia', 'Plush'),
+    'block.somnium_insomnia_plane.false_coffee': ('Café', 'Coffee'),
+    'block.somnium_insomnia_plane.false_bed': ('Cama', 'Bed'),
+    'effect.somnium_insomnia_plane.hush': ('Silêncio', 'Hush'),
+    'block.somnium_insomnia_plane.false_chest': ('Baú da Alvorada', 'Dawn Chest'),
+    'somnium_insomnia_plane.false_awakening.empty': ('Não há mais nada aqui para você.', 'There is nothing more here for you.'),
+    'subtitles.somnium_insomnia_plane.false_awakening.wake': ('Alguém acorda', 'Someone wakes'),
+    'subtitles.somnium_insomnia_plane.false_awakening.fix': ('Algo volta ao lugar', 'Something falls into place'),
+    'subtitles.somnium_insomnia_plane.false_awakening.miss': ('Luzes piscam', 'Lights flicker'),
+    'subtitles.somnium_insomnia_plane.false_awakening.open': ('Porta range', 'Door creaks'),
+    'subtitles.somnium_insomnia_plane.false_awakening.locked': ('Porta trancada', 'Door rattles'),
+    'subtitles.somnium_insomnia_plane.false_awakening.tick': ('Relógio anda', 'Clock ticks'),
+    'somnium_insomnia_plane.false_awakening.locked': ('A porta não abre. Alguma coisa neste quarto está errada.', 'The door will not open. Something in this room is wrong.'),
+    'somnium_insomnia_plane.false_awakening.lie_down': ('Deitar de novo? Toque outra vez.', 'Lie back down? Touch again.'),
 }
 
 
@@ -267,17 +267,17 @@ def sounds():
     with open(path, encoding='utf8') as f: data = json.load(f)
     for name in ('wake', 'fix', 'miss', 'open', 'locked', 'tick'):
         files = ['tick1', 'tick2'] if name == 'tick' else [name]
-        data['block.false_awakening.' + name] = {'subtitle': 'subtitles.somnium.false_awakening.' + name, 'sounds': ['somnium:block/false_awakening/' + n for n in files]}
+        data['block.false_awakening.' + name] = {'subtitle': 'subtitles.somnium_insomnia_plane.false_awakening.' + name, 'sounds': ['somnium_insomnia_plane:block/false_awakening/' + n for n in files]}
     dump(path, data)
 
 
 def prize():
     def pool(name, *modifier, **more): return {**more, 'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': name, 'modifier': list(modifier)}]}
     span = lambda a, b: {'type': 'minecraft:uniform', 'min': a, 'max': b}
-    dump('common/src/main/resources/data/somnium/loot_table/gameplay/false_clearing.json', {'type': 'minecraft:empty', 'pools': [
-        pool('somnium:wakefulness_crystal', {'type': 'minecraft:set_count', 'count': span(2, 4)}),
-        pool('minecraft:book', {'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:awakening': span(2, 3)}}, condition={'type': 'minecraft:random_chance', 'chance': 0.5}),
-        pool('somnium:loose_page', {'type': 'minecraft:set_components', 'components': {'somnium:loose_page': 9}})], 'random_sequence': 'somnium:gameplay/false_clearing'})
+    dump('common/src/main/resources/data/somnium_insomnia_plane/loot_table/gameplay/false_clearing.json', {'type': 'minecraft:empty', 'pools': [
+        pool('somnium_insomnia_plane:wakefulness_crystal', {'type': 'minecraft:set_count', 'count': span(2, 4)}),
+        pool('minecraft:book', {'type': 'minecraft:set_enchantments', 'enchantments': {'somnium_insomnia_plane:awakening': span(2, 3)}}, condition={'type': 'minecraft:random_chance', 'chance': 0.5}),
+        pool('somnium_insomnia_plane:loose_page', {'type': 'minecraft:set_components', 'components': {'somnium_insomnia_plane:loose_page': 9}})], 'random_sequence': 'somnium_insomnia_plane:gameplay/false_clearing'})
     with open(STATES + 'dawn_chest.json', encoding='utf8') as f: dump(STATES + 'false_chest.json', json.load(f))
 
 
@@ -331,7 +331,7 @@ def lawn():
             for x, y, z in logs: m.put(cx + x, y, cz + z, 'dream_log[axis=y]')
             for x, y, z in strands:
                 if m.get(cx + x + 24, y + 2, cz + z + 24) and not m.get(cx + x + 24, y + 1, cz + z + 24): m.put(cx + x, y, cz + z, 'light_strand')
-    m.entities.append(((24 + 7.5, 2.0, 24 + 4.5), {'id': 'somnium:mist_ram', 'PersistenceRequired': Byte(1), 'NoAI': Byte(1), 'Silent': Byte(1), 'Rotation': [__import__('estruturas').Single(140.0), __import__('estruturas').Single(0.0)]}))
+    m.entities.append(((24 + 7.5, 2.0, 24 + 4.5), {'id': 'somnium_insomnia_plane:mist_ram', 'PersistenceRequired': Byte(1), 'NoAI': Byte(1), 'Silent': Byte(1), 'Rotation': [__import__('estruturas').Single(140.0), __import__('estruturas').Single(0.0)]}))
     m.save('false_clearing/lawn')
 
 

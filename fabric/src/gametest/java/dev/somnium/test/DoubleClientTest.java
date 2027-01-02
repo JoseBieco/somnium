@@ -45,7 +45,7 @@ public class DoubleClientTest implements FabricClientGameTest {
                 look(player, 0, 3, 10, 0, 2, 0);
             });
             client.waitTicks(40);
-            world.getServer().runCommand("place template somnium:mirror_room " + (HUB.getX() - 13) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 14));
+            world.getServer().runCommand("place template somnium_insomnia_plane:mirror_room " + (HUB.getX() - 13) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 14));
             client.waitTicks(60);
             server((level, player) -> {
                 player.setGameMode(GameType.SURVIVAL);

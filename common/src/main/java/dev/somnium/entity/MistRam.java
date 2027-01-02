@@ -268,7 +268,7 @@ public class MistRam extends Animal implements Shearable, OwnableEntity, PlayerR
     private InteractionResult toggleStay(Player player) {
         if (level().isClientSide()) return InteractionResult.SUCCESS;
         staying = !staying;
-        player.sendOverlayMessage(Component.translatable(staying ? "somnium.mist_ram.stays" : "somnium.mist_ram.wanders"));
+        player.sendOverlayMessage(Component.translatable(staying ? "somnium_insomnia_plane.mist_ram.stays" : "somnium_insomnia_plane.mist_ram.wanders"));
         return InteractionResult.SUCCESS_SERVER;
     }
 

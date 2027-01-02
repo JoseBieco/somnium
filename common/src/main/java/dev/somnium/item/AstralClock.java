@@ -46,7 +46,7 @@ public class AstralClock extends Item {
         String refusal = level.dimension() != Level.OVERWORLD ? "only_overworld" : !level.getGameRules().get(RULE) ? "disabled"
             : weather && !level.isRaining() ? "clear_already" : !player.hasInfiniteMaterials() && player.experienceLevel < cost ? "no_levels" : null;
         if (refusal != null) {
-            player.sendOverlayMessage(Component.translatable("somnium.astral_clock." + refusal, cost));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.astral_clock." + refusal, cost));
             return InteractionResult.FAIL;
         }
         if (weather) level.getServer().setWeatherParameters(CLEAR_TICKS, 0, false, false);

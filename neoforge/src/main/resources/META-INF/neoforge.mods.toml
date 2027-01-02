@@ -11,10 +11,10 @@ description='''${description}'''
 iconFile="assets/${mod_id}/icon.png"
 
 [[mixins]]
-config="somnium.mixins.json"
+config="somnium_insomnia_plane.mixins.json"
 
 [[mixins]]
-config="somnium.neoforge.mixins.json"
+config="somnium_insomnia_plane.neoforge.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

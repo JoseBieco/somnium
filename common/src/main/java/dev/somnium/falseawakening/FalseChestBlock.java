@@ -18,7 +18,7 @@ public class FalseChestBlock extends DawnChestBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer dreamer && !FalseHeartBlockEntity.near(server, pos).map(heart -> heart.claim(dreamer)).orElse(false))
-            dreamer.sendOverlayMessage(Component.translatable("somnium.false_awakening.empty"));
+            dreamer.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.false_awakening.empty"));
         return InteractionResult.SUCCESS;
     }
 }

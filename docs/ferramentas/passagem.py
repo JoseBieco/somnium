@@ -10,4 +10,4 @@ for x in range(W):
         far = edge - y
         # A borda se desfaz em três degraus, com um fio lilás antes do escuro.
         if far > 0: lid.putpixel((x, y), (*(RIM if 3 < far <= 5 else DARK), 90 if far <= 1.5 else 170 if far <= 3 else 235 if far <= 5 else 255))
-lid.save('common/src/main/resources/assets/somnium/textures/gui/eyelid.png')
+lid.save('common/src/main/resources/assets/somnium_insomnia_plane/textures/gui/eyelid.png')

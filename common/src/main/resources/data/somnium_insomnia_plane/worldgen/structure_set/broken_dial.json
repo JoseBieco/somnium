@@ -1,0 +1,21 @@
+{
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "count": 19,
+    "distance": 32,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "preferred_biomes": "somnium_insomnia_plane:broken_clock_abyss",
+    "salt": 0,
+    "spread": 3
+  },
+  "structures": [
+    {
+      "structure": "somnium_insomnia_plane:broken_dial",
+      "weight": 1
+    }
+  ]
+}

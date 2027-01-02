@@ -29,7 +29,7 @@ import net.minecraft.world.item.SpawnEggItem;
 
 /** Uma partida inteira, conferida nos dados: a cada passo só vale o que já dá para conseguir. */
 public class ProgressionGameTest {
-    private static final Pattern ID = Pattern.compile("\"#?somnium:([a-z_/]+)\""), DROP = Pattern.compile("\"name\"\\s*:\\s*\"([a-z_]+:[a-z_]+)\"");
+    private static final Pattern ID = Pattern.compile("\"#?somnium_insomnia_plane:([a-z_/]+)\""), DROP = Pattern.compile("\"name\"\\s*:\\s*\"([a-z_]+:[a-z_]+)\"");
 
     /** O que cada gerador escrito em código coloca, e a rocha de cada lado; os dados só citam o nome dele. Os testes de geração provam que nascem. */
     private static final Map<String, List<String>> FROM_CODE = Map.of("dream_tree", List.of("dream_log", "dream_leaves", "light_strand"), "cloud_rim", List.of("dense_cloud"), "giant_gear", List.of("stone_gear"),

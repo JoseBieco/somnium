@@ -1,0 +1,13 @@
+{
+  "type": "somnium_insomnia_plane:island_template",
+  "biomes": "somnium_insomnia_plane:spectral_lavender_fields",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "layers": [
+    [
+      "somnium_insomnia_plane:empty_pen"
+    ]
+  ],
+  "footprint": 9,
+  "sink": 1
+}

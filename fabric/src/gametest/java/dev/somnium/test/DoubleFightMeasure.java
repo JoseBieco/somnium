@@ -31,20 +31,28 @@ public class DoubleFightMeasure {
     private static final double RUN = 0.26, REACH = 3;
 
     @GameTest(maxTicks = LIMIT + 200)
-    public void entende(GameTestHelper helper) { play(helper, 900, true); }
+    public void entende(GameTestHelper helper) { play(helper, 900, true, 1); }
 
     @GameTest(maxTicks = LIMIT + 200)
-    public void demoraAEntender(GameTestHelper helper) { play(helper, 910, false); }
+    public void demoraAEntender(GameTestHelper helper) { play(helper, 910, false, 1); }
 
-    private static void play(GameTestHelper helper, int slot, boolean knows) {
+    /** Em dupla: um guia o reflexo, o outro bate pela moldura. */
+    @GameTest(maxTicks = LIMIT + 200)
+    public void dupla(GameTestHelper helper) { play(helper, 920, true, 2); }
+
+    private static void play(GameTestHelper helper, int slot, boolean knows, int size) {
         List<Fighter> fighters = new ArrayList<>();
-        for (int i = 0; i < FIGHTS; i++) fighters.add(new Fighter(helper, DoubleGameTest.room(helper, slot + i), i, knows));
+        for (int i = 0; i < FIGHTS; i++) {
+            var arena = DoubleGameTest.room(helper, slot + i);
+            for (int n = 0; n < size; n++) fighters.add(new Fighter(helper, arena, i + n * 100, knows, n));
+        }
+        String who = size > 1 ? "MEDE dupla " : knows ? "MEDE entende " : "MEDE demora ";
         long start = System.nanoTime();
         WeaverGameTest.ticks(helper, now -> {
             fighters.forEach(fighter -> fighter.tick(now));
             if (now < LIMIT && fighters.stream().anyMatch(fighter -> fighter.end == 0)) return;
-            var times = fighters.stream().map(fighter -> fighter.end == 0 ? LIMIT : fighter.end).sorted().toList();
-            System.out.println((knows ? "MEDE entende " : "MEDE demora ") + "luta: ticks " + times + ", mediana " + (times.get(4) + times.get(5)) / 2 + ", mortes " + fighters.stream().map(fighter -> fighter.deaths).toList());
+            var times = fighters.stream().filter(fighter -> fighter.n == 0).map(fighter -> fighter.end == 0 ? LIMIT : fighter.end).sorted().toList();
+            System.out.println(who + "luta: ticks " + times + ", mediana " + (times.get(4) + times.get(5)) / 2 + ", mortes " + fighters.stream().map(fighter -> fighter.deaths).toList());
             Map<String, Integer> wounds = new TreeMap<>();
             Map<Attack, Integer> attacks = new TreeMap<>();
             fighters.forEach(fighter -> {
@@ -52,11 +60,12 @@ public class DoubleFightMeasure {
                 fighter.attacks.forEach((kind, n) -> attacks.merge(kind, n, Integer::sum));
             });
             int count = attacks.values().stream().mapToInt(Integer::intValue).sum();
-            System.out.println((knows ? "MEDE entende " : "MEDE demora ") + "dano sofrido x10 " + wounds + ", maçãs " + fighters.stream().map(fighter -> fighter.eaten).toList());
-            System.out.println((knows ? "MEDE entende " : "MEDE demora ") + "quebras " + fighters.stream().map(fighter -> fighter.breaks).toList());
-            System.out.println((knows ? "MEDE entende " : "MEDE demora ") + "ataques " + attacks + ", o mais comum " + Math.round(100.0 * attacks.values().stream().mapToInt(Integer::intValue).max().orElse(0) / count) + "%");
-            System.out.printf((knows ? "MEDE entende " : "MEDE demora ") + "custo: %.2f ms por tick e por luta%n", (System.nanoTime() - start) / 1e6 / now / FIGHTS);
-            fighters.forEach(fighter -> DoubleGameTest.close(fighter.arena, fighter.player));
+            System.out.println(who + "dano sofrido x10 " + wounds + ", maçãs " + fighters.stream().map(fighter -> fighter.eaten).toList());
+            System.out.println(who + "quebras " + fighters.stream().map(fighter -> fighter.breaks).toList());
+            System.out.println(who + "ataques " + attacks + ", o mais comum " + Math.round(100.0 * attacks.values().stream().mapToInt(Integer::intValue).max().orElse(0) / count) + "%");
+            System.out.printf(who + "custo: %.2f ms por tick e por luta%n", (System.nanoTime() - start) / 1e6 / now / FIGHTS);
+            if (size > 1) System.out.println(who + "ticks de duelo do lado sem porta " + fighters.stream().mapToInt(fighter -> fighter.beyond).sum() / size + ", mirando em quem está do outro lado do vidro " + fighters.stream().mapToInt(fighter -> fighter.wrong).sum() / size);
+            for (int i = 0; i < fighters.size(); i += size) DoubleGameTest.close(fighters.get(i).arena, fighters.subList(i, i + size).stream().map(fighter -> fighter.player).toArray(ServerPlayer[]::new));
             helper.succeed();
         });
     }
@@ -68,18 +77,20 @@ public class DoubleFightMeasure {
         private final boolean knows;
         private final Map<String, Integer> wounds = new TreeMap<>();
         private final Map<Attack, Integer> attacks = new TreeMap<>();
-        private int end, deaths, eaten, breaks, apples = 8, swing, busy, seen;
+        private final int n;
+        private int beyond, wrong, end, deaths, eaten, breaks, apples = 8, swing, busy, seen;
         private boolean careless, dueling;
         private float health = 20;
         private double side = 1;
         private Attack before;
         private Vec3 spot;
 
-        Fighter(GameTestHelper helper, NightmareArena arena, int seed, boolean knows) {
+        Fighter(GameTestHelper helper, NightmareArena arena, int seed, boolean knows, int n) {
+            this.n = n;
             this.knows = knows;
             this.arena = arena;
             random = RandomSource.create(seed);
-            player = arena.player(helper, 0, 5);
+            player = arena.player(helper, 4 * n, 5 + 2 * n);
             spot = player.position();
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
             player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
@@ -102,6 +113,10 @@ public class DoubleFightMeasure {
             if (total < health) wounds.merge(boss.attack() == null ? "outro" : boss.attack().name(), Math.round((health - total) * 10), Integer::sum);
             health = total;
             if (player.isDeadOrDying()) revive();
+            if (boss.isDueling() && boss.layout().side(boss.position()) < 0) {
+                beyond++;
+                if (boss.target() != null && boss.layout().side(boss.target().position()) > 0) wrong++;
+            }
             swing--;
             busy--;
             // A Troca o levou para outro lugar.
@@ -150,6 +165,7 @@ public class DoubleFightMeasure {
             Vec3 away = spot.subtract(boss.position()).multiply(1, 0, 1), across = new Vec3(-away.z, 0, away.x).normalize().scale(side * 3);
             if (boss.attack() != null && aware && dodge(boss, boss.attack(), across)) return;
             MirrorLayout layout = boss.layout();
+            if (boss.isLeading() && boss.reflected() != player) return;
             if (boss.isLeading()) {
                 spot = spot.add(boss.drag(spot)); // no servidor de teste não há cliente que o puxe
                 var piece = boss.furniture().stream().filter(one -> one.isStanding() && !one.isHole()).min(Comparator.comparingDouble(player::distanceToSqr));
@@ -161,7 +177,7 @@ public class DoubleFightMeasure {
                 }
                 return;
             }
-            if (!boss.isDueling() && boss.act().mirrors()) {
+            if (!boss.isDueling() && boss.act().mirrors() && boss.reflected() == player) {
                 var piece = boss.furniture().stream().filter(one -> one.isStanding() && (knows || one.isLit())).min(Comparator.comparingDouble(boss::distanceToSqr));
                 // Quem não entendeu bate no reflexo pela moldura.
                 if (piece.isPresent()) go(layout.mirror(piece.get().position()));

@@ -42,7 +42,7 @@ public class WatchmakerClientTest implements FabricClientGameTest {
                 look(player, 10, 9, 11, 0, 1, -2);
             });
             client.waitTicks(40);
-            world.getServer().runCommand("place template somnium:fallen_rose " + (HUB.getX() - 15) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 15));
+            world.getServer().runCommand("place template somnium_insomnia_plane:fallen_rose " + (HUB.getX() - 15) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 15));
             client.waitTicks(60);
             photo("rosacea");
             server((level, player) -> look(player, 0, 8, 36, 0, 7, 0));

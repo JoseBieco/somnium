@@ -1,0 +1,18 @@
+{
+  "type": "somnium_insomnia_plane:island_template",
+  "biomes": "somnium_insomnia_plane:paralysis_forest",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "layers": [
+    [
+      "somnium_insomnia_plane:statue_circle_1",
+      "somnium_insomnia_plane:statue_circle_2",
+      "somnium_insomnia_plane:statue_circle_3",
+      "somnium_insomnia_plane:statue_circle_4",
+      "somnium_insomnia_plane:statue_circle_5",
+      "somnium_insomnia_plane:statue_circle_6"
+    ]
+  ],
+  "footprint": 11,
+  "sink": 1
+}

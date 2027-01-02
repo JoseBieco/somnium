@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "somnium_insomnia_plane:block/paralysis_slab"
+    },
+    "type=double": {
+      "model": "somnium_insomnia_plane:block/paralysis_planks"
+    },
+    "type=top": {
+      "model": "somnium_insomnia_plane:block/paralysis_slab_top"
+    }
+  }
+}

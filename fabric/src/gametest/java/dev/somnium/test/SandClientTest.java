@@ -12,7 +12,7 @@ public class SandClientTest implements FabricClientGameTest {
             context.waitTicks(60);
             context.takeScreenshot("areia_0");
             for (int grains = 1; grains <= 4; grains++) {
-                world.getServer().runCommand("effect give @a somnium:sand_in_eyes 60 " + (grains - 1) + " true");
+                world.getServer().runCommand("effect give @a somnium_insomnia_plane:sand_in_eyes 60 " + (grains - 1) + " true");
                 context.waitTicks(25);
                 context.takeScreenshot("areia_" + grains);
             }

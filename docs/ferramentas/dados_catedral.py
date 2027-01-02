@@ -12,25 +12,25 @@ from dados_despertador import edit
 from dados_pestana import model as exported, texture
 from texturas import pixels, save
 
-DATA, TAGS = 'common/src/main/resources/data/somnium/', 'common/src/main/resources/data/minecraft/tags/block/'
-TEXTS = {'block.somnium.suspended_dust': ('Poeira Suspensa', 'Suspended Dust'), 'block.somnium.still_glass_sun': ('Vitral Parado do Sol', 'Still Sun Glass'), 'block.somnium.still_glass_moon': ('Vitral Parado da Lua', 'Still Moon Glass'),
-    'block.somnium.still_glass_eye': ('Vitral Parado do Olho', 'Still Eye Glass'), 'block.somnium.cathedral_tracery': ('Rendilhado da Catedral', 'Cathedral Tracery'), 'block.somnium.still_candle': ('Vela Parada', 'Still Candle'),
-    'block.somnium.watch_drawer': ('Gaveta da Encomenda', "Commission Drawer"), 'block.somnium.still_prop': ('Instante Parado', 'Still Moment'),
-    'block.somnium.watchmaker_loupes': ('Lupas do Relojoeiro', "Watchmaker's Loupes"), 'block.somnium.watchmaker_plush': ('Pelúcia do Relojoeiro', 'Watchmaker Plush'),
-    'item.somnium.echo_watch': ('Relógio de Eco', 'Echo Watch'), 'item.somnium.echo_watch.desc.1': ('Grava os seus próximos 5 segundos', 'Records your next 5 seconds'), 'item.somnium.echo_watch.desc.2': ('Depois um Eco repete os seus golpes', 'Then an Echo repeats your blows'),
-    'somnium.echo_watch.recording': ('Gravando os próximos 5 segundos', 'Recording the next 5 seconds'),
-    'item.somnium.watchmaker_lens': ('Lente do Relojoeiro', "Watchmaker's Lens"), 'item.somnium.watchmaker_lens.desc.1': ('Na outra mão, mostra a vida e a armadura', 'In your off hand, shows health and armor'), 'item.somnium.watchmaker_lens.desc.2': ('de quem você olha, a até 24 blocos', 'of whoever you look at, up to 24 blocks away'),
-    'somnium.watchmaker_lens.numbers': ('Vida %s/%s   Armadura %s', 'Health %s/%s   Armor %s'), 'somnium.watchmaker_lens.unsure': ('Vida ?   Armadura ?', 'Health ?   Armor ?'),
-    'somnium.watchmaker.nothing': ('Não há nada seu aqui', 'Nothing here is yours'), 'somnium.watchmaker.reward': ('A gaveta da rosácea se abriu. A sua parte está lá.', 'The drawer by the rose window is open. Your share is inside.'),
-    'filled_map.somnium.still_cathedral': ('Mapa da Catedral Parada', 'Still Cathedral Map'), 'subtitles.somnium.plush.watchmaker': ('Pelúcia pergunta as horas', 'Plush asks the time'),
-    'advancements.somnium.end_of_shift.title': ('Fim do Expediente', 'End of Shift'), 'advancements.somnium.end_of_shift.description': ('Vença o Relojoeiro Cego e mande-o para casa', 'Defeat the Blind Watchmaker and send him home'),
-    'advancements.somnium.deja_vu.title': ('Déjà Vu', 'Déjà Vu'), 'advancements.somnium.deja_vu.description': ('Deixe o seu Eco dar o golpe final num chefe', 'Let your Echo land the final blow on a boss'),
-    'block.somnium.ticking_drawer': ('Gaveteiro que Tiquetaqueia', 'Ticking Drawers')}
+DATA, TAGS = 'common/src/main/resources/data/somnium_insomnia_plane/', 'common/src/main/resources/data/minecraft/tags/block/'
+TEXTS = {'block.somnium_insomnia_plane.suspended_dust': ('Poeira Suspensa', 'Suspended Dust'), 'block.somnium_insomnia_plane.still_glass_sun': ('Vitral Parado do Sol', 'Still Sun Glass'), 'block.somnium_insomnia_plane.still_glass_moon': ('Vitral Parado da Lua', 'Still Moon Glass'),
+    'block.somnium_insomnia_plane.still_glass_eye': ('Vitral Parado do Olho', 'Still Eye Glass'), 'block.somnium_insomnia_plane.cathedral_tracery': ('Rendilhado da Catedral', 'Cathedral Tracery'), 'block.somnium_insomnia_plane.still_candle': ('Vela Parada', 'Still Candle'),
+    'block.somnium_insomnia_plane.watch_drawer': ('Gaveta da Encomenda', "Commission Drawer"), 'block.somnium_insomnia_plane.still_prop': ('Instante Parado', 'Still Moment'),
+    'block.somnium_insomnia_plane.watchmaker_loupes': ('Lupas do Relojoeiro', "Watchmaker's Loupes"), 'block.somnium_insomnia_plane.watchmaker_plush': ('Pelúcia do Relojoeiro', 'Watchmaker Plush'),
+    'item.somnium_insomnia_plane.echo_watch': ('Relógio de Eco', 'Echo Watch'), 'item.somnium_insomnia_plane.echo_watch.desc.1': ('Grava os seus próximos 5 segundos', 'Records your next 5 seconds'), 'item.somnium_insomnia_plane.echo_watch.desc.2': ('Depois um Eco repete os seus golpes', 'Then an Echo repeats your blows'),
+    'somnium_insomnia_plane.echo_watch.recording': ('Gravando os próximos 5 segundos', 'Recording the next 5 seconds'),
+    'item.somnium_insomnia_plane.watchmaker_lens': ('Lente do Relojoeiro', "Watchmaker's Lens"), 'item.somnium_insomnia_plane.watchmaker_lens.desc.1': ('Na outra mão, mostra a vida e a armadura', 'In your off hand, shows health and armor'), 'item.somnium_insomnia_plane.watchmaker_lens.desc.2': ('de quem você olha, a até 24 blocos', 'of whoever you look at, up to 24 blocks away'),
+    'somnium_insomnia_plane.watchmaker_lens.numbers': ('Vida %s/%s   Armadura %s', 'Health %s/%s   Armor %s'), 'somnium_insomnia_plane.watchmaker_lens.unsure': ('Vida ?   Armadura ?', 'Health ?   Armor ?'),
+    'somnium_insomnia_plane.watchmaker.nothing': ('Não há nada seu aqui', 'Nothing here is yours'), 'somnium_insomnia_plane.watchmaker.reward': ('A gaveta da rosácea se abriu. A sua parte está lá.', 'The drawer by the rose window is open. Your share is inside.'),
+    'filled_map.somnium_insomnia_plane.still_cathedral': ('Mapa da Catedral Parada', 'Still Cathedral Map'), 'subtitles.somnium_insomnia_plane.plush.watchmaker': ('Pelúcia pergunta as horas', 'Plush asks the time'),
+    'advancements.somnium_insomnia_plane.end_of_shift.title': ('Fim do Expediente', 'End of Shift'), 'advancements.somnium_insomnia_plane.end_of_shift.description': ('Vença o Relojoeiro Cego e mande-o para casa', 'Defeat the Blind Watchmaker and send him home'),
+    'advancements.somnium_insomnia_plane.deja_vu.title': ('Déjà Vu', 'Déjà Vu'), 'advancements.somnium_insomnia_plane.deja_vu.description': ('Deixe o seu Eco dar o golpe final num chefe', 'Let your Echo land the final blow on a boss'),
+    'block.somnium_insomnia_plane.ticking_drawer': ('Gaveteiro que Tiquetaqueia', 'Ticking Drawers')}
 JOURNAL = {
-    'journal.somnium.blind_watchmaker.quote': ('"Esta página está na minha letra. Eu não a escrevi."', '"This page is in my handwriting. I did not write it."'),
-    'journal.somnium.blind_watchmaker.rule': ('Só ouve: bata, agache e saia.', 'He only hears: hit, then sneak.'),
-    'journal.somnium.blind_watchmaker.tip': ('Duas engrenagens travam a Volta.', 'Two gears jam the Turn.'),
-    'journal.somnium.blind_watchmaker.letter': ('"A encomenda está pronta. Se perguntarem por mim, diga que fui dormir."', '"The order is ready. If anyone asks for me, say I went to sleep."')}
+    'journal.somnium_insomnia_plane.blind_watchmaker.quote': ('"Esta página está na minha letra. Eu não a escrevi."', '"This page is in my handwriting. I did not write it."'),
+    'journal.somnium_insomnia_plane.blind_watchmaker.rule': ('Só ouve: bata, agache e saia.', 'He only hears: hit, then sneak.'),
+    'journal.somnium_insomnia_plane.blind_watchmaker.tip': ('Duas engrenagens travam a Volta.', 'Two gears jam the Turn.'),
+    'journal.somnium_insomnia_plane.blind_watchmaker.letter': ('"A encomenda está pronta. Se perguntarem por mim, diga que fui dormir."', '"The order is ready. If anyone asks for me, say I went to sleep."')}
 TURNS = (('north', 0), ('east', 90), ('south', 180), ('west', 270))
 IRON, WOOD, BRASS = [(58, 52, 78), (84, 76, 106), (112, 102, 134), (146, 136, 166)], [(52, 36, 40), (74, 52, 50), (98, 70, 60), (122, 90, 72)], [(120, 92, 52), (176, 140, 78), (222, 190, 118)]
 
@@ -79,7 +79,7 @@ def candle():
     image.save(ASSETS + 'textures/block/still_candle.png')
     side = lambda uv: {d: {'uv': uv, 'texture': '#0'} for d in ('north', 'east', 'south', 'west')}
     part = lambda a, b, uv, cap, glow=0: {'from': a, 'to': b, 'faces': {**side(uv), 'up': {'uv': cap, 'texture': '#0'}, 'down': {'uv': cap, 'texture': '#0'}}, **({'light_emission': 15} if glow else {})}
-    out(ASSETS + 'models/block/still_candle.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'0': 'somnium:block/still_candle', 'particle': 'somnium:block/still_candle'}, 'elements': [
+    out(ASSETS + 'models/block/still_candle.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'0': 'somnium_insomnia_plane:block/still_candle', 'particle': 'somnium_insomnia_plane:block/still_candle'}, 'elements': [
         part([6, 0, 6], [10, 7, 10], [0, 0, 4, 7], [5, 0, 9, 4]), part([5.5, 0, 7], [6, 4, 9], [1, 0, 3, 4], [1, 0, 2, 1]), part([7.75, 7, 7.75], [8.25, 8, 8.25], [13, 10, 14, 11], [13, 10, 14, 11]),
         part([7, 8, 7], [9, 11, 9], [4, 10, 6, 13], [4, 10, 6, 12], 1), part([7.4, 11, 7.4], [8.6, 13, 8.6], [0, 10, 1, 12], [0, 10, 1, 11], 1)]})
 
@@ -112,12 +112,12 @@ def cabinet():
     for state, name in ((False, 'ticking_drawer'), (True, 'ticking_drawer_open')):
         drawers(state).save(ASSETS + f'textures/block/{name}_front.png')
         model(name, 'orientable', front=name + '_front', side='ticking_drawer_side', top='ticking_drawer_side')
-    turned = lambda name, y: {'model': 'somnium:block/' + name, **({'y': y} if y else {})}
+    turned = lambda name, y: {'model': 'somnium_insomnia_plane:block/' + name, **({'y': y} if y else {})}
     out(ASSETS + 'blockstates/ticking_drawer.json', {'variants': {f'facing={s},open={o}': turned('ticking_drawer' + ('_open' if o == 'true' else ''), y) for s, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)) for o in ('false', 'true')}})
 
 
 def crafted():
-    s, brass, stone = 'somnium:', 'somnium:brass_block', 'somnium:polished_insomnia_stone'
+    s, brass, stone = 'somnium_insomnia_plane:', 'somnium_insomnia_plane:brass_block', 'somnium_insomnia_plane:polished_insomnia_stone'
     for sign, dye in (('sun', 'yellow'), ('moon', 'light_blue'), ('eye', 'pink')):
         glass(sign); model('still_glass_' + sign, 'cube_all', all='still_glass_' + sign)
         shaped('still_glass_' + sign, 7, ['GDG', 'GBG', 'GGG'], brass, G='minecraft:glass', D=f'minecraft:{dye}_dye', B=brass)
@@ -125,19 +125,19 @@ def crafted():
     names = ('still_glass_sun', 'still_glass_moon', 'still_glass_eye', 'cathedral_tracery', 'still_candle', 'ticking_drawer')
     for name in names:
         item(name); drop(name)
-        if name != 'ticking_drawer': out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium:block/' + name}}})
+        if name != 'ticking_drawer': out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/' + name}}})
     shaped('cathedral_tracery', 4, ['# #', ' B ', '# #'], stone, **{'#': stone, 'B': brass})
-    shaped('still_candle', 1, ['T', 'C'], 'somnium:time_sand', T='somnium:time_sand', C='minecraft:candle')
+    shaped('still_candle', 1, ['T', 'C'], 'somnium_insomnia_plane:time_sand', T='somnium_insomnia_plane:time_sand', C='minecraft:candle')
     shaped('ticking_drawer', 1, ['PBP', 'PCP', 'PPP'], brass, P='#minecraft:planks', B=brass, C='minecraft:clock')
     add_tag('block/mineable/pickaxe', 'cathedral_tracery'); add_tag('block/mineable/axe', 'ticking_drawer')
     add_tag('block/blocks_motion_no_leaves', *names)
 
 
-def turned(name, y): return {'model': 'somnium:block/' + name, **({'y': y} if y else {})}
+def turned(name, y): return {'model': 'somnium_insomnia_plane:block/' + name, **({'y': y} if y else {})}
 
 
 def loot():
-    s = 'somnium:'
+    s = 'somnium_insomnia_plane:'
     for name, chances in (('first', (1, 1, 1, 1)), ('again', (.25, .25, .1, .25))):
         out(DATA + f'loot_table/gameplay/blind_watchmaker_{name}.json', {'type': 'minecraft:empty', 'pools': [pool(entry(s + n), c) for n, c in zip(('echo_watch', 'watchmaker_lens', 'watchmaker_loupes', 'watchmaker_plush'), chances)]
             + [pool(entry(s + 'umbrite_ingot', 4, 8)), pool(entry(s + 'spectral_gear', 3, 5)), pool(entry(s + 'wakefulness_crystal', 1, 2)), pool(book('temporal_anchor', 2), .4)]})
@@ -150,17 +150,17 @@ def loot():
     def change(data): data['pools'] = [p for p in data['pools'] if p['entries'][0]['name'] != 'minecraft:filled_map'] + [guide]
     edit(DATA + 'loot_table/chests/watchmaker_workshop.json', change)
     out(DATA + 'tags/worldgen/structure/on_cathedral_maps.json', {'values': [s + 'still_cathedral']})
-    def wind(data): data['values'] += [n for n in ('somnium:echo_watch',) if n not in data['values']]
+    def wind(data): data['values'] += [n for n in ('somnium_insomnia_plane:echo_watch',) if n not in data['values']]
     edit(DATA + 'tags/item/windable.json', wind)
 
 
-def book(name, level): return {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:' + name: level}}]}
+def book(name, level): return {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium_insomnia_plane:' + name: level}}]}
 
 
 def advancements():
     for name, icon, trigger, parent in (('end_of_shift', 'watchmaker_plush', 'watchmaker_defeated', 'root'), ('deja_vu', 'echo_watch', 'deja_vu', 'end_of_shift')):
-        out(DATA + f'advancement/{name}.json', {'parent': 'somnium:' + parent, 'display': {'icon': {'id': 'somnium:' + icon}, 'title': {'translate': f'advancements.somnium.{name}.title'}, 'description': {'translate': f'advancements.somnium.{name}.description'}, 'frame': 'goal' if parent == 'root' else 'task'},
-            'criteria': {'done': {'trigger': 'somnium:' + trigger}}, 'requirements': [['done']]})
+        out(DATA + f'advancement/{name}.json', {'parent': 'somnium_insomnia_plane:' + parent, 'display': {'icon': {'id': 'somnium_insomnia_plane:' + icon}, 'title': {'translate': f'advancements.somnium_insomnia_plane.{name}.title'}, 'description': {'translate': f'advancements.somnium_insomnia_plane.{name}.description'}, 'frame': 'goal' if parent == 'root' else 'task'},
+            'criteria': {'done': {'trigger': 'somnium_insomnia_plane:' + trigger}}, 'requirements': [['done']]})
 
 
 def icons():
@@ -169,14 +169,14 @@ def icons():
     lens = ['................', '.....kkkkk......', '...kkyyyggkk....', '..kyycccccgbk...', '..kycllccccbk...', '.kycllccccccbk..', '.kyclccccccwbk..', '.kgcccccccwcbk..', '.kgccccccwccbk..', '..kgccccccccbk..', '..kggcccccgbkk..', '...kkbbbbbkkyk..', '.....kkkkk.kgbk.', '............krRk', '.............krk', '..............k.']
     for name, art in (('echo_watch', watch), ('watchmaker_lens', lens)):
         save(pixels(art, pal), 'item/' + name)
-        out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:item/' + name}})
-        out(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium:item/' + name}})
+        out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:item/' + name}})
+        out(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium_insomnia_plane:item/' + name}})
 
 
 def sounds():
     def change(data):
-        data['block.plush.watchmaker'] = {'subtitle': 'subtitles.somnium.plush.watchmaker', 'sounds': ['somnium:block/plush/watchmaker']}
-        data['music.still_cathedral'] = {'sounds': [{'name': 'somnium:music/still_cathedral', 'stream': True}]}
+        data['block.plush.watchmaker'] = {'subtitle': 'subtitles.somnium_insomnia_plane.plush.watchmaker', 'sounds': ['somnium_insomnia_plane:block/plush/watchmaker']}
+        data['music.still_cathedral'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/still_cathedral', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     lines = open('docs/creditos-audio.md', encoding='utf8').read()
     if '`block/plush/watchmaker`' not in lines: lines = lines.replace('`block/plush/waker`', '`block/plush/watchmaker`, `block/plush/waker`', 1)
@@ -225,26 +225,26 @@ def blocks():
     if len(sys.argv) > 1: modelled(sys.argv[1])
     name = 'suspended_dust'
     model(name, 'cube_all', all=name); item(name)
-    out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium:block/' + name}}})
-    out(DATA + f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:' + name}], 'rolls': 1}], 'random_sequence': 'somnium:blocks/' + name})
+    out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/' + name}}})
+    out(DATA + f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'somnium_insomnia_plane:' + name}], 'rolls': 1}], 'random_sequence': 'somnium_insomnia_plane:blocks/' + name})
     for tag in ('blocks_motion_no_leaves', 'mineable/shovel'):
-        def change(data): data['values'] += [n for n in ('somnium:' + name,) if n not in data['values']]
+        def change(data): data['values'] += [n for n in ('somnium_insomnia_plane:' + name,) if n not in data['values']]
         edit(TAGS + tag + '.json', change)
-    out(DATA + f'recipe/{name}.json', {'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': ['somnium:time_sand'] * 4 + ['somnium:slumber_feather'], 'result': {'id': 'somnium:' + name, 'count': 4}})
+    out(DATA + f'recipe/{name}.json', {'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': ['somnium_insomnia_plane:time_sand'] * 4 + ['somnium_insomnia_plane:slumber_feather'], 'result': {'id': 'somnium_insomnia_plane:' + name, 'count': 4}})
     with open(DATA + 'advancement/recipes/dream_journal.json', encoding='utf8') as f: out(DATA + f'advancement/recipes/{name}.json', json.loads(f.read().replace('dream_journal', name)))
     for i, file in enumerate(('pt_br', 'en_us')): edit(ASSETS + f'lang/{file}.json', lambda data: data.update({key: value[i] for key, value in {**TEXTS, **JOURNAL}.items()}))
 
 
 def world():
     sets = DATA + 'worldgen/structure_set/'
-    out(DATA + 'worldgen/structure/still_cathedral.json', {'type': 'somnium:still_cathedral', 'biomes': 'somnium:broken_clock_abyss', 'spawn_overrides': {'monster': {'bounding_box': 'piece', 'spawns': []}}, 'step': 'top_layer_modification'})
+    out(DATA + 'worldgen/structure/still_cathedral.json', {'type': 'somnium_insomnia_plane:still_cathedral', 'biomes': 'somnium_insomnia_plane:broken_clock_abyss', 'spawn_overrides': {'monster': {'bounding_box': 'piece', 'spawns': []}}, 'step': 'top_layer_modification'})
     placement = json.load(open(sets + 'sand_castle.json', encoding='utf8'))['placement']
-    placement.update(min_radius=1100, salt=1864218, spacing=16, separation=10, avoid=placement['avoid'] + [{'other_set': 'somnium:sand_castle', 'chunk_count': 8}])
-    out(sets + 'still_cathedral.json', {'placement': placement, 'structures': [{'structure': 'somnium:still_cathedral', 'weight': 1}]})
+    placement.update(min_radius=1100, salt=1864218, spacing=16, separation=10, avoid=placement['avoid'] + [{'other_set': 'somnium_insomnia_plane:sand_castle', 'chunk_count': 8}])
+    out(sets + 'still_cathedral.json', {'placement': placement, 'structures': [{'structure': 'somnium_insomnia_plane:still_cathedral', 'weight': 1}]})
     for name in ('dream_medium', 'dream_small', 'nightmare_medium', 'nightmare_small'):
         def change(data):
             avoid = data['placement']['avoid']
-            if not any(a['other_set'] == 'somnium:still_cathedral' for a in avoid): avoid.append({'other_set': 'somnium:still_cathedral', 'chunk_count': 6})
+            if not any(a['other_set'] == 'somnium_insomnia_plane:still_cathedral' for a in avoid): avoid.append({'other_set': 'somnium_insomnia_plane:still_cathedral', 'chunk_count': 6})
         edit(sets + name + '.json', change)
 
 

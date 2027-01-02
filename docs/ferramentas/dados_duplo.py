@@ -29,16 +29,16 @@ SOUNDS = {
     D + 'sink': ('O Duplo afunda no piso: vire-se', 'The Double sinks into the floor: turn around'), D + 'emerge': ('O Duplo sai do piso', 'The Double rises from the floor'),
     D + 'hurt': ('O Duplo racha', 'The Double cracks'), D + 'open': ('O Duplo abre os olhos', 'The Double opens his eyes')}
 TEXTS = {
-    'entity.somnium.the_double': ('O Duplo', 'The Double'), 'entity.somnium.mirror_chair': ('Cadeira do Outro Lado', 'Chair on the Other Side'), 'entity.somnium.mirror_table': ('Mesa do Outro Lado', 'Table on the Other Side'),
-    'entity.somnium.mirror_lamp': ('Abajur do Outro Lado', 'Lamp on the Other Side'), 'entity.somnium.mirror_hole': ('Buraco do Outro Lado', 'Hole on the Other Side'), 'entity.somnium.glass_shard': ('Estilhaço', 'Glass Shard'), 'entity.somnium.glass_hand': ('Mão do Espelho', 'Hand of the Mirror'),
-    'block.somnium.mirror_hub': ('Fecho da Moldura', 'Crest of the Frame'), 'block.somnium.mirror_pane': ('Vidro Ausente', 'Absent Glass'),
-    'somnium.double.sure': ('Seu reflexo demorou a tirar a mão. Tocar de novo?', 'Your reflection was slow to take its hand away. Touch it again?'),
-    'somnium.double.explain': ('Ele repete os seus passos. Faça-o tropeçar no que só existe do lado dele', 'He repeats your steps. Make him trip on what exists only on his side'),
-    'somnium.double.once': ('Ele tropeçou! Mais uma vez e o vidro quebra', 'He stumbled! Once more and the glass breaks'),
-    'somnium.double.hint': ('Guie o reflexo até o móvel que brilha', 'Lead your reflection to the glowing furniture'),
-    'somnium.double.lead': ('Agora é ele quem guia! Derrube um móvel com um golpe', 'Now he leads! Knock a piece of furniture down with a blow'),
-    'somnium.double.resting': ('A moldura não reflete ninguém. Ainda não.', 'The frame reflects no one. Not yet.'), 'somnium.double.peaceful': ('Na dificuldade Pacífica, é só um reflexo', 'On Peaceful difficulty, it is only a reflection'),
-    'somnium.double.defeated': ('Ele abriu os olhos. Eram os seus.', 'He opened his eyes. They were yours.')}
+    'entity.somnium_insomnia_plane.the_double': ('O Duplo', 'The Double'), 'entity.somnium_insomnia_plane.mirror_chair': ('Cadeira do Outro Lado', 'Chair on the Other Side'), 'entity.somnium_insomnia_plane.mirror_table': ('Mesa do Outro Lado', 'Table on the Other Side'),
+    'entity.somnium_insomnia_plane.mirror_lamp': ('Abajur do Outro Lado', 'Lamp on the Other Side'), 'entity.somnium_insomnia_plane.mirror_hole': ('Buraco do Outro Lado', 'Hole on the Other Side'), 'entity.somnium_insomnia_plane.glass_shard': ('Estilhaço', 'Glass Shard'), 'entity.somnium_insomnia_plane.glass_hand': ('Mão do Espelho', 'Hand of the Mirror'),
+    'block.somnium_insomnia_plane.mirror_hub': ('Fecho da Moldura', 'Crest of the Frame'), 'block.somnium_insomnia_plane.mirror_pane': ('Vidro Ausente', 'Absent Glass'),
+    'somnium_insomnia_plane.double.sure': ('Seu reflexo demorou a tirar a mão. Tocar de novo?', 'Your reflection was slow to take its hand away. Touch it again?'),
+    'somnium_insomnia_plane.double.explain': ('Ele repete os seus passos. Faça-o tropeçar no que só existe do lado dele', 'He repeats your steps. Make him trip on what exists only on his side'),
+    'somnium_insomnia_plane.double.once': ('Ele tropeçou! Mais uma vez e o vidro quebra', 'He stumbled! Once more and the glass breaks'),
+    'somnium_insomnia_plane.double.hint': ('Guie o reflexo até o móvel que brilha', 'Lead your reflection to the glowing furniture'),
+    'somnium_insomnia_plane.double.lead': ('Agora é ele quem guia! Derrube um móvel com um golpe', 'Now he leads! Knock a piece of furniture down with a blow'),
+    'somnium_insomnia_plane.double.resting': ('A moldura não reflete ninguém. Ainda não.', 'The frame reflects no one. Not yet.'), 'somnium_insomnia_plane.double.peaceful': ('Na dificuldade Pacífica, é só um reflexo', 'On Peaceful difficulty, it is only a reflection'),
+    'somnium_insomnia_plane.double.defeated': ('Ele abriu os olhos. Eram os seus.', 'He opened his eyes. They were yours.')}
 
 
 def sounds():
@@ -48,8 +48,8 @@ def sounds():
             kind, last = os.path.split(name.replace('.', '/'))
             files = sorted(f[:-4] for f in os.listdir(folder + kind) if re.fullmatch(last + r'\d?\.ogg', f))
             assert files, name
-            data[name] = {'subtitle': 'subtitles.somnium.' + name.split('.', 1)[1], 'sounds': [f'somnium:{kind}/{f}' for f in files]}
-        data['music.the_double'] = {'sounds': [{'name': 'somnium:music/the_double', 'stream': True}]}
+            data[name] = {'subtitle': 'subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1], 'sounds': [f'somnium_insomnia_plane:{kind}/{f}' for f in files]}
+        data['music.the_double'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/the_double', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     lines = open('docs/creditos-audio.md', encoding='utf8').read()
     for kind in ('entity/the_double', 'entity/mirror_furniture', 'block/mirror_hub'):
@@ -62,7 +62,7 @@ def texts():
     for i, file in enumerate(('pt_br', 'en_us')):
         def change(data):
             for key, value in TEXTS.items(): data[key] = value[i]
-            for name, value in SOUNDS.items(): data['subtitles.somnium.' + name.split('.', 1)[1]] = value[i]
+            for name, value in SOUNDS.items(): data['subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1]] = value[i]
         edit(ASSETS + f'lang/{file}.json', change)
 
 
@@ -106,18 +106,18 @@ def cracks():
 def blocks(folder):
     texture('mirror_hub')[1].save(TEX + 'block/mirror_hub.png')
     model(folder, 'mirror_hub', 'mirror_hub')
-    out(ASSETS + 'blockstates/mirror_hub.json', {'variants': {f'facing={side}': {'model': 'somnium:block/mirror_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-    out(ASSETS + 'models/block/mirror_pane.json', {'textures': {'particle': 'somnium:block/mirror_hub'}, 'elements': []})
-    out(ASSETS + 'blockstates/mirror_pane.json', {'variants': {'': {'model': 'somnium:block/mirror_pane'}}})
+    out(ASSETS + 'blockstates/mirror_hub.json', {'variants': {f'facing={side}': {'model': 'somnium_insomnia_plane:block/mirror_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    out(ASSETS + 'models/block/mirror_pane.json', {'textures': {'particle': 'somnium_insomnia_plane:block/mirror_hub'}, 'elements': []})
+    out(ASSETS + 'blockstates/mirror_pane.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/mirror_pane'}}})
 
 
 def tags():
     def add(path, *names):
         def change(data): data['values'] += [n for n in names if n not in data['values']]
         edit(path, change)
-    for kind in ('dragon_immune', 'wither_immune', 'blocks_motion_no_leaves'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium:mirror_hub', 'somnium:mirror_pane')
-    add('common/src/main/resources/data/c/tags/entity_type/bosses.json', 'somnium:the_double')
-    for kind in ('no_flat_bonus', 'oneiric'): add(f'common/src/main/resources/data/somnium/tags/entity_type/{kind}.json', 'somnium:the_double')
+    for kind in ('dragon_immune', 'wither_immune', 'blocks_motion_no_leaves'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium_insomnia_plane:mirror_hub', 'somnium_insomnia_plane:mirror_pane')
+    add('common/src/main/resources/data/c/tags/entity_type/bosses.json', 'somnium_insomnia_plane:the_double')
+    for kind in ('no_flat_bonus', 'oneiric'): add(f'common/src/main/resources/data/somnium_insomnia_plane/tags/entity_type/{kind}.json', 'somnium_insomnia_plane:the_double')
 
 
 if __name__ == '__main__': sounds(); texts(); entities(sys.argv[1]); cracks(); blocks(sys.argv[1]); tags()

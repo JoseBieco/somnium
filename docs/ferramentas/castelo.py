@@ -47,7 +47,7 @@ def court(towers=True):
             m.fill(x - 1, 1, z - 1, x + 1, 1, z + 1, FLOOR)
             m.set(x, 2, z, 'sand_fountain[water=full]')
     m.set(C, 1, C - PAIL, 'sand_pail[facing=south,open=false]')
-    m.set(C, 1, C, 'sand_hub[facing=south]', {'id': 'somnium:sand_hub'})
+    m.set(C, 1, C, 'sand_hub[facing=south]', {'id': 'somnium_insomnia_plane:sand_hub'})
     return m
 
 
@@ -232,7 +232,7 @@ def rooms(t):
             for y in (2, 4): t.put(x, y, z, (LAMP if y == 4 else STICK) if (z - z0) % 4 == 0 else f'mc:{colours[(z * 3 + y + x) % 8]}_stained_glass')
     t.put(4, 2, -4, 'mc:glass')
     for z, name in ((5, 'sheep'), (1, 'kite'), (-4, 'watchmaker'), (-9, 'snow')):
-        lines = [{'text': ''}, {'translate': 'somnium.sand_castle.jar.' + name}, {'text': ''}, {'text': ''}]
+        lines = [{'text': ''}, {'translate': 'somnium_insomnia_plane.sand_castle.jar.' + name}, {'text': ''}, {'text': ''}]
         t.put(3, 3, z, 'mc:birch_wall_sign[facing=west,waterlogged=false]', {'id': 'minecraft:sign', 'front_text': {'messages': lines, 'color': 'brown'}, 'is_waxed': 1})
     t.loot(7, 1, -16, 'sand_castle_rare', 'south')
     for x, z in ((-4, 7), (7, 7), (-4, -16)): t.put(x, 1, z, 'mc:barrel[facing=up,open=false]')

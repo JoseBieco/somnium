@@ -66,13 +66,13 @@ public final class WakefulnessItems {
     private WakefulnessItems() {}
 
     public static void register(Registrar registrar) {
-        SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_sword", 2).sword(TOOL, 3, -2.4F));
-        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_pickaxe", 1).pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> digger(context, INSTANT, BlockTags.MINEABLE_WITH_PICKAXE)));
-        AXE = SomniumItems.item(registrar, "wakefulness_axe", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_axe", 1).axe(TOOL, 5, -3));
-        SHOVEL = SomniumItems.item(registrar, "wakefulness_shovel", Item::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_shovel", 1).shovel(TOOL, 1.5F, -3)
+        SWORD = SomniumItems.item(registrar, "wakefulness_sword", Sword::new, SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane.wakefulness_sword", 2).sword(TOOL, 3, -2.4F));
+        PICKAXE = SomniumItems.item(registrar, "wakefulness_pickaxe", Pickaxe::new, SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane.wakefulness_pickaxe", 1).pickaxe(TOOL, 1, -2.8F).delayedComponent(DataComponents.TOOL, context -> digger(context, INSTANT, BlockTags.MINEABLE_WITH_PICKAXE)));
+        AXE = SomniumItems.item(registrar, "wakefulness_axe", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane.wakefulness_axe", 1).axe(TOOL, 5, -3));
+        SHOVEL = SomniumItems.item(registrar, "wakefulness_shovel", Item::new, SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane.wakefulness_shovel", 1).shovel(TOOL, 1.5F, -3)
             .delayedComponent(DataComponents.TOOL, context -> digger(context, SHOVEL_INSTANT, BlockTags.MINEABLE_WITH_SHOVEL)));
         HOE = SomniumItems.item(registrar, "wakefulness_hoe", Item::new, new Item.Properties().hoe(TOOL, -3, 0));
-        SPEAR = SomniumItems.item(registrar, "wakefulness_spear", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium.wakefulness_spear", 1).spear(TOOL, 1.05F, 1.075F, 0.5F, 3, 10, 6.5F, 5.1F, 10, 4.6F));
+        SPEAR = SomniumItems.item(registrar, "wakefulness_spear", Weapon::new, SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane.wakefulness_spear", 1).spear(TOOL, 1.05F, 1.075F, 0.5F, 3, 10, 6.5F, 5.1F, 10, 4.6F));
         HELMET = armor(registrar, "wakefulness_helmet", ArmorType.HELMET, Function.identity());
         CHESTPLATE = armor(registrar, "wakefulness_chestplate", ArmorType.CHESTPLATE, Function.identity());
         LEGGINGS = armor(registrar, "wakefulness_leggings", ArmorType.LEGGINGS, Function.identity());
@@ -86,7 +86,7 @@ public final class WakefulnessItems {
     }
 
     private static Item armor(Registrar registrar, String name, ArmorType type, Function<Item.Properties, Item.Properties> extra) {
-        return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium." + name, type == ArmorType.CHESTPLATE ? 1 : 2).humanoidArmor(ARMOR, type)));
+        return SomniumItems.item(registrar, name, Item::new, extra.apply(SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane." + name, type == ArmorType.CHESTPLATE ? 1 : 2).humanoidArmor(ARMOR, type)));
     }
 
     /** O bônus fixo contra seres oníricos vale neste alvo? */

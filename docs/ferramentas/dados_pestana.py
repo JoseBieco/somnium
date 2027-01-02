@@ -29,15 +29,15 @@ SOUNDS = {
     'entity.sandman.stun': ('João Pestana fica tonto', 'Sandman is dazed'), 'entity.sandman.shovel': ('João Pestana cava', 'Sandman digs'), 'entity.sandman.bury': ('As fontes são soterradas', 'The fountains are buried'), 'entity.sandman.hurt': ('João Pestana resmunga', 'Sandman grumbles'),
     'block.sand_hub.turn': ('Ampulheta vira', 'Hourglass turns'), 'block.sand_fountain.wash': ('Rosto é lavado', 'Face is washed'), 'block.sand_fountain.dig': ('Fonte é desenterrada', 'Fountain is dug out')}
 TEXTS = {
-    'entity.somnium.sandman': ('João Pestana', 'The Sandman'), 'entity.somnium.sand_sheep': ('Carneiro de Areia', 'Sand Sheep'), 'entity.somnium.sand_wave': ('Maré de Areia', 'Sand Tide'), 'entity.somnium.whirlpool': ('Redemoinho', 'Whirlpool'),
-    'block.somnium.sand_hub': ('Ampulheta do Pátio', 'Courtyard Hourglass'), 'block.somnium.sand_fountain': ('Bacia da Fonte', 'Fountain Basin'), 'block.somnium.sand_spire': ('Torre de Areia', 'Sand Spire'),
-    'effect.somnium.nap': ('Cochilo', 'Nap'), 'effect.somnium.clear_eyes': ('Olhos Limpos', 'Clear Eyes'),
-    'somnium.sandman.sure': ('Ele dorme. Você também devia.', 'He is asleep. You should be too.'), 'somnium.sandman.nap': ('Seus olhos se fecharam. Um amigo pode acordar você com um toque', 'Your eyes fell shut. A friend can wake you with a touch'),
-    'somnium.sandman.resting': ('Ele dorme de verdade agora. Ainda não.', 'He is truly asleep now. Not yet.'), 'somnium.sandman.noise': ('Ele vai cantar: faça barulho!', 'He is about to sing: make some noise!'), 'somnium.sandman.buried': ('As fontes foram soterradas! Segure o uso nelas para cavar', 'The fountains are buried! Hold use on them to dig'),
-    'somnium.sandman.defeated': ('O último grão caiu. Ele voltou a dormir.', 'The last grain has fallen. He went back to sleep.'),
-    'somnium.sandman.reward': ('O baldinho ainda está vazio: os prêmios chegam com o castelo.', 'The little bucket is still empty: the prizes come with the castle.'),
-    'somnium.sandman.peaceful': ('Na dificuldade Pacífica, ele não acorda', 'On Peaceful difficulty, he does not wake up'),
-    'somnium.sand_fountain.dry': ('A fonte secou. Espere encher de novo', 'The fountain ran dry. Wait for it to refill')}
+    'entity.somnium_insomnia_plane.sandman': ('João Pestana', 'The Sandman'), 'entity.somnium_insomnia_plane.sand_sheep': ('Carneiro de Areia', 'Sand Sheep'), 'entity.somnium_insomnia_plane.sand_wave': ('Maré de Areia', 'Sand Tide'), 'entity.somnium_insomnia_plane.whirlpool': ('Redemoinho', 'Whirlpool'),
+    'block.somnium_insomnia_plane.sand_hub': ('Ampulheta do Pátio', 'Courtyard Hourglass'), 'block.somnium_insomnia_plane.sand_fountain': ('Bacia da Fonte', 'Fountain Basin'), 'block.somnium_insomnia_plane.sand_spire': ('Torre de Areia', 'Sand Spire'),
+    'effect.somnium_insomnia_plane.nap': ('Cochilo', 'Nap'), 'effect.somnium_insomnia_plane.clear_eyes': ('Olhos Limpos', 'Clear Eyes'),
+    'somnium_insomnia_plane.sandman.sure': ('Ele dorme. Você também devia.', 'He is asleep. You should be too.'), 'somnium_insomnia_plane.sandman.nap': ('Seus olhos se fecharam. Um amigo pode acordar você com um toque', 'Your eyes fell shut. A friend can wake you with a touch'),
+    'somnium_insomnia_plane.sandman.resting': ('Ele dorme de verdade agora. Ainda não.', 'He is truly asleep now. Not yet.'), 'somnium_insomnia_plane.sandman.noise': ('Ele vai cantar: faça barulho!', 'He is about to sing: make some noise!'), 'somnium_insomnia_plane.sandman.buried': ('As fontes foram soterradas! Segure o uso nelas para cavar', 'The fountains are buried! Hold use on them to dig'),
+    'somnium_insomnia_plane.sandman.defeated': ('O último grão caiu. Ele voltou a dormir.', 'The last grain has fallen. He went back to sleep.'),
+    'somnium_insomnia_plane.sandman.reward': ('O baldinho ainda está vazio: os prêmios chegam com o castelo.', 'The little bucket is still empty: the prizes come with the castle.'),
+    'somnium_insomnia_plane.sandman.peaceful': ('Na dificuldade Pacífica, ele não acorda', 'On Peaceful difficulty, he does not wake up'),
+    'somnium_insomnia_plane.sand_fountain.dry': ('A fonte secou. Espere encher de novo', 'The fountain ran dry. Wait for it to refill')}
 
 
 def sounds():
@@ -47,8 +47,8 @@ def sounds():
             kind, last = os.path.split(name.replace('.', '/'))
             files = sorted(f[:-4] for f in os.listdir(folder + kind) if re.fullmatch(last + r'\d?\.ogg', f))
             assert files, name
-            data[name] = {'subtitle': 'subtitles.somnium.' + name.split('.', 1)[1], 'sounds': [f'somnium:{kind}/{f}' for f in files]}
-        data['music.sandman'] = {'sounds': [{'name': 'somnium:music/sandman', 'stream': True}]}
+            data[name] = {'subtitle': 'subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1], 'sounds': [f'somnium_insomnia_plane:{kind}/{f}' for f in files]}
+        data['music.sandman'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/sandman', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     lines = open('docs/creditos-audio.md', encoding='utf8').read()
     for kind in ('entity/sandman', 'entity/sand_sheep', 'block/sand_hub', 'block/sand_fountain'):
@@ -62,7 +62,7 @@ def texts():
         def change(data):
             for key, value in TEXTS.items():
                 data[key] = value[i]
-            for name, value in SOUNDS.items(): data['subtitles.somnium.' + name.split('.', 1)[1]] = value[i]
+            for name, value in SOUNDS.items(): data['subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1]] = value[i]
         edit(ASSETS + f'lang/{file}.json', change)
 
 
@@ -108,7 +108,7 @@ def model(folder, name, target, keep=lambda part: True):
     assert len(names) == len(data['elements']), name
     parts = [{k: v for k, v in e.items() if k in ('from', 'to', 'rotation', 'faces')} for part, e in zip(names, data['elements']) if keep(part)]
     key = next(k for k in data['textures'] if k != 'particle')
-    text = json.dumps({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'texture_size': data.get('texture_size', [16, 16]), 'textures': {key: 'somnium:block/' + name, 'particle': 'somnium:block/' + name}, 'elements': parts}, separators=(',', ':'))
+    text = json.dumps({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'texture_size': data.get('texture_size', [16, 16]), 'textures': {key: 'somnium_insomnia_plane:block/' + name, 'particle': 'somnium_insomnia_plane:block/' + name}, 'elements': parts}, separators=(',', ':'))
     with open(ASSETS + f'models/block/{target}.json', 'w', encoding='utf8', newline='\n') as f: f.write(text + '\n')
 
 
@@ -117,8 +117,8 @@ def blocks(folder):
     model(folder, 'sand_hub', 'sand_hub')
     for state, part in (('full', 'water_w'), ('dry', 'dry_d'), ('buried', 'mound_g')):
         model(folder, 'sand_fountain', 'sand_fountain_' + state, lambda name: name == part or name not in ('water_w', 'dry_d', 'mound_g'))
-    out(ASSETS + 'blockstates/sand_hub.json', {'variants': {f'facing={side}': {'model': 'somnium:block/sand_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-    out(ASSETS + 'blockstates/sand_fountain.json', {'variants': {f'water={state}': {'model': 'somnium:block/sand_fountain_' + state} for state in ('full', 'dry', 'buried')}})
+    out(ASSETS + 'blockstates/sand_hub.json', {'variants': {f'facing={side}': {'model': 'somnium_insomnia_plane:block/sand_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    out(ASSETS + 'blockstates/sand_fountain.json', {'variants': {f'water={state}': {'model': 'somnium_insomnia_plane:block/sand_fountain_' + state} for state in ('full', 'dry', 'buried')}})
     # a torre: areia socada, com a borda de um balde em cima e embaixo
     spire = Image.new('RGBA', (16, 16))
     for y in range(16):
@@ -126,8 +126,8 @@ def blocks(folder):
             tone = 226 + (x * 7 + y * 13 + x * y * 3) % 5 * 5 - 10 - (22 if y in (3, 12) else 0) + (10 if y in (2, 11) else 0) - (8 if x % 4 == 3 and 3 < y < 12 else 0)
             spire.putpixel((x, y), (tone, tone * 90 // 100, tone * 73 // 100, 255))
     spire.save(TEX + 'block/sand_spire.png')
-    out(ASSETS + 'models/block/sand_spire.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'somnium:block/sand_spire'}})
-    out(ASSETS + 'blockstates/sand_spire.json', {'variants': {'': {'model': 'somnium:block/sand_spire'}}})
+    out(ASSETS + 'models/block/sand_spire.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'somnium_insomnia_plane:block/sand_spire'}})
+    out(ASSETS + 'blockstates/sand_spire.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/sand_spire'}}})
 
 
 def icons():

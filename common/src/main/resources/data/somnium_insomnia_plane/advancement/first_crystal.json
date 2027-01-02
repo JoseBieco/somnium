@@ -1,0 +1,31 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:wakefulness_crystal"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.first_crystal.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.first_crystal.description"
+    }
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "somnium_insomnia_plane:wakefulness_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

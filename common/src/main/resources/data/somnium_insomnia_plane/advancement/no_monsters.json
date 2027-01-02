@@ -1,0 +1,28 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:bogeyman_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.no_monsters.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.no_monsters.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "somnium_insomnia_plane:bogeyman_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "defeated"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

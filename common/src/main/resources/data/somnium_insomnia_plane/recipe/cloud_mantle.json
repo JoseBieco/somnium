@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "somnium_insomnia_plane:stellar_membrane",
+    "C": "somnium_insomnia_plane:wakefulness_crystal",
+    "L": "somnium_insomnia_plane:dream_wool"
+  },
+  "pattern": [
+    "MCM",
+    "LML",
+    "L L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:cloud_mantle"
+  }
+}

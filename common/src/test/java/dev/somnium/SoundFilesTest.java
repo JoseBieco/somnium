@@ -17,7 +17,7 @@ import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
 class SoundFilesTest {
-    private static final Path ASSETS = Path.of("src/main/resources/assets/somnium"), SOUNDS = ASSETS.resolve("sounds");
+    private static final Path ASSETS = Path.of("src/main/resources/assets/somnium_insomnia_plane"), SOUNDS = ASSETS.resolve("sounds");
     private static final Pattern USED = Pattern.compile("SomniumSounds\\.of\\(\"([^\"]+)\"\\)");
 
     private static JsonObject json(Path path) throws IOException { return JsonParser.parseString(Files.readString(path)).getAsJsonObject(); }
@@ -37,8 +37,8 @@ class SoundFilesTest {
         events().entrySet().forEach(event -> {
             for (var entry : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
                 String name = entry.isJsonPrimitive() ? entry.getAsString() : entry.getAsJsonObject().get("name").getAsString();
-                assertTrue(name.startsWith("somnium:"), event.getKey() + " ainda usa um som do jogo: " + name);
-                cited.add(name.substring("somnium:".length()));
+                assertTrue(name.startsWith("somnium_insomnia_plane:"), event.getKey() + " ainda usa um som do jogo: " + name);
+                cited.add(name.substring("somnium_insomnia_plane:".length()));
             }
         });
         assertEquals(files(), cited);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "somnium_insomnia_plane:slumber_feather",
+    "W": "somnium_insomnia_plane:dream_wool",
+    "I": "somnium_insomnia_plane:wakefulness_essence"
+  },
+  "pattern": [
+    " F ",
+    "WIW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:sentinel_plush"
+  }
+}

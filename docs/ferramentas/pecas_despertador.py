@@ -3,7 +3,7 @@ import json, shutil, sys
 from pathlib import Path
 from PIL import Image
 
-OUT, IN = Path('common/src/main/resources/assets/somnium'), Path(sys.argv[1])
+OUT, IN = Path('common/src/main/resources/assets/somnium_insomnia_plane'), Path(sys.argv[1])
 EYE, STEP = (255, 213, 107), .05
 
 

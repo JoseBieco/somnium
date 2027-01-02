@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "somnium_insomnia_plane:dream_planks",
+    "L": "somnium_insomnia_plane:lunarite_ingot",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    "PLP",
+    "PGP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "somnium_insomnia_plane:silver_frame"
+  }
+}

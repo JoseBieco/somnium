@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/awakening_frame_0"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/awakening_frame_1"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/awakening_frame_2"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/awakening_frame_3"
+      }
+    ]
+  }
+}

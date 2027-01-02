@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "somnium:block/ticking_drawer_open_front",
-    "side": "somnium:block/ticking_drawer_side",
-    "top": "somnium:block/ticking_drawer_side"
-  }
-}

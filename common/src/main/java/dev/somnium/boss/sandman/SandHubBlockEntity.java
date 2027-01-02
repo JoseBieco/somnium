@@ -55,7 +55,7 @@ public class SandHubBlockEntity extends BossHost {
     /** Alguém já chegou ao pátio: o atalho está aberto. */
     private boolean reached;
 
-    public SandHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.SAND_HUB_ENTITY, pos, blockState, "sandman", "somnium.sandman"); }
+    public SandHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.SAND_HUB_ENTITY, pos, blockState, "sandman", "somnium_insomnia_plane.sandman"); }
 
     public @Nullable Sandman boss() { return boss; }
 
@@ -88,7 +88,7 @@ public class SandHubBlockEntity extends BossHost {
         level.playSound(null, worldPosition, SomniumSounds.of("block.sand_hub.turn"), SoundSource.BLOCKS, 1.5F, 1);
         if (since >= LATEST) {
             asked = level.getGameTime();
-            player.sendOverlayMessage(Component.translatable("somnium.sandman.sure"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sandman.sure"));
             return;
         }
         asked = level.getGameTime() - LATEST;
@@ -102,7 +102,7 @@ public class SandHubBlockEntity extends BossHost {
         if (!isFighting() || player.isCreative()) return;
         if (!eyes(player).add()) return;
         level.playSound(null, player.blockPosition(), SomniumSounds.of("entity.sandman.nap"), SoundSource.PLAYERS, 1, 1);
-        player.sendOverlayMessage(Component.translatable("somnium.sandman.nap"));
+        player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sandman.nap"));
         show(player, SomniumEffects.NAP, 0, eyes(player).nap());
     }
 
@@ -118,7 +118,7 @@ public class SandHubBlockEntity extends BossHost {
         if (!isFighting()) return;
         BlockState fountain = level.getBlockState(pos);
         switch (fountain.getValue(SandFountainBlock.WATER)) {
-            case DRY -> player.sendOverlayMessage(Component.translatable("somnium.sand_fountain.dry"));
+            case DRY -> player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sand_fountain.dry"));
             case BURIED -> dig(level, pos, player, held);
             case FULL -> {
                 int washed = eyes(player).wash();
@@ -159,11 +159,11 @@ public class SandHubBlockEntity extends BossHost {
             SandFountainBlock.set(level, pos, SandFountainBlock.Water.BURIED);
             level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 20, 0.8, 0.3, 0.8, 0.02);
         }
-        for (ServerPlayer player : hearers()) player.sendOverlayMessage(Component.translatable("somnium.sandman.buried"));
+        for (ServerPlayer player : hearers()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sandman.buried"));
     }
 
     void onDefeated(ServerLevel level) {
-        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium.sandman.defeated"));
+        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sandman.defeated"));
         ExperienceOrb.award(level, center().add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);
         fighters.clear();

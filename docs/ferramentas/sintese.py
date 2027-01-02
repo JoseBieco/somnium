@@ -6,7 +6,7 @@ import numpy as np
 from scipy.signal import butter, fftconvolve, sosfiltfilt
 
 RATE = 44100
-SOUNDS = 'common/src/main/resources/assets/somnium/sounds/'
+SOUNDS = 'common/src/main/resources/assets/somnium_insomnia_plane/sounds/'
 
 
 def db(value): return 20 * np.log10(max(float(value), 1e-9))

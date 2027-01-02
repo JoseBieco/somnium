@@ -1,0 +1,33 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:wakefulness_essence"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.dont_blink.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.dont_blink.description"
+    }
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "somnium_insomnia_plane:paralysis_sentinel"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "killed"
+    ]
+  ]
+}

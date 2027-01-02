@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "somnium_insomnia_plane:block/music_box"
+    },
+    "facing=west": {
+      "model": "somnium_insomnia_plane:block/music_box",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "somnium_insomnia_plane:block/music_box",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "somnium_insomnia_plane:block/music_box",
+      "y": 270
+    }
+  }
+}

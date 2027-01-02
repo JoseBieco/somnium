@@ -44,7 +44,7 @@ public class MusicBoxBlockEntity extends BossHost {
     /** Falso até arrumar o quarto: o chunk pode ter sido salvo no meio da luta. */
     private boolean tidy, golden;
 
-    public MusicBoxBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.MUSIC_BOX_ENTITY, pos, blockState, "bogeyman", "somnium.music_box"); }
+    public MusicBoxBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.MUSIC_BOX_ENTITY, pos, blockState, "bogeyman", "somnium_insomnia_plane.music_box"); }
 
     public @Nullable Bogeyman boss() { return boss; }
 

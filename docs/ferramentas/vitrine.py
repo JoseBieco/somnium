@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 IN, OUT = sys.argv[1] + '/', 'docs/readme/'
-DATA, LANG = 'common/src/main/resources/data/somnium/', 'common/src/main/resources/assets/somnium/lang/en_us.json'
+DATA, LANG = 'common/src/main/resources/data/somnium_insomnia_plane/', 'common/src/main/resources/assets/somnium_insomnia_plane/lang/en_us.json'
 NIGHT, PANEL, SLOT, EDGE, TEXT, SOFT, GOLD = (24, 20, 38), (37, 31, 58), (22, 18, 34), (86, 72, 128), (238, 232, 250), (178, 168, 206), (240, 196, 110)
 names = json.load(open(LANG, encoding='utf8'))
 
@@ -110,8 +110,8 @@ def catalogue(file, title, items, columns=6):
     image, draw = panel(columns * 150 + 40, rows * 146 + 70, title)
     for i, item in enumerate(items):
         x, y = 20 + i % columns * 150, 58 + i // columns * 146
-        image.alpha_composite(icon('somnium:' + item, 96), (x + 27, y))
-        words, lines = label('somnium:' + item).split(), ['']
+        image.alpha_composite(icon('somnium_insomnia_plane:' + item, 96), (x + 27, y))
+        words, lines = label('somnium_insomnia_plane:' + item).split(), ['']
         for word in words:
             if draw.textlength((lines[-1] + ' ' + word).strip(), font(16)) > 140: lines.append('')
             lines[-1] = (lines[-1] + ' ' + word).strip()

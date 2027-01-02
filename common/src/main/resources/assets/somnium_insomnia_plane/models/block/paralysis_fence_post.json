@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "somnium_insomnia_plane:block/paralysis_planks"
+  }
+}

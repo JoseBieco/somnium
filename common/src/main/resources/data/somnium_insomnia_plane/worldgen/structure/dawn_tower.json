@@ -1,0 +1,11 @@
+{
+  "type": "somnium_insomnia_plane:dawn_tower",
+  "biomes": "somnium_insomnia_plane:spectral_lavender_fields",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": []
+    }
+  },
+  "step": "top_layer_modification"
+}

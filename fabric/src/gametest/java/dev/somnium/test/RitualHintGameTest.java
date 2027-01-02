@@ -18,7 +18,7 @@ public class RitualHintGameTest {
         var player = TestPlayers.join(helper, new Vec3(1, 2, 1));
         player.getStats().setValue(player, Stats.CUSTOM.get(Stats.TIME_SINCE_REST), 71_990);
         for (int i = 0; i < 40; i++) player.doTick();
-        long hints = ((TestPlayers.Listener) player).heard.stream().filter(message -> message.toString().contains("somnium.ritual.hint")).count();
+        long hints = ((TestPlayers.Listener) player).heard.stream().filter(message -> message.toString().contains("somnium_insomnia_plane.ritual.hint")).count();
         TestPlayers.leave(player);
         helper.assertTrue(hints == 1, "avisos: " + hints);
         helper.succeed();

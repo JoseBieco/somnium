@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-ASSETS = 'common/src/main/resources/assets/somnium/'
+ASSETS = 'common/src/main/resources/assets/somnium_insomnia_plane/'
 MIN = .05
 
 

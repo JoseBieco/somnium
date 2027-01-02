@@ -8,7 +8,7 @@ from PIL import Image
 
 from texturas import BRASS, bevel, new, rgba, save
 
-ASSETS, DATA = 'common/src/main/resources/assets/somnium/', 'common/src/main/resources/data/'
+ASSETS, DATA = 'common/src/main/resources/assets/somnium_insomnia_plane/', 'common/src/main/resources/data/'
 BRICK = [(190, 142, 146), (220, 178, 170), (236, 202, 188), (248, 224, 208), (255, 240, 226)]
 JOINT = (164, 118, 132)
 ENAMEL = [(204, 192, 178), (230, 220, 204), (243, 236, 220), (252, 248, 236), (255, 253, 246)]
@@ -130,42 +130,42 @@ def out(path, value):
     with open(path, 'w', encoding='utf8', newline='\n') as f: f.write(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
-def item(name, model=None): out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'somnium:block/{model or name}'}})
+def item(name, model=None): out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'somnium_insomnia_plane:block/{model or name}'}})
 
 
-def model(name, parent, **textures): out(ASSETS + f'models/block/{name}.json', {'parent': 'minecraft:block/' + parent, 'textures': {k: 'somnium:block/' + v for k, v in textures.items()}})
+def model(name, parent, **textures): out(ASSETS + f'models/block/{name}.json', {'parent': 'minecraft:block/' + parent, 'textures': {k: 'somnium_insomnia_plane:block/' + v for k, v in textures.items()}})
 
 
 def drop(name):
-    out(DATA + f'somnium/loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:' + name}]}], 'random_sequence': 'somnium:blocks/' + name})
+    out(DATA + f'somnium_insomnia_plane/loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium_insomnia_plane:' + name}]}], 'random_sequence': 'somnium_insomnia_plane:blocks/' + name})
 
 
 def recipe(name, needs, body):
-    out(DATA + f'somnium/recipe/{name}.json', body)
-    out(DATA + f'somnium/advancement/recipes/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {
+    out(DATA + f'somnium_insomnia_plane/recipe/{name}.json', body)
+    out(DATA + f'somnium_insomnia_plane/advancement/recipes/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {
         'has_item': {'conditions': {'items': [{'items': needs}]}, 'trigger': 'minecraft:inventory_changed'},
-        'has_the_recipe': {'conditions': {'recipes': 'somnium:' + name}, 'trigger': 'minecraft:recipe_unlocked'}},
-        'requirements': [['has_the_recipe', 'has_item']], 'rewards': {'recipes': ['somnium:' + name]}})
+        'has_the_recipe': {'conditions': {'recipes': 'somnium_insomnia_plane:' + name}, 'trigger': 'minecraft:recipe_unlocked'}},
+        'requirements': [['has_the_recipe', 'has_item']], 'rewards': {'recipes': ['somnium_insomnia_plane:' + name]}})
 
 
 def shaped(name, count, pattern, needs, **key):
-    recipe(name, needs, {'type': 'minecraft:crafting_shaped', 'category': 'building', 'key': key, 'pattern': pattern, 'result': {'count': count, 'id': 'somnium:' + name}})
+    recipe(name, needs, {'type': 'minecraft:crafting_shaped', 'category': 'building', 'key': key, 'pattern': pattern, 'result': {'count': count, 'id': 'somnium_insomnia_plane:' + name}})
 
 
 def cut(name, source, count=1):
-    recipe(f'{name}_from_{source}_stonecutting', 'somnium:' + source, {'type': 'minecraft:stonecutting', 'ingredient': 'somnium:' + source, 'result': {'count': count, 'id': 'somnium:' + name}})
+    recipe(f'{name}_from_{source}_stonecutting', 'somnium_insomnia_plane:' + source, {'type': 'minecraft:stonecutting', 'ingredient': 'somnium_insomnia_plane:' + source, 'result': {'count': count, 'id': 'somnium_insomnia_plane:' + name}})
 
 
 def add_tag(path, *names):
     path = DATA + f'minecraft/tags/{path}.json'
     tag = json.load(open(path, encoding='utf8')) if os.path.exists(path) else {'values': []}
-    tag['values'] += [v for v in ('somnium:' + n for n in names) if v not in tag['values']]
+    tag['values'] += [v for v in ('somnium_insomnia_plane:' + n for n in names) if v not in tag['values']]
     out(path, tag)
 
 
 def family():
     """Escada, laje e muro saem dos Tijolos de Insônia, com o nome trocado."""
-    for folder in (ASSETS + 'blockstates', ASSETS + 'models/block', ASSETS + 'items', DATA + 'somnium/loot_table/blocks'):
+    for folder in (ASSETS + 'blockstates', ASSETS + 'models/block', ASSETS + 'items', DATA + 'somnium_insomnia_plane/loot_table/blocks'):
         for file in os.listdir(folder):
             if file.startswith('insomnia_brick'):
                 text = open(f'{folder}/{file}', encoding='utf8').read().replace('insomnia_brick', 'dawn_brick')
@@ -181,16 +181,16 @@ def main():
 
     family()
     cubes = ('chiseled_dawn_bricks', 'dawn_glass', 'enamel_block', 'brass_block', 'brass_trim', 'brass_grate', 'brass_lamp')
-    for name in cubes: model(name, 'cube_all', all=name); out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium:block/' + name}}}); item(name); drop(name)
+    for name in cubes: model(name, 'cube_all', all=name); out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/' + name}}}); item(name); drop(name)
     model('dawn_pillar', 'cube_column', end='dawn_pillar_top', side='dawn_pillar'); model('dawn_pillar_horizontal', 'cube_column_horizontal', end='dawn_pillar_top', side='dawn_pillar')
-    out(ASSETS + 'blockstates/dawn_pillar.json', {'variants': {'axis=x': {'model': 'somnium:block/dawn_pillar_horizontal', 'x': 90, 'y': 90}, 'axis=y': {'model': 'somnium:block/dawn_pillar'}, 'axis=z': {'model': 'somnium:block/dawn_pillar_horizontal', 'x': 90}}})
+    out(ASSETS + 'blockstates/dawn_pillar.json', {'variants': {'axis=x': {'model': 'somnium_insomnia_plane:block/dawn_pillar_horizontal', 'x': 90, 'y': 90}, 'axis=y': {'model': 'somnium_insomnia_plane:block/dawn_pillar'}, 'axis=z': {'model': 'somnium_insomnia_plane:block/dawn_pillar_horizontal', 'x': 90}}})
     item('dawn_pillar'); drop('dawn_pillar')
     turns = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
     for i in range(10): model(f'clock_face_{i}', 'orientable', front=f'clock_face_{i}', side='enamel_block', top='enamel_block')
-    out(ASSETS + 'blockstates/clock_face.json', {'variants': {f'facing={side},part={i}': {'model': f'somnium:block/clock_face_{i}', **({'y': y} if y else {})} for side, y in turns.items() for i in range(10)}})
+    out(ASSETS + 'blockstates/clock_face.json', {'variants': {f'facing={side},part={i}': {'model': f'somnium_insomnia_plane:block/clock_face_{i}', **({'y': y} if y else {})} for side, y in turns.items() for i in range(10)}})
     item('clock_face', 'clock_face_0'); drop('clock_face')
 
-    s = 'somnium:'
+    s = 'somnium_insomnia_plane:'
     shaped('dawn_bricks', 8, ['###', '#L#', '###'], s + 'dream_stone', **{'#': s + 'dream_stone', 'L': s + 'spectral_lavender'})
     shaped('dawn_brick_stairs', 4, ['#  ', '## ', '###'], s + 'dawn_bricks', **{'#': s + 'dawn_bricks'})
     shaped('dawn_brick_slab', 6, ['###'], s + 'dawn_bricks', **{'#': s + 'dawn_bricks'})

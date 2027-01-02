@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
-/** O que os encantamentos fazem além dos dados em {@code data/somnium/enchantment}. */
+/** O que os encantamentos fazem além dos dados em {@code data/somnium_insomnia_plane/enchantment}. */
 public final class SomniumEnchantments {
     public static final ResourceKey<Enchantment> LUCIDITY = key("lucidity"), CLOUD_STEP = key("cloud_step"), AWAKENING = key("awakening"), TEMPORAL_ANCHOR = key("temporal_anchor");
 

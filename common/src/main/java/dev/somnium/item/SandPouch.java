@@ -38,7 +38,7 @@ public class SandPouch extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         if (!(ProjectileUtil.getHitResultOnViewVector(player, SandPouch::canSleep, REACH) instanceof EntityHitResult hit && hit.getEntity() instanceof Mob mob)) {
-            player.sendOverlayMessage(Component.translatable("somnium.sand_pouch.nothing"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sand_pouch.nothing"));
             return InteractionResult.FAIL;
         }
         mob.addEffect(new MobEffectInstance(SomniumEffects.NAP, SLEEP_TICKS), player);

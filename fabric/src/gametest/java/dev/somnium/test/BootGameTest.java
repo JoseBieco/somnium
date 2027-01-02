@@ -7,7 +7,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public class BootGameTest {
     @GameTest
     public void modCarrega(GameTestHelper helper) {
-        helper.assertTrue(FabricLoader.getInstance().isModLoaded("somnium"), "somnium não carregou");
+        helper.assertTrue(FabricLoader.getInstance().isModLoaded("somnium_insomnia_plane"), "somnium não carregou");
         helper.succeed();
     }
 }

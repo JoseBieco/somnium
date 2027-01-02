@@ -34,7 +34,7 @@ public class WatchDrawerBlock extends HorizontalDirectionalBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer owner) {
             BlockPos hub = pos.relative(state.getValue(FACING), RoseLayout.DRAWER);
-            if (!(server.getBlockEntity(hub) instanceof WatchHubBlockEntity watch && watch.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium.watchmaker.nothing"));
+            if (!(server.getBlockEntity(hub) instanceof WatchHubBlockEntity watch && watch.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.watchmaker.nothing"));
         }
         return InteractionResult.SUCCESS;
     }

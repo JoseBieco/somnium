@@ -37,7 +37,7 @@ def affected(base):
     tests = {path.stem: words(path) for path in (TESTS / 'java').rglob('*.java')}
     reach = {Path(name).stem for name in changed if name.endswith('.java') and name.startswith('common/src/main') and not HUBS.search(name)}
     for _ in range(DEPTH): reach |= {name for name, said in main.items() if said & reach}
-    data = {Path(name).stem for name in changed if '/data/somnium/' in name}
+    data = {Path(name).stem for name in changed if '/data/somnium_insomnia_plane/' in name}
     touched = {Path(name).stem for name in changed if name.startswith('fabric/src/gametest/java')}
     return [name for name in listed() if name in ALWAYS or name in touched or tests[name] & (reach | data)]
 

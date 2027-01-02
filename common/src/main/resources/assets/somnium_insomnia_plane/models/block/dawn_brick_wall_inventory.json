@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "somnium_insomnia_plane:block/dawn_bricks"
+  }
+}

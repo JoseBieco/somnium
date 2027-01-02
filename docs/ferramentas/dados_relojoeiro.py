@@ -28,15 +28,15 @@ SOUNDS = {
     W + 'rise': ('Engrenagens giram ao contrário: quebre duas', 'Gears turn backwards: break two'), W + 'turn': ('O tempo volta', 'Time turns back'), W + 'jam': ('O mecanismo trava', 'The mechanism jams'),
     W + 'stun': ('Relojoeiro fica tonto', 'Watchmaker is dazed'), W + 'hurt': ('Relojoeiro range', 'Watchmaker creaks'), W + 'ask': ('Relojoeiro pergunta as horas', 'Watchmaker asks the time')}
 TEXTS = {
-    'entity.somnium.blind_watchmaker': ('O Relojoeiro Cego', 'The Blind Watchmaker'), 'entity.somnium.late_hour': ('Eco do Relojoeiro', 'Echo of the Watchmaker'), 'entity.somnium.master_gear': ('Engrenagem-mestra', 'Master Gear'),
-    'entity.somnium.great_pendulum': ('Grande Pêndulo', 'Great Pendulum'), 'entity.somnium.floor_spring': ('Mola Armada', 'Set Spring'), 'entity.somnium.drawer_watch': ('Relógio de Gaveta', 'Drawer Watch'), 'entity.somnium.big_pincer': ('Pinça Gigante', 'Giant Pincer'),
-    'block.somnium.watch_hub': ('Relógio de Bolso Parado', 'Stopped Pocket Watch'), 'block.somnium.rose_glass': ('Vitral da Rosácea', 'Rose Window Glass'),
-    'somnium.watchmaker.sure': ('Ele ainda está consertando. Tem certeza?', 'He is still mending it. Are you sure?'),
-    'somnium.watchmaker.turn': ('O tempo vai voltar! Quebre duas engrenagens', 'Time is about to turn back! Break two gears'),
-    'somnium.watchmaker.jammed': ('Você travou o mecanismo!', 'You jammed the mechanism!'),
-    'somnium.watchmaker.resting': ('A bancada está vazia. Ainda não.', 'The bench is empty. Not yet.'), 'somnium.watchmaker.peaceful': ('Na dificuldade Pacífica, ele não larga o conserto', 'On Peaceful difficulty, he does not leave his work'),
-    'somnium.watchmaker.defeated': ('Ele perguntou as horas, e a lâmpada se acendeu.', 'He asked what time it was, and the lamp came on.'),
-    'somnium.watchmaker.reward': ('A gaveta da rosácea se abriu. A sua parte está lá.', 'The drawer by the rose window is open. Your share is inside.')}
+    'entity.somnium_insomnia_plane.blind_watchmaker': ('O Relojoeiro Cego', 'The Blind Watchmaker'), 'entity.somnium_insomnia_plane.late_hour': ('Eco do Relojoeiro', 'Echo of the Watchmaker'), 'entity.somnium_insomnia_plane.master_gear': ('Engrenagem-mestra', 'Master Gear'),
+    'entity.somnium_insomnia_plane.great_pendulum': ('Grande Pêndulo', 'Great Pendulum'), 'entity.somnium_insomnia_plane.floor_spring': ('Mola Armada', 'Set Spring'), 'entity.somnium_insomnia_plane.drawer_watch': ('Relógio de Gaveta', 'Drawer Watch'), 'entity.somnium_insomnia_plane.big_pincer': ('Pinça Gigante', 'Giant Pincer'),
+    'block.somnium_insomnia_plane.watch_hub': ('Relógio de Bolso Parado', 'Stopped Pocket Watch'), 'block.somnium_insomnia_plane.rose_glass': ('Vitral da Rosácea', 'Rose Window Glass'),
+    'somnium_insomnia_plane.watchmaker.sure': ('Ele ainda está consertando. Tem certeza?', 'He is still mending it. Are you sure?'),
+    'somnium_insomnia_plane.watchmaker.turn': ('O tempo vai voltar! Quebre duas engrenagens', 'Time is about to turn back! Break two gears'),
+    'somnium_insomnia_plane.watchmaker.jammed': ('Você travou o mecanismo!', 'You jammed the mechanism!'),
+    'somnium_insomnia_plane.watchmaker.resting': ('A bancada está vazia. Ainda não.', 'The bench is empty. Not yet.'), 'somnium_insomnia_plane.watchmaker.peaceful': ('Na dificuldade Pacífica, ele não larga o conserto', 'On Peaceful difficulty, he does not leave his work'),
+    'somnium_insomnia_plane.watchmaker.defeated': ('Ele perguntou as horas, e a lâmpada se acendeu.', 'He asked what time it was, and the lamp came on.'),
+    'somnium_insomnia_plane.watchmaker.reward': ('A gaveta da rosácea se abriu. A sua parte está lá.', 'The drawer by the rose window is open. Your share is inside.')}
 SIGNS = {'sun': ((240, 176, 58), ['.....#....#.....', '......#..#......', '................', '..#...####...#..', '...#.######.#...', '....########....', '....########....', '.##.########.##.', '....########....', '....########....', '...#.######.#...', '..#...####...#..', '................', '......#..#......', '.....#....#.....', '................']),
          'moon': ((96, 146, 232), ['................', '......####......', '....#####.......', '...#####........', '...####.........', '..#####.........', '..####..........', '..####..........', '..####..........', '..#####.........', '...####.........', '...#####....#...', '....##########..', '......######....', '................', '................']),
          'eye': ((214, 84, 116), ['................', '................', '................', '.....######.....', '...##......##...', '..#...####...#..', '.#...######...#.', '.#...##..##...#.', '.#...######...#.', '..#...####...#..', '...##......##...', '.....######.....', '...#...##...#...', '................', '................', '................'])}
@@ -49,8 +49,8 @@ def sounds():
             kind, last = os.path.split(name.replace('.', '/'))
             files = sorted(f[:-4] for f in os.listdir(folder + kind) if re.fullmatch(last + r'\d?\.ogg', f))
             assert files, name
-            data[name] = {'subtitle': 'subtitles.somnium.' + name.split('.', 1)[1], 'sounds': [f'somnium:{kind}/{f}' for f in files]}
-        data['music.watchmaker'] = {'sounds': [{'name': 'somnium:music/watchmaker', 'stream': True}]}
+            data[name] = {'subtitle': 'subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1], 'sounds': [f'somnium_insomnia_plane:{kind}/{f}' for f in files]}
+        data['music.watchmaker'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/watchmaker', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     lines = open('docs/creditos-audio.md', encoding='utf8').read()
     for kind in ('entity/watchmaker', 'entity/master_gear', 'block/watch_hub'):
@@ -63,7 +63,7 @@ def texts():
     for i, file in enumerate(('pt_br', 'en_us')):
         def change(data):
             for key, value in TEXTS.items(): data[key] = value[i]
-            for name, value in SOUNDS.items(): data['subtitles.somnium.' + name.split('.', 1)[1]] = value[i]
+            for name, value in SOUNDS.items(): data['subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1]] = value[i]
         edit(ASSETS + f'lang/{file}.json', change)
 
 
@@ -92,24 +92,24 @@ def glass():
                     image.putpixel((x, y), (*shade, 255))
             name = f'rose_glass_{sign}' + ('_lit' if lit else '')
             image.save(TEX + f'block/{name}.png')
-            out(ASSETS + f'models/block/{name}.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'somnium:block/' + name}})
-            variants[f'lit={str(lit).lower()},sign={sign}'] = {'model': 'somnium:block/' + name}
+            out(ASSETS + f'models/block/{name}.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'somnium_insomnia_plane:block/' + name}})
+            variants[f'lit={str(lit).lower()},sign={sign}'] = {'model': 'somnium_insomnia_plane:block/' + name}
     out(ASSETS + 'blockstates/rose_glass.json', {'variants': variants})
 
 
 def blocks(folder):
     texture('watch_hub')[1].save(TEX + 'block/watch_hub.png')
     model(folder, 'watch_hub', 'watch_hub')
-    out(ASSETS + 'blockstates/watch_hub.json', {'variants': {f'facing={side}': {'model': 'somnium:block/watch_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    out(ASSETS + 'blockstates/watch_hub.json', {'variants': {f'facing={side}': {'model': 'somnium_insomnia_plane:block/watch_hub', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 
 
 def tags():
     def add(path, *names):
         def change(data): data['values'] += [n for n in names if n not in data['values']]
         edit(path, change)
-    for kind in ('dragon_immune', 'wither_immune', 'blocks_motion_no_leaves'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium:watch_hub', 'somnium:rose_glass')
-    add(f'common/src/main/resources/data/c/tags/entity_type/bosses.json', 'somnium:blind_watchmaker')
-    for kind in ('no_flat_bonus', 'oneiric'): add(f'common/src/main/resources/data/somnium/tags/entity_type/{kind}.json', 'somnium:blind_watchmaker')
+    for kind in ('dragon_immune', 'wither_immune', 'blocks_motion_no_leaves'): add(f'common/src/main/resources/data/minecraft/tags/block/{kind}.json', 'somnium_insomnia_plane:watch_hub', 'somnium_insomnia_plane:rose_glass')
+    add(f'common/src/main/resources/data/c/tags/entity_type/bosses.json', 'somnium_insomnia_plane:blind_watchmaker')
+    for kind in ('no_flat_bonus', 'oneiric'): add(f'common/src/main/resources/data/somnium_insomnia_plane/tags/entity_type/{kind}.json', 'somnium_insomnia_plane:blind_watchmaker')
 
 
 if __name__ == '__main__': sounds(); texts(); entities(sys.argv[1]); glass(); blocks(sys.argv[1]); tags()

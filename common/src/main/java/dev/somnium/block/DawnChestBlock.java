@@ -41,7 +41,7 @@ public class DawnChestBlock extends HorizontalDirectionalBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer owner) {
             BlockPos hub = pos.relative(state.getValue(FACING), TowerLayout.CHEST.getZ()).below(TowerLayout.CHEST.getY());
-            if (!(server.getBlockEntity(hub) instanceof DawnHubBlockEntity dawn && dawn.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium.waker.nothing"));
+            if (!(server.getBlockEntity(hub) instanceof DawnHubBlockEntity dawn && dawn.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.nothing"));
         }
         return InteractionResult.SUCCESS;
     }

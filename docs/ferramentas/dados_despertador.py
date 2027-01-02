@@ -34,15 +34,15 @@ SOUNDS = {
     'entity.waker.mute': ('Um sino se cala', 'A bell falls silent'), 'entity.waker.stun': ('Despertador fica tonto', 'Waker is dazed'), 'entity.waker.beat': ('Golpe no compasso', 'Hit on the beat'), 'entity.waker.hurt': ('Despertador se fere', 'Waker hurts'),
     'item.winding_key.use': ('Corda é dada', 'Key winds'), 'block.alarm_clock.ring': ('Despertador de Mesa toca', 'Alarm clock rings'), 'block.dawn_chest.open': ('Baú da Alvorada se abre', 'Dawn chest opens')}
 TEXTS = {
-    'block.somnium.dawn_bricks': ('Tijolos da Alvorada', 'Dawn Bricks'), 'block.somnium.dawn_brick_stairs': ('Escada de Tijolos da Alvorada', 'Dawn Brick Stairs'), 'block.somnium.dawn_brick_slab': ('Laje de Tijolos da Alvorada', 'Dawn Brick Slab'),
-    'block.somnium.dawn_brick_wall': ('Muro de Tijolos da Alvorada', 'Dawn Brick Wall'), 'block.somnium.chiseled_dawn_bricks': ('Tijolos da Alvorada Talhados', 'Chiseled Dawn Bricks'), 'block.somnium.dawn_pillar': ('Pilar da Alvorada', 'Dawn Pillar'),
-    'block.somnium.dawn_glass': ('Vidro da Alvorada', 'Dawn Glass'), 'block.somnium.enamel_block': ('Bloco de Esmalte', 'Enamel Block'), 'block.somnium.clock_face': ('Mostrador', 'Clock Face'),
-    'block.somnium.brass_block': ('Bloco de Latão', 'Brass Block'), 'block.somnium.brass_grate': ('Grade de Latão', 'Brass Grate'), 'block.somnium.brass_trim': ('Moldura de Latão', 'Brass Trim'), 'block.somnium.brass_lamp': ('Luminária de Latão', 'Brass Lamp'),
-    'block.somnium.alarm_clock': ('Despertador de Mesa', 'Alarm Clock'), 'block.somnium.alarm_clock.desc.1': ('Marca a hora da Superfície, mesmo no Plano', 'Tells Overworld time, even in the Plane'), 'block.somnium.alarm_clock.desc.2': ('Toca com redstone ou com um toque', 'Rings with redstone or a touch'),
-    'block.somnium.waker_plush': ('Pelúcia do Despertador', 'Waker Plush'), 'block.somnium.dawn_chest': ('Baú da Alvorada', 'Dawn Chest'), 'entity.somnium.tower_gear': ('Engrenagem da Torre', 'Tower Gear'),
-    'item.somnium.winding_key': ('Corda do Despertador', 'Winding Key'), 'item.somnium.winding_key.desc.1': ('Zera a recarga da Ampulheta, do Pêndulo,', 'Resets the cooldown of the Hourglass, Pendulum,'), 'item.somnium.winding_key.desc.2': ('do Sino de Mão, das Asas e do Relógio Astral', 'Hand Bell, Wings and Astral Clock'),
-    'effect.somnium.waking': ('Despertando', 'Waking'), 'somnium.winding_key.nothing': ('Nada para dar corda', 'Nothing to wind'), 'somnium.waker.nothing': ('Não há nada seu aqui', 'Nothing here is yours'),
-    'somnium.waker.reward': ('O baú do mirante se abriu. A sua parte está lá.', 'The chest on the lookout has opened. Your share is inside.')}
+    'block.somnium_insomnia_plane.dawn_bricks': ('Tijolos da Alvorada', 'Dawn Bricks'), 'block.somnium_insomnia_plane.dawn_brick_stairs': ('Escada de Tijolos da Alvorada', 'Dawn Brick Stairs'), 'block.somnium_insomnia_plane.dawn_brick_slab': ('Laje de Tijolos da Alvorada', 'Dawn Brick Slab'),
+    'block.somnium_insomnia_plane.dawn_brick_wall': ('Muro de Tijolos da Alvorada', 'Dawn Brick Wall'), 'block.somnium_insomnia_plane.chiseled_dawn_bricks': ('Tijolos da Alvorada Talhados', 'Chiseled Dawn Bricks'), 'block.somnium_insomnia_plane.dawn_pillar': ('Pilar da Alvorada', 'Dawn Pillar'),
+    'block.somnium_insomnia_plane.dawn_glass': ('Vidro da Alvorada', 'Dawn Glass'), 'block.somnium_insomnia_plane.enamel_block': ('Bloco de Esmalte', 'Enamel Block'), 'block.somnium_insomnia_plane.clock_face': ('Mostrador', 'Clock Face'),
+    'block.somnium_insomnia_plane.brass_block': ('Bloco de Latão', 'Brass Block'), 'block.somnium_insomnia_plane.brass_grate': ('Grade de Latão', 'Brass Grate'), 'block.somnium_insomnia_plane.brass_trim': ('Moldura de Latão', 'Brass Trim'), 'block.somnium_insomnia_plane.brass_lamp': ('Luminária de Latão', 'Brass Lamp'),
+    'block.somnium_insomnia_plane.alarm_clock': ('Despertador de Mesa', 'Alarm Clock'), 'block.somnium_insomnia_plane.alarm_clock.desc.1': ('Marca a hora da Superfície, mesmo no Plano', 'Tells Overworld time, even in the Plane'), 'block.somnium_insomnia_plane.alarm_clock.desc.2': ('Toca com redstone ou com um toque', 'Rings with redstone or a touch'),
+    'block.somnium_insomnia_plane.waker_plush': ('Pelúcia do Despertador', 'Waker Plush'), 'block.somnium_insomnia_plane.dawn_chest': ('Baú da Alvorada', 'Dawn Chest'), 'entity.somnium_insomnia_plane.tower_gear': ('Engrenagem da Torre', 'Tower Gear'),
+    'item.somnium_insomnia_plane.winding_key': ('Corda do Despertador', 'Winding Key'), 'item.somnium_insomnia_plane.winding_key.desc.1': ('Zera a recarga da Ampulheta, do Pêndulo,', 'Resets the cooldown of the Hourglass, Pendulum,'), 'item.somnium_insomnia_plane.winding_key.desc.2': ('do Sino de Mão, das Asas e do Relógio Astral', 'Hand Bell, Wings and Astral Clock'),
+    'effect.somnium_insomnia_plane.waking': ('Despertando', 'Waking'), 'somnium_insomnia_plane.winding_key.nothing': ('Nada para dar corda', 'Nothing to wind'), 'somnium_insomnia_plane.waker.nothing': ('Não há nada seu aqui', 'Nothing here is yours'),
+    'somnium_insomnia_plane.waker.reward': ('O baú do mirante se abriu. A sua parte está lá.', 'The chest on the lookout has opened. Your share is inside.')}
 
 
 def sounds():
@@ -53,8 +53,8 @@ def sounds():
             kind, last = os.path.split(path)
             files = sorted(f[:-4] for f in os.listdir(folder + kind) if re.fullmatch(last + r'\d?\.ogg', f))
             assert files, name
-            data[name] = {'subtitle': 'subtitles.somnium.' + name.split('.', 1)[1], 'sounds': [f'somnium:{kind}/{f}' for f in files]}
-        for name in ('waker', 'dawn_tower'): data['music.' + name] = {'sounds': [{'name': 'somnium:music/' + name, 'stream': True}]}
+            data[name] = {'subtitle': 'subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1], 'sounds': [f'somnium_insomnia_plane:{kind}/{f}' for f in files]}
+        for name in ('waker', 'dawn_tower'): data['music.' + name] = {'sounds': [{'name': 'somnium_insomnia_plane:music/' + name, 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
 
 
@@ -62,44 +62,44 @@ def texts():
     for i, file in enumerate(('pt_br', 'en_us')):
         def change(data):
             for key, value in TEXTS.items(): data[key] = value[i]
-            for name, value in SOUNDS.items(): data['subtitles.somnium.' + name.split('.', 1)[1]] = value[i]
+            for name, value in SOUNDS.items(): data['subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1]] = value[i]
         edit(ASSETS + f'lang/{file}.json', change)
 
 
 def loot():
     entry = lambda name, low=1, high=1: {'type': 'minecraft:item', 'name': name, **({'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}}]} if high > 1 else {})}
     pool = lambda item, chance=1.0: {**({'condition': {'type': 'minecraft:random_chance', 'chance': chance}} if chance < 1 else {}), 'rolls': 1, 'entries': [item]}
-    book = {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:cloud_step': 2}}]}
+    book = {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium_insomnia_plane:cloud_step': 2}}]}
     for name, key, plush, clock in (('first', 1, 1, 1), ('again', .25, .25, .1)):
-        out(DATA + f'somnium/loot_table/gameplay/waker_{name}.json', {'type': 'minecraft:empty', 'pools': [pool(entry('somnium:winding_key'), key), pool(entry('somnium:waker_plush'), plush), pool(entry('somnium:alarm_clock'), clock),
-            pool(entry('somnium:lunarite_ingot', 4, 8)), pool(entry('somnium:spectral_gear', 1, 3)), pool(book, .4)]})
-    chest = lambda name, *pools: out(DATA + f'somnium/loot_table/chests/{name}.json', {'type': 'minecraft:chest', 'pools': list(pools), 'random_sequence': 'somnium:chests/' + name})
-    chest('dawn_tower_common', pool(entry('somnium:brass_block', 2, 5)), pool(entry('somnium:spectral_lavender', 2, 6)), pool(entry('minecraft:honey_bottle', 1, 2)), pool(entry('minecraft:bread', 2, 4)), pool(entry('minecraft:clock'), .5), pool(entry('somnium:lunarite_ingot', 1, 2), .6))
-    chest('dawn_tower_rare', pool(entry('somnium:lunarite_ingot', 2, 5)), pool(entry('somnium:spectral_gear', 1, 2)), pool(entry('somnium:brass_lamp', 2, 4)), pool(entry('somnium:stellar_membrane', 1, 2), .5), pool({**book, 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:cloud_step': 1}}]}, .35))
-    locked = json.load(open(DATA + 'somnium/loot_table/chests/locked_room.json', encoding='utf8'))
+        out(DATA + f'somnium_insomnia_plane/loot_table/gameplay/waker_{name}.json', {'type': 'minecraft:empty', 'pools': [pool(entry('somnium_insomnia_plane:winding_key'), key), pool(entry('somnium_insomnia_plane:waker_plush'), plush), pool(entry('somnium_insomnia_plane:alarm_clock'), clock),
+            pool(entry('somnium_insomnia_plane:lunarite_ingot', 4, 8)), pool(entry('somnium_insomnia_plane:spectral_gear', 1, 3)), pool(book, .4)]})
+    chest = lambda name, *pools: out(DATA + f'somnium_insomnia_plane/loot_table/chests/{name}.json', {'type': 'minecraft:chest', 'pools': list(pools), 'random_sequence': 'somnium_insomnia_plane:chests/' + name})
+    chest('dawn_tower_common', pool(entry('somnium_insomnia_plane:brass_block', 2, 5)), pool(entry('somnium_insomnia_plane:spectral_lavender', 2, 6)), pool(entry('minecraft:honey_bottle', 1, 2)), pool(entry('minecraft:bread', 2, 4)), pool(entry('minecraft:clock'), .5), pool(entry('somnium_insomnia_plane:lunarite_ingot', 1, 2), .6))
+    chest('dawn_tower_rare', pool(entry('somnium_insomnia_plane:lunarite_ingot', 2, 5)), pool(entry('somnium_insomnia_plane:spectral_gear', 1, 2)), pool(entry('somnium_insomnia_plane:brass_lamp', 2, 4)), pool(entry('somnium_insomnia_plane:stellar_membrane', 1, 2), .5), pool({**book, 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium_insomnia_plane:cloud_step': 1}}]}, .35))
+    locked = json.load(open(DATA + 'somnium_insomnia_plane/loot_table/chests/locked_room.json', encoding='utf8'))
     guide = json.loads(json.dumps(next(p for p in locked['pools'] if p['entries'][0]['name'] == 'minecraft:filled_map')).replace('wardrobe_manor', 'dawn_tower').replace('on_manor_maps', 'on_dawn_maps'))
     def change(data): data['pools'] = [p for p in data['pools'] if p['entries'][0]['name'] != 'minecraft:filled_map'] + [guide]
-    edit(DATA + 'somnium/loot_table/chests/lavender_maze.json', change)
-    out(DATA + 'somnium/tags/worldgen/structure/on_dawn_maps.json', {'values': ['somnium:dawn_tower']})
-    out(DATA + 'somnium/tags/item/windable.json', {'values': ['somnium:' + n for n in ('dream_hourglass', 'return_pendulum', 'spectral_hand_bell', 'twilight_wings', 'astral_clock')]})
+    edit(DATA + 'somnium_insomnia_plane/loot_table/chests/lavender_maze.json', change)
+    out(DATA + 'somnium_insomnia_plane/tags/worldgen/structure/on_dawn_maps.json', {'values': ['somnium_insomnia_plane:dawn_tower']})
+    out(DATA + 'somnium_insomnia_plane/tags/item/windable.json', {'values': ['somnium_insomnia_plane:' + n for n in ('dream_hourglass', 'return_pendulum', 'spectral_hand_bell', 'twilight_wings', 'astral_clock')]})
 
 
 def blocks(folder):
     turns = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
-    turned = lambda model, y: {'model': 'somnium:block/' + model, **({'y': y} if y else {})}
+    turned = lambda model, y: {'model': 'somnium_insomnia_plane:block/' + model, **({'y': y} if y else {})}
     for name in ('alarm_clock', 'waker_plush', 'dawn_chest', 'dawn_chest_open'):
         model = json.load(open(f'{folder}/{name}.json', encoding='utf8'))
         project = json.load(open(f'docs/modelos/{name}.bbmodel', encoding='utf8'))
         Image.open(io.BytesIO(base64.b64decode(project['textures'][0]['source'].split(',')[1]))).convert('RGBA').save(TEX + f'block/{name}.png')
         key = next(k for k in model['textures'] if k != 'particle')
-        text = json.dumps({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'texture_size': model.get('texture_size', [16, 16]), 'textures': {key: 'somnium:block/' + name, 'particle': 'somnium:block/' + name}, 'elements': [{k: e[k] for k in ('from', 'to', 'rotation', 'faces') if k in e} for e in model['elements']]}, separators=(',', ':'))
+        text = json.dumps({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'texture_size': model.get('texture_size', [16, 16]), 'textures': {key: 'somnium_insomnia_plane:block/' + name, 'particle': 'somnium_insomnia_plane:block/' + name}, 'elements': [{k: e[k] for k in ('from', 'to', 'rotation', 'faces') if k in e} for e in model['elements']]}, separators=(',', ':'))
         with open(ASSETS + f'models/block/{name}.json', 'w', encoding='utf8', newline='\n') as f: f.write(text + '\n')
     out(ASSETS + 'blockstates/waker_plush.json', {'variants': {f'facing={s}': turned('waker_plush', y) for s, y in turns.items()}})
     out(ASSETS + 'blockstates/alarm_clock.json', {'variants': {f'facing={s}': turned('alarm_clock', y) for s, y in turns.items()}})
     out(ASSETS + 'blockstates/dawn_chest.json', {'variants': {f'facing={s},open={o}': turned('dawn_chest' + ('_open' if o == 'true' else ''), y) for s, y in turns.items() for o in ('false', 'true')}})
-    for name in ('alarm_clock', 'waker_plush'): out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:block/' + name}}); drop(name)
-    out(ASSETS + 'items/winding_key.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:item/winding_key'}})
-    out(ASSETS + 'models/item/winding_key.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium:item/winding_key'}})
+    for name in ('alarm_clock', 'waker_plush'): out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:block/' + name}}); drop(name)
+    out(ASSETS + 'items/winding_key.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:item/winding_key'}})
+    out(ASSETS + 'models/item/winding_key.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium_insomnia_plane:item/winding_key'}})
 
 
 def key():

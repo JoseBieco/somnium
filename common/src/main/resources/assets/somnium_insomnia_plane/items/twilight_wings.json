@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:broken",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "somnium_insomnia_plane:item/twilight_wings"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "somnium_insomnia_plane:item/twilight_wings_broken"
+    }
+  }
+}

@@ -123,7 +123,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
     public void touchCrouching(ServerLevel level, ServerPlayer player, ItemStack held) {
         if (state == State.SLEEPING && !rewards.containsKey(player.getUUID()) && level.getDifficulty() != Difficulty.PEACEFUL) {
             if (!canAnyoneOpenHisEyes(level)) {
-                player.sendOverlayMessage(Component.translatable("somnium.weaver_altar.missing", SomniumSavedData.get(level.getServer()).missingBosses(player.getUUID())));
+                player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.missing", SomniumSavedData.get(level.getServer()).missingBosses(player.getUUID())));
                 return;
             }
             if (!awake) health = maxHealth = 0; // é outra luta
@@ -147,16 +147,16 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         }
         if (state == State.FIGHTING) return;
         if (state == State.REFORMING) {
-            player.sendOverlayMessage(Component.translatable("somnium.weaver_altar.reforming"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.reforming"));
             return;
         }
         ItemStack hourglass = held.is(SomniumItems.DREAM_HOURGLASS) ? held : player.getItemInHand(InteractionHand.OFF_HAND);
         if (!charged && !hourglass.is(SomniumItems.DREAM_HOURGLASS)) {
-            player.sendOverlayMessage(Component.translatable("somnium.weaver_altar.needs_hourglass"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.needs_hourglass"));
             return;
         }
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
-            player.sendOverlayMessage(Component.translatable("somnium.weaver_altar.peaceful"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.peaceful"));
             return;
         }
         if (!charged) {
@@ -250,7 +250,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (data.markWeaverPlush(id) || level.getRandom().nextFloat() < PLUSH_AGAIN) mine.add(new ItemStack(SomniumBlocks.WEAVER_PLUSH));
         ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
         if (player == null) return;
-        player.sendSystemMessage(Component.translatable("somnium.weaver_altar.reward"));
+        player.sendSystemMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.reward"));
         triggers(player);
     }
 
@@ -270,7 +270,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         if (near.isEmpty()) return;
         setChanged();
         if (++told % LINE_TICKS != 0) return;
-        for (ServerPlayer player : near) player.sendSystemMessage(Component.translatable("somnium.weaver.end." + told / LINE_TICKS).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD));
+        for (ServerPlayer player : near) player.sendSystemMessage(Component.translatable("somnium_insomnia_plane.weaver.end." + told / LINE_TICKS).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD));
         if (told >= LINES * LINE_TICKS) listeners.clear();
     }
 
@@ -347,7 +347,7 @@ public class WeaverAltarBlockEntity extends BlockEntity {
         level.playSound(null, heart.x, heart.y, heart.z, WeaverSounds.HEARTBEAT, SoundSource.HOSTILE, 1.5F, 1);
         var data = SomniumSavedData.get(level.getServer());
         for (ServerPlayer player : WeaverArena.players(level, center(), HINT_REACH)) if (data.missingBosses(player.getUUID()) == 0) {
-            player.sendOverlayMessage(Component.translatable("somnium.weaver_altar.can_wake"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver_altar.can_wake"));
             level.sendParticles(ParticleTypes.WAX_ON, heart.x, heart.y, heart.z, 12, 1.2, 2, 1.2, 0);
         }
         if (charged) level.sendParticles(ParticleTypes.END_ROD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, 6, 0.25, 0.1, 0.25, 0.02);

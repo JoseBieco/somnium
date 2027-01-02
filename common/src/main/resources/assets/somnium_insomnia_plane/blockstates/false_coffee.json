@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=north,part=0,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=1,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=2,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=3,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=0,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=1,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=2,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=3,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=0,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=1,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=2,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=3,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=0,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=1,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=2,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=3,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee"
+    },
+    "facing=north,part=0,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=1,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=2,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=3,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=0,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=1,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=2,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=3,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=0,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=1,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=2,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=3,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=0,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=1,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=2,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=north,part=3,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong"
+    },
+    "facing=east,part=0,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=1,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=2,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=3,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=0,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=1,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=2,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=3,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=0,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=1,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=2,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=3,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=0,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=1,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=2,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=3,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 90
+    },
+    "facing=east,part=0,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=1,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=3,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=1,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=3,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=1,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=3,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=0,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=1,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=2,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=east,part=3,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 90
+    },
+    "facing=south,part=0,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=1,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=2,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=3,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=0,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=1,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=2,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=3,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=0,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=1,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=2,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=3,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=0,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=1,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=2,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=3,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 180
+    },
+    "facing=south,part=0,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=1,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=3,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=1,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=3,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=1,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=3,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=0,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=1,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=2,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=south,part=3,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 180
+    },
+    "facing=west,part=0,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=1,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=2,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=3,phase=0,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=0,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=1,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=2,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=3,phase=1,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=0,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=1,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=2,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=3,phase=2,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=0,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=1,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=2,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=3,phase=3,wrong=false": {
+      "model": "somnium_insomnia_plane:block/false_coffee",
+      "y": 270
+    },
+    "facing=west,part=0,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=1,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=3,phase=0,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=1,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=3,phase=1,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=1,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=3,phase=2,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=0,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=1,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=2,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    },
+    "facing=west,part=3,phase=3,wrong=true": {
+      "model": "somnium_insomnia_plane:block/false_coffee_wrong",
+      "y": 270
+    }
+  }
+}

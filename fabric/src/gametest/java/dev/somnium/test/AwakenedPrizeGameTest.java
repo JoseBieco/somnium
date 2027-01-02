@@ -81,7 +81,7 @@ public class AwakenedPrizeGameTest {
     }
 
     private static long ending(ServerPlayer player) {
-        return TestPlayers.heard(player).stream().filter(line -> line.getContents() instanceof TranslatableContents text && text.getKey().startsWith("somnium.weaver.end.")).count();
+        return TestPlayers.heard(player).stream().filter(line -> line.getContents() instanceof TranslatableContents text && text.getKey().startsWith("somnium_insomnia_plane.weaver.end.")).count();
     }
 
     /** Quem ajudou sem ter vencido os outros leva os prêmios, não a conquista. E quem já o venceu ganha 700 e não ouve o fim outra vez. */

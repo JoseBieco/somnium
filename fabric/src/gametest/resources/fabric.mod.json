@@ -106,6 +106,6 @@
         ]
     },
     "depends": {
-        "somnium": "*"
+        "somnium_insomnia_plane": "*"
     }
 }

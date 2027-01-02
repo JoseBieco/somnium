@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:lunarite_spear",
-    "somnium:umbrite_spear",
-    "somnium:wakefulness_spear"
+    "somnium_insomnia_plane:lunarite_spear",
+    "somnium_insomnia_plane:umbrite_spear",
+    "somnium_insomnia_plane:wakefulness_spear"
   ]
 }

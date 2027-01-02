@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "somnium_insomnia_plane:block/false_awakening_portal"
+    },
+    "axis=z": {
+      "model": "somnium_insomnia_plane:block/false_awakening_portal",
+      "y": 90
+    }
+  }
+}

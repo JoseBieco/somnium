@@ -40,7 +40,7 @@ public class EchoWatch extends Item {
         player.getCooldowns().addCooldown(watch, COOLDOWN_TICKS);
         watch.hurtAndBreak(1, player, hand);
         level.playSound(null, player.blockPosition(), SomniumSounds.of("block.watch_hub.wind"), player.getSoundSource(), 1, 1.3F);
-        owner.sendOverlayMessage(Component.translatable("somnium.echo_watch.recording"));
+        owner.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.echo_watch.recording"));
         return InteractionResult.SUCCESS_SERVER;
     }
 

@@ -98,7 +98,7 @@ public class DimensionGameTest {
         helper.succeed();
     }
 
-    @GameTest(dimension = "somnium:insomnia_plane")
+    @GameTest(dimension = "somnium_insomnia_plane:insomnia_plane")
     public void camasNaoFuncionam(GameTestHelper helper) {
         var player = TestPlayers.join(helper, new Vec3(2.5, 1, 1.5));
         for (Block bed : new Block[] {Blocks.BED.pick(DyeColor.RED), Blocks.STRAW_BED}) {

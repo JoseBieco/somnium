@@ -262,7 +262,7 @@ public final class SomniumBlocks {
         SPECTRAL_LAVENDER = withItem(registrar, "spectral_lavender", SpectralLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         GIANT_SPECTRAL_LAVENDER = withItem(registrar, "giant_spectral_lavender", GiantLavenderBlock::new, flower(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
         DREAM_CATCHER = withItem(registrar, "dream_catcher", DreamCatcherBlock::new,
-            wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium.dream_catcher", 1));
+            wood().noCollision().strength(0.4F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium_insomnia_plane.dream_catcher", 1));
         registrar.pointOfInterest(DreamCatcherBlock.POI, DREAM_CATCHER);
         registrar.pointOfInterest(LavenderWard.POI, SPECTRAL_LAVENDER);
 
@@ -328,7 +328,7 @@ public final class SomniumBlocks {
         BOGEYMAN_HOOD = withItem(registrar, "bogeyman_hood", properties -> new PlushBlock(PlushBlock.HOOD, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
         BOGEYMAN_PLUSH = withItem(registrar, "bogeyman_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "bogeyman", properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
         NIGHT_LIGHT = withItem(registrar, "night_light", NightLightBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.LANTERN).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(NightLightBlock.LIT) ? 12 : 0),
-            SomniumItems.described("block.somnium.night_light", 2).rarity(net.minecraft.world.item.Rarity.RARE));
+            SomniumItems.described("block.somnium_insomnia_plane.night_light", 2).rarity(net.minecraft.world.item.Rarity.RARE));
         registrar.pointOfInterest(NightLightBlock.POI, NIGHT_LIGHT);
         PATCHWORK = withItem(registrar, "patchwork", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.8F).sound(BlockSoundSets.WOOL).ignitedByLava());
         GIANT_LAMP = block(registrar, "giant_lamp", GiantLampBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.LANTERN).noOcclusion()
@@ -344,9 +344,9 @@ public final class SomniumBlocks {
         SILVER_FRAME = withItem(registrar, "silver_frame", p -> new HalfTransparentBlock(p) {}, wood().mapColor(MapColor.METAL).noOcclusion().isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
         PALE_PANEL = withItem(registrar, "pale_panel", Block::new, wood().mapColor(MapColor.QUARTZ));
         DUSK_PANEL = withItem(registrar, "dusk_panel", Block::new, wood().mapColor(MapColor.COLOR_PURPLE));
-        STANDING_MIRROR = withItem(registrar, "standing_mirror", dev.somnium.block.StandingMirrorBlock::new, wood().mapColor(MapColor.METAL).sound(BlockSoundSets.GLASS).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), SomniumItems.described("block.somnium.standing_mirror", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
+        STANDING_MIRROR = withItem(registrar, "standing_mirror", dev.somnium.block.StandingMirrorBlock::new, wood().mapColor(MapColor.METAL).sound(BlockSoundSets.GLASS).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), SomniumItems.described("block.somnium_insomnia_plane.standing_mirror", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
         STANDING_MIRROR_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("standing_mirror"), () -> new BlockEntityType<>(dev.somnium.block.StandingMirrorBlockEntity::new, Set.of(STANDING_MIRROR)));
-        DOUBLE_PLUSH = withItem(registrar, "double_plush", dev.somnium.block.DoublePlushBlock::new, plush(MapColor.WOOL), SomniumItems.described("block.somnium.double_plush", 1).rarity(net.minecraft.world.item.Rarity.RARE));
+        DOUBLE_PLUSH = withItem(registrar, "double_plush", dev.somnium.block.DoublePlushBlock::new, plush(MapColor.WOOL), SomniumItems.described("block.somnium_insomnia_plane.double_plush", 1).rarity(net.minecraft.world.item.Rarity.RARE));
         DOUBLE_PLUSH_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("double_plush"), () -> new BlockEntityType<>(dev.somnium.block.DoublePlushBlockEntity::new, Set.of(DOUBLE_PLUSH)));
         WATCH_HUB = block(registrar, "watch_hub", dev.somnium.block.WatchHubBlock::new, arena().mapColor(MapColor.GOLD).sound(BlockSoundSets.WOOD).noOcclusion());
         WATCH_HUB_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("watch_hub"), () -> new BlockEntityType<>(dev.somnium.boss.watchmaker.WatchHubBlockEntity::new, Set.of(WATCH_HUB)));
@@ -375,7 +375,7 @@ public final class SomniumBlocks {
         WET_CASTLE_SAND = withItem(registrar, "wet_castle_sand", Block::new, castle().mapColor(MapColor.DIRT));
         SHELL_LAMP = withItem(registrar, "shell_lamp", Block::new, castle().mapColor(MapColor.COLOR_PINK).lightLevel(state -> 15));
         POPSICLE_PLANKS = withItem(registrar, "popsicle_planks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava(), fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-        PAINTED_PARASOL = withItem(registrar, "painted_parasol", dev.somnium.block.ParasolBlock::new, plush(MapColor.COLOR_BLUE), SomniumItems.described("block.somnium.painted_parasol", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
+        PAINTED_PARASOL = withItem(registrar, "painted_parasol", dev.somnium.block.ParasolBlock::new, plush(MapColor.COLOR_BLUE), SomniumItems.described("block.somnium_insomnia_plane.painted_parasol", 1).rarity(net.minecraft.world.item.Rarity.EPIC));
         GALLERY_PARASOL = block(registrar, "gallery_parasol", dev.somnium.block.ParasolBlock::new, arena().mapColor(MapColor.COLOR_BLUE).sound(BlockSoundSets.WOOL).noOcclusion());
         SANDMAN_NIGHTCAP = withItem(registrar, "sandman_nightcap", properties -> new PlushBlock(PlushBlock.HOOD, "sandman", properties), plush(MapColor.COLOR_BLUE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.HEAD));
         SANDMAN_PLUSH = withItem(registrar, "sandman_plush", properties -> new dev.somnium.block.SandmanPlushBlock(properties), plush(MapColor.COLOR_BLUE), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
@@ -396,7 +396,7 @@ public final class SomniumBlocks {
         BRASS_GRATE = withItem(registrar, "brass_grate", p -> new HalfTransparentBlock(p) {}, brass().noOcclusion().isValidSpawn((state, level, pos, type) -> false).isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false));
         BRASS_TRIM = withItem(registrar, "brass_trim", Block::new, brass());
         BRASS_LAMP = withItem(registrar, "brass_lamp", Block::new, brass().lightLevel(state -> 15));
-        ALARM_CLOCK = withItem(registrar, "alarm_clock", dev.somnium.block.AlarmClockBlock::new, brass().strength(0.5F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium.alarm_clock", 2).rarity(net.minecraft.world.item.Rarity.EPIC));
+        ALARM_CLOCK = withItem(registrar, "alarm_clock", dev.somnium.block.AlarmClockBlock::new, brass().strength(0.5F).noOcclusion().pushReaction(PushReaction.POPPED), SomniumItems.described("block.somnium_insomnia_plane.alarm_clock", 2).rarity(net.minecraft.world.item.Rarity.EPIC));
         WAKER_PLUSH = withItem(registrar, "waker_plush", properties -> new PlushBlock(PlushBlock.PLUSH, "waker", properties), BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5F).sound(BlockSoundSets.WOOL).noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE));
         CLOCK_ENTITY = registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Somnium.id("clock"), () -> new BlockEntityType<>(dev.somnium.block.ClockBlockEntity::new, Set.of(CLOCK_FACE, ALARM_CLOCK)));
 

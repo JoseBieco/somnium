@@ -1,0 +1,36 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.to_the_dial.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.to_the_dial.description"
+    }
+  },
+  "criteria": {
+    "has_map": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:filled_map",
+            "components": {
+              "minecraft:item_name": {
+                "translate": "filled_map.somnium_insomnia_plane.broken_dial"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_map"
+    ]
+  ]
+}

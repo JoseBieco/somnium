@@ -114,7 +114,7 @@ public class SpacingGameTest {
     public void semLista(GameTestHelper helper) {
         ServerLevel plane = StructureSite.plane(helper);
         var ops = plane.registryAccess().createSerializationContext(JsonOps.INSTANCE);
-        var bare = StructurePlacement.CODEC.parse(ops, JsonParser.parseString("{'type': 'somnium:radial_spread', 'salt': 77, 'spacing': 24, 'separation': 8}")).getOrThrow();
+        var bare = StructurePlacement.CODEC.parse(ops, JsonParser.parseString("{'type': 'somnium_insomnia_plane:radial_spread', 'salt': 77, 'spacing': 24, 'separation': 8}")).getOrThrow();
         var state = state(plane, 5);
         helper.assertTrue(bare.isStructureChunk(state, 0, 0) || count((x, z) -> Math.abs(x) < 24 && Math.abs(z) < 24 && bare.isStructureChunk(state, x, z)) > 0, "nada perto do centro");
         var observatory = set(plane, "forgotten_observatory").value().placement();

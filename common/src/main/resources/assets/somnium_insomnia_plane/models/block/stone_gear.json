@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "somnium_insomnia_plane:block/stone_gear_front",
+    "side": "somnium_insomnia_plane:block/stone_gear_side"
+  }
+}

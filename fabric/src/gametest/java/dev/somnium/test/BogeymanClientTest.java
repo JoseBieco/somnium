@@ -45,7 +45,7 @@ public class BogeymanClientTest implements FabricClientGameTest {
             connection.waitForChunksDownload();
             world.runCommand("gamerule send_command_feedback false");
             world.runCommand("gamerule spawn_mobs false");
-            world.runCommand("place template somnium:giant_room " + (CENTER.getX() - 20) + " " + (CENTER.getY() - 4) + " " + (CENTER.getZ() - 21));
+            world.runCommand("place template somnium_insomnia_plane:giant_room " + (CENTER.getX() - 20) + " " + (CENTER.getY() - 4) + " " + (CENTER.getZ() - 21));
             server(player -> {
                 player.setGameMode(GameType.CREATIVE);
                 look(player, -11, 9, 11, 0, 3, -4);

@@ -1,6 +1,6 @@
 {
-  "type": "somnium:island_template",
-  "biomes": ["somnium:cloudgrove", "somnium:spectral_lavender_fields", "somnium:paralysis_forest", "somnium:broken_clock_abyss"],
+  "type": "somnium_insomnia_plane:island_template",
+  "biomes": ["somnium_insomnia_plane:cloudgrove", "somnium_insomnia_plane:spectral_lavender_fields", "somnium_insomnia_plane:paralysis_forest", "somnium_insomnia_plane:broken_clock_abyss"],
   "spawn_overrides": {},
   "step": "surface_structures",
   "layers": [["somnium-test:marker"]],

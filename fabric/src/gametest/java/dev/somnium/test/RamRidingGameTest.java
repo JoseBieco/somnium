@@ -208,7 +208,7 @@ public class RamRidingGameTest {
         var left = arena.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(arena.floor()).inflate(10)).stream().map(item -> item.getItem().getItem().toString()).toList();
         TestPlayers.leave(player);
         arena.close();
-        helper.assertTrue(left.equals(java.util.List.of("somnium:cloud_saddle")), "ficou " + left);
+        helper.assertTrue(left.equals(java.util.List.of("somnium_insomnia_plane:cloud_saddle")), "ficou " + left);
         helper.succeed();
     }
 

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "somnium_insomnia_plane:brass_block",
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:brass_trim"
+  }
+}

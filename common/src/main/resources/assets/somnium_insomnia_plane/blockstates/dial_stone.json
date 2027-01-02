@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "lit=false,part=0": {
+      "model": "somnium_insomnia_plane:block/dial_stone"
+    },
+    "lit=true,part=0": {
+      "model": "somnium_insomnia_plane:block/dial_stone"
+    },
+    "lit=false,part=1": {
+      "model": "somnium_insomnia_plane:block/dial_stone_ring"
+    },
+    "lit=true,part=1": {
+      "model": "somnium_insomnia_plane:block/dial_stone_ring"
+    },
+    "lit=false,part=2": {
+      "model": "somnium_insomnia_plane:block/dial_stone_hour"
+    },
+    "lit=true,part=2": {
+      "model": "somnium_insomnia_plane:block/dial_stone_hour_lit"
+    },
+    "lit=false,part=3": {
+      "model": "somnium_insomnia_plane:block/dial_stone_hand"
+    },
+    "lit=true,part=3": {
+      "model": "somnium_insomnia_plane:block/dial_stone_hand_lit"
+    },
+    "lit=false,part=4": {
+      "model": "somnium_insomnia_plane:block/dial_stone_gear"
+    },
+    "lit=true,part=4": {
+      "model": "somnium_insomnia_plane:block/dial_stone_gear_lit"
+    }
+  }
+}

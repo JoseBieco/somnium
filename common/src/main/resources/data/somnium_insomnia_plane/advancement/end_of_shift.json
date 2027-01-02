@@ -1,0 +1,25 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:watchmaker_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.end_of_shift.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.end_of_shift.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium_insomnia_plane:watchmaker_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

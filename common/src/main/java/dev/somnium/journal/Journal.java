@@ -84,7 +84,7 @@ public final class Journal {
     private static Stream<Page> pages(Kind kind, boolean friendly, String... names) { return Stream.of(names).map(name -> new Page(name, kind, friendly)); }
 
     public static void register(Registrar registrar) {
-        type = registrar.register(BuiltInRegistries.STAT_TYPE, Somnium.id("journal"), () -> new StatType<>(BuiltInRegistries.CUSTOM_STAT, Component.translatable("stat_type.somnium.journal")));
+        type = registrar.register(BuiltInRegistries.STAT_TYPE, Somnium.id("journal"), () -> new StatType<>(BuiltInRegistries.CUSTOM_STAT, Component.translatable("stat_type.somnium_insomnia_plane.journal")));
         registrar.register(BuiltInRegistries.CUSTOM_STAT, LATEST, () -> LATEST);
         for (int i = 1; i <= LOOSE; i++) {
             Identifier id = loose(i);
@@ -199,7 +199,7 @@ public final class Journal {
         if (!news) return;
         player.getStats().setValue(player, type.get(LATEST), PAGES.indexOf(page) + 1);
         if (!carried(player)) return;
-        player.sendOverlayMessage(Component.translatable("somnium.journal.new"));
+        player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.journal.new"));
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.4F, 1.3F);
     }
 

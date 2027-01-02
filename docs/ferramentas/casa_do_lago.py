@@ -49,7 +49,7 @@ def mirror_room():
     for x in range(-HALF, HALF + 1):
         put(x, 0, 0, FRAME)
         for y in range(1, CEILING): put(x, y, 0, FRAME if abs(x) == HALF or y == CEILING - 1 else 'mirror_pane')
-    put(0, 1, 0, 'mirror_hub[facing=south]', {'id': 'somnium:mirror_hub'})
+    put(0, 1, 0, 'mirror_hub[facing=south]', {'id': 'somnium_insomnia_plane:mirror_hub'})
     for x in (-1, 0, 1):
         for y in range(1, 5): put(x, y, DEPTH + 1, 'air'); put(x, y, -DEPTH - 1, 'striped_wallpaper' if x else PLANK)
     return m
@@ -184,7 +184,7 @@ def lake_house():
     for x in (-10, 10):
         for z in range(10, 15): shelf(x, z)
     for x in (-2, 2): prop(x, 18, -9, 'north', 'chair')
-    chest = lambda name: {'id': 'minecraft:chest', 'LootTable': 'somnium:chests/' + name}
+    chest = lambda name: {'id': 'minecraft:chest', 'LootTable': 'somnium_insomnia_plane:chests/' + name}
     at(8, 12, -12, 'mc:chest[facing=south,type=single,waterlogged=false]', chest('mirror_house_common'))
     at(-8, -16, -12, 'mc:chest[facing=south,type=single,waterlogged=false]', chest('mirror_house_rare'))
 

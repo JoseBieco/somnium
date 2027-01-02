@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/time_sand"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/time_sand",
+        "y": 180
+      }
+    ]
+  }
+}

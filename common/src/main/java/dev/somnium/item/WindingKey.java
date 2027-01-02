@@ -31,7 +31,7 @@ public class WindingKey extends Item {
             wound = true;
         }
         if (!wound) {
-            player.sendOverlayMessage(Component.translatable("somnium.winding_key.nothing"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.winding_key.nothing"));
             return InteractionResult.FAIL;
         }
         ItemStack key = player.getItemInHand(hand);

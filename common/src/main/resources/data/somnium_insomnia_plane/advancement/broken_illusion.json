@@ -1,0 +1,25 @@
+{
+  "parent": "somnium_insomnia_plane:wake_nightmare",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:polished_insomnia_stone"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.broken_illusion.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.broken_illusion.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "dispelled": {
+      "trigger": "somnium_insomnia_plane:bell_clones"
+    }
+  },
+  "requirements": [
+    [
+      "dispelled"
+    ]
+  ]
+}

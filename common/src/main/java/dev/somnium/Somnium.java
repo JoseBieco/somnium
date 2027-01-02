@@ -28,7 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
 public final class Somnium {
-    public static final String MOD_ID = "somnium";
+    public static final String MOD_ID = "somnium_insomnia_plane";
     public static final Logger LOG = LoggerFactory.getLogger("Somnium");
     public static final ResourceKey<Level> INSOMNIA_PLANE = ResourceKey.create(Registries.DIMENSION, id("insomnia_plane"));
     public static final TagKey<Biome> NIGHTMARE = TagKey.create(Registries.BIOME, id("nightmare")), DREAM = TagKey.create(Registries.BIOME, id("dream"));

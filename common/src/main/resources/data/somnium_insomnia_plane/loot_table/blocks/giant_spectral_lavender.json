@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "somnium_insomnia_plane:giant_spectral_lavender",
+            "state": {
+              "part": "0"
+            }
+          },
+          "name": "somnium_insomnia_plane:giant_spectral_lavender"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "somnium_insomnia_plane:blocks/giant_spectral_lavender"
+}

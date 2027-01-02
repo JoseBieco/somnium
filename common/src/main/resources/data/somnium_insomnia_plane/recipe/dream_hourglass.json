@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:glass",
+    "M": "somnium_insomnia_plane:stellar_membrane",
+    "A": "somnium_insomnia_plane:time_sand",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "GMG",
+    "ANA",
+    "GMG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:dream_hourglass"
+  }
+}

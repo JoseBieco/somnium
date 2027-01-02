@@ -24,7 +24,7 @@ class Tower(Model):
 
     def clock(self, x, y, z, facing, stopped, span=0, part=0):
         """Parado em {stopped} minutos até o Despertador acordar."""
-        self.set(x + HALF, y, z + HALF, f'clock_face[facing={facing},part={part}]', {'id': 'somnium:clock', 'stopped': stopped, **({'span': Single(span)} if span else {})})
+        self.set(x + HALF, y, z + HALF, f'clock_face[facing={facing},part={part}]', {'id': 'somnium_insomnia_plane:clock', 'stopped': stopped, **({'span': Single(span)} if span else {})})
 
     def at(self, x, y, z): return self.get(x + HALF, y, z + HALF)
 

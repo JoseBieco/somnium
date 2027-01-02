@@ -81,7 +81,7 @@ def planks():
 
 
 def family():
-    for folder in (ASSETS + 'blockstates', ASSETS + 'models/block', ASSETS + 'items', DATA + 'somnium/loot_table/blocks'):
+    for folder in (ASSETS + 'blockstates', ASSETS + 'models/block', ASSETS + 'items', DATA + 'somnium_insomnia_plane/loot_table/blocks'):
         for file in os.listdir(folder):
             if file.startswith('insomnia_brick'):
                 text = open(f'{folder}/{file}', encoding='utf8').read().replace('insomnia_brick', 'castle_sand_brick')
@@ -92,9 +92,9 @@ def slide():
     """Quatro degraus de um quarto de bloco: o jogo não tem rampa. O lado de baixo é o norte."""
     faces = lambda z0, z1, high: {side: {'texture': '#all', 'uv': uv, **({'cullface': side} if cull else {})} for side, uv, cull in (
         ('north', [0, 16 - high, 16, 16], z0 == 0), ('south', [0, 16 - high, 16, 16], z1 == 16), ('up', [0, z0, 16, z1], False), ('down', [0, z0, 16, z1], True), ('east', [16 - z1, 16 - high, 16 - z0, 16], True), ('west', [z0, 16 - high, z1, 16], True))}
-    out(ASSETS + 'models/block/castle_slide.json', {'parent': 'minecraft:block/block', 'textures': {'all': 'somnium:block/wet_castle_sand', 'particle': 'somnium:block/wet_castle_sand'},
+    out(ASSETS + 'models/block/castle_slide.json', {'parent': 'minecraft:block/block', 'textures': {'all': 'somnium_insomnia_plane:block/wet_castle_sand', 'particle': 'somnium_insomnia_plane:block/wet_castle_sand'},
         'elements': [{'from': [0, 0, i * 4], 'to': [16, i * 4 + 4, i * 4 + 4], 'faces': faces(i * 4, i * 4 + 4, i * 4 + 4)} for i in range(4)]})
-    out(ASSETS + 'blockstates/castle_slide.json', {'variants': {f'facing={side}': {'model': 'somnium:block/castle_slide', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    out(ASSETS + 'blockstates/castle_slide.json', {'variants': {f'facing={side}': {'model': 'somnium_insomnia_plane:block/castle_slide', **({'y': y} if y else {})} for side, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 
 
 def main():
@@ -103,10 +103,10 @@ def main():
     family()
     for name, image in cubes.items():
         save(image, 'block/' + name); model(name, 'cube_all', all=name); item(name); drop(name)
-        out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium:block/' + name}}})
+        out(ASSETS + f'blockstates/{name}.json', {'variants': {'': {'model': 'somnium_insomnia_plane:block/' + name}}})
     slide()
 
-    s, sand = 'somnium:', 'minecraft:sand'
+    s, sand = 'somnium_insomnia_plane:', 'minecraft:sand'
     shaped('castle_sand_bricks', 8, ['###', '#L#', '###'], s + 'spectral_lavender', **{'#': sand, 'L': s + 'spectral_lavender'})
     shaped('castle_sand_brick_stairs', 4, ['#  ', '## ', '###'], s + 'castle_sand_bricks', **{'#': s + 'castle_sand_bricks'})
     shaped('castle_sand_brick_slab', 6, ['###'], s + 'castle_sand_bricks', **{'#': s + 'castle_sand_bricks'})

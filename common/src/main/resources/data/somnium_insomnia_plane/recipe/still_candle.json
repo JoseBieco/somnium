@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "somnium_insomnia_plane:time_sand",
+    "C": "minecraft:candle"
+  },
+  "pattern": [
+    "T",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:still_candle"
+  }
+}

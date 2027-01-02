@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "somnium:item/mist_ram_spawn_egg"
-  }
-}

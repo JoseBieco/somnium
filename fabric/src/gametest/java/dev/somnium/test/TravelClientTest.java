@@ -170,7 +170,7 @@ public class TravelClientTest implements FabricClientGameTest {
         // a) sair por uma Cama no Plano e entrar pela do Overworld
         enterByBed();
         goToFarBed();
-        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 179 -4 304 179 4 stone");
+        world.getServer().runCommand("execute in somnium_insomnia_plane:insomnia_plane run fill 296 179 -4 304 179 4 stone");
         placeBed(FAR_BED);
         server(p -> { p.teleportTo(300.5, 180, 2.5); use(p, FAR_BED); });
         client.waitTicks(70);
@@ -191,14 +191,14 @@ public class TravelClientTest implements FabricClientGameTest {
 
         // d) Cama coberta
         client.waitTicks(20);
-        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 180 -4 304 184 4 stone replace air");
+        world.getServer().runCommand("execute in somnium_insomnia_plane:insomnia_plane run fill 296 180 -4 304 184 4 stone replace air");
         server(DreamTransitions::leave);
         enterByBed();
         server(p -> check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "d) chegou em " + p.position()));
 
         // c) Cama quebrada
         goToFarBed();
-        world.getServer().runCommand("execute in somnium:insomnia_plane run fill 296 180 -4 304 184 4 air");
+        world.getServer().runCommand("execute in somnium_insomnia_plane:insomnia_plane run fill 296 180 -4 304 184 4 air");
         server(DreamTransitions::leave);
         enterByBed();
         server(p -> check(p.position().distanceTo(Clearing.ARRIVAL) < 1, "c) chegou em " + p.position()));
@@ -212,7 +212,7 @@ public class TravelClientTest implements FabricClientGameTest {
     }
 
     private void goToFarBed() {
-        world.getServer().runCommand("execute in somnium:insomnia_plane run tp @p 300.5 190 2.5");
+        world.getServer().runCommand("execute in somnium_insomnia_plane:insomnia_plane run tp @p 300.5 190 2.5");
         client.waitTicks(20);
     }
 

@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:insomnia_brick_stairs",
-    "somnium:dawn_brick_stairs",
-    "somnium:castle_sand_brick_stairs"
+    "somnium_insomnia_plane:insomnia_brick_stairs",
+    "somnium_insomnia_plane:dawn_brick_stairs",
+    "somnium_insomnia_plane:castle_sand_brick_stairs"
   ]
 }

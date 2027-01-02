@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium_insomnia_plane:dream_wool"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "somnium_insomnia_plane:entities/mist_ram"
+}

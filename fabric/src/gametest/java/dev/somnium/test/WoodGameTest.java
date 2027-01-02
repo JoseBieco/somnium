@@ -201,10 +201,10 @@ public class WoodGameTest {
         for (Block block : registry) {
             var id = registry.getKey(block);
             if (!id.getNamespace().equals(Somnium.MOD_ID)) continue;
-            for (String path : List.of("assets/somnium/blockstates/" + id.getPath() + ".json"))
+            for (String path : List.of("assets/somnium_insomnia_plane/blockstates/" + id.getPath() + ".json"))
                 if (Somnium.class.getClassLoader().getResource(path) == null) missing.add(path);
-            for (String lang : List.of("pt_br", "en_us")) if (!lang(lang).contains("\"block.somnium." + id.getPath() + "\"")) missing.add(lang + ":" + id.getPath());
-            if (block.asItem() != Items.AIR) for (String path : List.of("assets/somnium/items/" + id.getPath() + ".json", "data/somnium/loot_table/blocks/" + id.getPath() + ".json"))
+            for (String lang : List.of("pt_br", "en_us")) if (!lang(lang).contains("\"block.somnium_insomnia_plane." + id.getPath() + "\"")) missing.add(lang + ":" + id.getPath());
+            if (block.asItem() != Items.AIR) for (String path : List.of("assets/somnium_insomnia_plane/items/" + id.getPath() + ".json", "data/somnium_insomnia_plane/loot_table/blocks/" + id.getPath() + ".json"))
                 if (Somnium.class.getClassLoader().getResource(path) == null) missing.add(path);
         }
         helper.assertTrue(missing.isEmpty(), "falta " + missing);
@@ -212,7 +212,7 @@ public class WoodGameTest {
     }
 
     private static String lang(String name) {
-        try (var in = Somnium.class.getClassLoader().getResourceAsStream("assets/somnium/lang/" + name + ".json")) {
+        try (var in = Somnium.class.getClassLoader().getResourceAsStream("assets/somnium_insomnia_plane/lang/" + name + ".json")) {
             return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
     }

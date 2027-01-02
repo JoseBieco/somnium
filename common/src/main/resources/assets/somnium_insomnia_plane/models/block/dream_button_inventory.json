@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "somnium_insomnia_plane:block/dream_planks"
+  }
+}

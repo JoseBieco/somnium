@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "somnium:castle_sand_bricks",
-  "result": {
-    "count": 1,
-    "id": "somnium:castle_sand_brick_stairs"
-  }
-}

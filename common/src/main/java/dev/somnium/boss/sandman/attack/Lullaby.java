@@ -15,7 +15,7 @@ public class Lullaby implements SandmanAttack {
         boss.show(Sandman.Act.SING);
         if (tick == 0) {
             boss.playSound(SomniumSounds.of("entity.sandman.hum"), 2, 1);
-            for (var player : boss.targets()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("somnium.sandman.noise"));
+            for (var player : boss.targets()) player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("somnium_insomnia_plane.sandman.noise"));
         }
         notes(boss, level, tick);
     }

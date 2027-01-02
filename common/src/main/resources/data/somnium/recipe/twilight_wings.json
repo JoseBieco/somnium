@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "somnium:weaver_spindle",
-  "base": "minecraft:elytra",
-  "addition": "somnium:stellar_membrane",
-  "result": {
-    "id": "somnium:twilight_wings"
-  }
-}

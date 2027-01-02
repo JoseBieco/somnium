@@ -1,0 +1,24 @@
+{
+  "parent": "somnium_insomnia_plane:to_the_dial",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:dream_hourglass"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.wake_nightmare.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.wake_nightmare.description"
+    }
+  },
+  "criteria": {
+    "woken": {
+      "trigger": "somnium_insomnia_plane:altar_woken"
+    }
+  },
+  "requirements": [
+    [
+      "woken"
+    ]
+  ]
+}

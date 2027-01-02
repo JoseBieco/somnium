@@ -8,7 +8,7 @@ import sys
 
 from PIL import Image
 
-OUT = 'common/src/main/resources/assets/somnium/'
+OUT = 'common/src/main/resources/assets/somnium_insomnia_plane/'
 SIGN = {'rotation': (-1, -1, 1), 'position': (-1, 1, 1), 'scale': (1, 1, 1)}
 
 

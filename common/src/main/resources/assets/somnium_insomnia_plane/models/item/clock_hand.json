@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "somnium_insomnia_plane:block/clock_hand"
+  }
+}

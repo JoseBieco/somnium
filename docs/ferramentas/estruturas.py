@@ -6,7 +6,7 @@ import os
 import random
 import struct
 
-OUT = 'common/src/main/resources/data/somnium/structure/'
+OUT = 'common/src/main/resources/data/somnium_insomnia_plane/structure/'
 TEST = 'fabric/src/gametest/resources/data/somnium-test/structure/'
 DATA_VERSION = 5141
 SIDES = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0)}
@@ -49,7 +49,7 @@ def payload(v):
 def parse(block):
     """'dream_slab[type=top]' vira (id completo, propriedades). Sem prefixo é do mod; 'mc:' é do jogo."""
     name, _, props = block.partition('[')
-    name = 'minecraft:air' if name == 'air' else 'minecraft:' + name[3:] if name.startswith('mc:') else 'somnium:' + name
+    name = 'minecraft:air' if name == 'air' else 'minecraft:' + name[3:] if name.startswith('mc:') else 'somnium_insomnia_plane:' + name
     return name, dict(p.split('=') for p in props.rstrip(']').split(',') if p)
 
 
@@ -71,14 +71,14 @@ class Model:
                 for z in range(z0, z1 + 1): self.set(x, y, z, block(x, y, z) if callable(block) else block)
 
     def chest(self, x, y, z, loot, facing='south'):
-        self.set(x, y, z, f'mc:chest[facing={facing}]', {'id': 'minecraft:chest', 'LootTable': 'somnium:chests/' + loot})
+        self.set(x, y, z, f'mc:chest[facing={facing}]', {'id': 'minecraft:chest', 'LootTable': 'somnium_insomnia_plane:chests/' + loot})
 
     def barrel(self, x, y, z, loot, facing='up'):
-        self.set(x, y, z, f'mc:barrel[facing={facing}]', {'id': 'minecraft:barrel', 'LootTable': 'somnium:chests/' + loot})
+        self.set(x, y, z, f'mc:barrel[facing={facing}]', {'id': 'minecraft:barrel', 'LootTable': 'somnium_insomnia_plane:chests/' + loot})
 
     def entity(self, x, y, z, name, **nbt):
         """Em pé no centro do bloco. Sem a marca de persistente, o mob some a 128 blocos do jogador."""
-        self.entities.append(((x + .5, float(y), z + .5), {'id': 'somnium:' + name, 'PersistenceRequired': Byte(1), **nbt}))
+        self.entities.append(((x + .5, float(y), z + .5), {'id': 'somnium_insomnia_plane:' + name, 'PersistenceRequired': Byte(1), **nbt}))
 
     def connect(self):
         """Liga cercas aos vizinhos: a estrutura é colocada sem recalcular formas."""

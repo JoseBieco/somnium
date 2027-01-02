@@ -155,7 +155,7 @@ public class JournalClientTest implements FabricClientGameTest {
             var stats = files.filter(file -> file.toString().endsWith(".json") && file.getParent().getFileName().toString().equals("stats")).findFirst().orElseThrow();
             String text = java.nio.file.Files.readString(stats);
             check(!text.contains("somnium"), "mundo novo já traz algo do Diário: " + text);
-            java.nio.file.Files.writeString(stats, text.replaceFirst("\"stats\"\\s*:\\s*\\{", "\"stats\":{\"minecraft:killed\":{\"somnium:cuckoo\":3}" + (text.contains("minecraft:") ? "," : "")));
+            java.nio.file.Files.writeString(stats, text.replaceFirst("\"stats\"\\s*:\\s*\\{", "\"stats\":{\"minecraft:killed\":{\"somnium_insomnia_plane:cuckoo\":3}" + (text.contains("minecraft:") ? "," : "")));
         } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
         try (var old = save.open()) {
             old.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.DREAM_JOURNAL)));

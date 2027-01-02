@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "somnium_insomnia_plane:nightmare_bed",
+            "state": {
+              "part": "head"
+            }
+          },
+          "name": "somnium_insomnia_plane:nightmare_bed"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "somnium_insomnia_plane:blocks/nightmare_bed"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "somnium_insomnia_plane:block/dream_planks",
+    "side": "somnium_insomnia_plane:block/dream_planks",
+    "top": "somnium_insomnia_plane:block/dream_planks"
+  }
+}

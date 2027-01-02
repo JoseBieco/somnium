@@ -4,7 +4,7 @@ import os
 import random
 from PIL import Image, ImageDraw
 
-OUT = 'common/src/main/resources/assets/somnium/textures/'
+OUT = 'common/src/main/resources/assets/somnium_insomnia_plane/textures/'
 WOOD = [(74, 60, 112), (94, 78, 136), (120, 102, 164), (139, 121, 183), (160, 143, 201)]
 BARK = [(52, 44, 78), (66, 57, 96), (82, 72, 115), (98, 88, 133)]
 DIRT = [(76, 71, 99), (86, 81, 110), (95, 90, 120), (108, 103, 134), (122, 117, 148)]
@@ -70,7 +70,7 @@ def icon():
         for k in range(int(size * 2)):
             for off in (0, .8): im.putpixel((round(31.5 + k / 2 * math.sin(a) + off * math.cos(a)), round(31.5 - k / 2 * math.cos(a) + off * math.sin(a))), rgba(GOLD[2]))
     for x, y in ((25, 24), (26, 24), (25, 25)): im.putpixel((x, y), (255, 255, 255, 255))
-    im.resize((256, 256), Image.NEAREST).save('common/src/main/resources/assets/somnium/icon.png')
+    im.resize((256, 256), Image.NEAREST).save('common/src/main/resources/assets/somnium_insomnia_plane/icon.png')
 
 
 def noise(pal, seed, weights=None, clump=2):

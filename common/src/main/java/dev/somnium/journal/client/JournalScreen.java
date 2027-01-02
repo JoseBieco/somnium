@@ -82,7 +82,7 @@ public class JournalScreen extends Screen {
 
     /** @param stay fica na página pedida, mesmo havendo outra mais nova */
     public JournalScreen(boolean stay) {
-        super(Component.translatable("item.somnium.dream_journal"));
+        super(Component.translatable("item.somnium_insomnia_plane.dream_journal"));
         this.stay = stay;
     }
 
@@ -106,11 +106,11 @@ public class JournalScreen extends Screen {
 
     private StatsCounter stats() { return minecraft.player.getStats(); }
 
-    private static Component chapterName(int chapter) { return Component.translatable("journal.somnium.chapter." + chapter); }
+    private static Component chapterName(int chapter) { return Component.translatable("journal.somnium_insomnia_plane.chapter." + chapter); }
 
     private static boolean written(String key) { return Language.getInstance().has(key); }
 
-    private static String key(Page page, String part) { return "journal.somnium." + page.name() + "." + part; }
+    private static String key(Page page, String part) { return "journal.somnium_insomnia_plane." + page.name() + "." + part; }
 
     static Component name(Page page) { return Component.translatable(page.kind() == Kind.PLACE ? key(page, "name") : page.type().getDescriptionId() + (page.isAwakened() ? ".awake" : "")); }
 
@@ -121,7 +121,7 @@ public class JournalScreen extends Screen {
         var lines = new ArrayList<Line>();
         State state = Journal.state(stats, page);
         if (state == State.UNKNOWN) {
-            lines.add(new Line(Component.translatable("journal.somnium.blank"), SOFT));
+            lines.add(new Line(Component.translatable("journal.somnium_insomnia_plane.blank"), SOFT));
             return lines;
         }
         boolean all = state == State.STUDIED;
@@ -130,7 +130,7 @@ public class JournalScreen extends Screen {
         if (page.type() != null && !page.name().equals("memory_firefly") && (all || Journal.fought(stats, page))) lines.add(new Line(numbers(page), ACCENT));
         if (page.kind() == Kind.BOSS && (all || Journal.lost(stats, page))) lines.add(new Line(Component.translatable(key(page, "rule")), INK));
         if (all) {
-            if (written(key(page, "drops"))) lines.add(new Line(Component.translatable("journal.somnium.drops", Component.translatable(key(page, "drops"))), INK));
+            if (written(key(page, "drops"))) lines.add(new Line(Component.translatable("journal.somnium_insomnia_plane.drops", Component.translatable(key(page, "drops"))), INK));
             lines.add(new Line(Component.translatable(key(page, "tip")), INK));
             if (written(key(page, "letter"))) lines.add(new Line(Component.translatable(key(page, "letter")), ACCENT));
         }
@@ -142,15 +142,15 @@ public class JournalScreen extends Screen {
     private static Component numbers(Page page) {
         var attributes = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) page.type());
         int life = Mth.floor(page.isAwakened() ? AwakenedRules.maxHealth(1) : attributes.getBaseValue(Attributes.MAX_HEALTH));
-        if (page.kind() == Kind.BOSS || page.friendly()) return Component.translatable("journal.somnium.life", life);
-        return Component.translatable("journal.somnium.life_and_damage", life, Mth.floor(attributes.getBaseValue(Attributes.ATTACK_DAMAGE)));
+        if (page.kind() == Kind.BOSS || page.friendly()) return Component.translatable("journal.somnium_insomnia_plane.life", life);
+        return Component.translatable("journal.somnium_insomnia_plane.life_and_damage", life, Mth.floor(attributes.getBaseValue(Attributes.ATTACK_DAMAGE)));
     }
 
     private Component caption(Page page) {
         State state = Journal.state(stats(), page);
-        Component name = Component.translatable("journal.somnium.state." + state.name().toLowerCase(java.util.Locale.ROOT));
+        Component name = Component.translatable("journal.somnium_insomnia_plane.state." + state.name().toLowerCase(java.util.Locale.ROOT));
         int count = Journal.count(stats(), page);
-        return count == 0 ? name : Component.translatable("journal.somnium.count", count, name);
+        return count == 0 ? name : Component.translatable("journal.somnium_insomnia_plane.count", count, name);
     }
 
     /** A primeira pista cuja condição ainda não se cumpriu. */
@@ -158,27 +158,27 @@ public class JournalScreen extends Screen {
         String[][] steps = {{"clearing"}, {"allay_gazebo", "hanging_windmill"}, {"forgotten_observatory"}, {"paralysis_sentinel"}, {"broken_dial"}, {"nightmare_weaver"}, {Journal.AWAKENED}};
         for (int i = 0; i < steps.length; i++) {
             boolean done = java.util.stream.Stream.of(steps[i]).map(Journal::page).anyMatch(page -> page.kind() == Kind.PLACE ? Journal.state(stats(), page) != State.UNKNOWN : Journal.state(stats(), page) == State.STUDIED);
-            if (!done) return Component.translatable("journal.somnium.clue." + i);
+            if (!done) return Component.translatable("journal.somnium_insomnia_plane.clue." + i);
         }
-        return Component.translatable("journal.somnium.clue.end");
+        return Component.translatable("journal.somnium_insomnia_plane.clue.end");
     }
 
-    private static Component looseTitle(int number) { return Component.translatable("journal.somnium.loose", number); }
+    private static Component looseTitle(int number) { return Component.translatable("journal.somnium_insomnia_plane.loose", number); }
 
-    private Line loose(int number) { return Journal.hasLoose(stats(), number) ? new Line(Component.translatable("journal.somnium.loose." + number), INK) : new Line(Component.translatable("journal.somnium.loose.missing"), SOFT); }
+    private Line loose(int number) { return Journal.hasLoose(stats(), number) ? new Line(Component.translatable("journal.somnium_insomnia_plane.loose." + number), INK) : new Line(Component.translatable("journal.somnium_insomnia_plane.loose.missing"), SOFT); }
 
     private List<Line> tallies() {
         var lines = new ArrayList<Line>();
         for (int i = 0; i < CLUES; i++) lines.add(new Line(tally(i), INK));
         long found = java.util.stream.IntStream.rangeClosed(1, Journal.LOOSE).filter(number -> Journal.hasLoose(stats(), number)).count();
-        lines.add(new Line(Component.translatable("journal.somnium.loose.tally", found, Journal.LOOSE), INK));
+        lines.add(new Line(Component.translatable("journal.somnium_insomnia_plane.loose.tally", found, Journal.LOOSE), INK));
         return lines;
     }
 
     private Component tally(int chapter) {
         var pages = pages(chapter);
         long known = pages.stream().filter(page -> Journal.state(stats(), page) != State.UNKNOWN).count();
-        return Component.translatable("journal.somnium.tally", chapterName(chapter), known, pages.size());
+        return Component.translatable("journal.somnium_insomnia_plane.tally", chapterName(chapter), known, pages.size());
     }
 
     // Abrir, virar, fechar
@@ -293,7 +293,7 @@ public class JournalScreen extends Screen {
         return message;
     }
 
-    private static Component pageNumber(Spread at) { return Component.translatable("journal.somnium.page", at.index + 1, size(at.chapter)); }
+    private static Component pageNumber(Spread at) { return Component.translatable("journal.somnium_insomnia_plane.page", at.index + 1, size(at.chapter)); }
 
     /** Para os testes: abre numa página sem a virada. */
     public void show(int chapter, int index) { go(chapter, index, false); }
@@ -301,7 +301,7 @@ public class JournalScreen extends Screen {
     /** @return as páginas cujo texto passa do papel com o que estas estatísticas liberam */
     public static String overflow(Font font, StatsCounter stats) {
         // A solta perde uma linha para o título.
-        var loose = java.util.stream.IntStream.rangeClosed(1, Journal.LOOSE).filter(number -> font.split(Component.translatable("journal.somnium.loose." + number), TEXT_WIDTH).size() > LINES - 1).mapToObj(number -> "solta " + number);
+        var loose = java.util.stream.IntStream.rangeClosed(1, Journal.LOOSE).filter(number -> font.split(Component.translatable("journal.somnium_insomnia_plane.loose." + number), TEXT_WIDTH).size() > LINES - 1).mapToObj(number -> "solta " + number);
         var pages = Journal.PAGES.stream().filter(page -> text(stats, page).stream().mapToInt(line -> font.split(line, TEXT_WIDTH).size()).sum() > LINES).map(Page::name);
         return java.util.stream.Stream.concat(pages, loose).collect(java.util.stream.Collectors.joining(", "));
     }
@@ -347,7 +347,7 @@ public class JournalScreen extends Screen {
         Page page = page(at);
         if (page == null) {
             int number = at.index * 2 - 1;
-            centered(graphics, number < 0 ? Component.translatable("journal.somnium.next_step") : looseTitle(number), 37, ACCENT);
+            centered(graphics, number < 0 ? Component.translatable("journal.somnium_insomnia_plane.next_step") : looseTitle(number), 37, ACCENT);
             write(graphics, List.of(number < 0 ? new Line(clue(), INK) : loose(number)), LEFT, 1);
             centered(graphics, pageNumber(at), 195, SOFT);
             return;
@@ -418,7 +418,7 @@ public class JournalScreen extends Screen {
         private final int what;
 
         Mark(int x, int y, int width, int height, int what) {
-            super(x, y, width, height, what < CHAPTERS ? chapterName(what) : Component.translatable(what == BACK ? "journal.somnium.back" : "journal.somnium.next"));
+            super(x, y, width, height, what < CHAPTERS ? chapterName(what) : Component.translatable(what == BACK ? "journal.somnium_insomnia_plane.back" : "journal.somnium_insomnia_plane.next"));
             this.what = what;
         }
 

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "raw_umbrite",
+  "ingredients": [
+    "somnium_insomnia_plane:raw_umbrite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "somnium_insomnia_plane:raw_umbrite"
+  }
+}

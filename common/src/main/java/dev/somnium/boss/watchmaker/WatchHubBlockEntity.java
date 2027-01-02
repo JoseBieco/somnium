@@ -58,7 +58,7 @@ public class WatchHubBlockEntity extends BossHost {
     private boolean reached;
     private @Nullable Watchmaker boss;
 
-    public WatchHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.WATCH_HUB_ENTITY, pos, blockState, "blind_watchmaker", "somnium.watchmaker"); }
+    public WatchHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.WATCH_HUB_ENTITY, pos, blockState, "blind_watchmaker", "somnium_insomnia_plane.watchmaker"); }
 
     public @Nullable Watchmaker boss() { return boss; }
 
@@ -93,7 +93,7 @@ public class WatchHubBlockEntity extends BossHost {
         level.playSound(null, worldPosition, SomniumSounds.of("block.watch_hub.wind"), SoundSource.BLOCKS, 1.5F, 1);
         if (since >= LATEST) {
             asked = level.getGameTime();
-            player.sendOverlayMessage(Component.translatable("somnium.watchmaker.sure"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.watchmaker.sure"));
             return;
         }
         asked = level.getGameTime() - LATEST;
@@ -111,7 +111,7 @@ public class WatchHubBlockEntity extends BossHost {
         turnTick = 0;
         stopGears();
         level.playSound(null, worldPosition, SomniumSounds.of("entity.watchmaker.jam"), SoundSource.HOSTILE, 3, 1);
-        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium.watchmaker.jammed"));
+        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.watchmaker.jammed"));
         boss.stun(WatchmakerRules.JAM_TICKS);
     }
 
@@ -125,7 +125,7 @@ public class WatchHubBlockEntity extends BossHost {
         if (since == 0) {
             gears.forEach(gear -> gear.set(MasterGear.State.TURN));
             level.playSound(null, worldPosition, SomniumSounds.of("entity.watchmaker.rise"), SoundSource.HOSTILE, 3, 1);
-            for (ServerPlayer player : fighters()) if (told.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium.watchmaker.turn"));
+            for (ServerPlayer player : fighters()) if (told.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.watchmaker.turn"));
         }
         boss.pendulum().hold(center().add(0, RoseLayout.PIVOT, 0), GreatPendulum.SWING * since / WatchmakerRules.TURN_WARNING);
         if (!WatchmakerRules.isTurnDue(turnTick)) return;
@@ -172,7 +172,7 @@ public class WatchHubBlockEntity extends BossHost {
     }
 
     void onDefeated(ServerLevel level) {
-        for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium.watchmaker.defeated"));
+        for (ServerPlayer player : players()) player.sendSystemMessage(Component.translatable("somnium_insomnia_plane.watchmaker.defeated"));
         ExperienceOrb.award(level, center().add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);
         fighters.clear();

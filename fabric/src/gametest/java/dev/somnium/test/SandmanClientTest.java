@@ -41,7 +41,7 @@ public class SandmanClientTest implements FabricClientGameTest {
                 look(player, 12, 9, 14, 0, 1, 0);
             });
             client.waitTicks(40);
-            world.getServer().runCommand("place template somnium:sand_court " + (HUB.getX() - 19) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 19));
+            world.getServer().runCommand("place template somnium_insomnia_plane:sand_court " + (HUB.getX() - 19) + " " + (HUB.getY() - 1) + " " + (HUB.getZ() - 19));
             client.waitTicks(60);
             photo("patio");
             server((level, player) -> look(player, 0, 6, 34, 0, 3, 0));

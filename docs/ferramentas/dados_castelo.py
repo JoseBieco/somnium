@@ -16,29 +16,29 @@ from texturas import pixels, save
 TURNS = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 SOUNDS = {'block.plush.sandman': ('Pelúcia boceja', 'Plush yawns'), 'block.sand_pail.open': ('Baldinho solta o prêmio', 'Sand pail spills its prize')}
 TEXTS = {
-    'block.somnium.castle_sand_bricks': ('Tijolos de Areia de Castelo', 'Castle Sand Bricks'), 'block.somnium.castle_sand_brick_stairs': ('Escada de Tijolos de Areia de Castelo', 'Castle Sand Brick Stairs'),
-    'block.somnium.castle_sand_brick_slab': ('Laje de Tijolos de Areia de Castelo', 'Castle Sand Brick Slab'), 'block.somnium.castle_sand_brick_wall': ('Muro de Tijolos de Areia de Castelo', 'Castle Sand Brick Wall'),
-    'block.somnium.molded_castle_sand': ('Areia de Castelo Moldada', 'Molded Castle Sand'), 'block.somnium.wet_castle_sand': ('Areia de Castelo Molhada', 'Wet Castle Sand'), 'block.somnium.shell_lamp': ('Luminária de Concha', 'Shell Lamp'),
-    'block.somnium.popsicle_planks': ('Tábuas de Palito', 'Popsicle Planks'), 'block.somnium.castle_slide': ('Escorregador de Areia', 'Sand Slide'), 'block.somnium.sand_pail': ('Baldinho Gigante', 'Giant Sand Pail'),
-    'block.somnium.painted_parasol': ('Guarda-sol do Pestana', "Sandman's Parasol"), 'block.somnium.painted_parasol.desc.1': ('Um toque troca o sonho pintado por dentro', 'A touch changes the dream painted inside'),
-    'block.somnium.gallery_parasol': ('Guarda-chuva da Galeria', 'Gallery Umbrella'), 'block.somnium.sandman_nightcap': ('Gorro de Dormir', 'Nightcap'), 'block.somnium.sandman_plush': ('Pelúcia do João Pestana', 'Sandman Plush'),
-    'item.somnium.sand_pouch': ('Saco de Areia', 'Sand Pouch'), 'item.somnium.sand_pouch.desc.1': ('Põe um monstro para dormir, a até 8 blocos', 'Puts a monster to sleep, up to 8 blocks away'),
-    'item.somnium.sand_pouch.desc.2': ('O golpe que o acorda dói o dobro', 'The hit that wakes it hurts twice as much'), 'somnium.sand_pouch.nothing': ('Ninguém para adormecer aí', 'No one to put to sleep there'),
-    'filled_map.somnium.sand_castle': ('Mapa do Castelo de Areia', 'Sand Castle Map'),
-    'somnium.sand_castle.jar.sheep': ('Carneirinhos', 'Little Sheep'), 'somnium.sand_castle.jar.kite': ('Pipa', 'Kite'), 'somnium.sand_castle.jar.watchmaker': ('Relojoeiro', 'Watchmaker'), 'somnium.sand_castle.jar.snow': ('Neve', 'Snow'),
-    'somnium.sandman.nothing': ('Não há nada seu aqui', 'Nothing here is yours'), 'somnium.sandman.reward': ('O baldinho do pátio tombou. A sua parte está lá.', 'The pail in the courtyard has tipped over. Your share is inside.'),
-    'advancements.somnium.sweet_dreams.title': ('Bons Sonhos', 'Sweet Dreams'), 'advancements.somnium.sweet_dreams.description': ('Vença o João Pestana e deixe-o dormir de verdade', 'Defeat the Sandman and let him truly sleep'),
-    'advancements.somnium.clear_sight.title': ('Lave Esse Rosto', 'Wash That Face'), 'advancements.somnium.clear_sight.description': ('Ganhe Olhos Limpos com 4 grãos de areia nos olhos', 'Gain Clear Eyes with 4 grains of sand in your eyes')}
+    'block.somnium_insomnia_plane.castle_sand_bricks': ('Tijolos de Areia de Castelo', 'Castle Sand Bricks'), 'block.somnium_insomnia_plane.castle_sand_brick_stairs': ('Escada de Tijolos de Areia de Castelo', 'Castle Sand Brick Stairs'),
+    'block.somnium_insomnia_plane.castle_sand_brick_slab': ('Laje de Tijolos de Areia de Castelo', 'Castle Sand Brick Slab'), 'block.somnium_insomnia_plane.castle_sand_brick_wall': ('Muro de Tijolos de Areia de Castelo', 'Castle Sand Brick Wall'),
+    'block.somnium_insomnia_plane.molded_castle_sand': ('Areia de Castelo Moldada', 'Molded Castle Sand'), 'block.somnium_insomnia_plane.wet_castle_sand': ('Areia de Castelo Molhada', 'Wet Castle Sand'), 'block.somnium_insomnia_plane.shell_lamp': ('Luminária de Concha', 'Shell Lamp'),
+    'block.somnium_insomnia_plane.popsicle_planks': ('Tábuas de Palito', 'Popsicle Planks'), 'block.somnium_insomnia_plane.castle_slide': ('Escorregador de Areia', 'Sand Slide'), 'block.somnium_insomnia_plane.sand_pail': ('Baldinho Gigante', 'Giant Sand Pail'),
+    'block.somnium_insomnia_plane.painted_parasol': ('Guarda-sol do Pestana', "Sandman's Parasol"), 'block.somnium_insomnia_plane.painted_parasol.desc.1': ('Um toque troca o sonho pintado por dentro', 'A touch changes the dream painted inside'),
+    'block.somnium_insomnia_plane.gallery_parasol': ('Guarda-chuva da Galeria', 'Gallery Umbrella'), 'block.somnium_insomnia_plane.sandman_nightcap': ('Gorro de Dormir', 'Nightcap'), 'block.somnium_insomnia_plane.sandman_plush': ('Pelúcia do João Pestana', 'Sandman Plush'),
+    'item.somnium_insomnia_plane.sand_pouch': ('Saco de Areia', 'Sand Pouch'), 'item.somnium_insomnia_plane.sand_pouch.desc.1': ('Põe um monstro para dormir, a até 8 blocos', 'Puts a monster to sleep, up to 8 blocks away'),
+    'item.somnium_insomnia_plane.sand_pouch.desc.2': ('O golpe que o acorda dói o dobro', 'The hit that wakes it hurts twice as much'), 'somnium_insomnia_plane.sand_pouch.nothing': ('Ninguém para adormecer aí', 'No one to put to sleep there'),
+    'filled_map.somnium_insomnia_plane.sand_castle': ('Mapa do Castelo de Areia', 'Sand Castle Map'),
+    'somnium_insomnia_plane.sand_castle.jar.sheep': ('Carneirinhos', 'Little Sheep'), 'somnium_insomnia_plane.sand_castle.jar.kite': ('Pipa', 'Kite'), 'somnium_insomnia_plane.sand_castle.jar.watchmaker': ('Relojoeiro', 'Watchmaker'), 'somnium_insomnia_plane.sand_castle.jar.snow': ('Neve', 'Snow'),
+    'somnium_insomnia_plane.sandman.nothing': ('Não há nada seu aqui', 'Nothing here is yours'), 'somnium_insomnia_plane.sandman.reward': ('O baldinho do pátio tombou. A sua parte está lá.', 'The pail in the courtyard has tipped over. Your share is inside.'),
+    'advancements.somnium_insomnia_plane.sweet_dreams.title': ('Bons Sonhos', 'Sweet Dreams'), 'advancements.somnium_insomnia_plane.sweet_dreams.description': ('Vença o João Pestana e deixe-o dormir de verdade', 'Defeat the Sandman and let him truly sleep'),
+    'advancements.somnium_insomnia_plane.clear_sight.title': ('Lave Esse Rosto', 'Wash That Face'), 'advancements.somnium_insomnia_plane.clear_sight.description': ('Ganhe Olhos Limpos com 4 grãos de areia nos olhos', 'Gain Clear Eyes with 4 grains of sand in your eyes')}
 JOURNAL = {
-    'journal.somnium.sandman.quote': ('"Todos dormem quando ele passa. Menos ele."', '"Everyone sleeps when he passes. Everyone but him."'),
-    'journal.somnium.sandman.rule': ('Lave o rosto nas fontes. Com 5 grãos nos olhos, você cochila.', 'Wash your face in the fountains. At 5 grains, you doze off.'),
-    'journal.somnium.sandman.tip': ('Lave com 3 ou 4 grãos e bata mais forte. Do guarda-chuva, dê a volta.', 'Wash at 3 or 4 grains to hit harder. Go around the umbrella.')}
+    'journal.somnium_insomnia_plane.sandman.quote': ('"Todos dormem quando ele passa. Menos ele."', '"Everyone sleeps when he passes. Everyone but him."'),
+    'journal.somnium_insomnia_plane.sandman.rule': ('Lave o rosto nas fontes. Com 5 grãos nos olhos, você cochila.', 'Wash your face in the fountains. At 5 grains, you doze off.'),
+    'journal.somnium_insomnia_plane.sandman.tip': ('Lave com 3 ou 4 grãos e bata mais forte. Do guarda-chuva, dê a volta.', 'Wash at 3 or 4 grains to hit harder. Go around the umbrella.')}
 
 
 def sounds():
     def change(data):
-        for name in SOUNDS: data[name] = {'subtitle': 'subtitles.somnium.' + name.split('.', 1)[1], 'sounds': ['somnium:' + name.replace('.', '/')]}
-        data['music.sand_castle'] = {'sounds': [{'name': 'somnium:music/sand_castle', 'stream': True}]}
+        for name in SOUNDS: data[name] = {'subtitle': 'subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1], 'sounds': ['somnium_insomnia_plane:' + name.replace('.', '/')]}
+        data['music.sand_castle'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/sand_castle', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     lines = open('docs/creditos-audio.md', encoding='utf8').read()
     if '**block/sand_pail:**' not in lines: lines = lines.replace('**entity/waker:**', '**block/sand_pail:** `block/sand_pail/open`\n\n**entity/waker:**').replace('`block/plush/waker`', '`block/plush/sandman`, `block/plush/waker`', 1)
@@ -51,7 +51,7 @@ def texts():
     for i, file in enumerate(('pt_br', 'en_us')):
         def change(data):
             for key, value in {**TEXTS, **JOURNAL}.items(): data[key] = value[i]
-            for name, value in SOUNDS.items(): data['subtitles.somnium.' + name.split('.', 1)[1]] = value[i]
+            for name, value in SOUNDS.items(): data['subtitles.somnium_insomnia_plane.' + name.split('.', 1)[1]] = value[i]
         edit(ASSETS + f'lang/{file}.json', change)
 
 
@@ -62,25 +62,25 @@ def pool(item, chance=1.0): return {**({'condition': {'type': 'minecraft:random_
 
 
 def loot():
-    s = 'somnium:'
+    s = 'somnium_insomnia_plane:'
     for name, chances in (('first', (1, 1, 1, 1)), ('again', (.25, .25, .1, .25))):
-        out(DATA + f'somnium/loot_table/gameplay/sandman_{name}.json', {'type': 'minecraft:empty', 'pools': [pool(entry(s + n), c) for n, c in zip(('sand_pouch', 'painted_parasol', 'sandman_nightcap', 'sandman_plush'), chances)]
+        out(DATA + f'somnium_insomnia_plane/loot_table/gameplay/sandman_{name}.json', {'type': 'minecraft:empty', 'pools': [pool(entry(s + n), c) for n, c in zip(('sand_pouch', 'painted_parasol', 'sandman_nightcap', 'sandman_plush'), chances)]
             + [pool(entry(s + 'lunarite_ingot', 4, 8)), pool(entry(s + 'slumber_feather', 3, 6))]})
-    chest = lambda name, *pools: out(DATA + f'somnium/loot_table/chests/{name}.json', {'type': 'minecraft:chest', 'pools': list(pools), 'random_sequence': s + 'chests/' + name})
+    chest = lambda name, *pools: out(DATA + f'somnium_insomnia_plane/loot_table/chests/{name}.json', {'type': 'minecraft:chest', 'pools': list(pools), 'random_sequence': s + 'chests/' + name})
     chest('sand_castle_common', pool(entry(s + 'castle_sand_bricks', 8, 20)), pool(entry(s + 'popsicle_planks', 4, 12)), pool(entry('minecraft:nautilus_shell', 1, 2), .5), pool(entry(s + 'spectral_lavender', 2, 6)), pool(entry('minecraft:cookie', 2, 6)), pool(entry(s + 'lunarite_ingot', 1, 2), .6))
     chest('sand_castle_rare', pool(entry(s + 'lunarite_ingot', 2, 5)), pool(entry(s + 'slumber_feather', 1, 3)), pool(entry(s + 'shell_lamp', 2, 4)), pool(entry('minecraft:heart_of_the_sea'), .1), pool(entry(s + 'stellar_membrane', 1, 2), .5),
-          pool({'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium:cloud_step': 1}}]}, .35))
-    maze = json.load(open(DATA + 'somnium/loot_table/chests/lavender_maze.json', encoding='utf8'))
+          pool({'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_enchantments', 'enchantments': {'somnium_insomnia_plane:cloud_step': 1}}]}, .35))
+    maze = json.load(open(DATA + 'somnium_insomnia_plane/loot_table/chests/lavender_maze.json', encoding='utf8'))
     guide = json.loads(json.dumps(next(p for p in maze['pools'] if p['entries'][0]['name'] == 'minecraft:filled_map')).replace('dawn_tower', 'sand_castle').replace('on_dawn_maps', 'on_castle_maps'))
     def change(data): data['pools'] = [p for p in data['pools'] if p['entries'][0]['name'] != 'minecraft:filled_map'] + [guide]
-    edit(DATA + 'somnium/loot_table/chests/cloud_nursery.json', change)
-    out(DATA + 'somnium/tags/worldgen/structure/on_castle_maps.json', {'values': [s + 'sand_castle']})
+    edit(DATA + 'somnium_insomnia_plane/loot_table/chests/cloud_nursery.json', change)
+    out(DATA + 'somnium_insomnia_plane/tags/worldgen/structure/on_castle_maps.json', {'values': [s + 'sand_castle']})
 
 
 def advancements():
     for name, icon, trigger, parent in (('sweet_dreams', 'sandman_plush', 'sandman_defeated', 'root'), ('clear_sight', 'sand_pouch', 'clear_sight', 'sweet_dreams')):
-        out(DATA + f'somnium/advancement/{name}.json', {'parent': 'somnium:' + parent, 'display': {'icon': {'id': 'somnium:' + icon}, 'title': {'translate': f'advancements.somnium.{name}.title'}, 'description': {'translate': f'advancements.somnium.{name}.description'}, 'frame': 'goal' if parent == 'root' else 'task'},
-            'criteria': {'done': {'trigger': 'somnium:' + trigger}}, 'requirements': [['done']]})
+        out(DATA + f'somnium_insomnia_plane/advancement/{name}.json', {'parent': 'somnium_insomnia_plane:' + parent, 'display': {'icon': {'id': 'somnium_insomnia_plane:' + icon}, 'title': {'translate': f'advancements.somnium_insomnia_plane.{name}.title'}, 'description': {'translate': f'advancements.somnium_insomnia_plane.{name}.description'}, 'frame': 'goal' if parent == 'root' else 'task'},
+            'criteria': {'done': {'trigger': 'somnium_insomnia_plane:' + trigger}}, 'requirements': [['done']]})
 
 
 def pouch():
@@ -172,32 +172,32 @@ def parasol(folder):
         if over: v.reverse()
         face['uv'] = [u[0], v[0], u[1], v[1]]
     sheet.save(TEX + 'block/painted_parasol.png')
-    cloth = {'ambientocclusion': False, 'parent': 'minecraft:block/block', 'textures': {'0': 'somnium:block/painted_parasol', 'particle': 'somnium:block/painted_parasol', 'dream': 'somnium:block/parasol_dream_0'}}
+    cloth = {'ambientocclusion': False, 'parent': 'minecraft:block/block', 'textures': {'0': 'somnium_insomnia_plane:block/painted_parasol', 'particle': 'somnium_insomnia_plane:block/painted_parasol', 'dream': 'somnium_insomnia_plane:block/parasol_dream_0'}}
     small = {'gui': {'rotation': [30, 225, 0], 'translation': [0, -2, 0], 'scale': [.25] * 3}, 'fixed': {'translation': [0, -3, 0], 'scale': [.25] * 3}, 'ground': {'translation': [0, 2, 0], 'scale': [.15] * 3},
              'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2, 0], 'scale': [.25] * 3}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 1, 0], 'scale': [.25] * 3}}
     def write(name, body):
         with open(ASSETS + f'models/block/{name}.json', 'w', encoding='utf8', newline='\n') as f: f.write(json.dumps(body, separators=(',', ':')) + '\n')
     write('painted_parasol_0', {**cloth, 'elements': parts})
     write('painted_parasol_pole', {k: v for k, v in cloth.items() if k != 'textures'} | {'textures': {k: v for k, v in cloth['textures'].items() if k != 'dream'}, 'elements': [{**parts[5], 'to': [9, 16, 9]}]})
-    write('painted_parasol_item', {'parent': 'somnium:block/painted_parasol_0', 'display': small})
+    write('painted_parasol_item', {'parent': 'somnium_insomnia_plane:block/painted_parasol_0', 'display': small})
     for i in range(5):
         dream(i).save(TEX + f'block/parasol_dream_{i}.png')
-        if i: write(f'painted_parasol_{i}', {'parent': 'somnium:block/painted_parasol_0', 'textures': {'dream': f'somnium:block/parasol_dream_{i}'}})
+        if i: write(f'painted_parasol_{i}', {'parent': 'somnium_insomnia_plane:block/painted_parasol_0', 'textures': {'dream': f'somnium_insomnia_plane:block/parasol_dream_{i}'}})
     for name in ('painted_parasol', 'gallery_parasol'):
-        out(ASSETS + f'blockstates/{name}.json', {'variants': {f'dream={i},half={half}': {'model': 'somnium:block/painted_parasol_' + (str(i) if half == 'upper' else 'pole')} for i in range(5) for half in ('upper', 'lower')}})
-    out(ASSETS + 'items/painted_parasol.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:block/painted_parasol_item'}})
+        out(ASSETS + f'blockstates/{name}.json', {'variants': {f'dream={i},half={half}': {'model': 'somnium_insomnia_plane:block/painted_parasol_' + (str(i) if half == 'upper' else 'pole')} for i in range(5) for half in ('upper', 'lower')}})
+    out(ASSETS + 'items/painted_parasol.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:block/painted_parasol_item'}})
 
 
 def blocks(folder):
     parasol(folder)
     for name in ('sand_pail', 'sandman_nightcap', 'sandman_plush'): texture(name)[1].save(TEX + f'block/{name}.png')
-    turned = lambda target, y: {'model': 'somnium:block/' + target, **({'y': y} if y else {})}
+    turned = lambda target, y: {'model': 'somnium_insomnia_plane:block/' + target, **({'y': y} if y else {})}
     model(folder, 'sand_pail', 'sand_pail', lambda part: not part.endswith('_o')); model(folder, 'sand_pail', 'sand_pail_open', lambda part: part.endswith('_o'))
     out(ASSETS + 'blockstates/sand_pail.json', {'variants': {f'facing={s},open={o}': turned('sand_pail' + ('_open' if o == 'true' else ''), y) for s, y in TURNS.items() for o in ('false', 'true')}})
     for name in ('sandman_nightcap', 'sandman_plush'):
         model(folder, name, name)
         out(ASSETS + f'blockstates/{name}.json', {'variants': {f'facing={s}': turned(name, y) for s, y in TURNS.items()}})
-        out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:block/' + name}}); drop(name)
+        out(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:block/' + name}}); drop(name)
 
     path = ASSETS + 'models/block/sandman_nightcap.json'  # na cabeça, a borda do gorro fica na testa
     data = json.load(open(path, encoding='utf8'))
@@ -207,9 +207,9 @@ def blocks(folder):
 
 if __name__ == '__main__':
     sounds(); texts(); loot(); advancements(); save(pouch(), 'item/sand_pouch')
-    out(ASSETS + 'items/sand_pouch.json', {'model': {'type': 'minecraft:model', 'model': 'somnium:item/sand_pouch'}})
-    out(ASSETS + 'models/item/sand_pouch.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium:item/sand_pouch'}})
+    out(ASSETS + 'items/sand_pouch.json', {'model': {'type': 'minecraft:model', 'model': 'somnium_insomnia_plane:item/sand_pouch'}})
+    out(ASSETS + 'models/item/sand_pouch.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'somnium_insomnia_plane:item/sand_pouch'}})
     drop('painted_parasol')
-    path = DATA + 'somnium/loot_table/blocks/painted_parasol.json'  # só a metade de baixo solta o item
-    edit(path, lambda data: data['pools'][0]['entries'][0].update({'condition': {'type': 'minecraft:match_block', 'blocks': 'somnium:painted_parasol', 'state': {'half': 'lower'}}}))
+    path = DATA + 'somnium_insomnia_plane/loot_table/blocks/painted_parasol.json'  # só a metade de baixo solta o item
+    edit(path, lambda data: data['pools'][0]['entries'][0].update({'condition': {'type': 'minecraft:match_block', 'blocks': 'somnium_insomnia_plane:painted_parasol', 'state': {'half': 'lower'}}}))
     if len(sys.argv) > 1: blocks(sys.argv[1])

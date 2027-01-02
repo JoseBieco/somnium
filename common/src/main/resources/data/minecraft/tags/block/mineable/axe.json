@@ -1,19 +1,19 @@
 {
   "values": [
-    "somnium:paralysis_branch",
-    "somnium:striped_wallpaper",
-    "somnium:faded_wallpaper",
-    "somnium:letter_block",
-    "somnium:torn_wallpaper",
-    "somnium:picture_frame",
-    "somnium:wardrobe",
-    "somnium:bedside_table",
-    "somnium:small_music_box",
-    "somnium:popsicle_planks",
-    "somnium:ticking_drawer",
-    "somnium:silver_frame",
-    "somnium:pale_panel",
-    "somnium:dusk_panel",
-    "somnium:standing_mirror"
+    "somnium_insomnia_plane:paralysis_branch",
+    "somnium_insomnia_plane:striped_wallpaper",
+    "somnium_insomnia_plane:faded_wallpaper",
+    "somnium_insomnia_plane:letter_block",
+    "somnium_insomnia_plane:torn_wallpaper",
+    "somnium_insomnia_plane:picture_frame",
+    "somnium_insomnia_plane:wardrobe",
+    "somnium_insomnia_plane:bedside_table",
+    "somnium_insomnia_plane:small_music_box",
+    "somnium_insomnia_plane:popsicle_planks",
+    "somnium_insomnia_plane:ticking_drawer",
+    "somnium_insomnia_plane:silver_frame",
+    "somnium_insomnia_plane:pale_panel",
+    "somnium_insomnia_plane:dusk_panel",
+    "somnium_insomnia_plane:standing_mirror"
   ]
 }

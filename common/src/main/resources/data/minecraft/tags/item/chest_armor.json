@@ -1,8 +1,8 @@
 {
   "values": [
-    "somnium:wakefulness_chestplate",
-    "somnium:cloud_mantle",
-    "somnium:lunarite_chestplate",
-    "somnium:umbrite_chestplate"
+    "somnium_insomnia_plane:wakefulness_chestplate",
+    "somnium_insomnia_plane:cloud_mantle",
+    "somnium_insomnia_plane:lunarite_chestplate",
+    "somnium_insomnia_plane:umbrite_chestplate"
   ]
 }

@@ -162,7 +162,7 @@ public class NightmareWeaver extends NightmareMonster {
     }
 
     @Override
-    protected Component getTypeName() { return isAwake() ? Component.translatable("entity.somnium.nightmare_weaver.awake") : super.getTypeName(); }
+    protected Component getTypeName() { return isAwake() ? Component.translatable("entity.somnium_insomnia_plane.nightmare_weaver.awake") : super.getTypeName(); }
 
     public @Nullable Borrowed borrowed() { return borrowed; }
 
@@ -182,7 +182,7 @@ public class NightmareWeaver extends NightmareMonster {
         if (WeaverArena.players(level, center(), WeaverArena.REACH).isEmpty()) return; // espera alguém voltar
         if (borrowed == null && AwakenedRules.isDue(begun, getHealth(), getMaxHealth())) {
             Borrow next = Borrow.values()[begun++];
-            for (ServerPlayer player : inside()) player.sendOverlayMessage(Component.translatable("somnium.weaver.borrow." + next.name().toLowerCase(java.util.Locale.ROOT)));
+            for (ServerPlayer player : inside()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.weaver.borrow." + next.name().toLowerCase(java.util.Locale.ROOT)));
             if (next == Borrow.ALLY) return;
             endAttack();
             cloneTicks = pocketTicks = openTicks = borrowTick = 0;

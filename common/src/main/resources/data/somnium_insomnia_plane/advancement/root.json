@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.root.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.root.description"
+    },
+    "background": "somnium_insomnia_plane:block/insomnia_stone"
+  },
+  "criteria": {
+    "in_plane": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "somnium_insomnia_plane:insomnia_plane"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "in_plane"
+    ]
+  ]
+}

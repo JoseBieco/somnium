@@ -1,0 +1,39 @@
+{
+  "parent": "somnium_insomnia_plane:first_crystal",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:wakefulness_chestplate"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.spectral_awakening.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.spectral_awakening.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "forged": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "somnium_insomnia_plane:wakefulness_helmet_smithing",
+          "somnium_insomnia_plane:wakefulness_chestplate_smithing",
+          "somnium_insomnia_plane:wakefulness_leggings_smithing",
+          "somnium_insomnia_plane:wakefulness_boots_smithing",
+          "somnium_insomnia_plane:wakefulness_sword_smithing",
+          "somnium_insomnia_plane:wakefulness_pickaxe_smithing",
+          "somnium_insomnia_plane:wakefulness_axe_smithing",
+          "somnium_insomnia_plane:wakefulness_shovel_smithing",
+          "somnium_insomnia_plane:wakefulness_hoe_smithing",
+          "somnium_insomnia_plane:wakefulness_spear_smithing"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "forged"
+    ]
+  ]
+}

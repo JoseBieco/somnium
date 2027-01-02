@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 README_DIR = "docs/readme"
-ITEMS_DIR = "common/src/main/resources/assets/somnium/textures/item"
+ITEMS_DIR = "common/src/main/resources/assets/somnium_insomnia_plane/textures/item"
 
 NIGHT = (24, 20, 38)
 PANEL = (37, 31, 58)

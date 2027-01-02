@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/dream_tall_grass",
+        "weight": 4
+      },
+      {
+        "model": "somnium_insomnia_plane:block/dream_tall_grass_bloom"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "somnium_insomnia_plane:block/dream_leaves"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "values": [
-    "somnium:wakefulness_ore",
-    "somnium:umbrite_ore",
-    "somnium:raw_umbrite_block",
-    "somnium:umbrite_block"
+    "somnium_insomnia_plane:wakefulness_ore",
+    "somnium_insomnia_plane:umbrite_ore",
+    "somnium_insomnia_plane:raw_umbrite_block",
+    "somnium_insomnia_plane:umbrite_block"
   ]
 }

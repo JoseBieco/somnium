@@ -1,0 +1,16 @@
+{
+  "type": "somnium_insomnia_plane:broken_dial",
+  "biomes": [
+    "somnium_insomnia_plane:cloudgrove",
+    "somnium_insomnia_plane:spectral_lavender_fields",
+    "somnium_insomnia_plane:paralysis_forest",
+    "somnium_insomnia_plane:broken_clock_abyss"
+  ],
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "step": "top_layer_modification"
+}

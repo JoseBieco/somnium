@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "somnium_insomnia_plane:item/double_plush",
+    "model": {
+      "type": "somnium_insomnia_plane:double_plush"
+    }
+  }
+}

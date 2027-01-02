@@ -208,7 +208,7 @@ def rug(m, x0, y, z0, x1, z1):
 
 
 def wardrobe(m, x, y, z, facing, **data):
-    nbt = {'id': 'somnium:furniture', **data}
+    nbt = {'id': 'somnium_insomnia_plane:furniture', **data}
     m.set(x, y, z, f'wardrobe[facing={facing},half=lower,open=0]', nbt); m.set(x, y + 1, z, f'wardrobe[facing={facing},half=upper,open=0]')
 
 
@@ -320,7 +320,7 @@ def corridor(m):
             m.fill(px, y, pz, px, y + 2, pz, OAK + '[axis=y]'); m.set(px, y + 3, pz, 'letter_block' if (i + side) % 5 == 0 else 'patchwork')
         m.set(x, y + 2, z, f'paralysis_stairs[facing={OPPOSITE[facing]},half=top]'); m.set(x, y + 3, z, 'patchwork')
         data = {'restless': Byte(1), 'guest': Byte(i in (2, 7))}
-        if i in (1, 4, 6, 9): data['LootTable'] = 'somnium:chests/manor_wardrobe'
+        if i in (1, 4, 6, 9): data['LootTable'] = 'somnium_insomnia_plane:chests/manor_wardrobe'
         wardrobe(m, x, y, z, facing, **data)
     for x, z in ((16, 9), (24, 9), (32, 9), (11, 29), (18, 22)): lamp(m, x, y, z)
     for x, z in ((38 - 1, 13), (10, 14)): m.set(x, y, z, 'spectral_cobweb')

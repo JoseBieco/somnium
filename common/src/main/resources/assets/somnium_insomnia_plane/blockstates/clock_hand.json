@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/clock_hand",
+        "y": 0
+      },
+      {
+        "model": "somnium_insomnia_plane:block/clock_hand",
+        "y": 90
+      }
+    ]
+  }
+}

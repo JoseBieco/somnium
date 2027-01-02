@@ -1,7 +1,0 @@
-{
-  "parent": "somnium:block/picture_frame",
-  "textures": {
-    "0": "somnium:block/picture_5",
-    "particle": "somnium:block/picture_5"
-  }
-}

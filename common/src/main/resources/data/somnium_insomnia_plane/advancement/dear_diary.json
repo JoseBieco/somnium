@@ -1,0 +1,31 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:dream_journal"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.dear_diary.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.dear_diary.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "somnium_insomnia_plane:dream_journal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

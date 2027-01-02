@@ -1,0 +1,13 @@
+{
+  "type": "somnium_insomnia_plane:island_template",
+  "biomes": "somnium_insomnia_plane:broken_clock_abyss",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "layers": [
+    [
+      "somnium_insomnia_plane:fallen_hand"
+    ]
+  ],
+  "footprint": 7,
+  "sink": 1
+}

@@ -17,7 +17,7 @@ public class LoosePageItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!Journal.carried(player)) {
-            if (player instanceof ServerPlayer reader) reader.sendOverlayMessage(Component.translatable("somnium.journal.no_book"));
+            if (player instanceof ServerPlayer reader) reader.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.journal.no_book"));
             return InteractionResult.FAIL;
         }
         // Sem número, a do Criativo vale pela próxima que falta. O cliente a procura sozinho com -1.

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "somnium_insomnia_plane:paralysis_planks",
+    "somnium_insomnia_plane:paralysis_planks",
+    "somnium_insomnia_plane:paralysis_planks",
+    "somnium_insomnia_plane:paralysis_planks",
+    "minecraft:paper",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium_insomnia_plane:striped_wallpaper"
+  }
+}

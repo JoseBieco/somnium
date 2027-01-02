@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_top_right",
-  "textures": {
-    "bottom": "somnium:block/dream_door_bottom",
-    "top": "somnium:block/dream_door_top"
-  }
-}

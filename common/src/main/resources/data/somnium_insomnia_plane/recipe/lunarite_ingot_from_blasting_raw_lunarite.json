@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "lunarite_ingot",
+  "ingredient": "somnium_insomnia_plane:raw_lunarite",
+  "result": {
+    "id": "somnium_insomnia_plane:lunarite_ingot"
+  }
+}

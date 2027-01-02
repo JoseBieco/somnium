@@ -1,0 +1,24 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:alarm_clock"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.rude_awakening.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.rude_awakening.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium_insomnia_plane:woken"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

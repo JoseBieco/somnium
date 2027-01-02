@@ -1,0 +1,25 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:sandman_plush"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.sweet_dreams.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.sweet_dreams.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium_insomnia_plane:sandman_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

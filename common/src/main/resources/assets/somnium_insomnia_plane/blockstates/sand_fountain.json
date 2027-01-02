@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "water=full": {
+      "model": "somnium_insomnia_plane:block/sand_fountain_full"
+    },
+    "water=dry": {
+      "model": "somnium_insomnia_plane:block/sand_fountain_dry"
+    },
+    "water=buried": {
+      "model": "somnium_insomnia_plane:block/sand_fountain_buried"
+    }
+  }
+}

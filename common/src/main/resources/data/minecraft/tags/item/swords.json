@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:wakefulness_sword",
-    "somnium:lunarite_sword",
-    "somnium:umbrite_sword"
+    "somnium_insomnia_plane:wakefulness_sword",
+    "somnium_insomnia_plane:lunarite_sword",
+    "somnium_insomnia_plane:umbrite_sword"
   ]
 }

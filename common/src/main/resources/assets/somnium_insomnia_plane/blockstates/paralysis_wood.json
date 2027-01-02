@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "somnium_insomnia_plane:block/paralysis_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "somnium_insomnia_plane:block/paralysis_wood"
+    },
+    "axis=z": {
+      "model": "somnium_insomnia_plane:block/paralysis_wood",
+      "x": 90
+    }
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "model": {
-    "type": "minecraft:special",
-    "base": "somnium:item/double_plush",
-    "model": {
-      "type": "somnium:double_plush"
-    }
-  }
-}

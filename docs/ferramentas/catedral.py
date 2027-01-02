@@ -44,7 +44,7 @@ def rose():
     for x in (-3, 3):
         for y in range(1, 5): put(x, y, HALF + 1, CARVED if y == 4 else CUT)
         put(x, 5, HALF + 1, 'mc:soul_lantern')
-    put(0, 1, 0, 'watch_hub[facing=south]', {'id': 'somnium:watch_hub'})
+    put(0, 1, 0, 'watch_hub[facing=south]', {'id': 'somnium_insomnia_plane:watch_hub'})
     put(0, 1, -HALF - 1, 'watch_drawer[facing=south,open=false]')
     return m
 
@@ -308,7 +308,7 @@ def hours(m):
     for x, z, facing in walls:
         for y in range(-6, -2):
             full = (x, y, z) in FULL
-            m.put(x, y, z, f'ticking_drawer[facing={facing},open={str(not full).lower()}]', {'id': 'somnium:furniture', 'LootTable': 'somnium:chests/still_cathedral_drawer'} if full else None)
+            m.put(x, y, z, f'ticking_drawer[facing={facing},open={str(not full).lower()}]', {'id': 'somnium_insomnia_plane:furniture', 'LootTable': 'somnium_insomnia_plane:chests/still_cathedral_drawer'} if full else None)
     for x, z in ((-6, -23), (6, -23), (6, -14), (-3, -14)): m.put(x, -6, z, 'still_candle')
     m.put(0, -2, -19, 'mc:soul_lantern[hanging=true,waterlogged=false]')
     m.chest(WIDE, DEEP - 6, WIDE - 23, 'still_cathedral_common')
@@ -323,7 +323,7 @@ def order(m):
     m.put(21, 2, -6, 'stone_gear[axis=y]'); m.put(20, 1, -6, 'mc:dark_oak_stairs[facing=west,half=bottom,shape=straight]')
     # o mostrador inacabado, na parede do fundo; dois pedaços ainda não foram postos
     for part in range(1, 10):
-        if part not in (3, 8): m.put(17 + (part - 1) % 3, 3 - (part - 1) // 3, -11, f'clock_face[facing=south,part={part}]', {'id': 'somnium:clock', 'stopped': 655})
+        if part not in (3, 8): m.put(17 + (part - 1) % 3, 3 - (part - 1) // 3, -11, f'clock_face[facing=south,part={part}]', {'id': 'somnium_insomnia_plane:clock', 'stopped': 655})
     for x, y in ((16, 1), (20, 1), (16, 2), (20, 2)): m.put(x, y, -11, TRIM)
     m.put(16, 3, -11, 'still_candle'); m.put(19, 1, -9, 'stone_gear[axis=y]'); m.put(15, 1, -11, 'brass_block'); m.put(14, 1, -11, 'clock_hand')
     m.chest(12 + WIDE, 1 + DEEP, WIDE - 11, 'still_cathedral_rare')

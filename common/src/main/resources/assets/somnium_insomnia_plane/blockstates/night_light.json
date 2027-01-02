@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "somnium_insomnia_plane:block/night_light_on"
+    },
+    "lit=false": {
+      "model": "somnium_insomnia_plane:block/night_light"
+    }
+  }
+}

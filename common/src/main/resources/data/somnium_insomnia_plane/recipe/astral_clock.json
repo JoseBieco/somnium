@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "somnium_insomnia_plane:spectral_gear",
+    "R": "minecraft:clock",
+    "C": "somnium_insomnia_plane:wakefulness_crystal",
+    "F": "somnium_insomnia_plane:weaver_spindle"
+  },
+  "pattern": [
+    "ERE",
+    "CFC",
+    "E E"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:astral_clock"
+  }
+}

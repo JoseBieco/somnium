@@ -123,7 +123,7 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
 
     private void mend(ServerLevel level, Player player, ItemStack stack) {
         if (!stack.is(SomniumBlocks.DREAM_WOOL.asItem())) {
-            player.sendOverlayMessage(Component.translatable("somnium.patched_bear.torn"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.patched_bear.torn"));
             return;
         }
         stack.consume(1, player);
@@ -146,7 +146,7 @@ public class PatchedBear extends PathfinderMob implements GeoEntity {
 
     private void carry(ServerLevel level, Player player) {
         if (!SomniumSavedData.get(level.getServer()).hasBeatenBogeyman(player.getUUID())) {
-            player.sendOverlayMessage(Component.translatable("somnium.patched_bear.stays"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.patched_bear.stays"));
             return;
         }
         var item = new ItemStack(SomniumItems.PATCHED_BEAR);

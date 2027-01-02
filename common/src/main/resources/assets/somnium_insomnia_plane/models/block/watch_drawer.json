@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "somnium_insomnia_plane:block/watch_drawer_front",
+    "side": "somnium_insomnia_plane:block/ticking_drawer_side",
+    "top": "somnium_insomnia_plane:block/ticking_drawer_side"
+  }
+}

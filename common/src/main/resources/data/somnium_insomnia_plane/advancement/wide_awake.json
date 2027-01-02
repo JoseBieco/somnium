@@ -1,0 +1,25 @@
+{
+  "parent": "somnium_insomnia_plane:insomnia_end",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:awakened_weaver_head"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.wide_awake.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.wide_awake.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium_insomnia_plane:awakened_defeated"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

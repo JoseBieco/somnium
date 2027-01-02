@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,image=0": {
+      "model": "somnium_insomnia_plane:block/picture_0"
+    },
+    "facing=north,image=1": {
+      "model": "somnium_insomnia_plane:block/picture_1"
+    },
+    "facing=north,image=2": {
+      "model": "somnium_insomnia_plane:block/picture_2"
+    },
+    "facing=north,image=3": {
+      "model": "somnium_insomnia_plane:block/picture_3"
+    },
+    "facing=north,image=4": {
+      "model": "somnium_insomnia_plane:block/picture_4"
+    },
+    "facing=north,image=5": {
+      "model": "somnium_insomnia_plane:block/picture_5"
+    },
+    "facing=east,image=0": {
+      "model": "somnium_insomnia_plane:block/picture_0",
+      "y": 90
+    },
+    "facing=east,image=1": {
+      "model": "somnium_insomnia_plane:block/picture_1",
+      "y": 90
+    },
+    "facing=east,image=2": {
+      "model": "somnium_insomnia_plane:block/picture_2",
+      "y": 90
+    },
+    "facing=east,image=3": {
+      "model": "somnium_insomnia_plane:block/picture_3",
+      "y": 90
+    },
+    "facing=east,image=4": {
+      "model": "somnium_insomnia_plane:block/picture_4",
+      "y": 90
+    },
+    "facing=east,image=5": {
+      "model": "somnium_insomnia_plane:block/picture_5",
+      "y": 90
+    },
+    "facing=south,image=0": {
+      "model": "somnium_insomnia_plane:block/picture_0",
+      "y": 180
+    },
+    "facing=south,image=1": {
+      "model": "somnium_insomnia_plane:block/picture_1",
+      "y": 180
+    },
+    "facing=south,image=2": {
+      "model": "somnium_insomnia_plane:block/picture_2",
+      "y": 180
+    },
+    "facing=south,image=3": {
+      "model": "somnium_insomnia_plane:block/picture_3",
+      "y": 180
+    },
+    "facing=south,image=4": {
+      "model": "somnium_insomnia_plane:block/picture_4",
+      "y": 180
+    },
+    "facing=south,image=5": {
+      "model": "somnium_insomnia_plane:block/picture_5",
+      "y": 180
+    },
+    "facing=west,image=0": {
+      "model": "somnium_insomnia_plane:block/picture_0",
+      "y": 270
+    },
+    "facing=west,image=1": {
+      "model": "somnium_insomnia_plane:block/picture_1",
+      "y": 270
+    },
+    "facing=west,image=2": {
+      "model": "somnium_insomnia_plane:block/picture_2",
+      "y": 270
+    },
+    "facing=west,image=3": {
+      "model": "somnium_insomnia_plane:block/picture_3",
+      "y": 270
+    },
+    "facing=west,image=4": {
+      "model": "somnium_insomnia_plane:block/picture_4",
+      "y": 270
+    },
+    "facing=west,image=5": {
+      "model": "somnium_insomnia_plane:block/picture_5",
+      "y": 270
+    }
+  }
+}

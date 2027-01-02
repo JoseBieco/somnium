@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "somnium_insomnia_plane:dream_stone",
+  "result": {
+    "id": "somnium_insomnia_plane:enamel_block"
+  }
+}

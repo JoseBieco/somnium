@@ -1,0 +1,1785 @@
+{
+  "ambient.broken_clock_abyss.additions": {
+    "sounds": [
+      "somnium_insomnia_plane:ambient/broken_clock_abyss/addition1",
+      "somnium_insomnia_plane:ambient/broken_clock_abyss/addition2",
+      "somnium_insomnia_plane:ambient/broken_clock_abyss/addition3"
+    ]
+  },
+  "ambient.broken_clock_abyss.loop": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:ambient/broken_clock_abyss/loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.cloudgrove.additions": {
+    "sounds": [
+      "somnium_insomnia_plane:ambient/cloudgrove/addition1",
+      "somnium_insomnia_plane:ambient/cloudgrove/addition2",
+      "somnium_insomnia_plane:ambient/cloudgrove/addition3"
+    ]
+  },
+  "ambient.cloudgrove.loop": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:ambient/cloudgrove/loop",
+        "volume": 0.6,
+        "stream": true
+      }
+    ]
+  },
+  "ambient.paralysis_forest.additions": {
+    "sounds": [
+      "somnium_insomnia_plane:ambient/paralysis_forest/addition1",
+      "somnium_insomnia_plane:ambient/paralysis_forest/addition2",
+      "somnium_insomnia_plane:ambient/paralysis_forest/addition3"
+    ]
+  },
+  "ambient.paralysis_forest.loop": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:ambient/paralysis_forest/loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.spectral_lavender_fields.additions": {
+    "sounds": [
+      "somnium_insomnia_plane:ambient/spectral_lavender_fields/addition1",
+      "somnium_insomnia_plane:ambient/spectral_lavender_fields/addition2",
+      "somnium_insomnia_plane:ambient/spectral_lavender_fields/addition3"
+    ]
+  },
+  "ambient.spectral_lavender_fields.loop": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:ambient/spectral_lavender_fields/loop",
+        "volume": 0.6,
+        "stream": true
+      }
+    ]
+  },
+  "block.awakening_portal.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.awakening_portal",
+    "sounds": [
+      "somnium_insomnia_plane:block/awakening_portal/ambient1",
+      "somnium_insomnia_plane:block/awakening_portal/ambient2",
+      "somnium_insomnia_plane:block/awakening_portal/ambient3"
+    ]
+  },
+  "entity.abyssal_phantom.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.abyssal_phantom.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/abyssal_phantom/ambient1",
+      "somnium_insomnia_plane:entity/abyssal_phantom/ambient2",
+      "somnium_insomnia_plane:entity/abyssal_phantom/ambient3"
+    ]
+  },
+  "entity.abyssal_phantom.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.abyssal_phantom.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/abyssal_phantom/death"
+    ]
+  },
+  "entity.abyssal_phantom.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.abyssal_phantom.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/abyssal_phantom/hurt1",
+      "somnium_insomnia_plane:entity/abyssal_phantom/hurt2",
+      "somnium_insomnia_plane:entity/abyssal_phantom/hurt3"
+    ]
+  },
+  "entity.abyssal_phantom.shoot": {
+    "subtitle": "subtitles.somnium_insomnia_plane.abyssal_phantom.shoot",
+    "sounds": [
+      "somnium_insomnia_plane:entity/abyssal_phantom/shoot1",
+      "somnium_insomnia_plane:entity/abyssal_phantom/shoot2"
+    ]
+  },
+  "entity.patched_bear.hum": {
+    "subtitle": "subtitles.somnium_insomnia_plane.patched_bear.hum",
+    "sounds": [
+      "somnium_insomnia_plane:entity/patched_bear/hum1",
+      "somnium_insomnia_plane:entity/patched_bear/hum2",
+      "somnium_insomnia_plane:entity/patched_bear/hum3"
+    ]
+  },
+  "entity.patched_bear.mend": {
+    "subtitle": "subtitles.somnium_insomnia_plane.patched_bear.mend",
+    "sounds": [
+      "somnium_insomnia_plane:entity/patched_bear/mend"
+    ]
+  },
+  "entity.patched_bear.squeak": {
+    "subtitle": "subtitles.somnium_insomnia_plane.patched_bear.squeak",
+    "sounds": [
+      "somnium_insomnia_plane:entity/patched_bear/squeak1",
+      "somnium_insomnia_plane:entity/patched_bear/squeak2",
+      "somnium_insomnia_plane:entity/patched_bear/squeak3"
+    ]
+  },
+  "entity.cloud_allay.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cloud_allay.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cloud_allay/ambient1",
+      "somnium_insomnia_plane:entity/cloud_allay/ambient2",
+      "somnium_insomnia_plane:entity/cloud_allay/ambient3"
+    ]
+  },
+  "entity.cloud_allay.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cloud_allay.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cloud_allay/death"
+    ]
+  },
+  "entity.cloud_allay.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cloud_allay.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cloud_allay/hurt1",
+      "somnium_insomnia_plane:entity/cloud_allay/hurt2",
+      "somnium_insomnia_plane:entity/cloud_allay/hurt3"
+    ]
+  },
+  "entity.crawling_phantom.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.crawling_phantom.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/crawling_phantom/death"
+    ]
+  },
+  "entity.crawling_phantom.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.crawling_phantom.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/crawling_phantom/hurt1",
+      "somnium_insomnia_plane:entity/crawling_phantom/hurt2",
+      "somnium_insomnia_plane:entity/crawling_phantom/hurt3"
+    ]
+  },
+  "entity.crawling_phantom.pounce": {
+    "subtitle": "subtitles.somnium_insomnia_plane.crawling_phantom.pounce",
+    "sounds": [
+      "somnium_insomnia_plane:entity/crawling_phantom/pounce1",
+      "somnium_insomnia_plane:entity/crawling_phantom/pounce2"
+    ]
+  },
+  "entity.distorted_vex.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.distorted_vex.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/distorted_vex/ambient1",
+      "somnium_insomnia_plane:entity/distorted_vex/ambient2",
+      "somnium_insomnia_plane:entity/distorted_vex/ambient3"
+    ]
+  },
+  "entity.distorted_vex.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.distorted_vex.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/distorted_vex/death"
+    ]
+  },
+  "entity.distorted_vex.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.distorted_vex.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/distorted_vex/hurt1",
+      "somnium_insomnia_plane:entity/distorted_vex/hurt2",
+      "somnium_insomnia_plane:entity/distorted_vex/hurt3"
+    ]
+  },
+  "entity.memory_firefly.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.memory_firefly.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/memory_firefly/ambient1",
+      "somnium_insomnia_plane:entity/memory_firefly/ambient2",
+      "somnium_insomnia_plane:entity/memory_firefly/ambient3"
+    ]
+  },
+  "entity.mist_ram.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mist_ram.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/mist_ram/ambient1",
+      "somnium_insomnia_plane:entity/mist_ram/ambient2",
+      "somnium_insomnia_plane:entity/mist_ram/ambient3"
+    ]
+  },
+  "entity.mist_ram.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mist_ram.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/mist_ram/death"
+    ]
+  },
+  "entity.mist_ram.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mist_ram.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/mist_ram/hurt1",
+      "somnium_insomnia_plane:entity/mist_ram/hurt2",
+      "somnium_insomnia_plane:entity/mist_ram/hurt3"
+    ]
+  },
+  "entity.nightmare_weaver.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/ambient1",
+      "somnium_insomnia_plane:entity/nightmare_weaver/ambient2",
+      "somnium_insomnia_plane:entity/nightmare_weaver/ambient3"
+    ]
+  },
+  "entity.nightmare_weaver.call": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.call",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/call"
+    ]
+  },
+  "entity.nightmare_weaver.clones": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.clones",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/clones"
+    ]
+  },
+  "entity.nightmare_weaver.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/death"
+    ]
+  },
+  "entity.nightmare_weaver.dive": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.dive",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/dive"
+    ]
+  },
+  "entity.nightmare_weaver.heartbeat": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.heartbeat",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/heartbeat"
+    ]
+  },
+  "entity.nightmare_weaver.hover": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.hover",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/hover"
+    ]
+  },
+  "entity.nightmare_weaver.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/hurt1",
+      "somnium_insomnia_plane:entity/nightmare_weaver/hurt2",
+      "somnium_insomnia_plane:entity/nightmare_weaver/hurt3"
+    ]
+  },
+  "entity.nightmare_weaver.inversion": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.inversion",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/inversion"
+    ]
+  },
+  "entity.nightmare_weaver.needles": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.needles",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/needles"
+    ]
+  },
+  "entity.nightmare_weaver.pockets": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.pockets",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/pockets"
+    ]
+  },
+  "entity.nightmare_weaver.spiral": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.spiral",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/spiral"
+    ]
+  },
+  "entity.nightmare_weaver.tick": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.tick",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/tick"
+    ]
+  },
+  "entity.nightmare_weaver.vanish": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.vanish",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/vanish"
+    ]
+  },
+  "entity.nightmare_weaver.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/wake"
+    ]
+  },
+  "entity.nightmare_weaver.web": {
+    "subtitle": "subtitles.somnium_insomnia_plane.weaver.web",
+    "sounds": [
+      "somnium_insomnia_plane:entity/nightmare_weaver/web"
+    ]
+  },
+  "entity.paralysis_sentinel.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.paralysis_sentinel.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/paralysis_sentinel/ambient1",
+      "somnium_insomnia_plane:entity/paralysis_sentinel/ambient2",
+      "somnium_insomnia_plane:entity/paralysis_sentinel/ambient3"
+    ]
+  },
+  "entity.paralysis_sentinel.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.paralysis_sentinel.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/paralysis_sentinel/death"
+    ]
+  },
+  "entity.paralysis_sentinel.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.paralysis_sentinel.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/paralysis_sentinel/hurt1",
+      "somnium_insomnia_plane:entity/paralysis_sentinel/hurt2",
+      "somnium_insomnia_plane:entity/paralysis_sentinel/hurt3"
+    ]
+  },
+  "entity.paralysis_sentinel.step": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sentinel_step",
+    "sounds": [
+      "somnium_insomnia_plane:entity/paralysis_sentinel/step1",
+      "somnium_insomnia_plane:entity/paralysis_sentinel/step2"
+    ]
+  },
+  "entity.pendulum_specter.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pendulum_specter.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pendulum_specter/ambient1",
+      "somnium_insomnia_plane:entity/pendulum_specter/ambient2",
+      "somnium_insomnia_plane:entity/pendulum_specter/ambient3"
+    ]
+  },
+  "entity.pendulum_specter.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pendulum_specter.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pendulum_specter/death"
+    ]
+  },
+  "entity.pendulum_specter.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pendulum_specter.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pendulum_specter/hurt1",
+      "somnium_insomnia_plane:entity/pendulum_specter/hurt2",
+      "somnium_insomnia_plane:entity/pendulum_specter/hurt3"
+    ]
+  },
+  "entity.pendulum_specter.pulse": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pendulum_specter.pulse",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pendulum_specter/pulse"
+    ]
+  },
+  "entity.updraft.start": {
+    "subtitle": "subtitles.somnium_insomnia_plane.updraft",
+    "sounds": [
+      "somnium_insomnia_plane:entity/updraft/start"
+    ]
+  },
+  "item.astral_clock.use": {
+    "subtitle": "subtitles.somnium_insomnia_plane.astral_clock",
+    "sounds": [
+      "somnium_insomnia_plane:item/astral_clock/use"
+    ]
+  },
+  "item.dream_hourglass.use": {
+    "subtitle": "subtitles.somnium_insomnia_plane.dream_hourglass",
+    "sounds": [
+      "somnium_insomnia_plane:item/dream_hourglass/use"
+    ]
+  },
+  "item.return_pendulum.mark": {
+    "subtitle": "subtitles.somnium_insomnia_plane.return_pendulum.mark",
+    "sounds": [
+      "somnium_insomnia_plane:item/return_pendulum/mark"
+    ]
+  },
+  "item.return_pendulum.rewind": {
+    "subtitle": "subtitles.somnium_insomnia_plane.return_pendulum.rewind",
+    "sounds": [
+      "somnium_insomnia_plane:item/return_pendulum/rewind"
+    ]
+  },
+  "item.spectral_hand_bell.ring": {
+    "subtitle": "subtitles.somnium_insomnia_plane.spectral_hand_bell",
+    "sounds": [
+      "somnium_insomnia_plane:item/spectral_hand_bell/ring1",
+      "somnium_insomnia_plane:item/spectral_hand_bell/ring2"
+    ]
+  },
+  "item.twilight_wings.launch": {
+    "subtitle": "subtitles.somnium_insomnia_plane.twilight_wings",
+    "sounds": [
+      "somnium_insomnia_plane:item/twilight_wings/launch"
+    ]
+  },
+  "music_disc.insomnia": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:records/insomnia",
+        "stream": true
+      }
+    ]
+  },
+  "music.dream": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/dream",
+        "stream": true
+      }
+    ]
+  },
+  "music.nightmare": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/nightmare",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/boss",
+        "stream": true
+      }
+    ]
+  },
+  "entity.sleepwalker.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepwalker.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepwalker/ambient1",
+      "somnium_insomnia_plane:entity/sleepwalker/ambient2",
+      "somnium_insomnia_plane:entity/sleepwalker/ambient3"
+    ]
+  },
+  "entity.sleepwalker.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepwalker.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepwalker/wake"
+    ]
+  },
+  "entity.sleepwalker.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepwalker.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepwalker/hurt1",
+      "somnium_insomnia_plane:entity/sleepwalker/hurt2",
+      "somnium_insomnia_plane:entity/sleepwalker/hurt3"
+    ]
+  },
+  "entity.sleepwalker.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepwalker.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepwalker/death"
+    ]
+  },
+  "entity.sleepwalker.truce": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepwalker.truce",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepwalker/truce"
+    ]
+  },
+  "entity.sleepless_ram.reveal": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepless_ram.reveal",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepless_ram/reveal"
+    ]
+  },
+  "entity.sleepless_ram.charge": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepless_ram.charge",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepless_ram/charge"
+    ]
+  },
+  "entity.sleepless_ram.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepless_ram.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepless_ram/hurt1",
+      "somnium_insomnia_plane:entity/sleepless_ram/hurt2",
+      "somnium_insomnia_plane:entity/sleepless_ram/hurt3"
+    ]
+  },
+  "entity.sleepless_ram.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepless_ram.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepless_ram/death"
+    ]
+  },
+  "entity.sleepless_ram.truce": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sleepless_ram.truce",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sleepless_ram/truce"
+    ]
+  },
+  "entity.bark_eye.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bark_eye.open",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bark_eye/open"
+    ]
+  },
+  "entity.bark_eye.shoot": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bark_eye.shoot",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bark_eye/shoot"
+    ]
+  },
+  "entity.bark_eye.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bark_eye.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bark_eye/hurt1",
+      "somnium_insomnia_plane:entity/bark_eye/hurt2",
+      "somnium_insomnia_plane:entity/bark_eye/hurt3"
+    ]
+  },
+  "entity.bark_eye.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bark_eye.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bark_eye/death"
+    ]
+  },
+  "entity.bark_eye.truce": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bark_eye.truce",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bark_eye/truce"
+    ]
+  },
+  "entity.cuckoo.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/ambient1",
+      "somnium_insomnia_plane:entity/cuckoo/ambient2"
+    ]
+  },
+  "entity.cuckoo.warning": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.warning",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/warning"
+    ]
+  },
+  "entity.cuckoo.pop": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.pop",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/pop"
+    ]
+  },
+  "entity.cuckoo.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/hurt1",
+      "somnium_insomnia_plane:entity/cuckoo/hurt2",
+      "somnium_insomnia_plane:entity/cuckoo/hurt3"
+    ]
+  },
+  "entity.cuckoo.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/death"
+    ]
+  },
+  "entity.cuckoo.truce": {
+    "subtitle": "subtitles.somnium_insomnia_plane.cuckoo.truce",
+    "sounds": [
+      "somnium_insomnia_plane:entity/cuckoo/truce"
+    ]
+  },
+  "block.giant_lamp.light": {
+    "subtitle": "subtitles.somnium_insomnia_plane.giant_lamp.light",
+    "sounds": [
+      "somnium_insomnia_plane:block/giant_lamp/light"
+    ]
+  },
+  "block.giant_lamp.snuff": {
+    "subtitle": "subtitles.somnium_insomnia_plane.giant_lamp.snuff",
+    "sounds": [
+      "somnium_insomnia_plane:block/giant_lamp/snuff"
+    ]
+  },
+  "block.music_box.wind": {
+    "subtitle": "subtitles.somnium_insomnia_plane.music_box.wind",
+    "sounds": [
+      "somnium_insomnia_plane:block/music_box/wind"
+    ]
+  },
+  "entity.hideout.hold": {
+    "subtitle": "subtitles.somnium_insomnia_plane.hideout.hold",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/hold1",
+      "somnium_insomnia_plane:entity/hideout/hold2"
+    ]
+  },
+  "entity.hideout.shut": {
+    "subtitle": "subtitles.somnium_insomnia_plane.hideout.shut",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/shut"
+    ]
+  },
+  "entity.hideout.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.hideout.open",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/open"
+    ]
+  },
+  "entity.bogeyman.peek": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.peek",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/peek"
+    ]
+  },
+  "entity.bogeyman.step": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.step",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/step1",
+      "somnium_insomnia_plane:entity/bogeyman/step2",
+      "somnium_insomnia_plane:entity/bogeyman/step3"
+    ]
+  },
+  "entity.bogeyman.lunge": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.lunge",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/lunge"
+    ]
+  },
+  "entity.bogeyman.leap": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.leap",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/leap"
+    ]
+  },
+  "entity.bogeyman.sweep": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.sweep",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/sweep"
+    ]
+  },
+  "entity.bogeyman.swipe": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.swipe",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/swipe"
+    ]
+  },
+  "entity.bogeyman.hands": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.hands",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/hands"
+    ]
+  },
+  "entity.bogeyman.breath": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.breath",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/breath"
+    ]
+  },
+  "entity.bogeyman.blow": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.blow",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/blow"
+    ]
+  },
+  "entity.bogeyman.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/hurt1",
+      "somnium_insomnia_plane:entity/bogeyman/hurt2",
+      "somnium_insomnia_plane:entity/bogeyman/hurt3"
+    ]
+  },
+  "entity.bogeyman.dull": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.dull",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/step1",
+      "somnium_insomnia_plane:entity/bogeyman/step2",
+      "somnium_insomnia_plane:entity/bogeyman/step3"
+    ]
+  },
+  "entity.bogeyman.trapped": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.trapped",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/trapped"
+    ]
+  },
+  "entity.bogeyman.slip": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.slip",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/slip"
+    ]
+  },
+  "entity.bogeyman.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/death"
+    ]
+  },
+  "entity.hideout.creak": {
+    "subtitle": "subtitles.somnium_insomnia_plane.hideout.creak",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/creak1",
+      "somnium_insomnia_plane:entity/hideout/creak2"
+    ]
+  },
+  "music.bogeyman": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/bogeyman",
+        "stream": true
+      }
+    ]
+  },
+  "entity.hideout.lid": {
+    "subtitle": "subtitles.somnium_insomnia_plane.hideout.lid",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/lid"
+    ]
+  },
+  "entity.bogeyman.grab": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.grab",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/grab_warn"
+    ]
+  },
+  "entity.bogeyman.reach": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.reach",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/reach"
+    ]
+  },
+  "entity.bogeyman.jack": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.jack",
+    "sounds": [
+      "somnium_insomnia_plane:entity/hideout/hold1"
+    ]
+  },
+  "entity.bogeyman.jingle": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.jingle",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/jingle"
+    ]
+  },
+  "entity.bogeyman.hangers": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.hangers",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/hangers"
+    ]
+  },
+  "entity.bogeyman.throw": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.throw",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/throw"
+    ]
+  },
+  "entity.bogeyman.ceiling": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.ceiling",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/climb"
+    ]
+  },
+  "entity.bogeyman.fall": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.fall",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/fall"
+    ]
+  },
+  "entity.bogeyman.seek": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.seek",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/seek"
+    ]
+  },
+  "entity.bogeyman.giggle": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.giggle",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/giggle"
+    ]
+  },
+  "block.giant_lamp.chorus": {
+    "subtitle": "subtitles.somnium_insomnia_plane.giant_lamp.chorus",
+    "sounds": [
+      "somnium_insomnia_plane:block/giant_lamp/chorus"
+    ]
+  },
+  "item.bogeyman_hanger.throw": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman_hanger.throw",
+    "sounds": [
+      "somnium_insomnia_plane:item/bogeyman_hanger/throw"
+    ]
+  },
+  "item.bogeyman_hanger.hit": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman_hanger.hit",
+    "sounds": [
+      "somnium_insomnia_plane:item/bogeyman_hanger/hit"
+    ]
+  },
+  "item.bogeyman_hanger.catch": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman_hanger.catch",
+    "sounds": [
+      "somnium_insomnia_plane:item/bogeyman_hanger/catch"
+    ]
+  },
+  "entity.bogeyman.hover": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.hover",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/ceiling"
+    ]
+  },
+  "entity.bogeyman.spring": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.spring",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/jack"
+    ]
+  },
+  "entity.bogeyman.seize": {
+    "subtitle": "subtitles.somnium_insomnia_plane.bogeyman.seize",
+    "sounds": [
+      "somnium_insomnia_plane:entity/bogeyman/grab"
+    ]
+  },
+  "music_disc.manor": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:records/manor",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.insomnia_box": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:records/insomnia_box",
+        "stream": true
+      }
+    ]
+  },
+  "entity.waker.snore": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.snore",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/snore1",
+      "somnium_insomnia_plane:entity/waker/snore2"
+    ]
+  },
+  "entity.waker.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/wake"
+    ]
+  },
+  "entity.waker.pulse": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.pulse",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/pulse1",
+      "somnium_insomnia_plane:entity/waker/pulse2"
+    ]
+  },
+  "entity.waker.raise": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.raise",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/raise"
+    ]
+  },
+  "entity.waker.hammer": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.hammer",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/hammer"
+    ]
+  },
+  "entity.waker.coil": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.coil",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/coil"
+    ]
+  },
+  "entity.waker.jump": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.jump",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/jump"
+    ]
+  },
+  "entity.waker.land": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.land",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/land"
+    ]
+  },
+  "entity.waker.cuckoo": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.cuckoo",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/cuckoo"
+    ]
+  },
+  "entity.waker.hands": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.hands",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/hands"
+    ]
+  },
+  "entity.waker.gears": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.gears",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/gears"
+    ]
+  },
+  "entity.waker.clank": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.clank",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/clank1",
+      "somnium_insomnia_plane:entity/waker/clank2"
+    ]
+  },
+  "entity.waker.hour": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.hour",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/hour"
+    ]
+  },
+  "entity.waker.strike": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.strike",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/strike"
+    ]
+  },
+  "entity.waker.crank": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.crank",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/crank"
+    ]
+  },
+  "entity.waker.yawn": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.yawn",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/yawn"
+    ]
+  },
+  "entity.waker.ring": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.ring",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/ring"
+    ]
+  },
+  "entity.waker.alarm": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.alarm",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/alarm"
+    ]
+  },
+  "entity.waker.mute": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.mute",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/mute"
+    ]
+  },
+  "entity.waker.stun": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.stun",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/stun"
+    ]
+  },
+  "entity.waker.beat": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.beat",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/beat"
+    ]
+  },
+  "entity.waker.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.waker.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/waker/hurt1",
+      "somnium_insomnia_plane:entity/waker/hurt2",
+      "somnium_insomnia_plane:entity/waker/hurt3"
+    ]
+  },
+  "item.winding_key.use": {
+    "subtitle": "subtitles.somnium_insomnia_plane.winding_key.use",
+    "sounds": [
+      "somnium_insomnia_plane:item/winding_key/use"
+    ]
+  },
+  "block.alarm_clock.ring": {
+    "subtitle": "subtitles.somnium_insomnia_plane.alarm_clock.ring",
+    "sounds": [
+      "somnium_insomnia_plane:block/alarm_clock/ring"
+    ]
+  },
+  "block.dawn_chest.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.dawn_chest.open",
+    "sounds": [
+      "somnium_insomnia_plane:block/dawn_chest/open"
+    ]
+  },
+  "music.waker": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/waker",
+        "stream": true
+      }
+    ]
+  },
+  "music.manor": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:records/manor",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "music.dawn_tower": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/dawn_tower",
+        "stream": true
+      }
+    ]
+  },
+  "entity.pillow_owl.ambient": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.ambient",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/ambient1",
+      "somnium_insomnia_plane:entity/pillow_owl/ambient2",
+      "somnium_insomnia_plane:entity/pillow_owl/ambient3"
+    ]
+  },
+  "entity.pillow_owl.snore": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.snore",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/snore1",
+      "somnium_insomnia_plane:entity/pillow_owl/snore2"
+    ]
+  },
+  "entity.pillow_owl.warn": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.warn",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/warn"
+    ]
+  },
+  "entity.pillow_owl.flap": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.flap",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/flap1",
+      "somnium_insomnia_plane:entity/pillow_owl/flap2"
+    ]
+  },
+  "entity.pillow_owl.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/hurt1",
+      "somnium_insomnia_plane:entity/pillow_owl/hurt2"
+    ]
+  },
+  "entity.pillow_owl.death": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pillow_owl.death",
+    "sounds": [
+      "somnium_insomnia_plane:entity/pillow_owl/death"
+    ]
+  },
+  "block.plush.squeak": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/squeak"
+    ]
+  },
+  "block.plush.bogeyman": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/bogeyman"
+    ]
+  },
+  "block.plush.waker": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/waker"
+    ]
+  },
+  "block.plush.weaver": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/weaver"
+    ]
+  },
+  "block.plush.ram": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/ram"
+    ]
+  },
+  "block.plush.owl": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/owl"
+    ]
+  },
+  "block.plush.sentinel": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/sentinel"
+    ]
+  },
+  "block.false_awakening.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.wake",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/wake"
+    ]
+  },
+  "block.false_awakening.fix": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.fix",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/fix"
+    ]
+  },
+  "block.false_awakening.miss": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.miss",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/miss"
+    ]
+  },
+  "block.false_awakening.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.open",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/open"
+    ]
+  },
+  "block.false_awakening.locked": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.locked",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/locked"
+    ]
+  },
+  "block.false_awakening.tick": {
+    "subtitle": "subtitles.somnium_insomnia_plane.false_awakening.tick",
+    "sounds": [
+      "somnium_insomnia_plane:block/false_awakening/tick1",
+      "somnium_insomnia_plane:block/false_awakening/tick2"
+    ]
+  },
+  "travel.fall": {
+    "subtitle": "subtitles.somnium_insomnia_plane.travel.fall",
+    "sounds": [
+      "somnium_insomnia_plane:travel/fall"
+    ]
+  },
+  "travel.rise": {
+    "subtitle": "subtitles.somnium_insomnia_plane.travel.rise",
+    "sounds": [
+      "somnium_insomnia_plane:travel/rise"
+    ]
+  },
+  "travel.arrive": {
+    "subtitle": "subtitles.somnium_insomnia_plane.travel.arrive",
+    "sounds": [
+      "somnium_insomnia_plane:travel/arrive"
+    ]
+  },
+  "entity.sandman.snore": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.snore",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/snore1",
+      "somnium_insomnia_plane:entity/sandman/snore2"
+    ]
+  },
+  "entity.sandman.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/wake"
+    ]
+  },
+  "entity.sandman.yawn": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.yawn",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/yawn"
+    ]
+  },
+  "entity.sandman.nap": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.nap",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/nap"
+    ]
+  },
+  "entity.sandman.scoop": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.scoop",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/scoop"
+    ]
+  },
+  "entity.sandman.throw": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.throw",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/throw"
+    ]
+  },
+  "entity.sandman.draw": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.draw",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/draw"
+    ]
+  },
+  "entity.sandman.thrust": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.thrust",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/thrust"
+    ]
+  },
+  "entity.sandman.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.open",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/open"
+    ]
+  },
+  "entity.sandman.spin": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.spin",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/spin1",
+      "somnium_insomnia_plane:entity/sandman/spin2"
+    ]
+  },
+  "entity.sandman.block": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.block",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/block1",
+      "somnium_insomnia_plane:entity/sandman/block2"
+    ]
+  },
+  "entity.sandman.tear": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.tear",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/tear"
+    ]
+  },
+  "entity.sandman.pat": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.pat",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/pat"
+    ]
+  },
+  "entity.sandman.sprout": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.sprout",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/sprout1",
+      "somnium_insomnia_plane:entity/sandman/sprout2"
+    ]
+  },
+  "entity.sandman.tide": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.tide",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/tide"
+    ]
+  },
+  "entity.sandman.wave": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.wave",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/wave1",
+      "somnium_insomnia_plane:entity/sandman/wave2"
+    ]
+  },
+  "entity.sandman.stir": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.stir",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/stir"
+    ]
+  },
+  "entity.sandman.whirl": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.whirl",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/whirl"
+    ]
+  },
+  "entity.sandman.count": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.count",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/count"
+    ]
+  },
+  "entity.sand_sheep.bleat": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sand_sheep.bleat",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sand_sheep/bleat1",
+      "somnium_insomnia_plane:entity/sand_sheep/bleat2"
+    ]
+  },
+  "entity.sandman.hum": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.hum",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/hum"
+    ]
+  },
+  "entity.sandman.sing": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.sing",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/sing1",
+      "somnium_insomnia_plane:entity/sandman/sing2"
+    ]
+  },
+  "entity.sandman.hush": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.hush",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/hush"
+    ]
+  },
+  "entity.sandman.stun": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.stun",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/stun"
+    ]
+  },
+  "entity.sandman.shovel": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.shovel",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/shovel"
+    ]
+  },
+  "entity.sandman.bury": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.bury",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/bury"
+    ]
+  },
+  "entity.sandman.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sandman.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/sandman/hurt1",
+      "somnium_insomnia_plane:entity/sandman/hurt2"
+    ]
+  },
+  "block.sand_hub.turn": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sand_hub.turn",
+    "sounds": [
+      "somnium_insomnia_plane:block/sand_hub/turn"
+    ]
+  },
+  "block.sand_fountain.wash": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sand_fountain.wash",
+    "sounds": [
+      "somnium_insomnia_plane:block/sand_fountain/wash"
+    ]
+  },
+  "block.sand_fountain.dig": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sand_fountain.dig",
+    "sounds": [
+      "somnium_insomnia_plane:block/sand_fountain/dig1",
+      "somnium_insomnia_plane:block/sand_fountain/dig2"
+    ]
+  },
+  "music.sandman": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/sandman",
+        "stream": true
+      }
+    ]
+  },
+  "block.plush.sandman": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush.sandman",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/sandman"
+    ]
+  },
+  "block.sand_pail.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.sand_pail.open",
+    "sounds": [
+      "somnium_insomnia_plane:block/sand_pail/open"
+    ]
+  },
+  "music.sand_castle": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/sand_castle",
+        "stream": true
+      }
+    ]
+  },
+  "block.watch_hub.wind": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watch_hub.wind",
+    "sounds": [
+      "somnium_insomnia_plane:block/watch_hub/wind"
+    ]
+  },
+  "entity.master_gear.hit": {
+    "subtitle": "subtitles.somnium_insomnia_plane.master_gear.hit",
+    "sounds": [
+      "somnium_insomnia_plane:entity/master_gear/hit1",
+      "somnium_insomnia_plane:entity/master_gear/hit2"
+    ]
+  },
+  "entity.master_gear.break": {
+    "subtitle": "subtitles.somnium_insomnia_plane.master_gear.break",
+    "sounds": [
+      "somnium_insomnia_plane:entity/master_gear/break"
+    ]
+  },
+  "entity.watchmaker.tinker": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.tinker",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/tinker1",
+      "somnium_insomnia_plane:entity/watchmaker/tinker2",
+      "somnium_insomnia_plane:entity/watchmaker/tinker3"
+    ]
+  },
+  "entity.watchmaker.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/wake"
+    ]
+  },
+  "entity.watchmaker.lens": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.lens",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/lens"
+    ]
+  },
+  "entity.watchmaker.reach": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.reach",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/reach"
+    ]
+  },
+  "entity.watchmaker.snap": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.snap",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/snap"
+    ]
+  },
+  "entity.watchmaker.lift": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.lift",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/lift"
+    ]
+  },
+  "entity.watchmaker.strike": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.strike",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/strike1",
+      "somnium_insomnia_plane:entity/watchmaker/strike2"
+    ]
+  },
+  "entity.watchmaker.coil": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.coil",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/coil"
+    ]
+  },
+  "entity.watchmaker.boing": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.boing",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/boing1",
+      "somnium_insomnia_plane:entity/watchmaker/boing2"
+    ]
+  },
+  "entity.watchmaker.crank": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.crank",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/crank"
+    ]
+  },
+  "entity.watchmaker.swoosh": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.swoosh",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/swoosh1",
+      "somnium_insomnia_plane:entity/watchmaker/swoosh2"
+    ]
+  },
+  "entity.watchmaker.light": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.light",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/light"
+    ]
+  },
+  "entity.watchmaker.shatter": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.shatter",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/shatter"
+    ]
+  },
+  "entity.watchmaker.tick": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.tick",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/tick"
+    ]
+  },
+  "entity.watchmaker.tock": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.tock",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/tock"
+    ]
+  },
+  "entity.watchmaker.freeze": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.freeze",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/freeze"
+    ]
+  },
+  "entity.watchmaker.drawer": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.drawer",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/drawer"
+    ]
+  },
+  "entity.watchmaker.kick": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.kick",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/kick1",
+      "somnium_insomnia_plane:entity/watchmaker/kick2"
+    ]
+  },
+  "entity.watchmaker.burst": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.burst",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/burst1",
+      "somnium_insomnia_plane:entity/watchmaker/burst2"
+    ]
+  },
+  "entity.watchmaker.rise": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.rise",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/rise"
+    ]
+  },
+  "entity.watchmaker.turn": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.turn",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/turn"
+    ]
+  },
+  "entity.watchmaker.jam": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.jam",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/jam"
+    ]
+  },
+  "entity.watchmaker.stun": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.stun",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/stun"
+    ]
+  },
+  "entity.watchmaker.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/hurt1",
+      "somnium_insomnia_plane:entity/watchmaker/hurt2"
+    ]
+  },
+  "entity.watchmaker.ask": {
+    "subtitle": "subtitles.somnium_insomnia_plane.watchmaker.ask",
+    "sounds": [
+      "somnium_insomnia_plane:entity/watchmaker/ask"
+    ]
+  },
+  "music.watchmaker": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/watchmaker",
+        "stream": true
+      }
+    ]
+  },
+  "block.plush.watchmaker": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush.watchmaker",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/watchmaker"
+    ]
+  },
+  "music.still_cathedral": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/still_cathedral",
+        "stream": true
+      }
+    ]
+  },
+  "block.mirror_hub.touch": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mirror_hub.touch",
+    "sounds": [
+      "somnium_insomnia_plane:block/mirror_hub/touch"
+    ]
+  },
+  "entity.mirror_furniture.fall": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mirror_furniture.fall",
+    "sounds": [
+      "somnium_insomnia_plane:entity/mirror_furniture/fall1",
+      "somnium_insomnia_plane:entity/mirror_furniture/fall2"
+    ]
+  },
+  "entity.mirror_furniture.crack": {
+    "subtitle": "subtitles.somnium_insomnia_plane.mirror_furniture.crack",
+    "sounds": [
+      "somnium_insomnia_plane:entity/mirror_furniture/crack"
+    ]
+  },
+  "entity.the_double.wake": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.wake",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/wake"
+    ]
+  },
+  "entity.the_double.furnish": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.furnish",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/furnish"
+    ]
+  },
+  "entity.the_double.stumble": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.stumble",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/stumble"
+    ]
+  },
+  "entity.the_double.hint": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.hint",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/hint"
+    ]
+  },
+  "entity.the_double.break": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.break",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/break"
+    ]
+  },
+  "entity.the_double.return": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.return",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/return"
+    ]
+  },
+  "entity.the_double.swap_warning": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.swap_warning",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/swap_warning"
+    ]
+  },
+  "entity.the_double.swap": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.swap",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/swap"
+    ]
+  },
+  "entity.the_double.reach": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.reach",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/reach"
+    ]
+  },
+  "entity.the_double.grab": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.grab",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/grab"
+    ]
+  },
+  "entity.the_double.crack": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.crack",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/crack"
+    ]
+  },
+  "entity.the_double.shards": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.shards",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/shards"
+    ]
+  },
+  "entity.the_double.ready": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.ready",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/ready"
+    ]
+  },
+  "entity.the_double.charge": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.charge",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/charge"
+    ]
+  },
+  "entity.the_double.guard": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.guard",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/guard"
+    ]
+  },
+  "entity.the_double.parry": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.parry",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/parry1",
+      "somnium_insomnia_plane:entity/the_double/parry2"
+    ]
+  },
+  "entity.the_double.draw": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.draw",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/draw"
+    ]
+  },
+  "entity.the_double.shoot": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.shoot",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/shoot1",
+      "somnium_insomnia_plane:entity/the_double/shoot2"
+    ]
+  },
+  "entity.the_double.sink": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.sink",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/sink"
+    ]
+  },
+  "entity.the_double.emerge": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.emerge",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/emerge"
+    ]
+  },
+  "entity.the_double.hurt": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.hurt",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/hurt1",
+      "somnium_insomnia_plane:entity/the_double/hurt2"
+    ]
+  },
+  "entity.the_double.open": {
+    "subtitle": "subtitles.somnium_insomnia_plane.the_double.open",
+    "sounds": [
+      "somnium_insomnia_plane:entity/the_double/open"
+    ]
+  },
+  "music.the_double": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/the_double",
+        "stream": true
+      }
+    ]
+  },
+  "block.plush.double": {
+    "subtitle": "subtitles.somnium_insomnia_plane.plush.double",
+    "sounds": [
+      "somnium_insomnia_plane:block/plush/double"
+    ]
+  },
+  "item.pocket_mirror.use": {
+    "subtitle": "subtitles.somnium_insomnia_plane.pocket_mirror.use",
+    "sounds": [
+      "somnium_insomnia_plane:item/pocket_mirror/use"
+    ]
+  },
+  "music.mirror_house": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/mirror_house",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.vigil": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:records/vigil",
+        "stream": true
+      }
+    ]
+  },
+  "music.awakened_weaver": {
+    "sounds": [
+      {
+        "name": "somnium_insomnia_plane:music/awakened_weaver",
+        "stream": true
+      }
+    ]
+  }
+}

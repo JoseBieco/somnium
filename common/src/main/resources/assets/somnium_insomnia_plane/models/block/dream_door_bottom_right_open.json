@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right_open",
+  "textures": {
+    "bottom": "somnium_insomnia_plane:block/dream_door_bottom",
+    "top": "somnium_insomnia_plane:block/dream_door_top"
+  }
+}

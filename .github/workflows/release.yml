@@ -79,4 +79,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" fabric/build/libs/somnium-fabric-*-"${TAG#v}".jar neoforge/build/libs/somnium-neoforge-*-"${TAG#v}".jar forge/build/libs/somnium-forge-*-"${TAG#v}".jar --clobber
+        run: gh release upload "$TAG" fabric/build/libs/somnium_insomnia_plane-fabric-*-"${TAG#v}".jar neoforge/build/libs/somnium_insomnia_plane-neoforge-*-"${TAG#v}".jar forge/build/libs/somnium_insomnia_plane-forge-*-"${TAG#v}".jar --clobber

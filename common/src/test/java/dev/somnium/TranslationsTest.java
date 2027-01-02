@@ -23,13 +23,13 @@ class TranslationsTest {
     private static final Pattern IN_CODE = Pattern.compile("translatable\\(\"([^\"]*somnium[^\"]*)\"[,)]"), IN_JSON = Pattern.compile("\"translate\"\\s*:\\s*\"([^\"]*somnium[^\"]*)\"");
     /** A dica precisa caber na tela pequena. */
     private static final int LONGEST_LINE = 56;
-    private static final Map<String, Integer> DESCRIBED = Map.ofEntries(Map.entry("item.somnium.return_pendulum", 2), Map.entry("item.somnium.dream_hourglass", 2), Map.entry("item.somnium.spectral_hand_bell", 2),
-        Map.entry("item.somnium.cloud_mantle", 1), Map.entry("item.somnium.twilight_wings", 2), Map.entry("item.somnium.astral_clock", 2), Map.entry("item.somnium.wakefulness_sword", 2), Map.entry("item.somnium.wakefulness_pickaxe", 1), Map.entry("item.somnium.wakefulness_axe", 1), Map.entry("item.somnium.wakefulness_shovel", 1), Map.entry("item.somnium.wakefulness_spear", 1),
-        Map.entry("item.somnium.wakefulness_helmet", 2), Map.entry("item.somnium.wakefulness_chestplate", 1), Map.entry("item.somnium.wakefulness_leggings", 2), Map.entry("item.somnium.wakefulness_boots", 2), Map.entry("block.somnium.dream_catcher", 1));
+    private static final Map<String, Integer> DESCRIBED = Map.ofEntries(Map.entry("item.somnium_insomnia_plane.return_pendulum", 2), Map.entry("item.somnium_insomnia_plane.dream_hourglass", 2), Map.entry("item.somnium_insomnia_plane.spectral_hand_bell", 2),
+        Map.entry("item.somnium_insomnia_plane.cloud_mantle", 1), Map.entry("item.somnium_insomnia_plane.twilight_wings", 2), Map.entry("item.somnium_insomnia_plane.astral_clock", 2), Map.entry("item.somnium_insomnia_plane.wakefulness_sword", 2), Map.entry("item.somnium_insomnia_plane.wakefulness_pickaxe", 1), Map.entry("item.somnium_insomnia_plane.wakefulness_axe", 1), Map.entry("item.somnium_insomnia_plane.wakefulness_shovel", 1), Map.entry("item.somnium_insomnia_plane.wakefulness_spear", 1),
+        Map.entry("item.somnium_insomnia_plane.wakefulness_helmet", 2), Map.entry("item.somnium_insomnia_plane.wakefulness_chestplate", 1), Map.entry("item.somnium_insomnia_plane.wakefulness_leggings", 2), Map.entry("item.somnium_insomnia_plane.wakefulness_boots", 2), Map.entry("block.somnium_insomnia_plane.dream_catcher", 1));
 
     private static Map<String, String> language(String code) throws IOException {
         var texts = new TreeMap<String, String>();
-        for (String line : Files.readAllLines(RESOURCES.resolve("assets/somnium/lang/" + code + ".json"))) {
+        for (String line : Files.readAllLines(RESOURCES.resolve("assets/somnium_insomnia_plane/lang/" + code + ".json"))) {
             var entry = ENTRY.matcher(line);
             if (entry.matches()) assertEquals(null, texts.put(entry.group(1), entry.group(2)), "repetida em " + code + ": " + entry.group(1));
         }
@@ -55,11 +55,11 @@ class TranslationsTest {
         var used = new TreeSet<String>();
         find(CODE, IN_CODE, used);
         find(RESOURCES.resolve("data"), IN_JSON, used);
-        for (String ore : List.of("lunarite", "umbrite")) for (String piece : List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots")) used.add("item.somnium." + ore + "_" + piece + ".desc.1");
-        for (String ore : List.of("lunarite", "umbrite")) used.add("item.somnium." + ore + "_axe.desc.2");
-        for (String boss : List.of("music_box", "waker", "sandman")) for (String message : List.of("resting", "peaceful", "reward")) used.add("somnium." + boss + "." + message); // as que o BossHost monta
+        for (String ore : List.of("lunarite", "umbrite")) for (String piece : List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots")) used.add("item.somnium_insomnia_plane." + ore + "_" + piece + ".desc.1");
+        for (String ore : List.of("lunarite", "umbrite")) used.add("item.somnium_insomnia_plane." + ore + "_axe.desc.2");
+        for (String boss : List.of("music_box", "waker", "sandman")) for (String message : List.of("resting", "peaceful", "reward")) used.add("somnium_insomnia_plane." + boss + "." + message); // as que o BossHost monta
         DESCRIBED.forEach((item, lines) -> { for (int i = 1; i <= lines; i++) used.add(item + ".desc." + i); });
-        for (String track : List.of("dream", "nightmare", "boss")) used.add("somnium.music." + track); // o jogo mostra em "tocando agora"
+        for (String track : List.of("dream", "nightmare", "boss")) used.add("somnium_insomnia_plane.music." + track); // o jogo mostra em "tocando agora"
         assertTrue(used.size() > 40, "achou só " + used);
         for (String code : List.of("pt_br", "en_us")) {
             var missing = new TreeSet<>(used);

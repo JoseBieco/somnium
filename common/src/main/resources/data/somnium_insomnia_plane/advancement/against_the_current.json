@@ -1,0 +1,50 @@
+{
+  "parent": "somnium_insomnia_plane:first_lunarite",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:lunarite_chestplate"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.against_the_current.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.against_the_current.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "head": {
+                "items": "somnium_insomnia_plane:lunarite_helmet"
+              },
+              "chest": {
+                "items": "somnium_insomnia_plane:lunarite_chestplate"
+              },
+              "legs": {
+                "items": "somnium_insomnia_plane:lunarite_leggings"
+              },
+              "feet": {
+                "items": "somnium_insomnia_plane:lunarite_boots"
+              }
+            },
+            "minecraft:location": {
+              "biomes": "#somnium_insomnia_plane:nightmare"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ]
+}

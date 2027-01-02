@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Forge-68.0.2%2B-251F3A?style=for-the-badge&labelColor=181426&color=96BEF0" alt="Forge 68.0.2 or newer" />
   <img src="https://img.shields.io/badge/Requires-GeckoLib%205.6%2B-251F3A?style=for-the-badge&labelColor=181426&color=965AD2" alt="Requires GeckoLib 5.6+ (and Fabric API on Fabric)" />
   <img src="https://img.shields.io/badge/Side-Client%20%26%20Server-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="Client and Server" />
-  <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20PT--BR-251F3A?style=for-the-badge&labelColor=181426&color=564880" alt="English and Brazilian Portuguese" />
+  <img src="https://img.shields.io/static/v1?label=Languages&message=EN%20%26%20PT-BR&color=564880&labelColor=181426&style=for-the-badge" alt="English and Brazilian Portuguese" />
   <img src="https://img.shields.io/badge/License-MIT-251F3A?style=for-the-badge&labelColor=181426&color=F0C46E" alt="MIT License" />
 </p>
 
@@ -346,7 +346,7 @@ Diamond-level gear with specialized powers for the Plane, forged at a Smithing T
 
 <div align="center">
   <img src="docs/readme/recipe-astral-clock.png" alt="Astral Clock recipe" width="460" /><br />
-  <strong>Astral Clock</strong> — Swaps day and night for 5 XP levels, or clears weather while sneaking for 3 levels (<code>60s cooldown</code>). Toggleable via <code>somnium:astral_clock</code> gamerule.
+  <strong>Astral Clock</strong> — Swaps day and night for 5 XP levels, or clears weather while sneaking for 3 levels (<code>60s cooldown</code>). Toggleable via <code>somnium_insomnia_plane:astral_clock</code> gamerule.
 </div>
 
 <div align="center">

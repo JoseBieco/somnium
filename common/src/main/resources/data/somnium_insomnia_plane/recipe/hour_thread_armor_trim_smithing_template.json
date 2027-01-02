@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:diamond",
+    "C": "somnium_insomnia_plane:insomnia_stone",
+    "S": "somnium_insomnia_plane:hour_thread_armor_trim_smithing_template"
+  },
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "somnium_insomnia_plane:hour_thread_armor_trim_smithing_template"
+  }
+}

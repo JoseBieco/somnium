@@ -1,0 +1,25 @@
+{
+  "parent": "somnium_insomnia_plane:sweet_dreams",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:sand_pouch"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.clear_sight.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.clear_sight.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "somnium_insomnia_plane:clear_sight"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

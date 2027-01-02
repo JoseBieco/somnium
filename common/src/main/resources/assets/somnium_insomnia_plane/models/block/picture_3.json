@@ -1,0 +1,7 @@
+{
+  "parent": "somnium_insomnia_plane:block/picture_frame",
+  "textures": {
+    "0": "somnium_insomnia_plane:block/picture_3",
+    "particle": "somnium_insomnia_plane:block/picture_3"
+  }
+}

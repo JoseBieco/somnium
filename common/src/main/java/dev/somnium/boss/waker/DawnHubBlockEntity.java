@@ -50,7 +50,7 @@ public class DawnHubBlockEntity extends BossHost {
     private final Map<UUID, Integer> marks = new HashMap<>();
     private final Set<UUID> explained = new HashSet<>();
 
-    public DawnHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.DAWN_HUB_ENTITY, pos, blockState, "waker", "somnium.waker"); }
+    public DawnHubBlockEntity(BlockPos pos, BlockState blockState) { super(SomniumBlocks.DAWN_HUB_ENTITY, pos, blockState, "waker", "somnium_insomnia_plane.waker"); }
 
     public @Nullable Waker boss() { return boss; }
 
@@ -81,7 +81,7 @@ public class DawnHubBlockEntity extends BossHost {
         if (since >= LATEST) level.playSound(null, worldPosition, SomniumSounds.of("entity.waker.mute"), SoundSource.HOSTILE, 1.5F, 1.2F);
         if (since >= LATEST) {
             poked = level.getGameTime();
-            player.sendOverlayMessage(Component.translatable("somnium.waker.sure"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.sure"));
             return;
         }
         poked = level.getGameTime() - LATEST;
@@ -92,14 +92,14 @@ public class DawnHubBlockEntity extends BossHost {
     }
 
     /** O primeiro Toque que cada um ouve na luta diz o que fazer. */
-    void explainRing(ServerLevel level) { for (ServerPlayer player : hearers(level)) if (explained.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium.waker.both_bells")); }
+    void explainRing(ServerLevel level) { for (ServerPlayer player : hearers(level)) if (explained.add(player.getUUID())) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.both_bells")); }
 
     /** Ninguém calou o Toque: cada olho abre um pouco, e no terceiro a pessoa acorda. */
     void mark(ServerLevel level) {
         for (ServerPlayer player : hearers(level)) {
             int heard = marks.merge(player.getUUID(), 1, Integer::sum);
             if (heard < WakerRules.MARKS) {
-                player.sendOverlayMessage(Component.translatable("somnium.waker.mark", heard, WakerRules.MARKS));
+                player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.mark", heard, WakerRules.MARKS));
                 continue;
             }
             marks.remove(player.getUUID());
@@ -107,12 +107,12 @@ public class DawnHubBlockEntity extends BossHost {
             SomniumTriggers.WOKEN.trigger(player);
             SomniumSavedData.get(level.getServer()).setWakeBed(player.getUUID(), TowerLayout.at(worldPosition, facing(), TowerLayout.BED));
             DreamTransitions.leave(player);
-            player.sendOverlayMessage(Component.translatable("somnium.waker.woken"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.woken"));
         }
     }
 
     void onDefeated(ServerLevel level) {
-        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium.waker.defeated"));
+        for (ServerPlayer player : players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.waker.defeated"));
         level.playSound(null, worldPosition, SomniumSounds.of("entity.waker.yawn"), SoundSource.HOSTILE, 2, 0.8F);
         ExperienceOrb.award(level, center().add(0, 1, 0), win(level) ? FIRST_EXPERIENCE : NEXT_EXPERIENCE);
         reset(State.RESTING);

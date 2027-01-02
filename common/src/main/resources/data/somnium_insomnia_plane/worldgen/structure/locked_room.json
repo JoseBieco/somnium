@@ -1,0 +1,18 @@
+{
+  "type": "somnium_insomnia_plane:island_template",
+  "biomes": "somnium_insomnia_plane:paralysis_forest",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": []
+    }
+  },
+  "step": "top_layer_modification",
+  "layers": [
+    [
+      "somnium_insomnia_plane:locked_room"
+    ]
+  ],
+  "footprint": 13,
+  "sink": 1
+}

@@ -8,7 +8,7 @@ import sys
 
 from PIL import Image
 
-ASSETS = 'common/src/main/resources/assets/somnium/'
+ASSETS = 'common/src/main/resources/assets/somnium_insomnia_plane/'
 STEP = .1
 # nome: (peças sempre acesas, peças acesas só na textura <nome>_lit)
 GLOW = {'patched_bear': (None, None), 'bogeyman': ('button_(big|small)$', 'button_(big|small)$|stitch_|_seam_'), 'giant_wardrobe': ('eye_glow', None), 'giant_bed_skirt': ('eye_glow', None), 'shadow_hand': ('^claw_', None), 'giant_toy_chest': ('eye_glow', None), 'grabbing_arm': ('^claw_', None)}

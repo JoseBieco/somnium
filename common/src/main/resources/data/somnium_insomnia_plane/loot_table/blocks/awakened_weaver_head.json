@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "somnium_insomnia_plane:awakened_weaver_head"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "somnium_insomnia_plane:blocks/awakened_weaver_head"
+}

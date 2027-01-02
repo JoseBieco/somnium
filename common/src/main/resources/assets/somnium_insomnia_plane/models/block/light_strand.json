@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross_emissive",
+  "textures": {
+    "cross": "somnium_insomnia_plane:block/light_strand",
+    "cross_emissive": "somnium_insomnia_plane:block/light_strand"
+  }
+}

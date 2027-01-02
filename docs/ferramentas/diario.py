@@ -8,7 +8,7 @@ import json, math, os, random, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = 'common/src/main/resources/'
-ASSETS, DATA = ROOT + 'assets/somnium/', ROOT + 'data/somnium/'
+ASSETS, DATA = ROOT + 'assets/somnium_insomnia_plane/', ROOT + 'data/somnium_insomnia_plane/'
 GUI = ASSETS + 'textures/gui/journal/'
 W, H = 320, 240
 COVER, EDGE, PAGE, LINE = (86, 64, 120), (56, 40, 84), (240, 228, 206), (218, 203, 182)
@@ -165,18 +165,18 @@ def write(path, data):
 
 def data():
     for name in ('dream_journal', 'loose_page'):
-        write(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'somnium:item/{name}'}})
-        write(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'somnium:item/{name}'}})
+        write(ASSETS + f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'somnium_insomnia_plane:item/{name}'}})
+        write(ASSETS + f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'somnium_insomnia_plane:item/{name}'}})
     for number, chest in enumerate(LOOSE, 1):
         def page(loot):
-            loot['pools'] = [p for p in loot['pools'] if p['entries'][0].get('name') != 'somnium:loose_page']
-            loot['pools'].append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:loose_page', 'modifier': [{'type': 'minecraft:set_components', 'components': {'somnium:loose_page': number}}]}]})
+            loot['pools'] = [p for p in loot['pools'] if p['entries'][0].get('name') != 'somnium_insomnia_plane:loose_page']
+            loot['pools'].append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium_insomnia_plane:loose_page', 'modifier': [{'type': 'minecraft:set_components', 'components': {'somnium_insomnia_plane:loose_page': number}}]}]})
         edit(DATA + f'loot_table/chests/{chest}.json', page)
-    write(DATA + 'recipe/dream_journal.json', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': ['minecraft:book', 'somnium:spectral_lavender', 'somnium:slumber_feather'], 'result': {'id': 'somnium:dream_journal'}})
+    write(DATA + 'recipe/dream_journal.json', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': ['minecraft:book', 'somnium_insomnia_plane:spectral_lavender', 'somnium_insomnia_plane:slumber_feather'], 'result': {'id': 'somnium_insomnia_plane:dream_journal'}})
     with open(DATA + 'advancement/recipes/owl_plush.json', encoding='utf8') as f: write(DATA + 'advancement/recipes/dream_journal.json', json.loads(f.read().replace('owl_plush', 'dream_journal')))
     def bed(loot):
-        loot['pools'] = [p for p in loot['pools'] if p['entries'][0]['name'] != 'somnium:dream_journal']
-        loot['pools'].append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium:dream_journal'}], 'condition': {'type': 'minecraft:random_chance', 'chance': 0.35}})
+        loot['pools'] = [p for p in loot['pools'] if p['entries'][0]['name'] != 'somnium_insomnia_plane:dream_journal']
+        loot['pools'].append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'somnium_insomnia_plane:dream_journal'}], 'condition': {'type': 'minecraft:random_chance', 'chance': 0.35}})
     edit(DATA + 'loot_table/chests/forgotten_bed.json', bed)
 
 
@@ -184,7 +184,7 @@ def words():
     with open('docs/ferramentas/diario_textos.json', encoding='utf8') as f: texts = json.load(f)
     for i, lang in enumerate(('pt_br', 'en_us')):
         def change(data):
-            for key in [k for k in data if k.startswith('journal.somnium.')]: del data[key]
+            for key in [k for k in data if k.startswith('journal.somnium_insomnia_plane.')]: del data[key]
             for key, pair in texts.items(): data[key] = pair[i]
         edit(ASSETS + f'lang/{lang}.json', change)
 

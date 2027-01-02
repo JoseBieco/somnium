@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "somnium_insomnia_plane:block/pale_fingers"
+  }
+}

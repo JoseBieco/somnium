@@ -1,0 +1,31 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:raw_lunarite"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.first_lunarite.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.first_lunarite.description"
+    }
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "somnium_insomnia_plane:raw_lunarite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

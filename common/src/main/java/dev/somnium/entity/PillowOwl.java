@@ -171,7 +171,7 @@ public class PillowOwl extends ShoulderRidingEntity implements GeoEntity {
         setOrderedToSit(!isOrderedToSit());
         jumping = false;
         navigation.stop();
-        player.sendOverlayMessage(Component.translatable(isOrderedToSit() ? "somnium.pillow_owl.stays" : "somnium.pillow_owl.follows"));
+        player.sendOverlayMessage(Component.translatable(isOrderedToSit() ? "somnium_insomnia_plane.pillow_owl.stays" : "somnium_insomnia_plane.pillow_owl.follows"));
         return InteractionResult.SUCCESS_SERVER;
     }
 

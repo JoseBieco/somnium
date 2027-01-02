@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass",
+    "D": "minecraft:light_blue_dye",
+    "B": "somnium_insomnia_plane:brass_block"
+  },
+  "pattern": [
+    "GDG",
+    "GBG",
+    "GGG"
+  ],
+  "result": {
+    "count": 7,
+    "id": "somnium_insomnia_plane:still_glass_moon"
+  }
+}

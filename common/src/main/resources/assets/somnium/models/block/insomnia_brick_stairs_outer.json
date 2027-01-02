@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "somnium:block/insomnia_bricks",
-    "side": "somnium:block/insomnia_bricks",
-    "top": "somnium:block/insomnia_bricks"
-  }
-}

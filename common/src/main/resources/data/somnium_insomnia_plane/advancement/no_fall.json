@@ -1,0 +1,24 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:dense_cloud"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.no_fall.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.no_fall.description"
+    }
+  },
+  "criteria": {
+    "landed": {
+      "trigger": "somnium_insomnia_plane:cloud_landing"
+    }
+  },
+  "requirements": [
+    [
+      "landed"
+    ]
+  ]
+}

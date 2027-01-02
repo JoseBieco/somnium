@@ -63,6 +63,6 @@
         }
       }
     },
-    "somnium:insomnia_plane": "@insomnia_plane@"
+    "somnium_insomnia_plane:insomnia_plane": "@insomnia_plane@"
   }
 }

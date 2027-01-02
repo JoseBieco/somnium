@@ -42,7 +42,7 @@ fabricApi {
 
 // O servidor de GameTest ignora dimensões de datapack: o preset de teste recebe a definição real da dimensão.
 tasks.named('processGametestResources') {
-    def dimension = project(':common').file('src/main/resources/data/somnium/dimension/insomnia_plane.json')
+    def dimension = project(':common').file('src/main/resources/data/somnium_insomnia_plane/dimension/insomnia_plane.json')
     inputs.file(dimension)
     filesMatching('**/flat_all_dimensions.json') {
         filter { it.replace('"@insomnia_plane@"', dimension.text) }

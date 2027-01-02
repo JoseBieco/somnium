@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "somnium_insomnia_plane:block/paralysis_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": [
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log",
+        "weight": 24
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_open",
+        "weight": 1
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_open",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_open",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_open",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_shut",
+        "weight": 1
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_shut",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_shut",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "somnium_insomnia_plane:block/paralysis_log_shut",
+        "weight": 1,
+        "y": 270
+      }
+    ],
+    "axis=z": {
+      "model": "somnium_insomnia_plane:block/paralysis_log_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:wakefulness_helmet",
-    "somnium:lunarite_helmet",
-    "somnium:umbrite_helmet"
+    "somnium_insomnia_plane:wakefulness_helmet",
+    "somnium_insomnia_plane:lunarite_helmet",
+    "somnium_insomnia_plane:umbrite_helmet"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "somnium_insomnia_plane:block/dream_grass_block"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/dream_grass_block",
+        "y": 90
+      },
+      {
+        "model": "somnium_insomnia_plane:block/dream_grass_block",
+        "y": 180
+      },
+      {
+        "model": "somnium_insomnia_plane:block/dream_grass_block",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "minecraft:block/grass_block_snow"
+    }
+  }
+}

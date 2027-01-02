@@ -66,7 +66,7 @@ public final class OreGear {
         boots = SomniumItems.item(registrar, name + "_boots", Item::new, described("boots", 2).humanoidArmor(armor, ArmorType.BOOTS));
     }
 
-    private Item.Properties described(String piece, int lines) { return SomniumItems.described(new Item.Properties(), "item.somnium." + name + "_" + piece, lines); }
+    private Item.Properties described(String piece, int lines) { return SomniumItems.described(new Item.Properties(), "item.somnium_insomnia_plane." + name + "_" + piece, lines); }
 
     public List<Item> tools() { return List.of(sword, pickaxe, axe, shovel, hoe, spear); }
 

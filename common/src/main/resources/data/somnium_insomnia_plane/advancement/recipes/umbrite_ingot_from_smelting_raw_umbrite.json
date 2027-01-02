@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_umbrite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "somnium_insomnia_plane:raw_umbrite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "somnium_insomnia_plane:umbrite_ingot_from_smelting_raw_umbrite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_umbrite",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "somnium_insomnia_plane:umbrite_ingot_from_smelting_raw_umbrite"
+    ]
+  }
+}

@@ -66,7 +66,7 @@ public final class BackTurn implements Borrowed {
         if (over || gears.stream().filter(BorrowedPiece::isBroken).count() < WatchmakerRules.GEARS_TO_JAM) return;
         stop(boss, level);
         boss.playSound(SomniumSounds.of("entity.watchmaker.jam"), 4, 1);
-        for (ServerPlayer player : boss.inside()) player.sendOverlayMessage(Component.translatable("somnium.watchmaker.jammed"));
+        for (ServerPlayer player : boss.inside()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.watchmaker.jammed"));
         boss.open(WatchmakerRules.JAM_TICKS, WeaverArena.above(boss.center(), 1), false);
     }
 

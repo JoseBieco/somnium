@@ -41,7 +41,7 @@ public class SandPailBlock extends HorizontalDirectionalBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer owner) {
             BlockPos hub = pos.relative(state.getValue(FACING), CourtLayout.PAIL);
-            if (!(server.getBlockEntity(hub) instanceof SandHubBlockEntity court && court.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium.sandman.nothing"));
+            if (!(server.getBlockEntity(hub) instanceof SandHubBlockEntity court && court.claim(owner))) owner.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.sandman.nothing"));
         }
         return InteractionResult.SUCCESS;
     }

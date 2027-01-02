@@ -1,0 +1,66 @@
+{
+  "placement": {
+    "type": "somnium_insomnia_plane:radial_spread",
+    "avoid": [
+      {
+        "other_set": "somnium_insomnia_plane:forgotten_observatory",
+        "chunk_count": 6
+      },
+      {
+        "other_set": "somnium_insomnia_plane:broken_dial",
+        "chunk_count": 7
+      },
+      {
+        "other_set": "somnium_insomnia_plane:paralysis_crypt",
+        "chunk_count": 7
+      },
+      {
+        "other_set": "somnium_insomnia_plane:inverted_pendulum_tower",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "somnium_insomnia_plane:allay_gazebo",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "somnium_insomnia_plane:hanging_windmill",
+        "chunk_count": 5
+      },
+      {
+        "other_set": "somnium_insomnia_plane:wardrobe_manor",
+        "chunk_count": 8
+      },
+      {
+        "other_set": "somnium_insomnia_plane:dawn_tower",
+        "chunk_count": 8
+      },
+      {
+        "other_set": "somnium_insomnia_plane:false_clearing",
+        "chunk_count": 8
+      },
+      {
+        "other_set": "somnium_insomnia_plane:sand_castle",
+        "chunk_count": 8
+      },
+      {
+        "other_set": "somnium_insomnia_plane:still_cathedral",
+        "chunk_count": 8
+      }
+    ],
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "min_radius": 600,
+    "salt": 1864219,
+    "separation": 8,
+    "spacing": 10
+  },
+  "structures": [
+    {
+      "structure": "somnium_insomnia_plane:mirror_house",
+      "weight": 1
+    }
+  ]
+}

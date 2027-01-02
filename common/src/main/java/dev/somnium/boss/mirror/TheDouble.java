@@ -149,9 +149,12 @@ public class TheDouble extends ArenaBoss {
 
     private List<ServerPlayer> inside() { return hub == null ? List.of() : hub.fighters(); }
 
-    /** Só persegue quem está na sala. */
+    /** Só persegue quem está na sala, e antes de todos quem está do mesmo lado do vidro que ele. */
     @Override
-    public @Nullable ServerPlayer target() { return inside().stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null); }
+    public @Nullable ServerPlayer target() {
+        int side = layout().side(position());
+        return inside().stream().min(Comparator.<ServerPlayer, Boolean>comparing(player -> layout().side(player.position()) != side).thenComparingDouble(this::distanceToSqr)).orElse(null);
+    }
 
     /** O ponto do piso mais próximo deste, do lado em que ele está. */
     public Vec3 onSide(Vec3 spot) { return layout().clamp(spot, layout().side(position())); }
@@ -308,7 +311,7 @@ public class TheDouble extends ArenaBoss {
         show(Act.REFLECT);
         furnished = -layout().side(reflected.position());
         furnish(level);
-        if (!explained) for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium.double.explain"));
+        if (!explained) for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.double.explain"));
         explained = true;
     }
 
@@ -352,12 +355,12 @@ public class TheDouble extends ArenaBoss {
                 shatter(level);
                 return;
             }
-            for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium.double.once"));
+            for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.double.once"));
         }
         if (phaseTick >= DoubleRules.hint(breaks) && furniture.stream().noneMatch(piece -> piece.isStanding() && piece.isLit())) furniture.stream().filter(Furniture::isStanding).min(Comparator.comparingDouble(this::distanceToSqr)).ifPresent(piece -> {
             piece.light();
             playSound(SomniumSounds.of("entity.the_double.hint"), 1.5F, 1);
-            for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium.double.hint"));
+            for (ServerPlayer player : hub.players()) player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.double.hint"));
         });
         if (attack != null) {
             continueAttack(level);
@@ -424,7 +427,7 @@ public class TheDouble extends ArenaBoss {
         bumps = 0;
         show(Act.LEAD);
         furniture.forEach(piece -> piece.loosen(true));
-        reflected.sendOverlayMessage(Component.translatable("somnium.double.lead"));
+        reflected.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.double.lead"));
     }
 
     /** O outro lado não tem porta: ninguém fica lá quando a luta acaba ou recomeça. */

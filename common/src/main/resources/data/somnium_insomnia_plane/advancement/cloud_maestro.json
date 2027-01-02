@@ -1,0 +1,24 @@
+{
+  "parent": "somnium_insomnia_plane:root",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:spectral_hand_bell"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.cloud_maestro.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.cloud_maestro.description"
+    }
+  },
+  "criteria": {
+    "updraft": {
+      "trigger": "somnium_insomnia_plane:bell_updraft"
+    }
+  },
+  "requirements": [
+    [
+      "updraft"
+    ]
+  ]
+}

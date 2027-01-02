@@ -450,4 +450,109 @@ public class DoubleGameTest {
             helper.succeed();
         });
     }
+
+    /** Em grupo, depois da Troca só um está com ele: é a esse que ele persegue, mesmo com um aliado mais perto, do outro lado do vidro. */
+    @GameTest(maxTicks = 160)
+    public void miraEmQuemEstaComEle(GameTestHelper helper) {
+        var arena = room(helper, 981);
+        var player = arena.player(helper, 0, 6);
+        var ally = arena.player(helper, 4, 11);
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            ally.setHealth(20);
+            wake(arena, player, now);
+            if (now == 22) boss(arena).lead(arena.level());
+            if (now == 25) standing(arena).hurtServer(arena.level(), arena.level().damageSources().playerAttack(player), 1);
+            if (now < 50 || now > 52) return;
+            var layout = boss(arena).layout();
+            if (now == 50) player.setPos(layout.at(layout.along(boss(arena).position()) > 0 ? -9 : 9, -10));
+            ally.setPos(layout.at(layout.along(boss(arena).position()), 1));
+            if (now != 52) return;
+            String got = boss(arena).isDueling() + " " + layout.side(player.position()) + " " + layout.side(ally.position()) + " " + (boss(arena).distanceTo(ally) < boss(arena).distanceTo(player)) + " " + (boss(arena).target() == player);
+            close(arena, player, ally);
+            helper.assertTrue(got.equals("true -1 1 true true"), got);
+            helper.succeed();
+        });
+    }
+
+    /** Só quem ele reflete muda de lado, e a flecha de um aliado, pela moldura, derruba o móvel que o faz tropeçar. */
+    @GameTest(maxTicks = 160)
+    public void oAliadoAjudaNaTroca(GameTestHelper helper) {
+        var arena = room(helper, 982);
+        var player = arena.player(helper, 0, 6);
+        var ally = arena.player(helper, 4, 11);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            player.setHealth(20);
+            ally.setHealth(20);
+            wake(arena, player, now);
+            if (now == 22) boss(arena).lead(arena.level());
+            if (now == 25) {
+                var layout = boss(arena).layout();
+                log.append(layout.side(player.position())).append(' ').append(layout.side(ally.position())).append(' ');
+                Vec3 piece = standing(arena).getBoundingBox().getCenter(), from = new Vec3(piece.x, piece.y, layout.at(0, 1).z);
+                var arrow = new net.minecraft.world.entity.projectile.arrow.Arrow(arena.level(), ally, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), null);
+                arrow.setPos(from);
+                arrow.setNoGravity(true);
+                arrow.setDeltaMovement(piece.subtract(from).normalize().scale(1.5));
+                arena.level().addFreshEntity(arrow);
+            }
+            if (now != 38) return;
+            log.append(boss(arena).act());
+            close(arena, player, ally);
+            helper.assertTrue(log.toString().equals("-1 1 CROSS"), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** Se quem ele reflete morre, no reflexo ou na Troca, ele passa a refletir outro, e a luta segue. */
+    @GameTest(maxTicks = 160)
+    public void refleteOutroSeUmMorre(GameTestHelper helper) {
+        var arena = room(helper, 983);
+        var first = arena.player(helper, 0, 4);
+        var second = arena.player(helper, 4, 7);
+        var third = arena.player(helper, -4, 10);
+        var log = new StringBuilder();
+        WeaverGameTest.ticks(helper, now -> {
+            wake(arena, first, now);
+            if (now == 22) {
+                log.append(boss(arena).reflected() == first).append(' ');
+                first.setHealth(0);
+            }
+            if (now == 25) {
+                log.append(boss(arena).reflected() == second).append(' ');
+                boss(arena).lead(arena.level());
+            }
+            if (now == 27) {
+                log.append(boss(arena).act()).append(' ');
+                second.setHealth(0);
+            }
+            if (now != 30) return;
+            log.append(boss(arena).reflected() == third).append(' ').append(boss(arena).act()).append(' ').append(hub(arena).state());
+            close(arena, first, second, third);
+            helper.assertTrue(log.toString().equals("true true LEAD true REFLECT FIGHTING"), log.toString());
+            helper.succeed();
+        });
+    }
+
+    /** A vida cresce com o grupo até o teto, e cada um dos três recebe a sua parte, uma vez só. */
+    @GameTest(maxTicks = 160)
+    public void vidaEPremioEmGrupo(GameTestHelper helper) {
+        var arena = room(helper, 984);
+        ServerPlayer[] players = {arena.player(helper, 0, 4), arena.player(helper, 4, 7), arena.player(helper, -4, 10)};
+        var log = new StringBuilder().append(dev.somnium.boss.mirror.DoubleRules.maxHealth(2)).append(' ');
+        WeaverGameTest.ticks(helper, now -> {
+            wake(arena, players[0], now);
+            if (now == 24) {
+                log.append(boss(arena).getMaxHealth());
+                boss(arena).setHealth(1);
+                hit(arena, players[1], 200);
+            }
+            if (now != 30) return;
+            for (ServerPlayer player : players) log.append(' ').append(hub(arena).claim(player)).append(' ').append(hub(arena).claim(player));
+            close(arena, players);
+            helper.assertTrue(log.toString().equals("900.0 1024.0 true false true false true false"), log.toString());
+            helper.succeed();
+        });
+    }
 }

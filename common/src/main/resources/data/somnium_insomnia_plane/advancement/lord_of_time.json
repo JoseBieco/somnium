@@ -1,0 +1,40 @@
+{
+  "parent": "somnium_insomnia_plane:insomnia_end",
+  "display": {
+    "icon": {
+      "id": "somnium_insomnia_plane:twilight_wings"
+    },
+    "title": {
+      "translate": "advancements.somnium_insomnia_plane.lord_of_time.title"
+    },
+    "description": {
+      "translate": "advancements.somnium_insomnia_plane.lord_of_time.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "clock": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "somnium_insomnia_plane:astral_clock"
+      }
+    },
+    "wings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "somnium_insomnia_plane:twilight_wings"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "clock"
+    ],
+    [
+      "wings"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

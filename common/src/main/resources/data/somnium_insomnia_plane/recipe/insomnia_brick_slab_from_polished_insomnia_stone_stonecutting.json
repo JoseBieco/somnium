@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "somnium_insomnia_plane:polished_insomnia_stone",
+  "result": {
+    "count": 2,
+    "id": "somnium_insomnia_plane:insomnia_brick_slab"
+  }
+}

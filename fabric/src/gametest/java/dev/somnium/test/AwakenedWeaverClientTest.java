@@ -43,7 +43,7 @@ public class AwakenedWeaverClientTest implements FabricClientGameTest {
                 p.teleportTo(p.level().getServer().getLevel(Somnium.INSOMNIA_PLANE), 8.5, 130, 8.5, Set.of(), 180, 0, true);
             });
             client.waitTicks(100);
-            world.getServer().runCommand("execute in somnium:insomnia_plane run place structure somnium:broken_dial 0 100 0");
+            world.getServer().runCommand("execute in somnium_insomnia_plane:insomnia_plane run place structure somnium_insomnia_plane:broken_dial 0 100 0");
             client.waitTicks(20);
             server(p -> {
                 for (BlockPos pos : BlockPos.betweenClosed(-40, 101, -40, 56, 101, 56)) if (p.level().getBlockState(pos).is(SomniumBlocks.WEAVER_ALTAR)) center = pos.below().immutable();

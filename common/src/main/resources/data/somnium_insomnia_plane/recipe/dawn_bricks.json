@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium_insomnia_plane:dream_stone",
+    "L": "somnium_insomnia_plane:spectral_lavender"
+  },
+  "pattern": [
+    "###",
+    "#L#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "somnium_insomnia_plane:dawn_bricks"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "somnium_insomnia_plane:umbrite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "somnium_insomnia_plane:umbrite"
+      }
+    ]
+  }
+}

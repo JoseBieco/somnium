@@ -1,11 +1,11 @@
 {
   "values": [
-    "somnium:nightmare_weaver",
-    "somnium:weaver_clone",
-    "somnium:bogeyman",
-    "somnium:waker",
-    "somnium:sandman",
-    "somnium:blind_watchmaker",
-    "somnium:the_double"
+    "somnium_insomnia_plane:nightmare_weaver",
+    "somnium_insomnia_plane:weaver_clone",
+    "somnium_insomnia_plane:bogeyman",
+    "somnium_insomnia_plane:waker",
+    "somnium_insomnia_plane:sandman",
+    "somnium_insomnia_plane:blind_watchmaker",
+    "somnium_insomnia_plane:the_double"
   ]
 }

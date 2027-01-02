@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "B": "somnium_insomnia_plane:brass_block",
+    "C": "minecraft:clock"
+  },
+  "pattern": [
+    "PBP",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:ticking_drawer"
+  }
+}

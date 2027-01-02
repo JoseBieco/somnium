@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "K": "minecraft:iron_chain",
+    "E": "somnium_insomnia_plane:spectral_gear",
+    "R": "minecraft:clock",
+    "A": "somnium_insomnia_plane:time_sand"
+  },
+  "pattern": [
+    "K K",
+    "ERE",
+    "A A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "somnium_insomnia_plane:return_pendulum"
+  }
+}

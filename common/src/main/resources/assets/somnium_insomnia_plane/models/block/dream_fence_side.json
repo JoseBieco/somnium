@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "somnium_insomnia_plane:block/dream_planks"
+  }
+}

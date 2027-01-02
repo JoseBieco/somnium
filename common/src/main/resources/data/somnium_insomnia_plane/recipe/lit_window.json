@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium_insomnia_plane:paralysis_planks",
+    "G": "minecraft:glass",
+    "T": "minecraft:torch"
+  },
+  "pattern": [
+    "#G#",
+    "GTG",
+    "#G#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "somnium_insomnia_plane:lit_window"
+  }
+}

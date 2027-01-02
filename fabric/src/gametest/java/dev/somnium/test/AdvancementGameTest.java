@@ -383,7 +383,7 @@ public class AdvancementGameTest {
         player.inventoryMenu.broadcastChanges();
         boolean common = has(player, "to_the_dial");
         ItemStack dial = new ItemStack(Items.FILLED_MAP);
-        dial.set(DataComponents.ITEM_NAME, Component.translatable("filled_map.somnium.broken_dial"));
+        dial.set(DataComponents.ITEM_NAME, Component.translatable("filled_map.somnium_insomnia_plane.broken_dial"));
         dial.set(DataComponents.CUSTOM_NAME, Component.literal("Meu mapa"));
         player.getInventory().setItem(1, dial);
         player.inventoryMenu.broadcastChanges();

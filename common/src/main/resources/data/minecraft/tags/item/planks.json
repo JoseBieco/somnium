@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:dream_planks",
-    "somnium:paralysis_planks",
-    "somnium:popsicle_planks"
+    "somnium_insomnia_plane:dream_planks",
+    "somnium_insomnia_plane:paralysis_planks",
+    "somnium_insomnia_plane:popsicle_planks"
   ]
 }

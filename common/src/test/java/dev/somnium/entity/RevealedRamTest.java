@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class RevealedRamTest {
     @Test
     void mouthStaysOpen() throws IOException {
-        var animations = JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/somnium/geckolib/animations/entity/sleepless_ram.animation.json"))).getAsJsonObject().getAsJsonObject("animations");
+        var animations = JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/somnium_insomnia_plane/geckolib/animations/entity/sleepless_ram.animation.json"))).getAsJsonObject().getAsJsonObject("animations");
         for (String name : new String[] {"idle_revealed", "walk_revealed"}) {
             assertTrue(animations.has(name) && animations.getAsJsonObject(name).get("loop").getAsBoolean(), name);
             var bones = animations.getAsJsonObject(name).getAsJsonObject("bones");

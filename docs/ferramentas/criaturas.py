@@ -10,7 +10,7 @@ from PIL import Image
 
 from faces import clashes, quads
 
-ASSETS = 'common/src/main/resources/assets/somnium/'
+ASSETS = 'common/src/main/resources/assets/somnium_insomnia_plane/'
 
 WOOL = [(188, 182, 214), (208, 203, 230), (226, 222, 242), (240, 238, 251), (252, 251, 255)]
 SKIN = [(120, 108, 150), (136, 123, 167), (152, 139, 183), (168, 156, 198)]

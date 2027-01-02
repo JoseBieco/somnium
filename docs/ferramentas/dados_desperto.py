@@ -11,22 +11,22 @@ from dados_castelo import entry, pool
 from dados_catedral import TURNS, turned
 from dados_despertador import edit
 
-DATA, s = 'common/src/main/resources/data/somnium/', 'somnium:'
-TEMPLATE, PAGE = 'hour_thread_armor_trim_smithing_template', 'journal.somnium.awakened_weaver.'
+DATA, s = 'common/src/main/resources/data/somnium_insomnia_plane/', 'somnium_insomnia_plane:'
+TEMPLATE, PAGE = 'hour_thread_armor_trim_smithing_template', 'journal.somnium_insomnia_plane.awakened_weaver.'
 JOURNAL = {
     PAGE + 'quote': ['"Ele abriu os olhos. Eram os nossos."', '"He opened his eyes. They were ours."'],
     PAGE + 'rule': ['Ele usa os pesadelos dos outros. Responda como respondeu a eles.', "He borrows the others' nightmares. Answer as you answered them."],
     PAGE + 'tip': ['Não tema a Volta: o Eco que ela deixa luta por você.', 'Do not fear the Turn: the Echo it leaves fights for you.'],
     PAGE + 'letter': ['"Devolvi as horas. Pode dormir."', '"I gave the hours back. You may sleep."'],
-    'journal.somnium.clue.6': ['O Tecelão só dormia. Vença os outros cinco e toque o altar agachado, com uma Ampulheta na mão.', 'The Weaver was only asleep. Defeat the other five, then touch the altar while sneaking, Hourglass in hand.']}
-TEXTS = {'block.somnium.awakened_weaver_head': ['Cabeça do Tecelão Desperto', "Awakened Weaver's Head"], 'item.somnium.music_disc_vigil': ['Disco Musical', 'Music Disc'], 'jukebox_song.somnium.vigil': ['Somnium - Vigília', 'Somnium - Vigil'],
-    'item.somnium.' + TEMPLATE: ['Molde Fio de Hora', 'Hour Thread Armor Trim'], 'trim_pattern.somnium.hour_thread': ['Enfeite Fio de Hora', 'Hour Thread Armor Trim'], 'entity.somnium.sleeping_statue': ['Estátua Adormecida', 'Sleeping Statue'],
-    'advancements.somnium.wide_awake.title': ['Bem Acordado', 'Wide Awake'], 'advancements.somnium.wide_awake.description': ['Vença o Tecelão Desperto, tendo vencido todos os outros', 'Defeat the Awakened Weaver, having beaten all the others'],
-    'somnium.weaver.end.1': ['Os fios se soltam, um por um. São horas, e cada uma procura o seu dono.', 'The threads come loose, one by one. They are hours, each looking for its owner.'],
-    'somnium.weaver.end.2': ['"Alguém me pediu mais tempo. Eu só não soube quando parar."', '"Someone asked me for more time. I just never knew when to stop."'],
-    'somnium.weaver.end.3': ['Numa oficina, longe daqui, um relógio volta a andar.', 'In a workshop, far from here, a clock starts to run again.'],
-    'somnium.weaver.end.4': ['Na Clareira, os cinco se deitaram. Desta vez, não é preciso acordar ninguém.', 'In the Clearing, the five have lain down. This time, no one needs waking.'],
-    'somnium.weaver.end.5': ['"Obrigado. Agora vá dormir."', '"Thank you. Now go to sleep."'], **JOURNAL}
+    'journal.somnium_insomnia_plane.clue.6': ['O Tecelão só dormia. Vença os outros cinco e toque o altar agachado, com uma Ampulheta na mão.', 'The Weaver was only asleep. Defeat the other five, then touch the altar while sneaking, Hourglass in hand.']}
+TEXTS = {'block.somnium_insomnia_plane.awakened_weaver_head': ['Cabeça do Tecelão Desperto', "Awakened Weaver's Head"], 'item.somnium_insomnia_plane.music_disc_vigil': ['Disco Musical', 'Music Disc'], 'jukebox_song.somnium_insomnia_plane.vigil': ['Somnium - Vigília', 'Somnium - Vigil'],
+    'item.somnium_insomnia_plane.' + TEMPLATE: ['Molde Fio de Hora', 'Hour Thread Armor Trim'], 'trim_pattern.somnium_insomnia_plane.hour_thread': ['Enfeite Fio de Hora', 'Hour Thread Armor Trim'], 'entity.somnium_insomnia_plane.sleeping_statue': ['Estátua Adormecida', 'Sleeping Statue'],
+    'advancements.somnium_insomnia_plane.wide_awake.title': ['Bem Acordado', 'Wide Awake'], 'advancements.somnium_insomnia_plane.wide_awake.description': ['Vença o Tecelão Desperto, tendo vencido todos os outros', 'Defeat the Awakened Weaver, having beaten all the others'],
+    'somnium_insomnia_plane.weaver.end.1': ['Os fios se soltam, um por um. São horas, e cada uma procura o seu dono.', 'The threads come loose, one by one. They are hours, each looking for its owner.'],
+    'somnium_insomnia_plane.weaver.end.2': ['"Alguém me pediu mais tempo. Eu só não soube quando parar."', '"Someone asked me for more time. I just never knew when to stop."'],
+    'somnium_insomnia_plane.weaver.end.3': ['Numa oficina, longe daqui, um relógio volta a andar.', 'In a workshop, far from here, a clock starts to run again.'],
+    'somnium_insomnia_plane.weaver.end.4': ['Na Clareira, os cinco se deitaram. Desta vez, não é preciso acordar ninguém.', 'In the Clearing, the five have lain down. This time, no one needs waking.'],
+    'somnium_insomnia_plane.weaver.end.5': ['"Obrigado. Agora vá dormir."', '"Thank you. Now go to sleep."'], **JOURNAL}
 
 
 def tables():
@@ -35,15 +35,15 @@ def tables():
     out(DATA + 'loot_table/gameplay/awakened_weaver_again.json', {'type': 'minecraft:empty', 'pools': [pool(template, .25), pool(head, .1)]})
     drop('awakened_weaver_head')
     add_tag('block/blocks_motion_no_leaves', 'awakened_weaver_head'); add_tag('item/enchantable/equippable', 'awakened_weaver_head')
-    text = lambda part: {'translate': f'advancements.somnium.wide_awake.{part}'}
-    out(DATA + 'advancement/wide_awake.json', {'parent': 'somnium:insomnia_end', 'display': {'icon': {'id': s + 'awakened_weaver_head'}, 'title': text('title'), 'description': text('description'), 'frame': 'challenge'}, 'criteria': {'done': {'trigger': 'somnium:awakened_defeated'}}, 'requirements': [['done']]})
+    text = lambda part: {'translate': f'advancements.somnium_insomnia_plane.wide_awake.{part}'}
+    out(DATA + 'advancement/wide_awake.json', {'parent': 'somnium_insomnia_plane:insomnia_end', 'display': {'icon': {'id': s + 'awakened_weaver_head'}, 'title': text('title'), 'description': text('description'), 'frame': 'challenge'}, 'criteria': {'done': {'trigger': 'somnium_insomnia_plane:awakened_defeated'}}, 'requirements': [['done']]})
 
 
 def disc():
-    out(DATA + 'jukebox_song/vigil.json', {'comparator_output': 14, 'description': {'translate': 'jukebox_song.somnium.vigil'}, 'length_in_seconds': 114.2, 'sound_event': 'somnium:music_disc.vigil'})
+    out(DATA + 'jukebox_song/vigil.json', {'comparator_output': 14, 'description': {'translate': 'jukebox_song.somnium_insomnia_plane.vigil'}, 'length_in_seconds': 114.2, 'sound_event': 'somnium_insomnia_plane:music_disc.vigil'})
     def change(data):
-        data['music_disc.vigil'] = {'sounds': [{'name': 'somnium:records/vigil', 'stream': True}]}
-        data['music.awakened_weaver'] = {'sounds': [{'name': 'somnium:music/awakened_weaver', 'stream': True}]}
+        data['music_disc.vigil'] = {'sounds': [{'name': 'somnium_insomnia_plane:records/vigil', 'stream': True}]}
+        data['music.awakened_weaver'] = {'sounds': [{'name': 'somnium_insomnia_plane:music/awakened_weaver', 'stream': True}]}
     edit(ASSETS + 'sounds.json', change)
     # O disco de sempre, com o vinil claro e o olho aberto em ouro.
     old = Image.open(ASSETS + 'textures/item/music_disc_insomnia.png').convert('RGBA')
@@ -99,7 +99,7 @@ def trim():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         sheet(legs).save(path)
         out(path + '.mcmeta', {'palette': {'base_palette': 'trim_base'}})
-    out(DATA + 'trim_pattern/hour_thread.json', {'asset_id': s + 'hour_thread', 'decal': False, 'description': {'translate': 'trim_pattern.somnium.hour_thread'}})
+    out(DATA + 'trim_pattern/hour_thread.json', {'asset_id': s + 'hour_thread', 'decal': False, 'description': {'translate': 'trim_pattern.somnium_insomnia_plane.hour_thread'}})
     out(DATA + 'recipe/hour_thread_armor_trim.json', {'type': 'minecraft:smithing_trim', 'addition': '#minecraft:trim_materials', 'base': '#minecraft:trimmable_armor', 'pattern': s + 'hour_thread', 'template': s + TEMPLATE})
     out(DATA + f'recipe/{TEMPLATE}.json', {'type': 'minecraft:crafting_shaped', 'key': {'#': 'minecraft:diamond', 'C': s + 'insomnia_stone', 'S': s + TEMPLATE}, 'pattern': ['#S#', '#C#', '###'], 'result': {'count': 2, 'id': s + TEMPLATE}})
     for name in (TEMPLATE, 'hour_thread_armor_trim'):

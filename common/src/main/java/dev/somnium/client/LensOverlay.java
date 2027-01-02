@@ -27,7 +27,7 @@ public final class LensOverlay {
 
     private static Component numbers(Minecraft mc, LivingEntity target) {
         // As cópias do Tecelão têm outra vida: com alguma por perto, a Lente não diz qual é o verdadeiro.
-        if (target instanceof NightmareWeaver) for (var entity : mc.level.entitiesForRendering()) if (entity instanceof WeaverClone) return Component.translatable("somnium.watchmaker_lens.unsure");
-        return Component.translatable("somnium.watchmaker_lens.numbers", Mth.ceil(target.getHealth()), Mth.ceil(target.getMaxHealth()), target.getArmorValue());
+        if (target instanceof NightmareWeaver) for (var entity : mc.level.entitiesForRendering()) if (entity instanceof WeaverClone) return Component.translatable("somnium_insomnia_plane.watchmaker_lens.unsure");
+        return Component.translatable("somnium_insomnia_plane.watchmaker_lens.numbers", Mth.ceil(target.getHealth()), Mth.ceil(target.getMaxHealth()), target.getArmorValue());
     }
 }

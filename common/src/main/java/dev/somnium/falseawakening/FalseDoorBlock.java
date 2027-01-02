@@ -34,7 +34,7 @@ public class FalseDoorBlock extends DoorBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer dreamer && !state.getValue(OPEN)) {
-            dreamer.sendOverlayMessage(Component.translatable("somnium.false_awakening.locked"));
+            dreamer.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.false_awakening.locked"));
             level.playSound(null, pos, SomniumSounds.of("block.false_awakening.locked"), SoundSource.BLOCKS, 0.8F, 1);
         }
         return InteractionResult.SUCCESS;

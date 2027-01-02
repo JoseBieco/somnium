@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column_horizontal",
-  "textures": {
-    "end": "somnium:block/dream_log_top",
-    "side": "somnium:block/dream_log"
-  }
-}

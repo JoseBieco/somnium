@@ -121,7 +121,7 @@ public class FurnitureGameTest {
         box.songs().stop(helper.getLevel(), box.getBlockState());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SomniumItems.MUSIC_DISC_INSOMNIA));
         use(helper, player, AT);
-        helper.assertTrue(player.getMainHandItem().isEmpty() && box.songs().isPlaying() && box.songs().getSong().description().equals(net.minecraft.network.chat.Component.translatable("jukebox_song.somnium.insomnia_box")), "não tocou o disco do mod");
+        helper.assertTrue(player.getMainHandItem().isEmpty() && box.songs().isPlaying() && box.songs().getSong().description().equals(net.minecraft.network.chat.Component.translatable("jukebox_song.somnium_insomnia_plane.insomnia_box")), "não tocou o disco do mod");
         reload(helper);
         BlockPos pos = helper.absolutePos(AT);
         helper.assertTrue(((SmallMusicBoxBlockEntity) helper.getLevel().getBlockEntity(pos)).disc().is(SomniumItems.MUSIC_DISC_INSOMNIA), "perdeu o disco");

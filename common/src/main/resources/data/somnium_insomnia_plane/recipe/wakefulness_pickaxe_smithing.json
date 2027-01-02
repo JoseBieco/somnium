@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "somnium_insomnia_plane:wakefulness_essence",
+  "base": [
+    "somnium_insomnia_plane:lunarite_pickaxe",
+    "somnium_insomnia_plane:umbrite_pickaxe"
+  ],
+  "addition": "somnium_insomnia_plane:wakefulness_crystal",
+  "result": {
+    "id": "somnium_insomnia_plane:wakefulness_pickaxe"
+  }
+}

@@ -251,7 +251,7 @@ public class FalseHeartBlockEntity extends BlockEntity {
         long now = player.level().getGameTime();
         Long before = asked.put(player.getUUID(), now);
         if (before == null || now - before > ASK_TICKS) {
-            player.sendOverlayMessage(Component.translatable("somnium.false_awakening.lie_down"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.false_awakening.lie_down"));
             return;
         }
         asked.remove(player.getUUID());

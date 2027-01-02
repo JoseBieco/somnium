@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:phantom_membrane",
+    "L": "somnium_insomnia_plane:dream_wool",
+    "T": "somnium_insomnia_plane:dream_planks"
+  },
+  "pattern": [
+    " P ",
+    "LLL",
+    "TTT"
+  ],
+  "result": {
+    "id": "somnium_insomnia_plane:nightmare_bed"
+  }
+}

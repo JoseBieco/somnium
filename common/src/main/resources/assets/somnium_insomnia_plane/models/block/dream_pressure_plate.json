@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "somnium_insomnia_plane:block/dream_planks"
+  }
+}

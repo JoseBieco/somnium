@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/letter_block_a"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/letter_block_b"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/letter_block_z"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/letter_block_question"
+      }
+    ]
+  }
+}

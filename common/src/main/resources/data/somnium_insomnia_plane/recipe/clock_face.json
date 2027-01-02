@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "somnium_insomnia_plane:enamel_block",
+    "G": "somnium_insomnia_plane:spectral_gear"
+  },
+  "pattern": [
+    "###",
+    "#G#",
+    "###"
+  ],
+  "result": {
+    "count": 9,
+    "id": "somnium_insomnia_plane:clock_face"
+  }
+}

@@ -72,7 +72,7 @@ public class ObservatoryGameTest {
             var plane = StructureSite.plane(helper);
             var start = StructureSite.starts(plane, now.getKey(), plane.getChunkSource().randomState(), plane.getSeed(), 1, StructureSite.region(now.getKey()), 7).getFirst();
             String saved = start.getPieces().getFirst().createTag(context).getStringOr("Template", "");
-            helper.assertTrue(saved.equals("somnium:" + now.getValue()), now.getKey() + " usa " + saved);
+            helper.assertTrue(saved.equals("somnium_insomnia_plane:" + now.getValue()), now.getKey() + " usa " + saved);
         }
         helper.succeed();
     }

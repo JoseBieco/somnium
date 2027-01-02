@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:lunarite_ore",
-    "somnium:raw_lunarite_block",
-    "somnium:lunarite_block"
+    "somnium_insomnia_plane:lunarite_ore",
+    "somnium_insomnia_plane:raw_lunarite_block",
+    "somnium_insomnia_plane:lunarite_block"
   ]
 }

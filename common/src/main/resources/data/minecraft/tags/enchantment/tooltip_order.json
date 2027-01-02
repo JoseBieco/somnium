@@ -1,8 +1,8 @@
 {
   "values": [
-    "somnium:lucidity",
-    "somnium:cloud_step",
-    "somnium:awakening",
-    "somnium:temporal_anchor"
+    "somnium_insomnia_plane:lucidity",
+    "somnium_insomnia_plane:cloud_step",
+    "somnium_insomnia_plane:awakening",
+    "somnium_insomnia_plane:temporal_anchor"
   ]
 }

@@ -1,5 +1,14 @@
 # Histórico
 
+## 2.4.1
+
+**O ID do mod mudou** de `somnium` para `somnium_insomnia_plane`, para não colidir com outro mod chamado Somnium. O nome no jogo continua Somnium.
+
+- **Mundos antigos não são convertidos:** os blocos, itens, criaturas e o Plano da Insônia gravados com o ID antigo se perdem ao abrir o mundo com esta versão. Use um mundo novo ou faça uma cópia antes.
+- **Comandos e datapacks** passam a usar o ID novo, como em `/place template somnium_insomnia_plane:mirror_room`.
+
+**O Duplo em grupo:** no duelo depois da Troca, ele persegue quem está do mesmo lado do vidro, e não um aliado que esteja mais perto do outro lado.
+
 ## 2.4.0
 
 **O Tecelão Desperto: o fim da história.** Ele acorda nos Mostradores Partidos que já existem. Nada do que já está no seu mundo muda, e a luta comum com o Tecelão continua igual.

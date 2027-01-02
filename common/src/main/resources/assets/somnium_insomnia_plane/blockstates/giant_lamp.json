@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "golden=false,lit=false,part=0": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_0"
+    },
+    "golden=false,lit=false,part=1": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_1"
+    },
+    "golden=false,lit=false,part=2": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_2"
+    },
+    "golden=false,lit=true,part=0": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_0"
+    },
+    "golden=false,lit=true,part=1": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_1"
+    },
+    "golden=false,lit=true,part=2": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_2_lit"
+    },
+    "golden=true,lit=false,part=0": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_0"
+    },
+    "golden=true,lit=false,part=1": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_1"
+    },
+    "golden=true,lit=false,part=2": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_2"
+    },
+    "golden=true,lit=true,part=0": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_0"
+    },
+    "golden=true,lit=true,part=1": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_1"
+    },
+    "golden=true,lit=true,part=2": {
+      "model": "somnium_insomnia_plane:block/giant_lamp_2_golden"
+    }
+  }
+}

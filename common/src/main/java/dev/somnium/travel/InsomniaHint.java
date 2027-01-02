@@ -12,6 +12,6 @@ public final class InsomniaHint {
     public static void tick(ServerPlayer player) {
         int ticksSinceRest = player.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         boolean visited = SomniumSavedData.get(player.level().getServer()).returnPoint(player.getUUID()).isPresent();
-        if (RitualRules.hintDue(player.level().dimension() == Level.OVERWORLD, ticksSinceRest, visited)) player.sendSystemMessage(Component.translatable("somnium.ritual.hint"));
+        if (RitualRules.hintDue(player.level().dimension() == Level.OVERWORLD, ticksSinceRest, visited)) player.sendSystemMessage(Component.translatable("somnium_insomnia_plane.ritual.hint"));
     }
 }

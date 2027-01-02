@@ -135,7 +135,7 @@ public final class DreamTransitions {
     /** O jogador usou uma Cama do Pesadelo. {@code bed} é a cabeceira. */
     public static void beginBed(ServerPlayer player, BlockPos bed) {
         if (!inPlane(player) && player.level().dimension() != Level.OVERWORLD) {
-            player.sendOverlayMessage(Component.translatable("somnium.nightmare_bed.wrong_dimension"));
+            player.sendOverlayMessage(Component.translatable("somnium_insomnia_plane.nightmare_bed.wrong_dimension"));
             return;
         }
         // Segurar o botão usa a Cama várias vezes: só a primeira conta.

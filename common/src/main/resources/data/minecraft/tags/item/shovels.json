@@ -1,7 +1,7 @@
 {
   "values": [
-    "somnium:lunarite_shovel",
-    "somnium:umbrite_shovel",
-    "somnium:wakefulness_shovel"
+    "somnium_insomnia_plane:lunarite_shovel",
+    "somnium_insomnia_plane:umbrite_shovel",
+    "somnium_insomnia_plane:wakefulness_shovel"
   ]
 }

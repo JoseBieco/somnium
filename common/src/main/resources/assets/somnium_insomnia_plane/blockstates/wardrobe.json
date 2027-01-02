@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "facing=north,half=lower,open=0": {
+      "model": "somnium_insomnia_plane:block/wardrobe_0"
+    },
+    "facing=north,half=lower,open=1": {
+      "model": "somnium_insomnia_plane:block/wardrobe_1"
+    },
+    "facing=north,half=lower,open=2": {
+      "model": "somnium_insomnia_plane:block/wardrobe_2"
+    },
+    "facing=north,half=lower,open=3": {
+      "model": "somnium_insomnia_plane:block/wardrobe_3"
+    },
+    "facing=east,half=lower,open=0": {
+      "model": "somnium_insomnia_plane:block/wardrobe_0",
+      "y": 90
+    },
+    "facing=east,half=lower,open=1": {
+      "model": "somnium_insomnia_plane:block/wardrobe_1",
+      "y": 90
+    },
+    "facing=east,half=lower,open=2": {
+      "model": "somnium_insomnia_plane:block/wardrobe_2",
+      "y": 90
+    },
+    "facing=east,half=lower,open=3": {
+      "model": "somnium_insomnia_plane:block/wardrobe_3",
+      "y": 90
+    },
+    "facing=south,half=lower,open=0": {
+      "model": "somnium_insomnia_plane:block/wardrobe_0",
+      "y": 180
+    },
+    "facing=south,half=lower,open=1": {
+      "model": "somnium_insomnia_plane:block/wardrobe_1",
+      "y": 180
+    },
+    "facing=south,half=lower,open=2": {
+      "model": "somnium_insomnia_plane:block/wardrobe_2",
+      "y": 180
+    },
+    "facing=south,half=lower,open=3": {
+      "model": "somnium_insomnia_plane:block/wardrobe_3",
+      "y": 180
+    },
+    "facing=west,half=lower,open=0": {
+      "model": "somnium_insomnia_plane:block/wardrobe_0",
+      "y": 270
+    },
+    "facing=west,half=lower,open=1": {
+      "model": "somnium_insomnia_plane:block/wardrobe_1",
+      "y": 270
+    },
+    "facing=west,half=lower,open=2": {
+      "model": "somnium_insomnia_plane:block/wardrobe_2",
+      "y": 270
+    },
+    "facing=west,half=lower,open=3": {
+      "model": "somnium_insomnia_plane:block/wardrobe_3",
+      "y": 270
+    },
+    "half=upper": {
+      "model": "somnium_insomnia_plane:block/wardrobe_top"
+    }
+  }
+}

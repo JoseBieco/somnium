@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "somnium_insomnia_plane:block/giant_spectral_lavender_bottom"
+  }
+}

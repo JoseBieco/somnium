@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "somnium_insomnia_plane:block/dream_dirt"
+      },
+      {
+        "model": "somnium_insomnia_plane:block/dream_dirt",
+        "y": 180
+      }
+    ]
+  }
+}
